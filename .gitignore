@@ -50,3 +50,6 @@ output/
 
 # loc:report output (CI artifact)
 /loc-report/
+
+# lighthouse:ci output (CI artifact)
+/lighthouse-report/
