@@ -19,6 +19,7 @@ const eslintConfig = [
       "output/**",
       "playwright-report/**",
       "coverage/**",
+      "lighthouse-report/**",
       "test-results/**",
       "next-env.d.ts",
     ],

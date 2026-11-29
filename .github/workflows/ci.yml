@@ -149,3 +149,65 @@ jobs:
           name: playwright-report
           path: playwright-report/
           retention-days: 7
+
+  # v7.1 block 4: Lighthouse on pull requests only, beside `quality` and
+  # `e2e`. Mobile defaults, six pages, a warm-up run then the median of three,
+  # on this job's own `next start` with real image optimisation. It only
+  # reports until scripts/lighthouse-baseline.json is committed; after that it
+  # fails a PR whose median regresses beyond a page's tolerance.
+  lighthouse:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6
+        with:
+          version: 9
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Restore Next.js build cache
+        uses: actions/cache@v6
+        with:
+          path: .next/cache
+          key: nextjs-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-${{ hashFiles('app/**', 'src/**', 'content/**') }}
+          restore-keys: nextjs-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-
+
+      - name: Build
+        run: pnpm build
+
+      - name: Start production server
+        run: |
+          pnpm start --hostname 127.0.0.1 --port 3100 > next-start.log 2>&1 &
+          for i in $(seq 1 60); do
+            curl -sf -o /dev/null http://127.0.0.1:3100/ && exit 0
+            sleep 1
+          done
+          cat next-start.log
+          exit 1
+
+      - name: Lighthouse
+        run: |
+          set +e
+          pnpm lighthouse:ci --base http://127.0.0.1:3100 --out lighthouse-report
+          code=$?
+          cat lighthouse-report/summary.md >> "$GITHUB_STEP_SUMMARY" 2>/dev/null
+          exit $code
+
+      - name: Upload Lighthouse reports
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: lighthouse-report
+          path: lighthouse-report/
+          retention-days: 30
