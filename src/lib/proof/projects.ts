@@ -301,7 +301,7 @@ const projectEvidence: Record<ProofLocale, ProjectEvidence[]> = {
         "two-sided consent flow",
       ],
       sample:
-        "Individual version of coursework; the three cards come from a teammate's prototype and Claude Code wrote the code. Two real wristbands paired through a cloud relay on 25 September 2026. No participant testing.",
+        "Individual version of coursework; the three cards come from a teammate's prototype and Claude Code wrote the code. Two real wristbands paired through a cloud relay on 25 September 2026. One four-user end-to-end test, with fixes committed on 13 October 2026; no testing at a gig.",
       outcome:
         "A phone app, two wristbands and an always-on relay that run without a laptop; names appear only after both people agree.",
       proves:
@@ -472,7 +472,7 @@ const projectEvidence: Record<ProofLocale, ProjectEvidence[]> = {
       challenge: "演出现场，两个想说话的陌生人缺一个没有压力的开头；一个让人盯着手机的 App 反而违背初衷。",
       methods: ["需求设定", "AI 输出审查", "真机硬件配对", "双方同意的流程"],
       sample:
-        "课程作业的个人版本；三张卡出自组员的原型，代码由 Claude Code 编写。2026 年 9 月 25 日两支真手环经云端中继配对成功。没有参与者测试。",
+        "课程作业的个人版本；三张卡出自组员的原型，代码由 Claude Code 编写。2026 年 9 月 25 日两支真手环经云端中继配对成功。做过一次四人端到端测试，修复于 2026 年 10 月 13 日提交；没在演出现场测过。",
       outcome: "手机 App、两支手环和一台常开的中继，不需要笔记本就能运转；双方都同意后才显示名字。",
       proves: "我能靠定需求、把只是看起来做完的输出打回去，借 AI 工具做出一套能运行的联网系统。",
     },

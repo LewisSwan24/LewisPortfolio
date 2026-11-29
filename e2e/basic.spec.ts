@@ -317,7 +317,8 @@ test.describe("Projects Page", () => {
         // v6.6 story layout: limits sit under "Results, limits and next steps".
         await expect(page.locator("#outcome-limits h2")).toBeVisible();
         await expect(page.locator("main").getByText(/written and flashed by Claude Code/i).first()).toBeVisible();
-        await expect(page.locator("main").getByText(/no record of any participant testing/i).first()).toBeVisible();
+        await expect(page.locator("main").getByText(/four-user end-to-end test/i).first()).toBeVisible();
+        await expect(page.locator("main").getByText(/No one has tried it at a gig/i).first()).toBeVisible();
         await expect(page.locator(".case-build-evidence img")).toHaveCount(3);
     });
 
