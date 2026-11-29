@@ -15,6 +15,10 @@ concurrency:
 jobs:
   quality:
     runs-on: ubuntu-24.04
+    # actions: read lets a PR fetch master's bundle-stats artifact (block 9).
+    permissions:
+      contents: read
+      actions: read
 
     strategy:
       matrix:
@@ -92,7 +96,28 @@ jobs:
         run: pnpm build
 
       - name: Bundle budget check
-        run: pnpm budget:check
+        run: pnpm budget:check --json bundle-stats/bundle-stats.json
+
+      # v7.1 block 9: every build keeps its per-route sizes; master's are the
+      # history a PR is compared with. The comparison only reports: the
+      # ceilings in budget:check are the gate.
+      - name: Upload bundle stats
+        uses: actions/upload-artifact@v7
+        with:
+          name: bundle-stats
+          path: bundle-stats/
+          retention-days: 90
+
+      - name: Compare bundle sizes with master
+        if: github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          run_id=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow CI --branch master --event push --status success --limit 1 --json databaseId -q '.[0].databaseId')
+          if [ -n "$run_id" ]; then
+            gh run download "$run_id" --repo "$GITHUB_REPOSITORY" -n bundle-stats -D bundle-base || echo "master run $run_id has no bundle-stats yet"
+          fi
+          pnpm -s bundle:compare --base bundle-base/bundle-stats.json --head bundle-stats/bundle-stats.json >> "$GITHUB_STEP_SUMMARY"
 
   # Runs beside `quality`, not after it: it builds on its own and tests the
   # production server (`next start`), which compiles nothing on demand, so
