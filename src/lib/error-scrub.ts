@@ -86,3 +86,41 @@ export function errorFingerprint(kind: string, message: string, frame: string | 
   }
   return (hash >>> 0).toString(16).padStart(8, "0");
 }
+
+// v7.1 block 6: attribution selectors, invokers and script sources reach the
+// public /lab page. Anyone can POST a beacon, so beyond scrubbing, each must
+// have the shape web-vitals itself produces; free text never gets through.
+export const MAX_SELECTOR_LENGTH = 100;
+
+// web-vitals' getSelector: parts of `#id` or `tag.class.class` (a `tag#id` is
+// accepted too), joined by `>`, never a space.
+const SELECTOR_PART = String.raw`(?:#[^\s>]+|[a-z][a-z0-9-]*(?:#[^\s.>]+)?(?:\.[^\s.>]+)*)`;
+const SELECTOR_PATTERN = new RegExp(`^${SELECTOR_PART}(?:>${SELECTOR_PART})*$`, "i");
+
+function cap(value: string): string {
+  return value.length > MAX_SELECTOR_LENGTH ? value.slice(0, MAX_SELECTOR_LENGTH) : value;
+}
+
+/** A CSS selector from web-vitals attribution, scrubbed, shape-checked and capped. */
+export function scrubSelector(selector: string | null | undefined): string | undefined {
+  if (!selector) return undefined;
+  const out = cap(scrubMessage(selector));
+  return out && SELECTOR_PATTERN.test(out) ? out : undefined;
+}
+
+/** A long-animation-frame script invoker (`BUTTON#x.onclick`, a URL): one token, scrubbed. */
+export function scrubInvoker(invoker: string | null | undefined): string | undefined {
+  if (!invoker) return undefined;
+  const out = cap(scrubMessage(invoker));
+  return out && /^[^\s<>"'`]+$/.test(out) ? out : undefined;
+}
+
+/** A script URL reduced to `host/path`: no scheme, userinfo, query or fragment; tokens masked. */
+export function scrubScriptSource(url: string | null | undefined): string | undefined {
+  if (!url) return undefined;
+  const match = /^[a-z][a-z0-9+.-]*:\/\/([^/?#\s]+)([^?#\s]*)/i.exec(url.trim());
+  if (!match) return undefined;
+  const host = match[1].replace(/^.*@/, "");
+  const out = cap(scrubMessage(`${host}${match[2]}`));
+  return out && /^[^\s<>"'`]+$/.test(out) ? out : undefined;
+}
