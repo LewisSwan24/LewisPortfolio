@@ -3,6 +3,7 @@
 import { Component, type ReactNode, type ErrorInfo } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/Button";
+import { reportClientError } from "@/lib/client-errors";
 
 interface Props {
   children: ReactNode;
@@ -16,42 +17,13 @@ interface State {
 }
 
 /**
- * Error reporting function - can be extended to send to external services
- * like Sentry, LogRocket, or custom error tracking endpoints
+ * v7.1 block 7: a render error is caught here before window sees it, so the
+ * boundary reports it itself (scrubbed, through the same beacon as global
+ * errors). The console line stays for anyone with devtools open.
  */
-async function reportError(error: Error, errorInfo: ErrorInfo, componentStack?: string) {
-  // Log to console in all environments
-  console.error("ErrorBoundary caught:", {
-    error: error.toString(),
-    componentStack,
-    stack: error.stack,
-    timestamp: new Date().toISOString(),
-    url: typeof window !== "undefined" ? window.location.href : "",
-    userAgent: typeof window !== "undefined" ? navigator.userAgent : "",
-  });
-
-  // Example: Send to external error tracking service
-  // Uncomment and configure for production use
-  /*
-  if (process.env.NEXT_PUBLIC_ERROR_REPORTING_ENDPOINT) {
-    try {
-      await fetch(process.env.NEXT_PUBLIC_ERROR_REPORTING_ENDPOINT, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          error: error.toString(),
-          componentStack,
-          stack: error.stack,
-          timestamp: new Date().toISOString(),
-          url: window.location.href,
-          userAgent: navigator.userAgent,
-        }),
-      });
-    } catch (e) {
-      console.error("Failed to report error:", e);
-    }
-  }
-  */
+function reportError(error: Error, componentStack?: string) {
+  console.error("ErrorBoundary caught:", { error: error.toString(), componentStack });
+  reportClientError("boundary", error);
 }
 
 export class ErrorBoundary extends Component<Props, State> {
@@ -68,7 +40,7 @@ export class ErrorBoundary extends Component<Props, State> {
     this.setState({ errorInfo });
     
     // Report error with full context
-    reportError(error, errorInfo, errorInfo.componentStack ?? undefined);
+    reportError(error, errorInfo.componentStack ?? undefined);
   }
 
   handleRetry = () => {
