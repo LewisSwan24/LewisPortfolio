@@ -9,7 +9,10 @@
  * - On The Beat: the portfolio PDF's case nine (pp. 42-43) and the fact sheet
  *   `_verify-on-the-beat-2026-09-29.md`, section 12 of which lists what may not
  *   be written: that Lewis wrote the firmware, any participant or wear test,
- *   haptics or vibration, and that the concept was his.
+ *   haptics or vibration, and that the concept was his. The fact sheet
+ *   predates the four-user end-to-end test whose fixes landed on 13 Oct 2026
+ *   (on-the-beat commit c41cb8b); that test may be written, a test at a gig or
+ *   a wear test still may not.
  */
 import type {
   CaseDepth,
@@ -210,7 +213,7 @@ export const recentCaseDepth: Record<ProofLocale, Record<RecentSlug, CaseDepth>>
           sample: "Two local test windows, Ava and Leo, on the 29 September build",
           question: "Does either side see a name before both have agreed?",
           finding: "A wave shows only that someone nearby is there; names and the meeting place appear after both nod.",
-          implication: "The consent rule holds in the flow I walked; no one else has walked it.",
+          implication: "The consent rule holds in the flow I walked on 29 September.",
         },
         {
           method: "Canvas review",
@@ -236,7 +239,7 @@ export const recentCaseDepth: Record<ProofLocale, Record<RecentSlug, CaseDepth>>
       ],
       limits: [
         {
-          constraint: "There is no record of any participant testing the app.",
+          constraint: "The one user test on record is a four-user end-to-end test; nothing has been tried at a gig, live or staged.",
           whyItMatters: "Whether the cards make two strangers start talking is the point of the project, and it is untested.",
           nextValidation: "Run a staged gig session with pairs of participants and observe whether they meet.",
         },
@@ -385,7 +388,7 @@ export const recentCaseDepth: Record<ProofLocale, Record<RecentSlug, CaseDepth>>
           sample: "9 月 29 日构建，本机两个测试窗口 Ava 与 Leo",
           question: "双方都同意之前，有没有哪一边先看到名字？",
           finding: "收到挥手时只显示附近有人；双方都点头后，才显示名字和碰面地点。",
-          implication: "在我走过的流程里，同意规则成立；还没有别人走过。",
+          implication: "在我 9 月 29 日走过的流程里，同意规则成立。",
         },
         {
           method: "画布审查",
@@ -411,7 +414,7 @@ export const recentCaseDepth: Record<ProofLocale, Record<RecentSlug, CaseDepth>>
       ],
       limits: [
         {
-          constraint: "尚无任何参与者测试这个 App 的记录。",
+          constraint: "唯一的用户测试记录是一次四人端到端测试；还没在真实或模拟演出现场试过。",
           whyItMatters: "卡片能不能让两个陌生人开口，正是这个项目要回答的问题，目前没有测过。",
           nextValidation: "安排模拟演出场景，请几组参与者试用，观察他们是否真的碰面。",
         },
@@ -465,7 +468,7 @@ export const recentCaseInterviewScans: Record<ProofLocale, Record<RecentSlug, Ca
       ],
       questions: [
         "The code was written by Claude Code. What was your part?",
-        "No participant has used it. What is it evidence of?",
+        "It has had one four-user test and never been to a gig. What is it evidence of?",
       ],
       bestFit: [
         "Teams building connected or physical products with AI-assisted development.",
@@ -487,7 +490,7 @@ export const recentCaseInterviewScans: Record<ProofLocale, Record<RecentSlug, Ca
     onthebeat: {
       proves: "这个案例说明我能靠定需求、拒收只是看起来做完的输出，把 AI 工具带到一套能运行的手机、手环加云端系统。",
       inspect: ["为什么 MEET 不能再是模拟数据。", "笔记本是怎么在 65 分钟内离开链路的。", "画布审查抓到了什么，以及案例写明哪些还没人测过。"],
-      questions: ["代码是 Claude Code 写的，你做了什么？", "没有参与者用过，这个案例能证明什么？"],
+      questions: ["代码是 Claude Code 写的，你做了什么？", "只做过一次四人测试、没上过演出现场，这个案例能证明什么？"],
       bestFit: ["用 AI 辅助开发联网或实体产品的团队。", "需要有人判断 AI 输出、而不只是会写提示词的岗位。"],
     },
   },
@@ -524,7 +527,7 @@ export const recentCaseReaderPrompts: Record<RecentSlug, CaseInterviewPrompt[]> 
     },
     {
       question: "Who wrote the firmware, and what does the case say it does not prove?",
-      reason: "Keeps authorship and the missing participant testing in view.",
+      reason: "Keeps authorship and the missing gig testing in view.",
       anchorId: "outcome-limits",
     },
   ],
@@ -592,12 +595,12 @@ export const recentCaseInterviewPacks: Record<ProofLocale, Record<RecentSlug, Ca
           answer:
             "The MEET it showed was mocked, static data. I found that by testing the canvas myself, and the On The Beat canvas went back for rework at least five times in one night.",
           evidenceHref: "/projects/onthebeat#evidence-board",
-          boundary: "These are problems I found in self-testing; there is no participant testing on record.",
+          boundary: "These are problems I found testing it myself; the four-user end-to-end test in October found more.",
         },
       ],
       managerFollowUp: {
         id: "onthebeat-manager-follow-up",
-        question: "No one but you has used it. What is it evidence of?",
+        question: "It has had one four-user test and never been to a gig. What is it evidence of?",
         answer:
           "That I can take a teammate's prototype to a working phone, wristband and cloud system by steering AI tools, and that I refuse output that only looks finished. It is not evidence that the cards help strangers meet.",
         evidenceHref: "/projects/onthebeat#outcome-limits",
@@ -662,12 +665,12 @@ export const recentCaseInterviewPacks: Record<ProofLocale, Record<RecentSlug, Ca
           question: "审查 AI 画布抓到了什么？",
           answer: "画面上的 MEET 是写死的模拟数据。这是我自己动手测画布时发现的；On The Beat 画布有一晚至少返工 5 次。",
           evidenceHref: "/projects/onthebeat#evidence-board",
-          boundary: "这些都是我自测发现的问题，没有参与者测试记录。",
+          boundary: "这些是我自测发现的问题；10 月的四人端到端测试又找出了更多。",
         },
       ],
       managerFollowUp: {
         id: "onthebeat-manager-follow-up",
-        question: "只有你自己用过，这个项目能证明什么？",
+        question: "只做过一次四人测试、没上过演出现场，这个项目能证明什么？",
         answer: "证明我能借 AI 工具，把组员的原型做成能运行的手机、手环加云端系统，并且会拒收只是看起来做完的输出。这个项目证明不了卡片真能帮陌生人碰面。",
         evidenceHref: "/projects/onthebeat#outcome-limits",
         boundary: "能不能在演出现场用，需要参与者测试和佩戴实测，两样都还没做。",
