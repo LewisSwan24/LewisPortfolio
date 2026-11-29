@@ -15,6 +15,7 @@
     "knip": "knip",
     "loc:report": "node scripts/loc-report.mjs",
     "lighthouse:ci": "node scripts/lighthouse-ci.mjs",
+    "a11y:report": "node scripts/a11y-report.mjs",
     "analyze": "cross-env ANALYZE=true next build",
     "blog:new": "node scripts/content-automation.mjs blog:new",
     "blog:publish": "node scripts/content-automation.mjs blog:publish",

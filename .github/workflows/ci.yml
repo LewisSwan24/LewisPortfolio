@@ -142,6 +142,34 @@ jobs:
         env:
           E2E_PROD: "1"
 
+      # v7.1 block 8: axe (WCAG 2.2 AA) on every page in the sitemap, light
+      # and dark. Fails on any serious or critical violation.
+      - name: Start production server for the accessibility report
+        run: |
+          pnpm start --hostname 127.0.0.1 --port 3300 > next-start-a11y.log 2>&1 &
+          for i in $(seq 1 60); do
+            curl -sf -o /dev/null http://127.0.0.1:3300/ && exit 0
+            sleep 1
+          done
+          cat next-start-a11y.log
+          exit 1
+
+      - name: Accessibility report
+        run: |
+          set +e
+          pnpm a11y:report --base http://127.0.0.1:3300 --out a11y-report
+          code=$?
+          cat a11y-report/report.md >> "$GITHUB_STEP_SUMMARY" 2>/dev/null
+          exit $code
+
+      - name: Upload accessibility report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: a11y-report
+          path: a11y-report/
+          retention-days: 30
+
       - name: Upload test results
         if: always()
         uses: actions/upload-artifact@v7
