@@ -1,19 +1,6 @@
 import { onCLS, onINP, onFCP, onLCP, onTTFB } from "web-vitals";
 
-type RouteGroup = "home" | "projects" | "case" | "hire" | "lab" | "blog" | "brief" | "other";
-
-function resolveRouteGroup(): RouteGroup {
-  if (typeof window === "undefined") return "other";
-  const raw = window.location.pathname.replace(/^\/(?:en|zh)(?=\/|$)/, "") || "/";
-  if (raw === "/") return "home";
-  if (raw === "/projects") return "projects";
-  if (raw.startsWith("/projects/")) return "case";
-  if (raw.startsWith("/hire")) return "hire";
-  if (raw.startsWith("/lab")) return "lab";
-  if (raw.startsWith("/blog")) return "blog";
-  if (raw.startsWith("/brief")) return "brief";
-  return "other";
-}
+import { resolveRouteGroup, type RouteGroup } from "./route-group";
 
 function sendVitalBeacon(payload: {
   metric: "LCP" | "INP" | "CLS" | "FCP" | "TTFB" | "INTERACTION";
