@@ -13,6 +13,8 @@ import {
   type DashboardMetric,
   type Rating,
 } from "@/lib/vitals-dashboard";
+import type { AttributionSummary } from "@/lib/vitals-attribution";
+import { LabAttribution } from "./LabAttribution";
 import styles from "./lab-field-data.module.css";
 import { ROUTE_GROUP_LABELS as GROUPS } from "./route-group-labels";
 
@@ -22,6 +24,7 @@ export interface TelemetrySummary {
   sampleCount: number;
   byRouteGroup?: ByRouteGroup;
   daily?: DailyRow[];
+  attribution?: AttributionSummary;
 }
 
 
@@ -226,6 +229,8 @@ export function LabFieldDashboard({ locale, summary }: { locale: "en" | "zh"; su
             })}
           </ul>
         </div>
+
+        <LabAttribution locale={locale} metric={metric} attribution={summary.attribution} />
       </div>
     </section>
   );

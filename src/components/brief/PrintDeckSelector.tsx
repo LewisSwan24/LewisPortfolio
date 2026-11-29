@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { localizeInternalHref } from "@/lib/locale-href";
-import { trackInteraction } from "@/lib/web-vitals";
+import { trackInteraction } from "@/lib/vitals-beacon";
 
 export type RoleDeckId = "ai-product-engineer" | "design-engineer" | "hardware-interaction";
 

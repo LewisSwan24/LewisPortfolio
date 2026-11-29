@@ -5,6 +5,7 @@ import { isAutomatedUserAgent } from "@/lib/vitals-filter";
 import {
   getTelemetrySummary,
   recordTelemetrySample,
+  scrubAttribution,
   summarizeVitals,
   VitalsBeaconSchema,
 } from "@/lib/vitals-store";
@@ -30,7 +31,10 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: true, stored: false });
   }
 
-  const entry = parsed.data;
+  // v7.1 block 6: attribution is shown on the public /lab page, so it is scrubbed again here.
+  const entry = parsed.data.attribution
+    ? { ...parsed.data, attribution: scrubAttribution(parsed.data.attribution) }
+    : parsed.data;
   // Upstash when configured (shared, kept 30 days); this instance's memory otherwise.
   if (!(await kvRecordVital(entry))) recordTelemetrySample(entry);
 

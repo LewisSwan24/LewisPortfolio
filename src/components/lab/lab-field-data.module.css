@@ -263,3 +263,33 @@
     text-align: left;
   }
 }
+
+/* v7.1 block 6: the "why" part under the trend, following the metric switch. */
+.why {
+  display: grid;
+  gap: 10px;
+  padding-top: var(--s-4);
+  border-top: 1px solid var(--border);
+}
+
+.caption {
+  caption-side: top;
+  padding: 10px 12px 0;
+  text-align: left;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-2);
+}
+
+.selector code {
+  display: block;
+  max-width: 40ch;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.table td[data-largest="true"] .value {
+  font-weight: 600;
+}

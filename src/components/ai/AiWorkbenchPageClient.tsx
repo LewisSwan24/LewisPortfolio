@@ -7,7 +7,7 @@ import {
   type GroundedMatchGroup,
 } from "@/lib/ai/client";
 import { localizeInternalHref } from "@/lib/locale-href";
-import { trackInteraction } from "@/lib/web-vitals";
+import { trackInteraction } from "@/lib/vitals-beacon";
 import { StructuredRationaleCard } from "./StructuredRationaleCard";
 import styles from "./ai-workbench.module.css";
 
