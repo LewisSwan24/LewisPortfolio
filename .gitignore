@@ -53,3 +53,4 @@ output/
 
 # lighthouse:ci output (CI artifact)
 /lighthouse-report/
+/a11y-report/
