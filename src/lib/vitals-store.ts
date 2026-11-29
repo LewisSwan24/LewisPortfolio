@@ -107,7 +107,7 @@ export function scrubAttribution(attribution: VitalAttribution): VitalAttributio
     const source =
       rawSource === "(inline)"
         ? rawSource
-        : (scrubScriptSource(rawSource) ?? scrubInvoker(rawSource.replace(/[?#].*$/, "")));
+        : (scrubScriptSource(rawSource) ?? scrubScriptSource(`https://${rawSource.replace(/^\/+/, "")}`));
     if (invoker && source) out.script = { ...out.script, invoker, source };
     else delete out.script;
   }

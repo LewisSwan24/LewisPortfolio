@@ -93,8 +93,15 @@ export function errorFingerprint(kind: string, message: string, frame: string | 
 export const MAX_SELECTOR_LENGTH = 100;
 
 // web-vitals' getSelector: parts of `#id` or `tag.class.class` (a `tag#id` is
-// accepted too), joined by `>`, never a space.
-const SELECTOR_PART = String.raw`(?:#[^\s>]+|[a-z][a-z0-9-]*(?:#[^\s.>]+)?(?:\.[^\s.>]+)*)`;
+// accepted too), joined by `>`. Printable ASCII only (no spaces, look-alike
+// letters or bidi controls), which is all an id or class on this site uses.
+const ID_CHAR = String.raw`(?:(?!>)[!-~])`;
+const CLASS_CHAR = String.raw`(?:(?![.>])[!-~])`;
+const SELECTOR_PART = String.raw`(?:#${ID_CHAR}+|[a-z][a-z0-9-]*(?:#${CLASS_CHAR}+)?(?:\.${CLASS_CHAR}+)*)`;
+/** One printable-ASCII token with no quotes or angle brackets. */
+const TOKEN_PATTERN = /^(?:(?![<>"'`])[!-~])+$/;
+/** `host/path` as scrubScriptSource returns it. */
+const HOST_PATH_PATTERN = /^[a-z0-9.-]+(?::\d+)?\/(?:(?![<>"'`])[!-~])*$/i;
 const SELECTOR_PATTERN = new RegExp(`^${SELECTOR_PART}(?:>${SELECTOR_PART})*$`, "i");
 
 function cap(value: string): string {
@@ -112,7 +119,7 @@ export function scrubSelector(selector: string | null | undefined): string | und
 export function scrubInvoker(invoker: string | null | undefined): string | undefined {
   if (!invoker) return undefined;
   const out = cap(scrubMessage(invoker));
-  return out && /^[^\s<>"'`]+$/.test(out) ? out : undefined;
+  return out && TOKEN_PATTERN.test(out) ? out : undefined;
 }
 
 /** A script URL reduced to `host/path`: no scheme, userinfo, query or fragment; tokens masked. */
@@ -121,6 +128,6 @@ export function scrubScriptSource(url: string | null | undefined): string | unde
   const match = /^[a-z][a-z0-9+.-]*:\/\/([^/?#\s]+)([^?#\s]*)/i.exec(url.trim());
   if (!match) return undefined;
   const host = match[1].replace(/^.*@/, "");
-  const out = cap(scrubMessage(`${host}${match[2]}`));
-  return out && /^[^\s<>"'`]+$/.test(out) ? out : undefined;
+  const out = cap(scrubMessage(`${host}${match[2] || "/"}`));
+  return out && HOST_PATH_PATTERN.test(out) ? out : undefined;
 }

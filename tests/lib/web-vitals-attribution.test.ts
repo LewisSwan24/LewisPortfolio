@@ -103,6 +103,14 @@ describe("scrubSelector and scrubScriptSource", () => {
     expect(scrubSelector("<script>alert(1)</script>")).toBeUndefined();
   });
 
+  it("accepts printable ASCII only, so look-alike text and bidi controls cannot reach /lab", () => {
+    expect(scrubSelector("div.买药")).toBeUndefined();
+    expect(scrubSelector("#‮evil")).toBeUndefined();
+    expect(scrubSelector("div.ＢＵＹ")).toBeUndefined();
+    expect(scrubInvoker("BUTTON​#x.onclick")).toBeUndefined();
+    expect(scrubScriptSource("https://сdn.example.com/a.js")).toBeUndefined();
+  });
+
   it("keeps an invoker only when it is a single token", () => {
     expect(scrubInvoker("BUTTON#walkie-play.onclick")).toBe("BUTTON#walkie-play.onclick");
     expect(scrubInvoker("https://x.dev/cb?token=abc")).toBe("https://x.dev/cb");

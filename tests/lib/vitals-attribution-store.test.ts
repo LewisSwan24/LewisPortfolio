@@ -196,6 +196,15 @@ describe("free text cannot reach the public /lab page through attribution", () =
     expect(summary.attribution.targets.INP[0]).toMatchObject({ target: "button#play" });
     expect(summary.byRouteGroup.home.CLS).toMatchObject({ count: 1 });
   });
+
+  it("keeps a schemeless source only when it is a host followed by a path", async () => {
+    for (const source of ["lewisdong.dev/_next/static/chunks/b.js", "buy-pills-now", "(inline)"]) {
+      await post({ metric: "INP", value: 300, routeGroup: "lab", attribution: { ...INP_ATTR, script: { ...INP_ATTR.script, source } } });
+    }
+    const sources = (await (await vitalsGet()).json()).summary.attribution.scripts.map((s: { source: string }) => s.source);
+    expect(sources).toEqual(expect.arrayContaining(["lewisdong.dev/_next/static/chunks/b.js", "(inline)"]));
+    expect(sources).not.toContain("buy-pills-now");
+  });
 });
 
 describe("attribution in Upstash", () => {
