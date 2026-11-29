@@ -1,92 +1,100 @@
-#!/usr/bin/env node
-// Fails when the site says something Lewis's records rule out.
+// `pnpm check:claims`: fails when the site says something Lewis's records rule out.
 // Source mode (default): scans src/, app/, content/, public/ text files, and checks that
 // no blog post's date is earlier than the day its file first entered git.
 // URL mode: `--url https://host` fetches every sitemap route (plus unlisted /projects/*
 // archive pages) and scans the rendered text, so it also sees what the build produced.
-import { readFileSync, readdirSync, statSync } from "node:fs";
-import { join, extname, relative } from "node:path";
 import { execFileSync } from "node:child_process";
+import { readFileSync, readdirSync } from "node:fs";
+import { join, relative, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { backdatedHit, blogDateOf, htmlToText, loadRules, scanText, urlScanPaths, walkTextFiles } from "./lib/banned-claims-core.mjs";
 
-const root = process.cwd();
-const { patterns } = JSON.parse(readFileSync(join(root, "scripts/banned-claims.json"), "utf8"));
-const rules = patterns.map((p) => ({ ...p, rx: new RegExp(p.re) }));
-const args = process.argv.slice(2);
-const urlIdx = args.indexOf("--url");
-const base = urlIdx >= 0 ? args[urlIdx + 1].replace(/\/$/, "") : null;
 const SELF = new Set(["scripts/banned-claims.json", "scripts/check-banned-claims.mjs"]);
-const TEXT = new Set([".svg", ".ts", ".tsx", ".js", ".mjs", ".json", ".md", ".mdx", ".txt", ".xml", ".css"]);
-const hits = [];
 
-function scanText(label, text) {
-  const lines = text.split(/\r?\n/);
-  for (const r of rules) {
-    lines.forEach((line, i) => {
-      const m = line.match(r.rx);
-      if (m) hits.push(`${label}:${i + 1}  "${m[0]}"  (${r.why})`);
-    });
+/** @param {string} root @param {string} rel */
+function gitFirstCommitDate(root, rel) {
+  try {
+    return execFileSync("git", ["log", "--diff-filter=A", "--follow", "--format=%ad", "--date=short", "--", rel], {
+      cwd: root,
+      encoding: "utf8",
+    })
+      .trim()
+      .split("\n")
+      .pop();
+  } catch {
+    return ""; // untracked
   }
 }
 
-function walk(dir, out = []) {
-  for (const name of readdirSync(dir)) {
-    if (name === "node_modules" || name.startsWith(".")) continue;
-    const p = join(dir, name);
-    const s = statSync(p);
-    if (s.isDirectory()) walk(p, out);
-    else if (TEXT.has(extname(name))) out.push(p);
-  }
-  return out;
-}
+/**
+ * @param {{
+ *   root?: string,
+ *   base?: string | null,
+ *   fetchImpl?: (url: string) => Promise<{ ok: boolean, status: number, text: () => Promise<string> }>,
+ *   firstCommitDate?: (rel: string) => string | undefined,
+ *   log?: (line: string) => void,
+ *   error?: (line: string) => void,
+ * }} [options]
+ * @returns {Promise<{ hits: string[], code: number }>}
+ */
+export async function main({
+  root = process.cwd(),
+  base = null,
+  fetchImpl = fetch,
+  firstCommitDate = (rel) => gitFirstCommitDate(root, rel),
+  log = console.log,
+  error = console.error,
+} = {}) {
+  const rules = loadRules(root);
+  const origin = base ? base.replace(/\/$/, "") : null;
+  /** @type {string[]} */
+  const hits = [];
 
-function checkBlogDates() {
-  for (const dir of ["content/blog", "content/blog/zh"]) {
-    let files = [];
-    try { files = readdirSync(join(root, dir)).filter((f) => f.endsWith(".mdx")); } catch { continue; }
-    for (const f of files) {
-      const rel = `${dir}/${f}`;
-      const m = readFileSync(join(root, rel), "utf8").match(/^date:\s*["']?(\d{4}-\d{2}-\d{2})/m);
-      if (!m) continue;
-      let added = "";
+  if (origin) {
+    const xml = await (await fetchImpl(`${origin}/sitemap.xml`)).text();
+    for (const p of urlScanPaths(xml)) {
+      const res = await fetchImpl(origin + p);
+      if (res.status === 404 && p.includes("/projects/")) continue; // archived page removed: fine
+      if (!res.ok) {
+        hits.push(`${p}  HTTP ${res.status}`);
+        continue;
+      }
+      hits.push(...scanText(p, htmlToText(await res.text()), rules));
+    }
+  } else {
+    for (const dir of ["src", "app", "content", "public"]) {
+      for (const file of walkTextFiles(join(root, dir))) {
+        const rel = relative(root, file).replace(/\\/g, "/");
+        if (!SELF.has(rel)) hits.push(...scanText(rel, readFileSync(file, "utf8"), rules));
+      }
+    }
+    for (const dir of ["content/blog", "content/blog/zh"]) {
+      let posts = [];
       try {
-        added = execFileSync("git", ["log", "--diff-filter=A", "--follow", "--format=%ad", "--date=short", "--", rel], { encoding: "utf8" })
-          .trim().split("\n").pop();
-      } catch { /* untracked */ }
-      if (added && m[1] < added) hits.push(`${rel}  date ${m[1]} is earlier than first commit ${added} (back-dated)`);
+        posts = readdirSync(join(root, dir)).filter((f) => f.endsWith(".mdx"));
+      } catch {
+        continue;
+      }
+      for (const post of posts) {
+        const rel = `${dir}/${post}`;
+        const date = blogDateOf(readFileSync(join(root, rel), "utf8"));
+        const hit = date && backdatedHit(rel, date, firstCommitDate(rel) ?? "");
+        if (hit) hits.push(hit);
+      }
     }
   }
-}
 
-async function scanUrl() {
-  const xml = await (await fetch(`${base}/sitemap.xml`)).text();
-  const paths = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname);
-  for (const s of ["connect", "fencepost", "gapmapper", "hoop", "pricewise", "rules", "spectra", "vigil"])
-    paths.push(`/projects/${s}`, `/zh/projects/${s}`);
-  for (const extra of ["/llms.txt", "/llms-full.txt"]) paths.push(extra);
-  for (const p of [...new Set(paths)]) {
-    const res = await fetch(base + p);
-    if (res.status === 404 && p.includes("/projects/")) continue; // archived page removed: fine
-    if (!res.ok) { hits.push(`${p}  HTTP ${res.status}`); continue; }
-    const html = await res.text();
-    const text = html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, " ")
-      .replace(/<[^>]+>/g, "\n").replace(/&amp;/g, "&").replace(/&#x27;|&#39;/g, "'").replace(/&quot;/g, '"');
-    scanText(p, text);
+  if (hits.length) {
+    error(`check-banned-claims: ${hits.length} hit(s)\n` + hits.join("\n"));
+    return { hits, code: 1 };
   }
+  log(`check-banned-claims: clean (${origin ?? "source"})`);
+  return { hits, code: 0 };
 }
 
-if (base) await scanUrl();
-else {
-  for (const d of ["src", "app", "content", "public"]) {
-    for (const f of walk(join(root, d))) {
-      const rel = relative(root, f).replace(/\\/g, "/");
-      if (!SELF.has(rel)) scanText(rel, readFileSync(f, "utf8"));
-    }
-  }
-  checkBlogDates();
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const args = process.argv.slice(2);
+  const urlIdx = args.indexOf("--url");
+  const { code } = await main({ base: urlIdx >= 0 ? args[urlIdx + 1] : null });
+  process.exitCode = code;
 }
-
-if (hits.length) {
-  console.error(`check-banned-claims: ${hits.length} hit(s)\n` + hits.join("\n"));
-  process.exit(1);
-}
-console.log(`check-banned-claims: clean (${base ?? "source"})`);

@@ -1,4 +1,3 @@
-#!/usr/bin/env node
 /**
  * Idempotent media optimization & budget gate for public/projects/**.
  *
@@ -9,170 +8,100 @@
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
-import sharp from "sharp";
+import { fileURLToPath } from "node:url";
+import { walkFiles } from "./lib/bundle-stats.mjs";
+import {
+  MAX_IMAGE_WIDTH,
+  budgetReport,
+  ffmpegArgs,
+  fmtKB,
+  fmtMB,
+  keepImageOutput,
+  keepVideoOutput,
+  needsImageOptimization,
+  needsVideoOptimization,
+} from "./lib/media-budget.mjs";
 
-const ROOT = process.cwd();
-const PROJECTS_DIR = path.join(ROOT, "public", "projects");
-const CHECK_ONLY = process.argv.includes("--check");
-
-const IMAGE_THRESHOLD_BYTES = 250 * 1024;
-const VIDEO_THRESHOLD_BYTES = 1.5 * 1024 * 1024;
-const MAX_WIDTH = 1600;
-const FOLDER_BUDGET_BYTES = 3.0 * 1024 * 1024;
-const TOTAL_BUDGET_BYTES = 12.0 * 1024 * 1024;
-
-function walkFiles(dir, out = []) {
-  if (!fs.existsSync(dir)) return out;
-  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-    const full = path.join(dir, entry.name);
-    if (entry.isDirectory()) walkFiles(full, out);
-    else out.push(full);
-  }
-  return out;
-}
-
-function fmtMB(bytes) {
-  return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
-}
-
-function fmtKB(bytes) {
-  return `${(bytes / 1024).toFixed(1)} KB`;
-}
-
-async function optimizeImage(filePath) {
+/** @param {string} root @param {string} filePath @param {(l: string) => void} log */
+async function optimizeImage(root, filePath, log) {
   const ext = path.extname(filePath).toLowerCase();
   const before = fs.statSync(filePath).size;
-  if (before < IMAGE_THRESHOLD_BYTES) return { saved: 0 };
+  if (!needsImageOptimization(before) || ![".png", ".jpg", ".jpeg"].includes(ext)) return 0;
 
+  const { default: sharp } = await import("sharp");
   const input = fs.readFileSync(filePath);
   const meta = await sharp(input).metadata();
   const pipeline = sharp(input).rotate();
-  if (meta.width && meta.width > MAX_WIDTH) {
-    pipeline.resize({ width: MAX_WIDTH, withoutEnlargement: true });
-  }
+  if (meta.width && meta.width > MAX_IMAGE_WIDTH) pipeline.resize({ width: MAX_IMAGE_WIDTH, withoutEnlargement: true });
+  const output =
+    ext === ".png"
+      ? await pipeline.png({ compressionLevel: 9, palette: true, quality: 85, effort: 10 }).toBuffer()
+      : await pipeline.jpeg({ quality: 82, mozjpeg: true }).toBuffer();
 
-  let output;
-  if (ext === ".png") {
-    output = await pipeline
-      .png({ compressionLevel: 9, palette: true, quality: 85, effort: 10 })
-      .toBuffer();
-  } else if (ext === ".jpg" || ext === ".jpeg") {
-    output = await pipeline.jpeg({ quality: 82, mozjpeg: true }).toBuffer();
-  } else {
-    return { saved: 0 };
-  }
-
-  if (output.length < before * 0.95) {
-    fs.writeFileSync(filePath, output);
-    const rel = path.relative(ROOT, filePath).replace(/\\/g, "/");
-    console.log(`  OPT IMAGE: ${rel}  ${fmtKB(before)} -> ${fmtKB(output.length)}`);
-    return { saved: before - output.length };
-  }
-  return { saved: 0 };
+  if (!keepImageOutput(before, output.length)) return 0;
+  fs.writeFileSync(filePath, output);
+  log(`  OPT IMAGE: ${path.relative(root, filePath).replace(/\\/g, "/")}  ${fmtKB(before)} -> ${fmtKB(output.length)}`);
+  return before - output.length;
 }
 
-function optimizeVideo(filePath) {
+/** @param {string} root @param {string} filePath @param {(l: string) => void} log */
+function optimizeVideo(root, filePath, log) {
   const before = fs.statSync(filePath).size;
-  if (before < VIDEO_THRESHOLD_BYTES) return { saved: 0 };
-
+  if (!needsVideoOptimization(before)) return 0;
   const tmp = `${filePath}.opt.mp4`;
   try {
-    execFileSync(
-      "ffmpeg",
-      [
-        "-y",
-        "-i",
-        filePath,
-        "-c:v",
-        "libx264",
-        "-crf",
-        "32",
-        "-maxrate",
-        "420k",
-        "-bufsize",
-        "840k",
-        "-preset",
-        "slow",
-        "-r",
-        "24",
-        "-pix_fmt",
-        "yuv420p",
-        "-vf",
-        "scale='min(854,iw)':-2",
-        "-movflags",
-        "+faststart",
-        "-c:a",
-        "aac",
-        "-b:a",
-        "64k",
-        tmp,
-      ],
-      { stdio: "ignore" }
-    );
+    execFileSync("ffmpeg", ffmpegArgs(filePath, tmp), { stdio: "ignore" });
     const after = fs.statSync(tmp).size;
-    if (after < before * 0.9) {
+    if (keepVideoOutput(before, after)) {
       fs.renameSync(tmp, filePath);
-      const rel = path.relative(ROOT, filePath).replace(/\\/g, "/");
-      console.log(`  OPT VIDEO: ${rel}  ${fmtKB(before)} -> ${fmtKB(after)}`);
-      return { saved: before - after };
+      log(`  OPT VIDEO: ${path.relative(root, filePath).replace(/\\/g, "/")}  ${fmtKB(before)} -> ${fmtKB(after)}`);
+      return before - after;
     }
     fs.unlinkSync(tmp);
   } catch (err) {
     if (fs.existsSync(tmp)) fs.unlinkSync(tmp);
-    console.warn(`  SKIP VIDEO (ffmpeg unavailable or failed): ${path.basename(filePath)} (${err.message})`);
+    console.warn(`  SKIP VIDEO (ffmpeg unavailable or failed): ${path.basename(filePath)} (${err instanceof Error ? err.message : err})`);
   }
-  return { saved: 0 };
+  return 0;
 }
 
-function reportBudgets() {
-  const folders = fs
-    .readdirSync(PROJECTS_DIR, { withFileTypes: true })
+/** @param {string} projectsDir */
+function folderSizes(projectsDir) {
+  return fs
+    .readdirSync(projectsDir, { withFileTypes: true })
     .filter((d) => d.isDirectory())
     .map((d) => d.name)
-    .sort();
-
-  let total = 0;
-  const violations = [];
-  console.log("\n=== Project Media Asset Budgets ===");
-  for (const folder of folders) {
-    const files = walkFiles(path.join(PROJECTS_DIR, folder));
-    const bytes = files.reduce((sum, f) => sum + fs.statSync(f).size, 0);
-    total += bytes;
-    const status = bytes > FOLDER_BUDGET_BYTES ? "OVER" : "OK";
-    console.log(`  ${folder.padEnd(14)} | ${String(files.length).padStart(2)} files | ${fmtMB(bytes).padStart(8)} | ${status}`);
-    if (bytes > FOLDER_BUDGET_BYTES) {
-      violations.push(`${folder} (${fmtMB(bytes)} > ${fmtMB(FOLDER_BUDGET_BYTES)})`);
-    }
-  }
-  console.log(`  TOTAL          | ${fmtMB(total)} (budget: ${fmtMB(TOTAL_BUDGET_BYTES)})`);
-  if (total > TOTAL_BUDGET_BYTES) {
-    violations.push(`TOTAL (${fmtMB(total)} > ${fmtMB(TOTAL_BUDGET_BYTES)})`);
-  }
-  return violations;
+    .sort()
+    .map((name) => ({ name, sizes: walkFiles(path.join(projectsDir, name)).map((f) => fs.statSync(f).size) }));
 }
 
-async function main() {
-  if (!CHECK_ONLY) {
-    console.log("Running media optimization pipeline...");
-    const files = walkFiles(PROJECTS_DIR);
-    let totalSaved = 0;
-    for (const f of files) {
-      const ext = path.extname(f).toLowerCase();
-      if (ext === ".png" || ext === ".jpg" || ext === ".jpeg") {
-        totalSaved += (await optimizeImage(f)).saved;
-      } else if (ext === ".mp4") {
-        totalSaved += optimizeVideo(f).saved;
-      }
+/**
+ * @param {{ root?: string, checkOnly?: boolean, log?: (l: string) => void, error?: (l: string) => void }} [options]
+ * @returns {Promise<number>} exit code
+ */
+export async function main({ root = process.cwd(), checkOnly = false, log = console.log, error = console.error } = {}) {
+  const projectsDir = path.join(root, "public", "projects");
+  if (!checkOnly) {
+    log("Running media optimization pipeline...");
+    let saved = 0;
+    for (const file of walkFiles(projectsDir)) {
+      const ext = path.extname(file).toLowerCase();
+      if (ext === ".png" || ext === ".jpg" || ext === ".jpeg") saved += await optimizeImage(root, file, log);
+      else if (ext === ".mp4") saved += optimizeVideo(root, file, log);
     }
-    console.log(`Total saved: ${fmtMB(totalSaved)}`);
+    log(`Total saved: ${fmtMB(saved)}`);
   }
 
-  const violations = reportBudgets();
+  const { lines, violations } = budgetReport(folderSizes(projectsDir));
+  for (const line of lines) log(line);
   if (violations.length > 0) {
-    console.error("\nMedia budget violations:\n - " + violations.join("\n - "));
-    process.exit(1);
+    error("\nMedia budget violations:\n - " + violations.join("\n - "));
+    return 1;
   }
-  console.log("\nMedia budget check passed.");
+  log("\nMedia budget check passed.");
+  return 0;
 }
 
-main();
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  process.exitCode = await main({ checkOnly: process.argv.includes("--check") });
+}

@@ -1,66 +1,42 @@
-#!/usr/bin/env node
 /**
- * Self-audit gate verifying agentic readiness & public/unlisted surface invariants:
+ * `pnpm agent:check`: self-audit of the agent-facing surface.
  * - Machine-readable endpoints exist (/llms.txt, /llms-full.txt, /.well-known/mcp.json, /api/mcp)
  * - Next.js rewrites and middleware exclude dotted discovery endpoints (.*\\..*)
- * - Unlisted case slugs never leak into semantic index ids or public route hints
- * - Run MCP & search/llms Vitest suites cleanly
+ * - Unlisted case slugs never leak into semantic index ids
+ * - The MCP and search/llms Vitest suites pass
  */
 import fs from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
+import { staticProblems } from "./lib/agent-readiness-core.mjs";
 
-const ROOT = process.cwd();
+export const READINESS_SUITES = ["tests/lib/search-and-llms.test.ts", "tests/lib/mcp-protocol-invariants.test.ts"];
 
-const REQUIRED_ROUTES = [
-  "app/llms.txt/route.ts",
-  "app/llms-full.txt/route.ts",
-  "app/.well-known/mcp.json/route.ts",
-  "app/api/mcp/route.ts",
-  "app/robots.ts",
-  "app/sitemap.ts",
-];
+/** @param {string} root @returns {(suites: string[]) => number} */
+const vitestRunner = (root) => (suites) => {
+  const vitestBin = path.join(root, "node_modules", "vitest", "vitest.mjs");
+  const result = spawnSync(process.execPath, [vitestBin, "run", ...suites], { cwd: root, stdio: "inherit" });
+  return result.status ?? 1;
+};
 
-for (const rel of REQUIRED_ROUTES) {
-  const abs = path.join(ROOT, rel);
-  if (!fs.existsSync(abs)) {
-    console.error(`Missing agentic readiness route: ${rel}`);
-    process.exit(1);
+/**
+ * @param {{ root?: string, runSuites?: (suites: string[]) => number, log?: (l: string) => void, error?: (l: string) => void }} [options]
+ * @returns {number} exit code
+ */
+export function main({ root = process.cwd(), runSuites, log = console.log, error = console.error } = {}) {
+  const problems = staticProblems(root);
+  if (problems.length) {
+    for (const p of problems) error(p);
+    return 1;
   }
+  const status = (runSuites ?? vitestRunner(root))(READINESS_SUITES);
+  if (status !== 0) return status;
+  const sem = JSON.parse(fs.readFileSync(path.join(root, "src/data/ai/semantic-index.generated.json"), "utf8"));
+  log(`Agent readiness check passed (${Object.keys(sem.entries || {}).length} semantic chunks, 0 leaks, MCP/LLMs contracts verified).`);
+  return 0;
 }
 
-const nextConfig = fs.readFileSync(path.join(ROOT, "next.config.js"), "utf-8");
-const middleware = fs.readFileSync(path.join(ROOT, "middleware.ts"), "utf-8");
-if (!nextConfig.includes(".*\\\\..*") || !middleware.includes(".*\\\\..*")) {
-  console.error("next.config.js or middleware.ts must bypass locale rewrites for dotted machine-readable endpoints.");
-  process.exit(1);
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  process.exitCode = main();
 }
-
-const semPath = path.join(ROOT, "src/data/ai/semantic-index.generated.json");
-if (!fs.existsSync(semPath)) {
-  console.error("Missing src/data/ai/semantic-index.generated.json — run `pnpm semantic:build`.");
-  process.exit(1);
-}
-
-const sem = JSON.parse(fs.readFileSync(semPath, "utf-8"));
-const UNLISTED = ["fencepost", "connect", "spectra", "rules", "gapmapper", "hoop", "pricewise"];
-for (const key of Object.keys(sem.entries || {})) {
-  const prefix = key.split(":")[0] || "";
-  if (UNLISTED.includes(prefix)) {
-    console.error(`Unlisted case slug leaked into semantic-index.generated.json: ${key}`);
-    process.exit(1);
-  }
-}
-
-const vitestBin = path.join(ROOT, "node_modules", "vitest", "vitest.mjs");
-const testRun = spawnSync(
-  process.execPath,
-  [vitestBin, "run", "tests/lib/search-and-llms.test.ts", "tests/lib/mcp-protocol-invariants.test.ts"],
-  { cwd: ROOT, stdio: "inherit" }
-);
-
-if (testRun.status !== 0) {
-  process.exit(testRun.status ?? 1);
-}
-
-console.log(`Agent readiness check passed (${Object.keys(sem.entries || {}).length} semantic chunks, 0 leaks, MCP/LLMs contracts verified).`);

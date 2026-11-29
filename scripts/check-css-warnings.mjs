@@ -1,39 +1,23 @@
-#!/usr/bin/env node
 /**
  * Guards authored CSS against unparseable experimental LightningCSS syntax
- * (such as `@container anchored(...)`) and verifies built CSS output stays clean.
+ * (such as `@container anchored(...)`) (`pnpm css:check`).
  */
-import fs from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { findCssOffenders } from "./lib/css-guard.mjs";
 
-const ROOT = process.cwd();
-const SRC_DIR = path.join(ROOT, "src");
-
-function walkCss(dir, out = []) {
-  if (!fs.existsSync(dir)) return out;
-  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-    const full = path.join(dir, entry.name);
-    if (entry.isDirectory()) walkCss(full, out);
-    else if (entry.name.endsWith(".css")) out.push(full);
+/** @returns {number} exit code */
+export function main({ root = process.cwd(), log = console.log, error = console.error } = {}) {
+  const { files, offenders } = findCssOffenders(root);
+  if (offenders.length > 0) {
+    error("CSS compiler warning guard failed:");
+    for (const line of offenders) error(`  - ${line}`);
+    return 1;
   }
-  return out;
+  log(`CSS zero-warning guard passed (${files} stylesheets inspected).`);
+  return 0;
 }
 
-const cssFiles = walkCss(SRC_DIR);
-const offenders = [];
-
-for (const file of cssFiles) {
-  const rel = path.relative(ROOT, file).replace(/\\/g, "/");
-  const content = fs.readFileSync(file, "utf8");
-  if (/@container\s+anchored\(/i.test(content) || /container-type\s*:\s*anchored\b/i.test(content)) {
-    offenders.push(`${rel}: disallowed experimental anchored container query (breaks LightningCSS without warnings)`);
-  }
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  process.exitCode = main();
 }
-
-if (offenders.length > 0) {
-  console.error("CSS compiler warning guard failed:");
-  for (const line of offenders) console.error(`  - ${line}`);
-  process.exit(1);
-}
-
-console.log(`CSS zero-warning guard passed (${cssFiles.length} stylesheets inspected).`);

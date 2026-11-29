@@ -1,5 +1,6 @@
 import { ImageResponse } from "next/og";
 import { getCaseMood } from "@/lib/cases/mood";
+import { loadOgFonts } from "@/lib/og/google-font";
 import { CURRENT_PROJECT_SLUGS, PROJECT_OG_COPY, type CurrentProjectSlug } from "@/lib/project-routes";
 import { siteConfig } from "@/lib/site";
 
@@ -13,24 +14,6 @@ export function generateStaticParams() {
 
 interface Props {
   params: Promise<{ slug: string }>;
-}
-
-async function loadGoogleFont(family: string, text: string) {
-  const url = `https://fonts.googleapis.com/css2?family=${family}&text=${encodeURIComponent(
-    text
-  )}`;
-  const css = await (
-    await fetch(url, {
-      headers: {
-        "User-Agent":
-          "Mozilla/5.0 (Windows NT 6.1) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/41.0.2228.0 Safari/537.36",
-      },
-    })
-  ).text();
-  const match = css.match(/src: url\((.+?)\) format\('(truetype|opentype|woff)'\)/);
-  if (!match) throw new Error(`Font ${family} TTF not found`);
-  const resp = await fetch(match[1]);
-  return resp.arrayBuffer();
 }
 
 const BONE_100 = "#F6F4EF";
@@ -62,14 +45,7 @@ export default async function Image({ params }: Props) {
     `/projects/${slug}` +
     "abcdefghijklmnopqrstuvwxyz0123456789 ·—";
 
-  const [displaySans, mono] = await Promise.all([
-    loadGoogleFont("Space+Grotesk:wght@700", alphabet).catch(() => null),
-    loadGoogleFont("JetBrains+Mono:wght@500", alphabet).catch(() => null),
-  ]);
-
-  const fonts: Array<{ name: string; data: ArrayBuffer; style: "normal"; weight: 500 | 700 }> = [];
-  if (displaySans) fonts.push({ name: "SpaceGrotesk", data: displaySans, style: "normal", weight: 700 });
-  if (mono) fonts.push({ name: "JetBrainsMono", data: mono, style: "normal", weight: 500 });
+  const fonts = await loadOgFonts(alphabet);
 
   return new ImageResponse(
     (
@@ -155,6 +131,6 @@ export default async function Image({ params }: Props) {
         </div>
       </div>
     ),
-    { ...size, fonts: fonts.length ? fonts : undefined }
+    { ...size, fonts }
   );
 }

@@ -1,118 +1,88 @@
-#!/usr/bin/env node
 /**
- * Build-time bilingual A4 vector PDF resume generator.
- * Renders the live `/en/resume` and `/zh/resume` routes using Playwright's
- * Chromium print engine so exported PDFs stay 100% synced with the web resume.
- *
- * Usage:
- *   pnpm resume:pdf
- * Outputs:
- *   output/resume/lewis-dong-resume-en.pdf
- *   output/resume/lewis-dong-resume-zh.pdf
+ * `pnpm resume:pdf`: bilingual A4 vector PDF CVs printed from the live
+ * `/en/resume` and `/zh/resume` routes by Chromium, so the PDFs stay in step
+ * with the web CV. Needs `pnpm build` first.
+ * Outputs public/resume/ and output/resume/lewis-dong-resume-{en,zh}.pdf.
  */
 import fs from "node:fs";
 import path from "node:path";
 import { spawn } from "node:child_process";
-import { chromium } from "@playwright/test";
+import { fileURLToPath } from "node:url";
+import { checkPdfBuffer, pdfContactHeader, waitForServer } from "./lib/pdf-checks.mjs";
 
-const ROOT = process.cwd();
-const OUT_DIRS = [
-  path.join(ROOT, "public", "resume"),
-  path.join(ROOT, "output", "resume"),
-];
+export const RESUME_LOCALES = /** @type {const} */ (["en", "zh"]);
+export const MIN_RESUME_BYTES = 8 * 1024;
 const PORT = 3211;
-const BASE_URL = `http://127.0.0.1:${PORT}`;
-const MIN_PDF_BYTES = 8 * 1024;
 
-async function waitForServer(url, timeoutMs = 45000) {
-  const deadline = Date.now() + timeoutMs;
-  while (Date.now() < deadline) {
-    try {
-      const res = await fetch(url);
-      if (res.ok) return;
-    } catch {
-      // Server still booting
-    }
-    await new Promise((r) => setTimeout(r, 500));
+export const resumeFileName = (/** @type {string} */ locale) => `lewis-dong-resume-${locale}.pdf`;
+
+/**
+ * Runs in the page: adds the name and contact header, hides web-only buttons,
+ * and swaps CJK text to system fonts so ATS parsers can extract it (the web
+ * font subset produced unmappable glyphs).
+ * @param {{ name: string, contact: string }} header
+ */
+function preparePrintDom(header) {
+  const main = document.querySelector("main") ?? document.body;
+  const head = document.createElement("header");
+  head.setAttribute("data-pdf-contact", "");
+  head.style.cssText = "margin:0 0 10px;padding-bottom:6px;border-bottom:1px solid #999;";
+  for (const [text, css] of [
+    [header.name, "font-size:20px;font-weight:600;line-height:1.2"],
+    [header.contact, "font-size:11px;margin-top:3px"],
+  ]) {
+    const line = document.createElement("div");
+    line.style.cssText = css;
+    line.textContent = text;
+    head.appendChild(line);
   }
-  throw new Error(`Timed out waiting for ${url}`);
+  main.prepend(head);
+  const webOnly = /^(Print|打印|Customize Dossier|Tailor CV|定制|Contact for PDF|Download PDF CV|下载 PDF|Open hiring dossier|Interrogate Rationale AI Lab|Check the fit|在 AI 实验室)/i;
+  for (const el of document.querySelectorAll("main a, main button")) {
+    if (webOnly.test((el.textContent || "").trim())) /** @type {HTMLElement} */ (el).style.display = "none";
+  }
+  const style = document.createElement("style");
+  style.textContent = `*{font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",Arial,sans-serif !important}`;
+  document.head.appendChild(style);
 }
 
-function assertValidPdf(filePath) {
-  const buf = fs.readFileSync(filePath);
-  if (buf.subarray(0, 5).toString("ascii") !== "%PDF-") {
-    throw new Error(`Generated file is not a valid PDF document: ${filePath}`);
+async function main(root = process.cwd()) {
+  if (!fs.existsSync(path.join(root, ".next"))) {
+    throw new Error("Missing .next build output. Run `pnpm build` before `pnpm resume:pdf`.");
   }
-  if (buf.length < MIN_PDF_BYTES) {
-    throw new Error(`Generated PDF suspiciously small (${buf.length} bytes): ${filePath}`);
-  }
-  return buf.length;
-}
-
-async function main() {
-  if (!fs.existsSync(path.join(ROOT, ".next"))) {
-    console.error("Missing .next build output. Run `pnpm build` before `pnpm resume:pdf`.");
-    process.exit(1);
-  }
-
-  for (const dir of OUT_DIRS) {
-    fs.mkdirSync(dir, { recursive: true });
-  }
-  const nextBin = path.join(ROOT, "node_modules", "next", "dist", "bin", "next");
-  const server = spawn(process.execPath, [nextBin, "start", "-p", String(PORT)], {
-    cwd: ROOT,
-    stdio: "ignore",
-  });
+  const outDirs = [path.join(root, "public", "resume"), path.join(root, "output", "resume")];
+  for (const dir of outDirs) fs.mkdirSync(dir, { recursive: true });
+  const base = `http://127.0.0.1:${PORT}`;
+  const nextBin = path.join(root, "node_modules", "next", "dist", "bin", "next");
+  const server = spawn(process.execPath, [nextBin, "start", "-p", String(PORT)], { cwd: root, stdio: "ignore" });
 
   try {
-    await waitForServer(`${BASE_URL}/en/resume`);
+    await waitForServer(`${base}/en/resume`);
+    const { chromium } = await import("@playwright/test");
     let browser;
     try {
       browser = await chromium.launch();
     } catch (err) {
       throw new Error(
-        `Failed to launch Playwright Chromium (${err instanceof Error ? err.message : String(err)}). Run \`pnpm exec playwright install chromium\` first.`
+        `Failed to launch Playwright Chromium (${err instanceof Error ? err.message : String(err)}). Run \`pnpm exec playwright install chromium\` first.`,
       );
     }
-
     try {
       const page = await browser.newPage();
-      for (const locale of ["en", "zh"]) {
-        const url = `${BASE_URL}/${locale}/resume`;
-        await page.goto(url, { waitUntil: "networkidle" });
+      for (const locale of RESUME_LOCALES) {
+        await page.goto(`${base}/${locale}/resume`, { waitUntil: "networkidle" });
         await page.emulateMedia({ media: "print" });
-        // A CV that leaves the site must carry its owner's name and a way to reply, and must not
-        // print web-only controls. CJK text uses system fonts so the PDF text layer stays
-        // extractable for ATS parsers (the web font subset produced unmappable glyphs).
-        await page.evaluate((loc) => {
-          const main = document.querySelector("main") ?? document.body;
-          const head = document.createElement("header");
-          head.setAttribute("data-pdf-contact", "");
-          head.style.cssText = "margin:0 0 10px;padding-bottom:6px;border-bottom:1px solid #999;";
-          const name = loc === "zh" ? "董子铭 Ziming (Lewis) Dong" : "Ziming (Lewis) Dong";
-          head.innerHTML =
-            `<div style="font-size:20px;font-weight:600;line-height:1.2">${name}</div>` +
-            `<div style="font-size:11px;margin-top:3px">24kplo@gmail.com · lewisdong.com · github.com/LewisSwan24 · Brisbane</div>`;
-          main.prepend(head);
-          const webOnly = /^(Print|打印|Customize Dossier|Tailor CV|定制|Contact for PDF|Download PDF CV|下载 PDF|Open hiring dossier|Interrogate Rationale AI Lab|Check the fit|在 AI 实验室)/i;
-          for (const el of document.querySelectorAll("main a, main button")) {
-            if (webOnly.test((el.textContent || "").trim())) el.style.display = "none";
-          }
-          const style = document.createElement("style");
-          style.textContent = `*{font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",Arial,sans-serif !important}`;
-          document.head.appendChild(style);
-        }, locale);
-        const publicFile = path.join(OUT_DIRS[0], `lewis-dong-resume-${locale}.pdf`);
-        await page.pdf({
-          path: publicFile,
-          format: "A4",
-          printBackground: false,
-          margin: { top: "12mm", right: "12mm", bottom: "12mm", left: "12mm" },
-        });
-        const outputFile = path.join(OUT_DIRS[1], `lewis-dong-resume-${locale}.pdf`);
+        await page.evaluate(preparePrintDom, pdfContactHeader(locale));
+        const publicFile = path.join(outDirs[0], resumeFileName(locale));
+        await page.pdf({ path: publicFile, format: "A4", printBackground: false, margin: { top: "12mm", right: "12mm", bottom: "12mm", left: "12mm" } });
+        const outputFile = path.join(outDirs[1], resumeFileName(locale));
         fs.copyFileSync(publicFile, outputFile);
-        const bytes = assertValidPdf(publicFile);
-        console.log(`Generated ${path.relative(ROOT, publicFile)} & ${path.relative(ROOT, outputFile)} (${(bytes / 1024).toFixed(1)} KB, %PDF verified)`);
+        const buf = fs.readFileSync(publicFile);
+        const problem = checkPdfBuffer(buf, { minBytes: MIN_RESUME_BYTES });
+        if (problem) throw new Error(`Generated PDF ${publicFile}: ${problem}`);
+        console.log(
+          `Generated ${path.relative(root, publicFile)} & ${path.relative(root, outputFile)} (${(buf.length / 1024).toFixed(1)} KB, %PDF verified)`,
+        );
       }
     } finally {
       await browser.close();
@@ -122,7 +92,9 @@ async function main() {
   }
 }
 
-main().catch((err) => {
-  console.error(err);
-  process.exit(1);
-});
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  main().catch((err) => {
+    console.error(err);
+    process.exitCode = 1;
+  });
+}
