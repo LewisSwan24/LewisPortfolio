@@ -1,18 +1,19 @@
 ---
 title: "When good social hardware steps out of the way"
 date: "2026-11-22"
-excerpt: "In dark rooms and crowded exhibitions, software often interrupts the very moment it claims to bridge. Comparing On The Beat and MazeRunners around initiation risk, tactile interdependence, and polite device withdrawal."
+excerpt: "In dark rooms and crowded exhibitions, software often interrupts the very moment it claims to bridge. On The Beat hides names until both people say yes; MazeRunners makes four players talk because no one can steer alone. What the exhibition record shows, and where it stops."
 tags:
   - Interaction Design
   - Physical Computing
   - Design Rationale
+cluster: "physical-computing"
 author: "Lewis Dong"
 published: true
 ---
 
 Most social tools are tuned to stay on stage. They ask for feeds, avatars, mutual likes and persistent notifications long after two people could simply talk. In two physical-digital projects, [On The Beat](/projects/onthebeat) and [MazeRunners](/projects/maze), I worked from the opposite rule: technology should carry only enough structure to get past the first awkward moment, then step back once people are talking.
 
-## The cost of "nearby radar" in social spaces
+## On The Beat: no profile before a yes
 
 At a dark live gig, wanting to talk to someone three steps away comes with a real risk of losing face. Misreading the signal is awkward for both sides.
 
@@ -23,15 +24,25 @@ The common screen-first answer is a nearby-people radar: thumbnails, interests, 
 
 On [On The Beat](/projects/onthebeat), a teammate designed the original three cards (`SAY HI`, `FIRST SONG?`, `LET'S DANCE!`). I turned that concept into a running system with AI tools: Claude Code wrote the phone app, the wristband firmware and the relay, while I set the rules, reviewed the output and caught what was wrong, including a MEET screen that was only mocked data at first. Neither person learns the other's name until both say yes; only then does each see the other's first name and where to meet. When they end the meeting with LET'S FINISH, the card they met on goes off.
 
-**Where the evidence stops:** on 25 September 2026 two wristbands showed MEET at the same time through the Fly.io relay. Nobody has worn them at a gig. The idea that the device should step back after a mutual yes is a design hypothesis waiting for field observation.
+The wristband's timing is part of the same rule. A 6-second wake window and a 1.5-second hold are set in the firmware. Nobody has worn the bands at a gig, so both values are estimates.
 
-## Designing resistance into co-play
+## MazeRunners: friction that makes people talk
 
 If On The Beat uses minimalism to lower the risk of a first greeting, [MazeRunners](/projects/maze) adds friction so players cannot play alone while standing side by side.
 
-The first input idea was buttons and a joystick; the course paper records it was dropped as too much like an arcade game. Instead, each tilt direction is wired to a pair of same-coloured conductive wristbands (`A + B`, `B + C`, `C + D`, `D + A`), so no single player can move the ball alone. An early idea of small electric shocks as the penalty was dropped because we could not meet both the complexity and the safety requirements; trap events drive finger-sleeve vibration instead. That vibration turned out stronger than we expected, and some players were startled the first time it fired.
+The first input idea was buttons and a joystick; the course paper records it was dropped as too much like an arcade game. Instead, each tilt direction is wired to a pair of same-coloured conductive wristbands (`A + B`, `B + C`, `C + D`, `D + A`), so no single player can move the ball alone. An early idea of small electric shocks as the penalty was dropped because we could not meet both the complexity and the safety requirements; trap events drive finger-sleeve vibration instead.
 
-At the June 2026 exhibition, 9 groups (36 people) played and roughly 3 groups finished; the handwritten score sheet was not kept. A team member explained the rules first, and many players still struggled at first to match their colour to a move. The calls we noted were short ("wait", "stop", "left", "right"), and groups with a clear leader moved more smoothly.
+At the June 2026 exhibition, 9 groups of four (36 players) played and about 3 groups finished. The handwritten score sheet was not kept, so there is no timing data. The notes we do have record three things:
+
+1. **The coupling was hard at first.** A team member explained the rules before play, and many players still struggled at first to match their colour to the right move.
+2. **The talk came from the wiring.** The calls we noted were short: "wait", "stop", "left", "right", "don't touch the trap", "you two move now". Groups with a clear leader moved more smoothly; when all four competed for the call, they hit more traps or dropped the ball.
+3. **The feedback was stronger than planned.** The finger-sleeve vibration was stronger than we expected, and some players were startled the first time it fired.
+
+## Timing is part of the rule
+
+Ten FC-51 infrared sensors sat in the trap, ball-drop and finish zones of the acrylic maze. Their readings swung with distance, angle and venue lighting. One Mega 2560 ran game state, the sensors, scoring, the LED strip and the vibration, so a noisy reading reached every output at once, and a clear physical rule could look random.
+
+A three-sample debounce and a 400 ms cooldown made one pass of the ball count once. The trade is a short blind window if a second event arrives inside the cooldown. My view that a mismatch between what players feel and what the score shows would cost their trust is a hypothesis; we did not test it. The [Protocol Replay Studio](/studio/replay?track=maze) steps through a hand-authored simulation of this logic, not captured hardware data.
 
 | Design dimension | Typical screen-first reflex | Choice in these projects |
 | --- | --- | --- |
@@ -46,4 +57,11 @@ Neither project has proved this rule in the field, but it is the one I design to
 
 - Let people get past the cold start without exposing profiles early.
 - Keep physical rules on the body or the shared surface, not inside menus.
-- Say plainly where bench tests end and outside observation still has to happen. You can try both state machines in the [Interaction Lab](/lab) and read their tradeoffs in the [AI Lab](/ai).
+- Say plainly where bench tests end and outside observation still has to happen.
+
+## Where the evidence stops
+
+- **On The Beat:** on 25 September 2026 two wristbands showed MEET at the same time through the Fly.io relay. Nobody has worn them at a gig. The idea that the device should step back after a mutual yes is a design hypothesis waiting for field observation.
+- **MazeRunners:** one exhibition, nine groups, observation notes only. Scores were not kept.
+
+You can try both state machines in the [Interaction Lab](/lab).
