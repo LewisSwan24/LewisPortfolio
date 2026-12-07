@@ -1,48 +1,79 @@
 ---
-title: "Cognitive sovereignty and default refusal in AI tools"
+title: "Cheap to Pause, Deliberate to Commit"
 date: "2026-11-22"
-excerpt: "In automated agents and form helpers, polite polish often trains users to stop thinking. Drawing from Lamplight Nook, Resume Autofill, and Walkie to argue for intentional friction and refusal boundaries."
+excerpt: "Three of my projects put refusal on the easy path: Resume Autofill marks what it is unsure of, Lamplight Nook focuses 'Not now', and Walkie leaves every tool approval to a physical key. Where that friction goes, why, and where the evidence stops."
 tags:
-  - AI UX
-  - Human Agency
-  - Design Rationale
+  - AI Safety
+  - Asymmetric Friction
+  - Trust & Control
+cluster: "ai-safety"
 author: "Lewis Dong"
 published: true
 ---
 
-Many AI interfaces optimize for one goal: making every action look effortless. Prompts auto-complete, destructive confirmations highlight a glowing primary button, and job-application tools guess answers the user never checked. My argument, which is a design position rather than a measured result, is that when everything looks smooth, oversight shrinks into muscle memory.
+Many AI interfaces optimise for one goal: making every action look effortless. Prompts auto-complete, destructive confirmations highlight a glowing primary button, and job-application tools guess answers the user never checked. My argument, which is a design position rather than a measured result, is that when everything looks smooth, oversight shrinks into muscle memory.
 
-Three of my personal projects, [Lamplight Nook](/projects/lamplight), [Resume Autofill](/projects/autofill) and [Walkie](/projects/walkie), build refusal and uneven friction into the interaction. AI coding tools (Claude Code) wrote most of their code; I set the rules, reviewed the output and verified it. So far only I have used them.
+Three of my personal projects, [Resume Autofill](/projects/autofill), [Lamplight Nook](/projects/lamplight) and [Walkie](/projects/walkie), build the opposite in: **cheap to pause, deliberate to commit**. AI coding tools (Claude Code) wrote most of their code; I set the rules, reviewed the output and verified it. So far only I have used them.
 
-## Why "100% auto-fill" is a false kindness
+## Where the friction goes
 
-Applying to dozens of graduate positions means retyping the same work history again and again. An autofiller that wants to impress is tempted to fill every visible field, including visa eligibility, salary expectations or custom essay answers.
+Friction everywhere is as bad as friction nowhere. Two ideas decide where I put it.
 
-In [Resume Autofill](/projects/autofill), that temptation carries uneven risk: the extension gets credit for convenience, while the applicant carries the consequence if a wrong compliance answer goes through. So instead of one magic button, every field lands in one of three visible outcomes:
+- **Aim for appropriate reliance.** Christopher Noessel argues for trusting the AI the right amount: too little wastes what it can do, too much lets its mistakes through. His test for a step is one question: if the AI is wrong here and nobody notices, what happens?
+- **Guard the seams, not every step.** Josh Clark and Veronika Kindred suggest pausing only where an action spends, sends or deletes something. Confirming every small step teaches people to click through.
 
-1. Matched fields fill (2px solid outline).
-2. Uncertain matches, or dropdowns with no matching option, wait for the person (2px dashed outline).
-3. Fields the tool cannot map, or where filling failed, are left for the person (3px solid outline).
+Asked of my three projects, the question points at the same places: a wrong answer on a visa field, a shell command that cannot be taken back, and a new pairing key on a device that can approve those commands.
 
-Consent boxes, declarations, passwords and verification codes are never filled, and the extension never presses Submit.
+## Resume Autofill: say what you are unsure of
 
-**Measured scope:** the repo has six synthetic fixture pages and a six-shot light/dark screenshot suite of the extension's own UI. The screenshots check how the button, side panel and options page look, not how accurately fields are mapped. How the mapping holds up as job sites change has not been sampled.
+Applying to dozens of graduate positions means retyping the same work history again and again. An autofiller that wants to impress is tempted to fill every visible field, including visa eligibility, salary expectations or custom essay answers. The extension would get credit for the convenience, while the applicant carries the consequence of a wrong compliance answer.
 
-## Blocking habitual Enter-key fatigue
+So every field the extension touches lands in one of three visible outcomes:
 
-A similar failure appears when supervising long-running coding agents. Logs stream faster than a person can check them, and many desktop dialogs put default focus on **Continue**, so pressing `Return` keeps work moving.
+1. **Filled (2px solid outline):** the field matched resume data and was filled.
+2. **Needs review (2px dashed outline):** the match was uncertain, or the dropdown had no matching option. The tool stops and waits for the person.
+3. **Not matched or failed (3px solid outline):** the tool could not tell what the field asks for, or the fill action failed. The field is left for the person.
 
-In [Lamplight Nook](/projects/lamplight), an agent task is staged as a café crew with a blackboard plan. Risky cards put initial focus on **Not now**, and Enter or Esc on such a card means "Not now", so dismissing it refuses rather than proceeds. When it works in a folder you lend it, it keeps the originals so changes can be undone.
+Fields for which the resume holds no data get no outline at all. The states differ in line weight and style, not only colour, so they stay readable for colour-blind users and on dark pages. Consent boxes, declarations, passwords and verification codes are never filled. The extension can press "Next" on multi-page forms and never presses the final Submit.
 
-On [Walkie](/projects/walkie), the keys create the same asymmetry: speech can describe an intent, but a tool permission waits for a deliberate press of the front key (allow) or side key (deny) on the M5StickS3. The keys were checked on the watch itself; using Walkie away from the cable has no on-device run record yet.
+Why not a percentage? My working assumption, which I have not tested, is that a bare score such as `0.84` invites people to pick a cutoff instead of reading the field.
 
-| Pattern | Convenience-first default | Default used here |
+## Lamplight Nook: refusal on the reflex path
+
+Supervising a long-running coding agent means logs that stream faster than a person can check them, and many desktop dialogs put default focus on **Continue**. One reflexive `Enter` can then commit a file write or a shell command. I call this Enter-key fatigue. That people dismiss dialogs faster than they read them is my assumption; I have not measured it.
+
+[Lamplight Nook](/projects/lamplight) 1.0 was released on 5 November 2026. It stages an agent task as a café crew working from a blackboard plan, and its risky cards follow three rules:
+
+1. **Default focus stays on 'Not now'.** Pressing `Enter` or `Esc` out of habit means "Not now", so the risky action does not run. Approving takes a deliberate move to the other button.
+2. **Limits behind the card.** Each run has a spending cap, and when the agent works in a folder you lend it, the originals are kept so changes can be undone.
+3. **Plain naming.** 'Not now' is neutral. It does not shame the person for choosing to wait.
+
+## Walkie: only a key can approve
+
+[Walkie](/projects/walkie) lets me answer Claude Code from my wrist during long tasks. Voice is tempting right up until the agent asks to run a destructive shell command; a noisy room or a mis-transcription can then turn into a false yes. So the physical keys on the M5StickS3 carry every decision:
+
+- **Speech can describe, never approve.** Holding the front key records speech, but a transcript can never approve a tool call. A permission prompt waits on the watch until a short front-key press (allow) or side-key press (deny). Holding the front key denies and records a spoken reason.
+- **No answer, no trust.** A new pairing key is written as a candidate, `pair.key.new`. It replaces `pair.key` only after a front-key press within 30 seconds; a refusal or a timeout leaves the working key untouched.
+- **Name the broken link.** The offline screen says which link is down (no Wi-Fi, no relay, or PC offline) instead of showing a spinner.
+- **Guard the shared watch.** Walkie shares the watch with [On The Beat](/projects/onthebeat), so `firmware/guard.py` refuses the `erase`, `uploadfs` and `uploadfsota` build targets, which would write outside Walkie's own partition.
+- **A relay that cannot read.** Off the cable, frames are sealed with AES-256-GCM under a key derived from `pair.key`, so the Fly.io relay forwards ciphertext only.
+
+| Situation | Convenience-first default | Default used here |
 | --- | --- | --- |
-| Uncertain application field (`Autofill`) | A model fills its best guess silently | Dashed or thick outline, with the field left for the person |
+| Uncertain application field (`Autofill`) | A model fills its best guess silently | Dashed or thick outline, field left for the person |
 | Final job submission (`Autofill`) | Auto-advances through Submit | Presses Next only; Submit stays with the person |
 | Risky desktop card (`Lamplight Nook`) | Enter triggers Proceed | Focus starts on **Not now**; originals kept in lent folders |
 | Tool approval (`Walkie`) | A spoken "Yes" runs the command | A front or side key press on the watch is required |
 
-## Intentionally un-automated
+## Where the evidence stops
 
-Good AI interaction design says clearly what the machine **will not guess or trigger on its own**, and puts a calm pause right before irreversible steps, even at the cost of one more click. Try all three in the [Interaction Lab](/lab) or question them in the [AI Lab](/ai).
+- Only I have used these three tools. Nobody else has tried the friction, so I cannot say how other people experience it.
+- **Resume Autofill:** the repo has six synthetic fixture pages and a six-shot light/dark screenshot suite of the extension's own UI. The screenshots check how the button, side panel and options page look, not how accurately fields are mapped. How the mapping holds up as job sites change has not been sampled.
+- **Walkie:** gate H, the check of the screens and keys, passed on the real watch, and a whole turn ran over USB with synthetic speech fed into the watch microphone. Gate L ran a stand-in device through a real relay, not the watch. Gate P5 (pairing and the sealed link on the watch) was written, and I have no record of it being run. Gates M and N, the watch working away from the cable, have no run record either.
+
+Try the three patterns in the [Interaction Lab](/lab) or the [Pattern Atlas](/patterns).
+
+## Sources
+
+- Christopher Noessel, *Designing Assistant Technology: AI That Makes Us Smarter*, Rosenfeld Media, 2026.
+- Josh Clark with Veronika Kindred, *Sentient Design: Crafting Intelligent Interfaces with AI*, Rosenfeld Media, 2026.
