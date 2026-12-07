@@ -24,12 +24,12 @@ const ALLOWED_ROUTE_PREFIXES = [
   "/ai",
 ];
 
-describe("v5.4 Cross-Portfolio Integrity & 24-Monograph Symmetry Invariants", () => {
-  it("keeps all 24+ bilingual MDX essays in frontmatter & cluster parity across EN and ZH", async () => {
+describe("v5.4 Cross-Portfolio Integrity & Monograph Symmetry Invariants", () => {
+  it("keeps all six bilingual MDX essays in frontmatter & cluster parity across EN and ZH", async () => {
     const enPosts = await getAllBlogPosts("en");
     const zhPosts = await getAllBlogPosts("zh");
 
-    expect(enPosts.length).toBeGreaterThanOrEqual(24);
+    expect(enPosts.length).toBe(6); // cut from 30 on 2026-12-07
     expect(zhPosts.length).toBe(enPosts.length);
 
     const zhBySlug = new Map(zhPosts.map((p) => [p.slug, p]));
@@ -55,7 +55,7 @@ describe("v5.4 Cross-Portfolio Integrity & 24-Monograph Symmetry Invariants", ()
     }
 
     const writingChunks = EVIDENCE_CORPUS_ITEMS.filter((c) => c.pillar === "writing");
-    expect(writingChunks.length).toBeGreaterThanOrEqual(24);
+    expect(writingChunks.length).toBe(6);
   });
 
   it("zero unlisted case leakage across FSMs, heuristics, patterns, AI corpus, packets, llms.txt & composer", async () => {

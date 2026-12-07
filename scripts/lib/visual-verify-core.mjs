@@ -7,7 +7,7 @@ export const ROUTES = [
   ...["walkie", "maze", "lamplight", "autofill", "onthebeat", "grassland"].map((s) => `/projects/${s}`),
   "/about", "/hire", "/interview", "/resume", "/contact", "/vault", "/studio/replay",
   "/patterns", "/ai", "/lab", "/blog",
-  "/blog/shared-wristband-collaborative-friction",
+  "/blog/withdrawing-interfaces-in-social-spaces",
 ];
 
 /** [locale, URL prefix]: English is served without one. */

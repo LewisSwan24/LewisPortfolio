@@ -28,31 +28,32 @@ function collectShapeKeys(obj: unknown, prefix = ""): string[] {
 }
 
 describe("v6.0 Platform GA Release Invariants", () => {
-  it("expands bilingual engineering monographs from 24 to 30 across 4 clusters with zero translationese", async () => {
+  // 2026-12-07: cut from 30 essays to six flagship essays. The other 25 slugs
+  // keep their .mdx files with published: false so they can be restored.
+  it("publishes exactly the six flagship essays in both locales, each in a known cluster, with zero translationese", async () => {
     const [enPosts, zhPosts] = await Promise.all([
       getAllBlogPosts("en"),
       getAllBlogPosts("zh"),
     ]);
 
-    expect(enPosts).toHaveLength(30);
-    expect(zhPosts).toHaveLength(30);
-    expect(enPosts.map((p) => p.slug).sort()).toEqual(
-      zhPosts.map((p) => p.slug).sort()
-    );
-
-    const clusterCounts = new Map<string, number>();
-    for (const c of BLOG_CLUSTERS) clusterCounts.set(c, 0);
+    const flagship = [
+      "claude-code-manager-experience-teardown",
+      "cognitive-sovereignty-and-default-refusal",
+      "fencepost-data-layer-ai-revocation",
+      "honest-limits-as-design-rigor",
+      "ux-research-methods-guide",
+      "withdrawing-interfaces-in-social-spaces",
+    ];
+    expect(enPosts.map((p) => p.slug).sort()).toEqual(flagship);
+    expect(zhPosts.map((p) => p.slug).sort()).toEqual(flagship);
 
     for (const post of enPosts) {
-      expect(clusterCounts.has(post.cluster)).toBe(true);
-      clusterCounts.set(post.cluster, (clusterCounts.get(post.cluster) ?? 0) + 1);
+      expect(BLOG_CLUSTERS).toContain(post.cluster);
       expect(auditTranslationese(`${post.title} ${post.excerpt}`, "en")).toEqual([]);
     }
     for (const post of zhPosts) {
+      expect(BLOG_CLUSTERS).toContain(post.cluster);
       expect(auditTranslationese(`${post.title} ${post.excerpt}`, "zh")).toEqual([]);
-    }
-    for (const c of BLOG_CLUSTERS) {
-      expect(clusterCounts.get(c)).toBeGreaterThanOrEqual(4);
     }
   });
 
@@ -60,8 +61,8 @@ describe("v6.0 Platform GA Release Invariants", () => {
     const enKeys = collectShapeKeys(enMessages);
     const zhKeys = collectShapeKeys(zhMessages);
     expect(enKeys).toEqual(zhKeys);
-    expect(enMessages.blog.description).toContain("30");
-    expect(zhMessages.blog.description).toContain("30");
+    expect(enMessages.blog.description).toContain("Six");
+    expect(zhMessages.blog.description).toContain("六篇");
   });
 
   it("ships fail-closed offline reading service worker with worker-src CSP and /api/* + /brief/* bypass", () => {
@@ -91,11 +92,11 @@ describe("v6.0 Platform GA Release Invariants", () => {
   it("aligns README, /llms.txt, /llms-full.txt & MCP manifest at v6.0.0 with zero unlisted leaks", async () => {
     const readme = fs.readFileSync(path.join(ROOT, "README.md"), "utf8");
     expect(readme).toMatch(/v\d+\.\d+\.\d+/);
-    expect(readme).toContain("30");
+    expect(readme).toMatch(/six (flagship )?essays/i);
 
     const [llms, llmsFull] = await Promise.all([buildLlmsTxt(), buildLlmsFullTxt()]);
     expect(llms).toMatch(/\(v\d+\.\d+\.\d+\)/);
-    expect(llms).toContain("30 bilingual");
+    expect(llms).toContain("6 bilingual");
     expect(llmsFull.length).toBeGreaterThan(llms.length);
 
     const manifest = JSON.stringify(buildMcpManifest());
@@ -105,8 +106,8 @@ describe("v6.0 Platform GA Release Invariants", () => {
       expect(manifest).not.toContain(`/projects/${unlisted}`);
     }
 
-    expect(telemetryManifest.integrity.publishedEssaysPerLocale).toBe(30);
-    expect(telemetryManifest.integrity.semanticChunks).toBe(157);
+    expect(telemetryManifest.integrity.publishedEssaysPerLocale).toBe(6);
+    expect(telemetryManifest.integrity.semanticChunks).toBe(133);
 
     const localeLayout = fs.readFileSync(path.join(ROOT, "app", "[locale]", "layout.tsx"), "utf8");
     expect(localeLayout).not.toContain("<main id=\"main-content\"");

@@ -56,12 +56,12 @@ test.describe("v4.7 Interaction Pattern Atlas & 6 New Bilingual Essays", () => {
     );
     expect(overflow).toBeLessThanOrEqual(0);
 
-    await page.goto("/en/blog/five-state-interface-audits", { waitUntil: "networkidle" });
-    await expect(page.locator("h1")).toContainText("Five-State Interface Audits");
+    await page.goto("/en/blog/honest-limits-as-design-rigor", { waitUntil: "networkidle" });
+    await expect(page.locator("h1")).toContainText("Where the Evidence Stops");
 
-    await page.goto("/zh/blog/bilingual-design-systems-without-drift", {
+    await page.goto("/zh/blog/withdrawing-interfaces-in-social-spaces", {
       waitUntil: "networkidle",
     });
-    await expect(page.locator("h1")).toContainText("不漂移的双语技术作品集");
+    await expect(page.locator("h1")).toContainText("礼貌退场");
   });
 });

@@ -9,7 +9,7 @@ The source of [lewisdong.com](https://lewisdong.com), the interaction-design por
 | Route | Content |
 |---|---|
 | `/projects` | Six case studies, from problem framing to a working build. Each records its design decisions with the alternatives that were rejected and the cost that remains. |
-| `/blog` | 31 essays, each in English and Chinese. |
+| `/blog` | Six essays, each in English and Chinese. |
 | `/lab` | Interactive demos of the design tokens, motion and state machines, and the site's own field data: Core Web Vitals at p75, what caused slow LCP, INP and CLS, and client errors. |
 | `/ai` | Search over the case-study evidence: BM25F with a small precomputed semantic index. Every answer quotes stored evidence. |
 | `/hire`, `/resume`, `/interview` | Material for hiring: a role-specific evidence view, a printable resume, interview preparation and A4 PDFs. |
