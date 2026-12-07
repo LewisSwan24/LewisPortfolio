@@ -55,9 +55,10 @@ describe("v6.3 trust cleanup", () => {
     expect(shouldLoadVercelAnalytics({ VERCEL: "1" })).toBe(true);
   });
 
-  it("says AI tools helped with Fencepost code in both Fencepost posts, both locales", () => {
+  // walkie-and-fencepost-invariants was folded into this post on 2026-12-07.
+  it("says AI tools helped with Fencepost code in the Fencepost post, both locales", () => {
     for (const dir of [["content", "blog"], ["content", "blog", "zh"]]) {
-      for (const slug of ["fencepost-data-layer-ai-revocation", "walkie-and-fencepost-invariants"]) {
+      for (const slug of ["fencepost-data-layer-ai-revocation"]) {
         const body = read(...dir, `${slug}.mdx`);
         expect(body, `${dir.join("/")}/${slug}`).toMatch(/69/);
         expect(body, `${dir.join("/")}/${slug}`).toMatch(/271/);

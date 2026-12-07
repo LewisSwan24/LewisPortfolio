@@ -29,7 +29,8 @@ describe("Grounded Design-Defense Rationale Matching", () => {
     expect(rationaleChunks.length).toBeGreaterThanOrEqual(12);
     expect(rationaleChunks[0]?.structured).toBeDefined();
     const writingChunks = EVIDENCE_CORPUS_ITEMS.filter((c) => c.pillar === "writing");
-    expect(writingChunks.length).toBeGreaterThanOrEqual(7);
+    // Six published essays since 2026-12-07, one thesis chunk each.
+    expect(writingChunks.length).toBe(6);
     expect(EVIDENCE_CORPUS_MAP.size).toBe(EVIDENCE_CORPUS_ITEMS.length);
   });
 
@@ -38,7 +39,9 @@ describe("Grounded Design-Defense Rationale Matching", () => {
     expect(hwHits.some((h) => h.slug === "maze")).toBe(true);
     expect(hwHits[0]?.matchedTerms.length).toBeGreaterThan(0);
 
-    const archHits = rankEvidenceBm25("静态生成 SSG 与严格 CSP 安全隔离", "zh");
+    // The SSG/CSP essays were unpublished on 2026-12-07; the Fencepost essay is the
+    // remaining architecture essay.
+    const archHits = rankEvidenceBm25("撤权 数据层 查询 授权", "zh");
     expect(archHits.length).toBeGreaterThan(0);
     expect(archHits.some((h) => h.pillar === "writing")).toBe(true);
   });

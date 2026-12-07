@@ -119,6 +119,8 @@ export function BlogIndex({ posts, tags }: { posts: PostItem[]; tags: string[] }
             </button>
             {BLOG_CLUSTERS.map((cluster) => {
               const count = posts.filter((p) => p.cluster === cluster).length;
+              // A cluster with no published post would only lead to an empty list.
+              if (count === 0) return null;
               return (
                 <button
                   key={cluster}
