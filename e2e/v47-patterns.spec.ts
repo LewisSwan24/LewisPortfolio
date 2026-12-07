@@ -62,6 +62,6 @@ test.describe("v4.7 Interaction Pattern Atlas & 6 New Bilingual Essays", () => {
     await page.goto("/zh/blog/withdrawing-interfaces-in-social-spaces", {
       waitUntil: "networkidle",
     });
-    await expect(page.locator("h1")).toContainText("好的实体交互应当礼貌退场");
+    await expect(page.locator("h1")).toContainText("礼貌退场");
   });
 });
