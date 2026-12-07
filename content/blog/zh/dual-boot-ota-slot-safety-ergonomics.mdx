@@ -8,7 +8,9 @@ tags:
   - ESP32-S3
 cluster: "physical-computing"
 author: "Lewis Dong"
-published: true
+# Unpublished 2026-12-07: cut when the blog went from 30 posts to 6 flagship essays.
+# Kept in the repo so it can be restored.
+published: false
 ---
 
 硬件原型很少只待在单一的开发板上。[Walkie](/zh/projects/walkie) 与 [On The Beat](/zh/projects/onthebeat) 共用一块 M5StickS3 的 8 MB 闪存：On The Beat 在 `app0`，Walkie 在 `app1`。这个现实约束让嵌入式安全在按下任何按键之前，就先成了人因问题。两个项目的代码，包括下面这个守卫脚本，大部分由 Claude Code 写成。规则由我来定，输出由我审查，并在手表上检查结果。
