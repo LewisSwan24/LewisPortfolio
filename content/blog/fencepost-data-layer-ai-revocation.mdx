@@ -1,7 +1,7 @@
 ---
-title: "Data-Layer AI Revocation: Why Prompt Disclaimers Are Not Enough"
+title: "Revocation Belongs Below the Prompt"
 date: "2026-11-24"
-excerpt: "Telling an LLM in a system prompt to ignore revoked or private records fails under prompt injection and stale caches. Revocation belongs inside the query boundary."
+excerpt: "Telling a model in its system prompt to ignore revoked or private records does not hold once someone asks a clever follow-up. In Fencepost, revoking a share cuts the assistant off at the query layer, before the model sees a token."
 tags:
   - AI Safety
   - Privacy Boundaries
@@ -13,14 +13,37 @@ published: true
 
 One tempting shortcut in AI prototypes is to load a whole user table into context, append `"Do not mention private or deleted items"` to the system prompt, and call it private. My view is that this cannot hold: once someone revokes a shared link or asks a clever follow-up, nothing stops the model from quoting the entry it still has.
 
-## Query isolation before the model sees a token
+Two of the design books I read this year put the same idea in interface terms. Louise Macfadyen asks that every AI output be grounded: the person should be able to tell what it was based on. Josh Clark and Veronika Kindred describe the model as the host of the conversation, with the facts coming from retrieval or ordinary systems underneath. Both point the same way: what the model may know is decided before the prompt, not inside it.
 
-In **Fencepost**, a DECO7285 course project I built with teammates where neighbours share possum sighting videos (AI coding tools helped with my part: across the repository's branches, 69 of my 271 commits carry a Claude co-author line, counted on 25 November 2026), and in the retrieval pipeline behind this site's [AI Lab](/ai), revocation lives below the prompt layer:
+## Fencepost: sharing that can be taken back
 
-1. **Separate timeline and assistant queries**: the timeline query and the assistant's context query do not share a cache. Share tokens are stored hashed, and the data-layer tests check that once a share is revoked, the next assistant call no longer reads that record.
-2. **No location to leak**: video frames are re-encoded in the browser, which drops metadata, and the server drops any still that arrives carrying an EXIF or XMP block. Media records keep only a storage key, and the schema has no location column for an assistant summary to draw on.
-3. **ID-only reranking**: in the [AI Lab](/ai), even when an optional model reranks candidates, it may return corpus IDs only. The text shown comes from the site's static evidence tables, so the model cannot add claims of its own.
+**Fencepost** is a DECO7285 course project I built with teammates, where neighbours share possum sighting videos. AI coding tools helped with my part: across the repository's branches, 69 of my 271 commits carry a Claude co-author line, counted on 25 November 2026.
 
-## The same principle in local-first tools
+Sharing backyard sightings can expose a home and a household's evening routine. Hiding a shared item in the interface is not enough if its text lingers in an AI assistant's retrieval context. So the rules live in the data boundary:
 
-The same refuse-at-the-data-boundary idea appears in two personal projects whose code was mostly written by Claude Code, with me setting the rules, reviewing and verifying: in [Resume Autofill](/projects/autofill), a unit test fails if the Android keyboard code uses any networking class, and in [Walkie](/projects/walkie), the Fly.io relay only ever handles AES-256-GCM ciphertext.
+1. **Separate timeline and assistant queries.** The timeline query and the assistant's context query do not share a cache, and the assistant's query checks active sharing grants before building its context. Share tokens are stored hashed. The data-layer tests check that once a resident revokes a share, the next assistant call no longer reads that sighting. <AnchorNote term="query-layer invariant" label="Architecture note" note="Separating timeline queries from assistant context queries means UI caching does not carry revoked data back into an LLM prompt." />
+2. **No location to leak.** Video frames are re-encoded in the browser, which drops metadata, and the server drops any still that arrives carrying an EXIF or XMP block. Media records keep only a storage key, and the schema has no location column for an assistant summary to draw on.
+
+The public demo leaves handle login lightweight so reviewers can try the flows, while grant checks stay in the data layer.
+
+| Trust failure | Soft fix | Structural rule in Fencepost |
+| --- | --- | --- |
+| Revoked share still in AI context | Item hidden in the UI while prompt context stays stale | Active grants checked before the assistant's context is built |
+| Location leaking through media | A prompt telling the model not to mention places | Metadata dropped in the browser and on the server; no location column |
+
+## The same rule elsewhere
+
+- **This site's [AI Lab](/ai):** even when an optional model reranks candidates, it may return corpus IDs only. The text shown comes from the site's static evidence tables, so the model cannot add claims of its own.
+- **[Resume Autofill](/projects/autofill):** a unit test fails if the Android keyboard code uses any networking class.
+- **[Walkie](/projects/walkie):** the Fly.io relay only ever handles AES-256-GCM ciphertext.
+
+Claude Code wrote most of the code for Resume Autofill and Walkie; I set the rules, reviewed the output and verified it.
+
+## Where the evidence stops
+
+The revocation rule is checked by data-layer tests. I have not observed residents using the app, so how the rule feels from their side is untested.
+
+## Sources
+
+- Louise Macfadyen, *Designing AI Interfaces*, O'Reilly Media, 2026.
+- Josh Clark with Veronika Kindred, *Sentient Design: Crafting Intelligent Interfaces with AI*, Rosenfeld Media, 2026.
