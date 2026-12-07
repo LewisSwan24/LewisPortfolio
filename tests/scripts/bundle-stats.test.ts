@@ -112,6 +112,8 @@ describe("budgets", () => {
     appCssGzKb: 30,
     fontCssGzKb: 1,
     totalCssGzKb: 31,
+    totalJsGzKb: 15,
+    routes: { p: 5 },
   };
 
   it("keeps the ceilings the site has shipped with", () => {

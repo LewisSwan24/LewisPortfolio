@@ -26,8 +26,22 @@ export const BUNDLE_BUDGETS = Object.freeze({
  *   appCssGzKb: number,
  *   fontCssGzKb: number,
  *   totalCssGzKb: number,
+ *   totalJsGzKb: number,
+ *   routes: Record<string, number>,
  * }} BundleStats
  */
+
+/**
+ * The route an app chunk belongs to, without its content hash:
+ * `chunks/app/[locale]/lab/page-0a1b2c3d4e5f6789.js` → `[locale]/lab/page`.
+ * Null for chunks outside `chunks/app/`. Hashes change on every build, so
+ * builds can only be compared by route.
+ * @param {string} rel path relative to .next/static, forward slashes
+ */
+export function routeKey(rel) {
+  if (!rel.startsWith("chunks/app/") || !rel.endsWith(".js")) return null;
+  return rel.slice("chunks/app/".length).replace(/(-[0-9a-f]{8,})?\.js$/, "");
+}
 
 /** @param {string} dir @param {string[]} [out] @returns {string[]} absolute paths */
 export function walkFiles(dir, out = []) {
@@ -72,6 +86,8 @@ export function measureStaticDir(staticDir) {
     appCssGzKb: 0,
     fontCssGzKb: 0,
     totalCssGzKb: 0,
+    totalJsGzKb: 0,
+    routes: {},
   };
 
   for (const file of jsChunks) {
@@ -79,6 +95,9 @@ export function measureStaticDir(staticDir) {
     const gz = gzKbOf(buf);
     const rel = path.relative(staticDir, file).replace(/\\/g, "/");
     const three = isThreeChunk(buf.toString("utf8"));
+    stats.totalJsGzKb += gz;
+    const route = routeKey(rel);
+    if (route) stats.routes[route] = (stats.routes[route] ?? 0) + gz;
     if (rel.startsWith("chunks/app/")) {
       if (three) stats.threeLeakedIntoRoute = true;
       if (gz > stats.largestAppRoute.gzKb) stats.largestAppRoute = { file: rel, gzKb: gz };
@@ -137,4 +156,26 @@ export function budgetReportLines(stats, budgets = BUNDLE_BUDGETS) {
     `  Font manifest CSS      : ${kb(stats.fontCssGzKb)} kB gz`,
     `  Total CSS gzipped      : ${kb(stats.totalCssGzKb)} kB gz (budget <= ${budgets.totalCssGzKb} kB)`,
   ];
+}
+
+
+const r2 = (/** @type {number} */ v) => Math.round(v * 100) / 100;
+
+/**
+ * What `budget:check --json` writes and `bundle:compare` reads: totals and
+ * every route's gzipped size, in kB to 0.01, keys sorted so files diff cleanly.
+ * @param {BundleStats} stats
+ */
+export function bundleSnapshot(stats) {
+  return {
+    version: 1,
+    totalJsGzKb: r2(stats.totalJsGzKb),
+    totalCssGzKb: r2(stats.totalCssGzKb),
+    appCssGzKb: r2(stats.appCssGzKb),
+    routes: Object.fromEntries(
+      Object.keys(stats.routes)
+        .sort()
+        .map((k) => [k, r2(stats.routes[k])]),
+    ),
+  };
 }

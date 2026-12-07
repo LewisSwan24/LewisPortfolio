@@ -117,7 +117,7 @@ test.describe("R09 case diagrams in Chinese", () => {
 
 test.describe("R11 blog post chrome", () => {
   test("zh post: related list, share label and dates are Chinese", async ({ browser }) => {
-    const { ctx, page } = await open(browser, "/zh/blog/swansea-cs-to-uq-physical-computing");
+    const { ctx, page } = await open(browser, "/zh/blog/withdrawing-interfaces-in-social-spaces");
     const main = page.locator("main");
     await expect(main.getByText("Related Articles")).toHaveCount(0);
     await expect(main.getByText("Share:")).toHaveCount(0);

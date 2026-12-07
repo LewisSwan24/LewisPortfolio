@@ -15,6 +15,10 @@ concurrency:
 jobs:
   quality:
     runs-on: ubuntu-24.04
+    # actions: read lets a PR fetch master's bundle-stats artifact (block 9).
+    permissions:
+      contents: read
+      actions: read
 
     strategy:
       matrix:
@@ -92,7 +96,28 @@ jobs:
         run: pnpm build
 
       - name: Bundle budget check
-        run: pnpm budget:check
+        run: pnpm budget:check --json bundle-stats/bundle-stats.json
+
+      # v7.1 block 9: every build keeps its per-route sizes; master's are the
+      # history a PR is compared with. The comparison only reports: the
+      # ceilings in budget:check are the gate.
+      - name: Upload bundle stats
+        uses: actions/upload-artifact@v7
+        with:
+          name: bundle-stats
+          path: bundle-stats/
+          retention-days: 90
+
+      - name: Compare bundle sizes with master
+        if: github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          run_id=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow CI --branch master --event push --status success --limit 1 --json databaseId -q '.[0].databaseId')
+          if [ -n "$run_id" ]; then
+            gh run download "$run_id" --repo "$GITHUB_REPOSITORY" -n bundle-stats -D bundle-base || echo "master run $run_id has no bundle-stats yet"
+          fi
+          pnpm -s bundle:compare --base bundle-base/bundle-stats.json --head bundle-stats/bundle-stats.json >> "$GITHUB_STEP_SUMMARY"
 
   # Runs beside `quality`, not after it: it builds on its own and tests the
   # production server (`next start`), which compiles nothing on demand, so
@@ -141,6 +166,34 @@ jobs:
         run: pnpm exec playwright test --project=chromium
         env:
           E2E_PROD: "1"
+
+      # v7.1 block 8: axe (WCAG 2.2 AA) on every page in the sitemap, light
+      # and dark. Fails on any serious or critical violation.
+      - name: Start production server for the accessibility report
+        run: |
+          pnpm start --hostname 127.0.0.1 --port 3300 > next-start-a11y.log 2>&1 &
+          for i in $(seq 1 60); do
+            curl -sf -o /dev/null http://127.0.0.1:3300/ && exit 0
+            sleep 1
+          done
+          cat next-start-a11y.log
+          exit 1
+
+      - name: Accessibility report
+        run: |
+          set +e
+          pnpm a11y:report --base http://127.0.0.1:3300 --out a11y-report
+          code=$?
+          cat a11y-report/report.md >> "$GITHUB_STEP_SUMMARY" 2>/dev/null
+          exit $code
+
+      - name: Upload accessibility report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: a11y-report
+          path: a11y-report/
+          retention-days: 30
 
       - name: Upload test results
         if: always()

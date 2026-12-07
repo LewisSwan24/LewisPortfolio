@@ -13,7 +13,10 @@ import {
   type DashboardMetric,
   type Rating,
 } from "@/lib/vitals-dashboard";
+import type { AttributionSummary } from "@/lib/vitals-attribution";
+import { LabAttribution } from "./LabAttribution";
 import styles from "./lab-field-data.module.css";
+import { ROUTE_GROUP_LABELS as GROUPS } from "./route-group-labels";
 
 export interface TelemetrySummary {
   source?: "kv" | "memory";
@@ -21,18 +24,9 @@ export interface TelemetrySummary {
   sampleCount: number;
   byRouteGroup?: ByRouteGroup;
   daily?: DailyRow[];
+  attribution?: AttributionSummary;
 }
 
-const GROUPS: Record<string, { en: string; zh: string; path: string }> = {
-  home: { en: "Home", zh: "首页", path: "/" },
-  projects: { en: "Projects", zh: "项目", path: "/projects" },
-  case: { en: "Case pages", zh: "案例页", path: "/projects/*" },
-  hire: { en: "Hire & CV", zh: "招聘与简历", path: "/hire" },
-  lab: { en: "UI Lab", zh: "UI 实验室", path: "/lab" },
-  blog: { en: "Blog", zh: "博客", path: "/blog/*" },
-  brief: { en: "Briefs", zh: "简报", path: "/brief/*" },
-  other: { en: "Other pages", zh: "其他页面", path: "" },
-};
 
 const RATING_TEXT: Record<Rating, { en: string; zh: string }> = {
   good: { en: "Good", zh: "良好" },
@@ -235,6 +229,8 @@ export function LabFieldDashboard({ locale, summary }: { locale: "en" | "zh"; su
             })}
           </ul>
         </div>
+
+        <LabAttribution locale={locale} metric={metric} attribution={summary.attribution} />
       </div>
     </section>
   );

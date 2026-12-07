@@ -10,7 +10,7 @@ import { expect, test, type Browser } from "@playwright/test";
  * layout shift on every first visit.
  */
 
-const PAGES = ["/en/patterns", "/en/projects/walkie", "/zh/projects/maze", "/en/blog/accessibility-in-design"];
+const PAGES = ["/en/patterns", "/en/projects/walkie", "/zh/projects/maze", "/en/blog/honest-limits-as-design-rigor"];
 
 async function heroBox(browser: Browser, path: string, width: number, blockFonts: boolean) {
   const ctx = await browser.newContext({ viewport: { width, height: 900 } });

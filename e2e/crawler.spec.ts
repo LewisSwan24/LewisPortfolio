@@ -1,19 +1,13 @@
 import { test, expect } from "@playwright/test";
 
+// The six published essays since 2026-12-07.
 const BLOG_SLUGS = [
-  "ux-research-methods-guide",
-  "accessibility-in-design",
-  "v3-architecture-and-performance-moat",
-  "walkie-and-fencepost-invariants",
-  "withdrawing-interfaces-in-social-spaces",
+  "claude-code-manager-experience-teardown",
   "cognitive-sovereignty-and-default-refusal",
+  "fencepost-data-layer-ai-revocation",
+  "withdrawing-interfaces-in-social-spaces",
   "honest-limits-as-design-rigor",
-  "five-state-interface-audits",
-  "timing-as-interaction-design",
-  "flat-state-machines-over-nested-tabs",
-  "asymmetric-friction-against-enter-fatigue",
-  "calibrated-motion-cognitive-bandwidth",
-  "bilingual-design-systems-without-drift",
+  "ux-research-methods-guide",
 ];
 
 const PUBLIC_ROUTES = [

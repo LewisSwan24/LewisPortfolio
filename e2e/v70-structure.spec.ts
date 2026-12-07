@@ -87,22 +87,17 @@ test.describe("S3 /interview links to the arena on /ai", () => {
   });
 });
 
-test.describe("L1 /blog shows the newest ten", () => {
+// L1 folded the list past ten posts. Since 2026-12-07 there are six, so the
+// fold never shows; tests/components/BlogIndex.test.tsx covers that case.
+test.describe("L1 /blog lists every post when there are ten or fewer", () => {
   for (const [path, more] of [
     ["/blog", /^Show all (\d+) posts$/],
     ["/zh/blog", /^显示全部 (\d+) 篇$/],
   ] as const) {
-    test(`${path} lists 10, then all on request; filters search every post`, async ({ page }) => {
+    test(`${path} lists all 6 with no Show-all button`, async ({ page }) => {
       await page.goto(path);
-      const posts = page.locator("main a.idx-flag");
-      await expect(posts).toHaveCount(10);
-      const button = page.getByRole("button", { name: more });
-      const total = Number((await button.textContent())!.match(more)![1]);
-      expect(total).toBeGreaterThan(10);
-      await button.click();
-      await expect(posts).toHaveCount(total);
-      await expect(posts.nth(10)).toBeFocused();
-      await expect(button).toHaveCount(0);
+      await expect(page.locator("main a.idx-flag")).toHaveCount(6);
+      await expect(page.getByRole("button", { name: more })).toHaveCount(0);
     });
   }
 

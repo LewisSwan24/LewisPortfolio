@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 test.describe("v6.0 GA Platform Capabilities", () => {
-  test("lists all 30 published bilingual monographs and mounts GPU-composited reading progress with >=24px chapter dots", async ({
+  test("lists all 6 published bilingual monographs and mounts GPU-composited reading progress with >=24px chapter dots", async ({
     page,
   }) => {
     const errors: string[] = [];
@@ -14,17 +14,13 @@ test.describe("v6.0 GA Platform Capabilities", () => {
 
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/en/blog", { waitUntil: "networkidle" });
-    // v7.0 L1: the unfiltered list shows ten until asked.
-    await page.getByRole("button", { name: /^(Show all \d+ posts|显示全部 \d+ 篇)$/ }).click();
-    await expect(page.locator(".idx-flag")).toHaveCount(30);
+    await expect(page.locator(".idx-flag")).toHaveCount(6);
 
     await page.goto("/zh/blog", { waitUntil: "networkidle" });
-    // v7.0 L1: the unfiltered list shows ten until asked.
-    await page.getByRole("button", { name: /^(Show all \d+ posts|显示全部 \d+ 篇)$/ }).click();
-    await expect(page.locator(".idx-flag")).toHaveCount(30);
+    await expect(page.locator(".idx-flag")).toHaveCount(6);
 
-    // Open one of the new v6.0 capstone monographs and verify ReadingProgressChapters
-    await page.goto("/en/blog/mcp-endpoints-for-design-portfolios", {
+    // Open a long monograph and verify ReadingProgressChapters
+    await page.goto("/en/blog/claude-code-manager-experience-teardown", {
       waitUntil: "networkidle",
     });
     const fillBar = page.locator(".reading-progress-fill");
@@ -95,7 +91,7 @@ test.describe("v6.0 GA Platform Capabilities", () => {
     await page.setViewportSize({ width: 375, height: 812 });
     await page.addInitScript(() => localStorage.setItem("portfolio-theme", "dark"));
 
-    await page.goto("/zh/blog/service-worker-boundaries-around-private-briefs", {
+    await page.goto("/zh/blog/cognitive-sovereignty-and-default-refusal", {
       waitUntil: "networkidle",
     });
 

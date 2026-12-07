@@ -1,57 +1,79 @@
-import { onCLS, onINP, onFCP, onLCP, onTTFB } from "web-vitals";
+import {
+  onCLS,
+  onFCP,
+  onINP,
+  onLCP,
+  onTTFB,
+  type CLSMetricWithAttribution,
+  type INPMetricWithAttribution,
+  type LCPMetricWithAttribution,
+} from "web-vitals/attribution";
 
-type RouteGroup = "home" | "projects" | "case" | "hire" | "lab" | "blog" | "brief" | "other";
+import { scrubInvoker, scrubScriptSource, scrubSelector } from "./error-scrub";
+import { resolveRouteGroup } from "./route-group";
+import { sendVitalBeacon } from "./vitals-beacon";
+import type { InpAttribution, VitalAttribution } from "./vitals-attribution";
 
-function resolveRouteGroup(): RouteGroup {
-  if (typeof window === "undefined") return "other";
-  const raw = window.location.pathname.replace(/^\/(?:en|zh)(?=\/|$)/, "") || "/";
-  if (raw === "/") return "home";
-  if (raw === "/projects") return "projects";
-  if (raw.startsWith("/projects/")) return "case";
-  if (raw.startsWith("/hire")) return "hire";
-  if (raw.startsWith("/lab")) return "lab";
-  if (raw.startsWith("/blog")) return "blog";
-  if (raw.startsWith("/brief")) return "brief";
-  return "other";
-}
+// Kept for existing importers; pages that only count interactions should import
+// it from ./vitals-beacon so they do not pull in web-vitals.
+export { trackInteraction } from "./vitals-beacon";
 
-function sendVitalBeacon(payload: {
-  metric: "LCP" | "INP" | "CLS" | "FCP" | "TTFB" | "INTERACTION";
-  value: number;
-  routeGroup: RouteGroup;
-  interactionTarget?: "specimen" | "simulator" | "rationale-ai" | "comparator" | "brief-print";
-}) {
-  if (typeof navigator === "undefined" || typeof window === "undefined") return;
-  // v7.1 block 2: browsers driven by automation (Playwright, Lighthouse,
-  // WebDriver) set navigator.webdriver; their numbers are not field data.
-  if (navigator.webdriver) return;
-  const json = JSON.stringify(payload);
+type AttributedMetric =
+  | Pick<LCPMetricWithAttribution, "name" | "value" | "attribution">
+  | Pick<INPMetricWithAttribution, "name" | "value" | "attribution">
+  | Pick<CLSMetricWithAttribution, "name" | "value" | "attribution">
+  | { name: "FCP" | "TTFB"; value: number; attribution?: unknown };
+
+const ms = (n: unknown) => Math.max(0, Math.round(Number(n) || 0));
+
+/**
+ * v7.1 block 6: the reason behind an LCP, INP or CLS value, from
+ * web-vitals/attribution. Selectors and script sources are scrubbed and capped;
+ * a selector is built from tag, id and class names, never page text.
+ */
+export function attributionFor(metric: AttributedMetric): VitalAttribution | undefined {
   try {
-    if (typeof navigator.sendBeacon === "function") {
-      const blob = new Blob([json], { type: "application/json" });
-      navigator.sendBeacon("/api/vitals", blob);
-      return;
+    const target = (t: string | undefined) => {
+      const scrubbed = scrubSelector(t);
+      return scrubbed ? { target: scrubbed } : {};
+    };
+    if (metric.name === "LCP") {
+      const a = (metric as LCPMetricWithAttribution).attribution;
+      return {
+        ...target(a.target),
+        ttfb: ms(a.timeToFirstByte),
+        resourceLoadDelay: ms(a.resourceLoadDelay),
+        resourceLoadDuration: ms(a.resourceLoadDuration),
+        elementRenderDelay: ms(a.elementRenderDelay),
+      };
     }
-    void fetch("/api/vitals", {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: json,
-      keepalive: true,
-    });
+    if (metric.name === "INP") {
+      const a = (metric as INPMetricWithAttribution).attribution;
+      const out: InpAttribution = {
+        ...target(a.interactionTarget),
+        type: a.interactionType === "keyboard" ? "keyboard" : "pointer",
+        inputDelay: ms(a.inputDelay),
+        processingDuration: ms(a.processingDuration),
+        presentationDelay: ms(a.presentationDelay),
+      };
+      const longest = a.longestScript;
+      if (longest?.entry) {
+        out.script = {
+          invoker: scrubInvoker(longest.entry.invoker) ?? "(unknown)",
+          source: scrubScriptSource(longest.entry.sourceURL) ?? "(inline)",
+          duration: ms(longest.intersectingDuration),
+        };
+      }
+      return out;
+    }
+    if (metric.name === "CLS") {
+      const a = (metric as CLSMetricWithAttribution).attribution;
+      return { ...target(a.largestShiftTarget), shift: Number((Number(a.largestShiftValue) || 0).toFixed(4)) };
+    }
   } catch {
-    // Telemetry is best-effort and must never throw UI errors
+    // Malformed attribution: the value is still sent without it.
   }
-}
-
-export function trackInteraction(
-  interactionTarget: "specimen" | "simulator" | "rationale-ai" | "comparator" | "brief-print"
-) {
-  sendVitalBeacon({
-    metric: "INTERACTION",
-    value: 1,
-    routeGroup: resolveRouteGroup(),
-    interactionTarget,
-  });
+  return undefined;
 }
 
 /**
@@ -60,21 +82,15 @@ export function trackInteraction(
 export function reportWebVitals() {
   try {
     const routeGroup = resolveRouteGroup();
-    onCLS((metric) => {
-      sendVitalBeacon({ metric: "CLS", value: Number(metric.value.toFixed(4)), routeGroup });
-    });
-    onINP((metric) => {
-      sendVitalBeacon({ metric: "INP", value: Math.round(metric.value), routeGroup });
-    });
-    onFCP((metric) => {
-      sendVitalBeacon({ metric: "FCP", value: Math.round(metric.value), routeGroup });
-    });
-    onLCP((metric) => {
-      sendVitalBeacon({ metric: "LCP", value: Math.round(metric.value), routeGroup });
-    });
-    onTTFB((metric) => {
-      sendVitalBeacon({ metric: "TTFB", value: Math.round(metric.value), routeGroup });
-    });
+    const send = (metric: "LCP" | "INP" | "CLS" | "FCP" | "TTFB", value: number, source: AttributedMetric) => {
+      const attribution = attributionFor(source);
+      sendVitalBeacon(attribution ? { metric, value, routeGroup, attribution } : { metric, value, routeGroup });
+    };
+    onCLS((metric) => send("CLS", Number(metric.value.toFixed(4)), metric));
+    onINP((metric) => send("INP", Math.round(metric.value), metric));
+    onFCP((metric) => send("FCP", Math.round(metric.value), metric));
+    onLCP((metric) => send("LCP", Math.round(metric.value), metric));
+    onTTFB((metric) => send("TTFB", Math.round(metric.value), metric));
   } catch {
     // Non-fatal
   }

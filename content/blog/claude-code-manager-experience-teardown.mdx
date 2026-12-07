@@ -1,0 +1,111 @@
+---
+title: "Claude Code as a Manager Experience: A Teardown"
+date: "2026-12-07"
+excerpt: "Using an AI coding agent turns the user into a manager: you brief, approve, watch, interrupt and review. A teardown of Claude Code along those five stages, from my own daily use, with one gap worth designing for: a claim that tests passed comes with no receipt."
+tags:
+  - AI Agents
+  - Teardown
+  - Trust & Control
+cluster: "ai-safety"
+author: "Lewis Dong"
+published: true
+---
+
+I use Claude Code every day. It wrote most of the code for [Walkie](/projects/walkie), [Lamplight Nook](/projects/lamplight) and [Resume Autofill](/projects/autofill), while I set the rules, reviewed the output and verified it. This post is a design teardown of the tool itself.
+
+**Where the evidence stops:** this is an outside view. I have not run a user study, and I have no access to Anthropic's data. The evidence is my own use, the working rules I wrote down for myself along the way, and the product documentation, checked on 7 December 2026.
+
+## The brief
+
+I start from a design brief, the template Josh Clark and Veronika Kindred use in *Sentient Design*.
+
+- **Outcome:** hand off multi-step code work and get back something I can trust without redoing it.
+- **User story:** I describe a change, approve how it will be done, do something else while it runs, and come back to a result I can check.
+- **Success:** the task is done, it is done on time, and every claim in the final summary can be checked.
+
+The third point is where most of this teardown ends up.
+
+## Posture: assistant or agent
+
+Christopher Noessel, in *Designing Assistant Technology*, separates the two by where the person's attention is. If it is on the task, the AI is an assistant. If it is elsewhere, the AI is an agent acting for them.
+
+Claude Code moves between both. In plan mode it researches read-only and proposes a plan; my attention is on that plan, so it behaves like an assistant. Once I approve and it runs, I look away, and it becomes an agent. Shift+Tab cycles the modes (default, accept edits, plan, plus auto or bypass when enabled).
+
+That switch is the most important moment in the product. It is where trust is handed over, so it is where the design has to be most careful.
+
+## Input, computation, output
+
+Louise Macfadyen's *Designing AI Interfaces* reads every AI product in three parts: what goes in, what happens while it works, and what comes out. Walking Claude Code through them:
+
+| Stage | What the product offers | What I noticed |
+| --- | --- | --- |
+| Input | Typed prompts; `@` to point at files; pasted images; CLAUDE.md memory files loaded every session | Standing instructions in CLAUDE.md carry a lot of weight, but nothing on screen says which of them shaped a given answer |
+| Computation | A task list (Ctrl+T); tool calls shown as they run; subagents with their own context; long commands moved to the background (Ctrl+B) | Visible step by step, but cost and parallel width are not |
+| Output | File diffs; a closing summary; `/rewind` to restore code or conversation | The summary is prose. It reads the same whether a check ran or not |
+
+## Five stages of managing an agent
+
+The strongest idea in *Sentient Design* is that an agent turns the user into a manager. Clark and Kindred split delegation into five stages. Here is Claude Code against each.
+
+**1. Set the mission.** CLAUDE.md files hold standing rules at user, project and local scope. This works well, and it grows. My own file now holds rules I added after specific failures, which brings me to the next stages.
+
+**2. Review the plan.** Plan mode blocks edits until I approve. This is the stage the product handles best. Noessel makes a related point about plan-first agent designs: a complete plan shown up front is easier for a person to steer than a plan revealed one step at a time.
+
+**3. Monitor.** The task list and live tool calls make the work visible. What is harder to see is how wide the work can get. In September, a run in one of my sessions would have started about 130 agents, far more than the task needed. Since then my written rules cap background work at ten tasks at once, counted before anything starts.
+
+A related gap is context compaction. When the context fills up, the conversation is summarised automatically. In my sessions, measured on 19 September 2026, 9 in 10 compactions landed in the middle of a task. The summary kept the gist but lost exact error text, the approaches already ruled out and the reasons behind decisions. I now keep a short progress note outside the conversation on long tasks. That works, but it is a manager doing the tool's bookkeeping.
+
+**4. Interrupt or redirect.** Esc stops the running tool call and waits for my next instruction. `/rewind` restores code and conversation from checkpoints. The documentation is clear about the limit: changes made through shell commands are not tracked, apart from later shell edits to files Claude had already edited, and external effects such as a deployment are never undone. The rewind menu does not say this at the moment I use it. A person who rewinds after a database migration can believe the migration is gone.
+
+**5. Review the result.** Diffs are a familiar way to review, and they work. The closing summary is the weak point. "All tests pass" looks the same whether the tests ran, ran partly, or were skipped. The tool calls are in the transcript, but nothing joins each claim to the command behind it. One of my standing rules comes from this: never report a pass that was not run.
+
+## Where a wrong answer would go unnoticed
+
+Noessel suggests one question for finding the risky steps: if the AI is wrong here and nobody notices, what happens? Applied to the five stages:
+
+| Failure | Will the person notice? | Cost |
+| --- | --- | --- |
+| A wrong plan | Usually, because the plan is shown before anything runs | Low |
+| A rewind that misses a shell change | Often not, because the menu looks complete | Medium to high |
+| A summary that claims checks which did not run | Rarely, because the claim looks like any other | High: the error ships |
+
+The last row is the one I would design for first.
+
+## Concept: a verification receipt
+
+This is a proposal, not a built feature. The documentation describes verification as something the agent does inside its own loop; there is no separate summary of which checks actually ran.
+
+A verification receipt would sit under the closing summary:
+
+1. **One line per claim.** "Tests pass" links to the command that ran, its exit code and the count it printed.
+2. **Unbacked claims look different.** A claim with no command behind it is shown as *not run*, the same way [Resume Autofill](/projects/autofill) marks an unsure field with a dashed outline.
+3. **Scope is spelled out.** "12 of 12 in `tests/blog`" is not "all tests pass", and the receipt says which.
+4. **Rewind scope sits next to it.** If the session ran shell commands or touched anything outside the files Claude edited, the receipt says that `/rewind` will not undo them.
+
+This follows Clark's rule of treating model output as a signal, not a fact, and Macfadyen's test for any output: can the person check it on their own?
+
+The permission stage already has a structural answer in my own work. [Walkie](/projects/walkie) is a wrist remote for Claude Code where only a physical key press can approve a tool call. The receipt would do for the review stage what the key does for the approval stage.
+
+## What to measure
+
+None of the three design books measures latency or cost. Two engineering books by Bojie Li, on AI agents and AI infrastructure, give me the terms. A version of this design would be judged on:
+
+- **Completion rate and on-time rate**, counted separately. A task that passes after the deadline is not a success for the person waiting on it.
+- **Over-reliance rate:** how often a claim the person accepted later turns out to be wrong. This is the number the receipt is meant to move.
+- **Time to first output and total time**, reported separately, because waiting for a first sign of life and waiting for the result feel different.
+- **Cost per successful task**, counting the failed attempts too.
+
+## Honest scope
+
+- This is one heavy user's reading, with no study behind it.
+- Product behaviour comes from the documentation as of 7 December 2026 and will change.
+- The verification receipt is a concept. It has not been prototyped or tested.
+- The 130-agent run and the compaction figures come from my own session records, not from a sample of users.
+
+## Sources
+
+- Josh Clark with Veronika Kindred, *Sentient Design: Crafting Intelligent Interfaces with AI*, Rosenfeld Media, 2026.
+- Louise Macfadyen, *Designing AI Interfaces*, O'Reilly Media, 2026.
+- Christopher Noessel, *Designing Assistant Technology: AI That Makes Us Smarter*, Rosenfeld Media, 2026.
+- Claude Code documentation: [permission modes](https://code.claude.com/docs/en/permission-modes), [permissions](https://code.claude.com/docs/en/permissions), [checkpointing](https://code.claude.com/docs/en/checkpointing), [how Claude Code works](https://code.claude.com/docs/en/how-claude-code-works), checked 7 December 2026.
+- Bojie Li, *深入理解 AI Agent* and *深入理解 AI Infra：量化分析与系统设计* (online drafts).

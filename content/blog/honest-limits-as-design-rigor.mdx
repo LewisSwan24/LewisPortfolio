@@ -1,18 +1,19 @@
 ---
-title: "Honest validation boundaries as design rigor"
+title: "Where the Evidence Stops"
 date: "2026-11-22"
-excerpt: "In design portfolios, inflated metrics hide where judgment stops. Why labeling sample ceilings, unverified assumptions, and next experiments proves engineering honesty."
+excerpt: "Inflated metrics hide where judgment stops. For six projects, what has been verified, what has not, and the next check; why the non-normal states decide trust; and how a polished AI-built screen can still be mocked data."
 tags:
   - Evidence Discipline
   - Portfolio Craft
   - Design Rationale
+cluster: "cs-ixd"
 author: "Lewis Dong"
 published: true
 ---
 
 Too many case studies borrow the visual grammar of finished consumer launches for what were actually student prototypes, personal utilities or architectural experiments. "Increased efficiency by 42%" sounds polished on a slide until someone asks for the baseline or the sample size.
 
-For the projects on this site, the most useful thing I can publish next to each design decision is the exact point where testing stopped.
+Josh Clark and Veronika Kindred ask designers to treat model output as a signal, not a fact. I apply the same rule to my own claims. For the projects on this site, the most useful thing I can publish next to each design decision is the exact point where testing stopped.
 
 ## Separating local proof from field claims
 
@@ -24,7 +25,7 @@ Three projects sit under very different kinds of evidence:
 
 Treating test counts, a single exhibition and bench-verified hardware loops as interchangeable "production KPIs" destroys the signal for human and automated readers alike.
 
-Walkie, On The Beat, Lamplight Nook, Resume Autofill and Grassland Iron Tide are mine. Claude Code wrote most of the code for the first four; On Grassland Iron Tide, AI tools helped with the code, copy and original assets. I set the rules, reviewed the output and verified the results listed below. Only I have used Walkie, Lamplight Nook and Resume Autofill.
+Walkie, On The Beat, Lamplight Nook, Resume Autofill and Grassland Iron Tide are mine. Claude Code wrote most of the code for the first four; on Grassland Iron Tide, AI tools helped with the code, copy and original assets. I set the rules, reviewed the output and verified the results listed below. Only I have used Walkie, Lamplight Nook and Resume Autofill.
 
 | Project | Verified evidence | Not yet shown | Next check |
 | --- | --- | --- | --- |
@@ -35,8 +36,35 @@ Walkie, On The Beat, Lamplight Nook, Resume Autofill and Grassland Iron Tide are
 | [On The Beat](/projects/onthebeat) | Two real wristbands showing `MEET` via the Fly.io relay; at least five review rounds on the AI design canvas | No wearer testing at a real gig | A wear trial in a dim, loud room |
 | [Grassland Iron Tide](/projects/grassland) | 430/430 tests in the July audit; five missions completed at two resolutions in the local RC run | Current test count; load time on the hosted URL; first-time player learnability | Re-run the suite and time all five mission loads on the hosted URL |
 
-## Why the dossier and the AI Workbench lead with limits
+## Trust is decided outside the Normal state
+
+Most interface reviews spend most of their time on the **Normal** state, when APIs answer quickly, cables stay plugged in and every input matches the schema. My view is that trust is decided in the other four: **Empty**, **Offline**, **Error** and **Refused**.
+
+Each public case on this site carries a [Five-State Specification](/projects/walkie#state-matrix). These tables were added in November 2026, after the projects were built, so they document decisions rather than having driven them. Writing them out still shows where a state was left vague.
+
+| State | Conventional shortcut | Explicit boundary |
+| --- | --- | --- |
+| **Empty** (`Walkie`) | Pair silently | A new pairing key is adopted only after a front-key press within 30 seconds |
+| **Offline** (`Walkie`) | One "Disconnected" banner | Names the link that is down; USB takes over when plugged in |
+| **Error** (`Lamplight Nook`) | Retry tool calls until the budget is gone | Each run has a spending cap and stops when it is reached |
+| **Refused** (`Autofill`) | Guess visa or essay answers to look complete | Leave the field with a 3px outline for the person, and never press Submit |
+
+In AI-assisted tools, **Refused** is a protection boundary, and I design it as a state of its own.
+
+## A polished build is not proof
+
+On [On The Beat](/projects/onthebeat), the early AI-built version looked finished, but its `MEET` screen showed mocked data. On 25 September 2026 I pointed out that nothing would run without a laptop. Sixty-five minutes later, two wristbands showed `MEET` together through a relay on Fly.io. I caught that myself; it did not come from a five-state review, and the table came later.
+
+When AI tools write most of the code, this is the check that matters most: does the screen show what the system actually did?
+
+## Why the site leads with limits
 
 The A4 critique dossier (`/brief/print`) and the [AI Lab](/ai) both put **Human Tension**, **Rejected Alternatives** and **Honest Scope & Limits** up front, next to a QR code that links to the live prototype or case record. When a question goes beyond the verified records, the workbench answers with the gap instead of filling it.
 
-Naming what has *not* been proven is not modesty. It keeps prototype confidence from being mistaken for a production guarantee.
+The [AI Lab](/ai) also pairs each skeptical interview question with two answers: a rejected one built on unsupported uplift figures, and an evidence-bounded one that points to rules in the project code and tests, such as Walkie's two-key approval, stated next to the field evidence that is still missing. Some questions are framed for APAC teams and some for ANZ teams; those framings are my assumptions about what each market asks, with no research behind them.
+
+Naming what has *not* been proven keeps prototype confidence from being mistaken for a production guarantee.
+
+## Sources
+
+- Josh Clark with Veronika Kindred, *Sentient Design: Crafting Intelligent Interfaces with AI*, Rosenfeld Media, 2026.

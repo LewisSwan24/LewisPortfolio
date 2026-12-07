@@ -56,6 +56,57 @@ const studioGraphRedirects = ["", "/en", "/zh"].map((prefix) => ({
   permanent: true,
 }));
 
+// 2026-12-07: the blog went from 30 essays to six flagship essays. The 25
+// unpublished slugs had been public, so each answers a permanent redirect: to
+// the essay that absorbed it (the "folded into" note in its .mdx), or to the
+// blog index when it was cut outright. designing-for-ai was taken down on
+// 2026-09-28 and stays a 404. English pages are unprefixed, so English sources
+// land without /en and skip a second redirect.
+const foldedEssays = {
+  "asymmetric-friction-against-enter-fatigue": "cognitive-sovereignty-and-default-refusal",
+  "confidence-tiers-over-silent-hallucination": "cognitive-sovereignty-and-default-refusal",
+  "fail-closed-approval-queues": "cognitive-sovereignty-and-default-refusal",
+  "psychology-of-default-not-now-modals": "cognitive-sovereignty-and-default-refusal",
+  "walkie-and-fencepost-invariants": "cognitive-sovereignty-and-default-refusal",
+  "five-state-interface-audits": "honest-limits-as-design-rigor",
+  "zero-hallucination-red-team-defense": "honest-limits-as-design-rigor",
+  "shared-wristband-collaborative-friction": "withdrawing-interfaces-in-social-spaces",
+  "timing-as-interaction-design": "withdrawing-interfaces-in-social-spaces",
+};
+const cutEssays = [
+  "accessibility-in-design",
+  "bilingual-design-systems-without-drift",
+  "bilingual-editorial-voice-without-translationese",
+  "bundle-ceilings-and-css-zero-warning-gates",
+  "calibrated-motion-cognitive-bandwidth",
+  "causal-lineage-graphs-over-flat-tags",
+  "debugging-tools-as-ux-critique",
+  "dual-boot-ota-slot-safety-ergonomics",
+  "flat-state-machines-over-nested-tabs",
+  "mcp-endpoints-for-design-portfolios",
+  "protocol-locked-3d-hardware-twins",
+  "service-worker-boundaries-around-private-briefs",
+  "swansea-cs-to-uq-physical-computing",
+  "usb-preemption-over-wireless-assumptions",
+  "v3-architecture-and-performance-moat",
+  "writing-state-invariants-before-figma",
+];
+const retiredEssayRedirects = ["", "/en", "/zh"].flatMap((prefix) => {
+  const to = prefix === "/zh" ? "/zh" : "";
+  return [
+    ...Object.entries(foldedEssays).map(([from, into]) => ({
+      source: `${prefix}/blog/${from}`,
+      destination: `${to}/blog/${into}`,
+      permanent: true,
+    })),
+    ...cutEssays.map((from) => ({
+      source: `${prefix}/blog/${from}`,
+      destination: `${to}/blog`,
+      permanent: true,
+    })),
+  ];
+});
+
 function disabledSurfaceRedirects() {
   return [
     {
@@ -227,6 +278,7 @@ const nextConfig = {
       ...retiredCaseRedirects,
       ...retiredHiringRedirects,
       ...studioGraphRedirects,
+      ...retiredEssayRedirects,
       ...disabledSurfaceRedirects(),
     ];
   },

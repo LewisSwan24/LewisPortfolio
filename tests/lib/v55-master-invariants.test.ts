@@ -53,11 +53,11 @@ function assertCleanTranslationese(
 }
 
 describe("v5.5 Master Release Invariants", () => {
-  it("enforces 24 bilingual monographs across 4 clusters with zero translationese", async () => {
+  it("enforces six bilingual monographs in known clusters with zero translationese", async () => {
     const enPosts = await getAllBlogPosts("en");
     const zhPosts = await getAllBlogPosts("zh");
 
-    expect(enPosts.length).toBeGreaterThanOrEqual(24);
+    expect(enPosts.length).toBe(6); // cut from 30 on 2026-12-07
     expect(zhPosts.length).toBe(enPosts.length);
     expect(enPosts.map((p) => p.slug).sort()).toEqual(zhPosts.map((p) => p.slug).sort());
 

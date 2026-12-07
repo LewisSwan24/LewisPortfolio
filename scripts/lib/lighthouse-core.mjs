@@ -122,6 +122,10 @@ export function toMarkdown(results, comparison) {
     for (const r of comparison.regressions) {
       lines.push(`- ${r.page}: ${r.metric} ${r.baseline} → ${r.current} (tolerance ${r.tolerance})`);
     }
+    lines.push(
+      "",
+      "If the change is intended, regenerate the baseline in this PR: download this run's `lighthouse-report` artifact into a folder named after the run id, then `pnpm lighthouse:baseline --from <folder>` and commit `scripts/lighthouse-baseline.json`.",
+    );
   }
   if (comparison.status !== "warn-only" && comparison.unbaselined.length) {
     lines.push("", `Not in the baseline yet: ${comparison.unbaselined.join(", ")}.`);

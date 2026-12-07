@@ -2,26 +2,23 @@ import { expect, test } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
 test.describe("v5.4+ Monograph Library & Cluster Filtering", () => {
-  test("displays all 30 published essays and filters by Monograph Cluster in EN and ZH", async ({
+  // 2026-12-07: six flagship essays; bilingual-systems has none, so its chip is gone.
+  test("displays all 6 published essays and filters by Monograph Cluster in EN and ZH", async ({
     page,
   }) => {
     await page.goto("/en/blog", { waitUntil: "networkidle" });
-    // v7.0 L1: the unfiltered list shows ten until asked.
-    await page.getByRole("button", { name: /^(Show all \d+ posts|显示全部 \d+ 篇)$/ }).click();
-    await expect(page.locator(".idx-flag")).toHaveCount(30);
-    await expect(page.getByTestId("blog-cluster-all")).toContainText("All 30");
+    await expect(page.locator(".idx-flag")).toHaveCount(6);
+    await expect(page.getByTestId("blog-cluster-all")).toContainText("All 6");
+    await expect(page.getByTestId("blog-cluster-bilingual-systems")).toHaveCount(0);
 
     await page.getByTestId("blog-cluster-ai-safety").click();
-    const aiCount = await page.locator(".idx-flag").count();
-    expect(aiCount).toBeGreaterThanOrEqual(6);
-    expect(aiCount).toBeLessThan(30);
+    await expect(page.locator(".idx-flag")).toHaveCount(3);
 
     await page.getByTestId("blog-cluster-physical-computing").click();
-    const physCount = await page.locator(".idx-flag").count();
-    expect(physCount).toBeGreaterThanOrEqual(5);
+    await expect(page.locator(".idx-flag")).toHaveCount(1);
 
     await page.getByTestId("blog-cluster-all").click();
-    await expect(page.locator(".idx-flag")).toHaveCount(30);
+    await expect(page.locator(".idx-flag")).toHaveCount(6);
 
     const axe = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
@@ -36,15 +33,13 @@ test.describe("v5.4+ Monograph Library & Cluster Filtering", () => {
   }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/zh/blog", { waitUntil: "networkidle" });
-    // v7.0 L1: the unfiltered list shows ten until asked.
-    await page.getByRole("button", { name: /^(Show all \d+ posts|显示全部 \d+ 篇)$/ }).click();
-    await expect(page.locator(".idx-flag")).toHaveCount(30);
-    await page.getByTestId("blog-cluster-bilingual-systems").click();
-    await expect(page.locator(".idx-flag").first()).toContainText("双语");
+    await expect(page.locator(".idx-flag")).toHaveCount(6);
+    await page.getByTestId("blog-cluster-ai-safety").click();
+    await expect(page.locator(".idx-flag")).toHaveCount(3);
 
-    // Open one new monograph
-    await page.goto("/zh/blog/swansea-cs-to-uq-physical-computing", { waitUntil: "networkidle" });
-    await expect(page.locator("h1")).toContainText("斯旺西");
+    // Open one monograph
+    await page.goto("/zh/blog/claude-code-manager-experience-teardown", { waitUntil: "networkidle" });
+    await expect(page.locator("h1")).toContainText("Claude Code");
 
     // Wait for the hydrated toggle; a one-shot isVisible() raced its placeholder.
     const toggle = page.getByRole("button", { name: /Switch theme to (dark|light) mode/i }).first();
