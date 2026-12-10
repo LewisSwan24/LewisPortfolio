@@ -25,7 +25,21 @@ test("a real visitor's LCP beacon carries its element and phases", async ({ page
   });
   const before = (await attribution(request)).lcpPhases.case?.count ?? 0;
   await page.goto("/projects/walkie", { waitUntil: "networkidle" });
-  // web-vitals finalises LCP at the first input, then reports it when the page is hidden.
+  // web-vitals finalises LCP at the first input, so the input must come after the
+  // browser has an LCP entry. Desktop WebKit sometimes had none yet, and then
+  // nothing was ever reported.
+  await page.evaluate(
+    () =>
+      new Promise<void>((resolve) => {
+        new PerformanceObserver((list, observer) => {
+          if (list.getEntries().length > 0) {
+            observer.disconnect();
+            resolve();
+          }
+        }).observe({ type: "largest-contentful-paint", buffered: true });
+      }),
+  );
+  // Then it reports it when the page is hidden.
   await page.keyboard.press("Shift");
   await page.waitForTimeout(1000);
   await page.evaluate(() => {

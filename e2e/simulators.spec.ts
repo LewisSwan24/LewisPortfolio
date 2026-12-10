@@ -27,7 +27,8 @@ test.describe("Interactive Case Prototypes", () => {
       });
 
       // Keyboard check: Reset button is reachable and resets status live region
-      const resetBtn = section.getByRole("button", { name: /Reset|重置/ });
+      // Exact name: connect also has a segment button called "Oct Reset · …".
+      const resetBtn = section.getByRole("button", { name: /^(Reset|重置)$/ });
       await resetBtn.focus();
       await expect(resetBtn).toBeFocused();
       await resetBtn.press("Enter");

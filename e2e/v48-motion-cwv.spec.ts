@@ -1,15 +1,20 @@
 import { expect, test } from "@playwright/test";
+import { isWebKitCutOffFetch } from "./webkit-noise";
 
 test.describe("v4.8 Manuscript Choreography, Dark SVG Calibration & CWV", () => {
   test("maintains CLS <= 0.02 and zero console errors while scrolling Home, Walkie & Patterns", async ({
     page,
+    browserName,
+    baseURL,
   }) => {
     const errors: string[] = [];
-    page.on("pageerror", (err) => errors.push(`pageerror: ${err.message}`));
+    page.on("pageerror", (err) => {
+      if (!isWebKitCutOffFetch(browserName, baseURL, err.message)) errors.push(`pageerror: ${err.message}`);
+    });
     page.on("console", (msg) => {
       if (msg.type() === "error") {
         const text = msg.text();
-        if (!text.includes("_vercel/insights")) {
+        if (!text.includes("_vercel/insights") && !isWebKitCutOffFetch(browserName, baseURL, text)) {
           errors.push(`console.error: ${text}`);
         }
       }

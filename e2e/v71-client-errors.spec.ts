@@ -29,28 +29,26 @@ test("an uncaught error on a page is reported once, scrubbed, under its route gr
   await asVisitor(page);
   await page.goto("/projects/walkie", { waitUntil: "networkidle" });
   const id = tag();
-  const beacon = page.waitForRequest((r) => r.url().endsWith("/api/errors") && r.method() === "POST");
   await page.evaluate((word) => {
     setTimeout(() => {
       throw new Error(`e2e ${word} for jane@example.com at https://lewisdong.dev/x?token=abc`);
     }, 0);
   }, id);
-  await beacon;
   const message = `Error: e2e ${id} for [email] at https://lewisdong.dev/x`;
-  await expect.poll(() => storedRow(request, message)).toMatchObject({ kind: "error", routeGroup: "case", count: 1 });
+  // Wait on what the server stored, not on the request: Playwright's WebKit does
+  // not always report a sendBeacon request, and the test then timed out waiting.
+  await expect.poll(() => storedRow(request, message), { timeout: 15_000 }).toMatchObject({ kind: "error", routeGroup: "case", count: 1 });
 });
 
 test("an unhandled rejection is reported with its kind", async ({ page, request }) => {
   await asVisitor(page);
   await page.goto("/hire", { waitUntil: "networkidle" });
   const id = tag();
-  const beacon = page.waitForRequest((r) => r.url().endsWith("/api/errors") && r.method() === "POST");
   await page.evaluate((word) => {
     void Promise.reject(new Error(`e2e rejection ${word}`));
   }, id);
-  await beacon;
   await expect
-    .poll(() => storedRow(request, `Error: e2e rejection ${id}`))
+    .poll(() => storedRow(request, `Error: e2e rejection ${id}`), { timeout: 15_000 })
     .toMatchObject({ kind: "unhandledrejection", routeGroup: "hire", count: 1 });
 });
 
