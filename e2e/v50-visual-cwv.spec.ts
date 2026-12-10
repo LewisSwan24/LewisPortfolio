@@ -35,35 +35,36 @@ test.describe("v5.0 Hiring Resume Composer & Cross-Route Visual/CWV Gate", () =>
     await expect(page.getByTestId("composer-status")).toContainText(/Markdown|A4|dossier|档案/i);
   });
 
-  test("enforces Light, Dark (#141413), and 375px Mobile rendering parity, <= 0.02 CLS & 0px overflow", async ({
-    page,
-  }) => {
-    const errors: string[] = [];
-    page.on("pageerror", (err) => errors.push(err.message));
-    page.on("console", (msg) => {
-      if (msg.type() === "error" && !msg.text().includes("_vercel/insights")) {
-        errors.push(msg.text());
-      }
-    });
+  // One test per route (v7.2 block 1): the single loop over all six routes ran out
+  // of its 30 s budget in WebKit every night, before any site check failed.
+  for (const route of CORE_VISUAL_ROUTES) {
+    test(`${route}: Light, Dark (#141413) and 375px parity, <= 0.02 CLS, 0px overflow`, async ({ page, isMobile }) => {
+      const errors: string[] = [];
+      page.on("pageerror", (err) => errors.push(err.message));
+      page.on("console", (msg) => {
+        if (msg.type() === "error" && !msg.text().includes("_vercel/insights")) {
+          errors.push(msg.text());
+        }
+      });
 
-    await page.addInitScript(() => {
-      const w = window as unknown as { __v50Cls: number };
-      w.__v50Cls = 0;
-      if ("PerformanceObserver" in window) {
-        new PerformanceObserver((list) => {
-          for (const entry of list.getEntries()) {
-            const shift = entry as PerformanceEntry & { hadRecentInput?: boolean; value?: number };
-            if (!shift.hadRecentInput && typeof shift.value === "number") {
-              w.__v50Cls += shift.value;
+      await page.addInitScript(() => {
+        const w = window as unknown as { __v50Cls: number };
+        w.__v50Cls = 0;
+        if ("PerformanceObserver" in window) {
+          new PerformanceObserver((list) => {
+            for (const entry of list.getEntries()) {
+              const shift = entry as PerformanceEntry & { hadRecentInput?: boolean; value?: number };
+              if (!shift.hadRecentInput && typeof shift.value === "number") {
+                w.__v50Cls += shift.value;
+              }
             }
-          }
-        }).observe({ type: "layout-shift", buffered: true });
-      }
-    });
+          }).observe({ type: "layout-shift", buffered: true });
+        }
+      });
 
-    for (const route of CORE_VISUAL_ROUTES) {
-      // Desktop Light check + deterministic visual capture
-      await page.setViewportSize({ width: 1440, height: 900 });
+      // An emulated phone cannot be 1440px wide, so on a mobile project the page
+      // is checked at its own size and only the 375px half below applies.
+      if (!isMobile) await page.setViewportSize({ width: 1440, height: 900 });
       await page.goto(route, { waitUntil: "networkidle" });
       await page.waitForTimeout(850);
       const cls = await page.evaluate(() => (window as unknown as { __v50Cls: number }).__v50Cls ?? 0);
@@ -72,7 +73,7 @@ test.describe("v5.0 Hiring Resume Composer & Cross-Route Visual/CWV Gate", () =>
       const lightShot = await page.screenshot({ animations: "disabled" });
       expect(lightShot.byteLength).toBeGreaterThan(15_000);
 
-      // Desktop Dark (#111110 / #141413) check
+      // Dark (#111110 / #141413) check
       const darkBtn = page.getByRole("button", { name: /Switch theme to dark mode/i });
       if (await darkBtn.isVisible()) {
         await darkBtn.click();
@@ -85,15 +86,13 @@ test.describe("v5.0 Hiring Resume Composer & Cross-Route Visual/CWV Gate", () =>
         await page.getByRole("button", { name: /Switch theme to light mode/i }).click();
       }
 
-      // Mobile 375x812 0px horizontal overflow check
+      // 375x812: 0px horizontal overflow
       await page.setViewportSize({ width: 375, height: 812 });
       await page.waitForTimeout(250);
-      const overflow = await page.evaluate(
-        () => document.documentElement.scrollWidth - window.innerWidth
-      );
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
       expect(overflow, `${route} mobile overflow`).toBeLessThanOrEqual(0);
-    }
 
-    expect(errors).toEqual([]);
-  });
+      expect(errors).toEqual([]);
+    });
+  }
 });
