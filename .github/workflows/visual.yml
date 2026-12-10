@@ -1,0 +1,106 @@
+name: Visual
+
+# v7.2 block 4: 12 pages x light and dark x 390 and 1440 wide, compared with
+# the baselines in e2e/v72-visual.spec.ts-snapshots/.
+#
+# Screenshots differ between operating systems, so baselines are only ever
+# made here, on the same Linux image that compares them. To make or refresh
+# them, run this workflow by hand on a PR branch with `update` ticked: it
+# commits the new PNGs to that branch, and they reach master only when that
+# PR is reviewed and merged. Nothing updates them on master by itself.
+on:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      update:
+        description: "Write new baselines and commit them to this branch"
+        type: boolean
+        default: false
+
+concurrency:
+  group: visual-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  visual:
+    runs-on: ubuntu-24.04
+    permissions:
+      # Only the hand-started update pushes; a fork's PR gets a read-only token.
+      contents: write
+    env:
+      # Same reason as the e2e job in ci.yml: a fresh runner has no image cache.
+      E2E_UNOPTIMIZED_IMAGES: "1"
+
+    steps:
+      # Baselines change only through a PR, never straight on master.
+      - name: Refuse to update baselines on master
+        if: ${{ inputs.update && github.ref == 'refs/heads/master' }}
+        run: |
+          echo "Run this on a PR branch, not master."
+          exit 1
+
+      # A pull_request run checks out the merge commit; a hand-started run
+      # checks out the branch it was started on, so it can push to it.
+      - uses: actions/checkout@v7
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6
+        with:
+          version: 9
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Install Playwright Chromium
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: Restore Next.js build cache
+        uses: actions/cache@v6
+        with:
+          path: .next/cache
+          key: nextjs-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-${{ hashFiles('app/**', 'src/**', 'content/**') }}
+          restore-keys: nextjs-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-
+
+      - name: Build
+        run: pnpm build
+
+      - name: Compare screenshots
+        if: ${{ !inputs.update }}
+        run: pnpm exec playwright test --project=visual
+        env:
+          E2E_PROD: "1"
+
+      - name: Write new baselines
+        if: ${{ inputs.update }}
+        run: pnpm exec playwright test --project=visual --update-snapshots --retries=0
+        env:
+          E2E_PROD: "1"
+
+      - name: Commit new baselines to this branch
+        if: ${{ inputs.update }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add e2e/v72-visual.spec.ts-snapshots
+          if git diff --cached --quiet; then
+            echo "Baselines unchanged."
+          else
+            git commit -m "test(visual): update baselines from run ${{ github.run_id }}"
+            git push
+          fi
+
+      - name: Upload report with diffs
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: visual-report
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 14
