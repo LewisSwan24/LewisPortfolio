@@ -16,40 +16,60 @@ function tag() {
   return Math.random().toString(36).replace(/[^a-z]/g, "").slice(0, 8) || "tagless";
 }
 
-type TopRow = { kind: string; message: string; routeGroup: string; count: number };
-
-// Playwright exposes no body for a sendBeacon Blob, so what was sent is read
-// back from what the server stored.
-async function storedRow(request: APIRequestContext, message: string): Promise<TopRow | null> {
-  const body = await (await request.get("/api/errors")).json();
-  return (body.summary.top as TopRow[]).find((t) => t.message === message) ?? null;
+// Each report is read from its own request and the server's answer to it. The
+// summary from GET /api/errors lists only the top ten rows, and a new row
+// (count 1) dropped out of it once a long run had stored more than ten.
+// sendBeacon is switched off so the reporter falls back to fetch, whose body
+// Playwright can read; WebKit also did not always report the beacon at all.
+function withoutBeacon(page: Page) {
+  return page.addInitScript(() => {
+    Object.defineProperty(Navigator.prototype, "sendBeacon", { value: undefined, configurable: true });
+  });
 }
 
-test("an uncaught error on a page is reported once, scrubbed, under its route group", async ({ page, request }) => {
+function reports(page: Page) {
+  const sent: Array<{ body: Record<string, unknown>; stored: unknown }> = [];
+  page.on("response", async (res) => {
+    if (!res.url().endsWith("/api/errors") || res.request().method() !== "POST") return;
+    sent.push({ body: res.request().postDataJSON(), stored: (await res.json()).stored });
+  });
+  return sent;
+}
+
+test("an uncaught error on a page is reported once, scrubbed, under its route group", async ({ page }) => {
   await asVisitor(page);
+  await withoutBeacon(page);
   await page.goto("/projects/walkie", { waitUntil: "networkidle" });
+  const sent = reports(page);
   const id = tag();
   await page.evaluate((word) => {
     setTimeout(() => {
       throw new Error(`e2e ${word} for jane@example.com at https://lewisdong.dev/x?token=abc`);
     }, 0);
   }, id);
-  const message = `Error: e2e ${id} for [email] at https://lewisdong.dev/x`;
-  // Wait on what the server stored, not on the request: Playwright's WebKit does
-  // not always report a sendBeacon request, and the test then timed out waiting.
-  await expect.poll(() => storedRow(request, message), { timeout: 15_000 }).toMatchObject({ kind: "error", routeGroup: "case", count: 1 });
+  const mine = () => sent.filter((r) => String(r.body.message).includes(`e2e ${id}`));
+  await expect.poll(() => mine().length, { timeout: 15_000 }).toBe(1);
+  expect(mine()[0]).toMatchObject({
+    body: { kind: "error", message: `Error: e2e ${id} for [email] at https://lewisdong.dev/x`, routeGroup: "case" },
+    stored: true,
+  });
+  // Once: nothing more arrives for the same error.
+  await page.waitForTimeout(1000);
+  expect(mine()).toHaveLength(1);
 });
 
-test("an unhandled rejection is reported with its kind", async ({ page, request }) => {
+test("an unhandled rejection is reported with its kind", async ({ page }) => {
   await asVisitor(page);
+  await withoutBeacon(page);
   await page.goto("/hire", { waitUntil: "networkidle" });
+  const sent = reports(page);
   const id = tag();
   await page.evaluate((word) => {
     void Promise.reject(new Error(`e2e rejection ${word}`));
   }, id);
-  await expect
-    .poll(() => storedRow(request, `Error: e2e rejection ${id}`), { timeout: 15_000 })
-    .toMatchObject({ kind: "unhandledrejection", routeGroup: "hire", count: 1 });
+  const mine = () => sent.filter((r) => r.body.message === `Error: e2e rejection ${id}`);
+  await expect.poll(() => mine().length, { timeout: 15_000 }).toBe(1);
+  expect(mine()[0]).toMatchObject({ body: { kind: "unhandledrejection", routeGroup: "hire" }, stored: true });
 });
 
 test("an automated browser sends no error reports", async ({ page }) => {

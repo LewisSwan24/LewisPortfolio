@@ -42,9 +42,13 @@ test.describe("v6.0 GA Platform Capabilities", () => {
 
   test("registers /sw.js under worker-src CSP and never stores /api/* or /brief/* in CacheStorage", async ({
     page,
+    browserName,
+    baseURL,
   }) => {
     const cspErrors: string[] = [];
-    page.on("pageerror", (err) => cspErrors.push(err.message));
+    page.on("pageerror", (err) => {
+      if (!isWebKitCutOffFetch(browserName, baseURL, err.message)) cspErrors.push(err.message);
+    });
 
     await page.goto("/en", { waitUntil: "networkidle" });
 
