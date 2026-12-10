@@ -1,7 +1,7 @@
 import { defineConfig, devices } from "@playwright/test";
 
 const e2ePort = process.env.E2E_PORT ?? "3100";
-const baseURL = process.env.PLAYWRIGHT_BASE_URL ?? `http://127.0.0.1:${e2ePort}`;
+const baseURL = process.env.PLAYWRIGHT_BASE_URL ?? `http://localhost:${e2ePort}`;
 
 /**
  * E2E_PROD=1 serves an existing `next build` with `next start` (run the build
@@ -71,13 +71,13 @@ export default defineConfig({
         ? undefined
         : prod
           ? {
-              command: `pnpm start --hostname 127.0.0.1 --port ${e2ePort}`,
+              command: `pnpm start --hostname localhost --port ${e2ePort}`,
               url: baseURL,
               reuseExistingServer: process.env.E2E_REUSE_SERVER === "1",
               timeout: 60 * 1000,
           }
           : {
-              command: `pnpm dev --hostname 127.0.0.1 --port ${e2ePort}`,
+              command: `pnpm dev --hostname localhost --port ${e2ePort}`,
               url: baseURL,
               reuseExistingServer: process.env.E2E_REUSE_SERVER === "1",
               // `next dev` encodes `_next/image` on demand, and in CI some of
