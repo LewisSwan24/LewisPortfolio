@@ -81,7 +81,9 @@ async function check(page: Page, path: string, width: number): Promise<Finding[]
 
 // The live pages pass, so this proves the measuring side can fail: one page
 // with one problem of each kind.
-const BROKEN_PAGE = `<!doctype html><html><body style="margin:0">
+// The viewport meta matters: without it a phone lays the page out 980px wide
+// and nothing overflows (as the site's own pages all have it).
+const BROKEN_PAGE = `<!doctype html><html><head><meta name="viewport" content="width=device-width, initial-scale=1"></head><body style="margin:0">
   <h2>No h1 here</h2><h4>Skips h3</h4>
   <div style="width:460px;height:10px">too wide</div>
   <input id="q" style="font-size:13px">
