@@ -1,14 +1,15 @@
 import { expect, test } from "@playwright/test";
+import { isWebKitCutOffFetch } from "./webkit-noise";
 
 test.describe("v6.0 GA Platform Capabilities", () => {
   test("lists all 6 published bilingual monographs and mounts GPU-composited reading progress with >=24px chapter dots", async ({
     page,
+    browserName,
+    baseURL,
   }) => {
     const errors: string[] = [];
     page.on("pageerror", (err) => {
-      // WebKit reports a prefetch that navigation cancelled as "… ?_rsc=… due to
-      // access control checks". Nothing failed on the page.
-      if (/\?_rsc=.*due to access control checks/.test(err.message)) return;
+      if (isWebKitCutOffFetch(browserName, baseURL, err.message)) return;
       errors.push(err.message);
     });
 
@@ -41,9 +42,13 @@ test.describe("v6.0 GA Platform Capabilities", () => {
 
   test("registers /sw.js under worker-src CSP and never stores /api/* or /brief/* in CacheStorage", async ({
     page,
+    browserName,
+    baseURL,
   }) => {
     const cspErrors: string[] = [];
-    page.on("pageerror", (err) => cspErrors.push(err.message));
+    page.on("pageerror", (err) => {
+      if (!isWebKitCutOffFetch(browserName, baseURL, err.message)) cspErrors.push(err.message);
+    });
 
     await page.goto("/en", { waitUntil: "networkidle" });
 

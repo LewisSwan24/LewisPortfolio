@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { isWebKitCutOffFetch } from "./webkit-noise";
 
 // The six published essays since 2026-12-07.
 const BLOG_SLUGS = [
@@ -71,12 +72,8 @@ test.describe("Site-Wide Crawler, Interactive Dialog & Endpoints", () => {
     baseURL,
   }) => {
     test.setTimeout(360_000);
-    // WebKit logs a fetch that a navigation cancelled as a console error: Next's
-    // RSC prefetches ("Load failed") and lazy chunks still loading when page.goto
-    // moves on. A chunk that is really missing still fails the 4xx/5xx check below.
-    const cancelledByNavigation = (text: string) =>
-      browserName === "webkit" &&
-      (/Failed to fetch RSC payload .* TypeError: Load failed/.test(text) || /ChunkLoadError: Loading chunk \d+ failed/.test(text));
+    // A missing file still fails the 4xx/5xx check below.
+    const cancelledByNavigation = (text: string) => isWebKitCutOffFetch(browserName, baseURL, text);
 
     const pageErrors: string[] = [];
     const consoleErrors: string[] = [];
@@ -85,18 +82,7 @@ test.describe("Site-Wide Crawler, Interactive Dialog & Endpoints", () => {
     const crossPageHashLinks: Array<{ source: string; href: string }> = [];
 
     page.on("pageerror", (err) => {
-      // A same-origin fetch cut off by the next goto, which WebKit reports as a page
-      // error "… due to access control checks" even when the page catches it: an
-      // RSC prefetch, or the inline case SVG that AdaptiveCaseMedia fetches. A file
-      // that is really missing still fails the 4xx/5xx check below.
-      if (
-        browserName === "webkit" &&
-        baseURL &&
-        err.message.includes(new URL(baseURL).host) &&
-        /due to access control checks/.test(err.message)
-      ) {
-        return;
-      }
+      if (cancelledByNavigation(err.message)) return;
       pageErrors.push(err.message);
     });
     page.on("console", (msg) => {
