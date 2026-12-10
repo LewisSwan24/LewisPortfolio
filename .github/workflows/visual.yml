@@ -17,48 +17,41 @@ on:
         type: boolean
         default: false
 
+permissions:
+  contents: read
+
 concurrency:
   group: visual-${{ github.ref }}
   cancel-in-progress: true
 
+env:
+  # Same reason as the e2e job in ci.yml: a fresh runner has no image cache.
+  E2E_UNOPTIMIZED_IMAGES: "1"
+  E2E_PROD: "1"
+
 jobs:
-  visual:
+  compare:
+    if: ${{ !inputs.update }}
     runs-on: ubuntu-24.04
     permissions:
-      # Only the hand-started update pushes; a fork's PR gets a read-only token.
-      contents: write
-    env:
-      # Same reason as the e2e job in ci.yml: a fresh runner has no image cache.
-      E2E_UNOPTIMIZED_IMAGES: "1"
-
+      contents: read
     steps:
-      # Baselines change only through a PR, never straight on master.
-      - name: Refuse to update baselines on master
-        if: ${{ inputs.update && github.ref == 'refs/heads/master' }}
-        run: |
-          echo "Run this on a PR branch, not master."
-          exit 1
-
-      # A pull_request run checks out the merge commit; a hand-started run
-      # checks out the branch it was started on, so it can push to it.
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
-      - name: Setup pnpm
-        uses: pnpm/action-setup@v6
+      # Pinned to the commit behind v6.1.1, since this file can also push.
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
         with:
           version: 9
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: pnpm
 
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
-
-      - name: Install Playwright Chromium
-        run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
 
       - name: Restore Next.js build cache
         uses: actions/cache@v6
@@ -67,33 +60,10 @@ jobs:
           key: nextjs-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-${{ hashFiles('app/**', 'src/**', 'content/**') }}
           restore-keys: nextjs-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-
 
-      - name: Build
-        run: pnpm build
+      - run: pnpm build
 
       - name: Compare screenshots
-        if: ${{ !inputs.update }}
         run: pnpm exec playwright test --project=visual
-        env:
-          E2E_PROD: "1"
-
-      - name: Write new baselines
-        if: ${{ inputs.update }}
-        run: pnpm exec playwright test --project=visual --update-snapshots --retries=0
-        env:
-          E2E_PROD: "1"
-
-      - name: Commit new baselines to this branch
-        if: ${{ inputs.update }}
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add e2e/v72-visual.spec.ts-snapshots
-          if git diff --cached --quiet; then
-            echo "Baselines unchanged."
-          else
-            git commit -m "test(visual): update baselines from run ${{ github.run_id }}"
-            git push
-          fi
 
       - name: Upload report with diffs
         if: failure()
@@ -104,3 +74,66 @@ jobs:
             playwright-report/
             test-results/
           retention-days: 14
+
+  # Making baselines runs the site's code, so it gets a read-only token and
+  # hands the PNGs on as an artifact; only the commit job below can write.
+  shoot:
+    if: ${{ inputs.update && startsWith(github.ref, 'refs/heads/') && github.ref != 'refs/heads/master' }}
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          version: 9
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm build
+
+      - name: Write new baselines
+        run: pnpm exec playwright test --project=visual --update-snapshots --retries=0
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: visual-baselines
+          path: e2e/v72-visual.spec.ts-snapshots/
+          retention-days: 7
+
+  # The only job that can write. It installs and runs nothing from the repo:
+  # it copies the PNGs in and commits them to the branch the run started on.
+  commit:
+    needs: shoot
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/download-artifact@v7
+        with:
+          name: visual-baselines
+          path: e2e/v72-visual.spec.ts-snapshots/
+
+      - name: Commit new baselines to this branch
+        env:
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add e2e/v72-visual.spec.ts-snapshots
+          if git diff --cached --quiet; then
+            echo "Baselines unchanged."
+          else
+            git commit -m "test(visual): update baselines from run $RUN_ID"
+            git push
+          fi
