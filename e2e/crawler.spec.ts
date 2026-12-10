@@ -85,8 +85,18 @@ test.describe("Site-Wide Crawler, Interactive Dialog & Endpoints", () => {
     const crossPageHashLinks: Array<{ source: string; href: string }> = [];
 
     page.on("pageerror", (err) => {
-      // Same cancelled prefetch, reported by WebKit as "… ?_rsc=… due to access control checks".
-      if (browserName === "webkit" && /\?_rsc=.*due to access control checks/.test(err.message)) return;
+      // A same-origin fetch cut off by the next goto, which WebKit reports as a page
+      // error "… due to access control checks" even when the page catches it: an
+      // RSC prefetch, or the inline case SVG that AdaptiveCaseMedia fetches. A file
+      // that is really missing still fails the 4xx/5xx check below.
+      if (
+        browserName === "webkit" &&
+        baseURL &&
+        err.message.includes(new URL(baseURL).host) &&
+        /due to access control checks/.test(err.message)
+      ) {
+        return;
+      }
       pageErrors.push(err.message);
     });
     page.on("console", (msg) => {
