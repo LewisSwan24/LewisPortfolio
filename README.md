@@ -1,4 +1,4 @@
-# Lewis Dong — Portfolio (`v7.0.0`)
+# Lewis Dong — Portfolio (`v7.1.0`)
 
 **English** · [简体中文](README.zh-CN.md)
 

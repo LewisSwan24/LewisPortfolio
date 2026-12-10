@@ -23,3 +23,6 @@ pnpm loc:report --coverage coverage/coverage-final.json --knip knip-report.json
 
 `v7.0.0.json` (with its table in `v7.0.0.md`) was measured on 28 Nov 2026 from a checkout of the `v7.0.0` tag,
 with that tree's own unit tests and e2e specs, and this repository's `knip.json`.
+
+`v7.1.0.json` (with `v7.1.0.md`) was measured on 10 Dec 2026 on the release branch, on top of master `7040ce6`,
+with the recipe above. The tag did not exist yet, so `git describe` named a `v7.0.0-15-g…` commit and `ref` was set to `v7.1.0` by hand.
