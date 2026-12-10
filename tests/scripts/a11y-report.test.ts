@@ -13,6 +13,7 @@ import {
   reportMarkdown,
   summarize,
   THEMES,
+  VIEWS,
 } from "../../scripts/lib/a11y-core.mjs";
 import { main } from "../../scripts/a11y-report.mjs";
 
@@ -105,7 +106,7 @@ describe("documents that are not HTML", () => {
     });
     expect(blocking(rows)).toEqual([]);
     expect(reportMarkdown(rows, { base: "x" })).toContain(
-      "2 page checks (light and dark), 1 clean, 1 skipped (not HTML). Serious or critical: 0.",
+      "2 page checks (light and dark on a desktop, light on a phone), 1 clean, 1 skipped (not HTML). Serious or critical: 0.",
     );
   });
 });
@@ -135,7 +136,7 @@ describe("reportMarkdown", () => {
     ];
     const md = reportMarkdown(rows, { base: "http://127.0.0.1:3000" });
     expect(md).toContain("# Accessibility report");
-    expect(md).toContain("3 page checks (light and dark), 1 clean. Serious or critical: 1.");
+    expect(md).toContain("3 page checks (light and dark on a desktop, light on a phone), 1 clean. Serious or critical: 1.");
     const tableLines = md.split("\n").filter((l) => l.startsWith("| /"));
     expect(tableLines[0]).toMatch(/^\| \/b \| dark \| 0 \| 1 \| 0 \| 0 \| color-contrast \(2\) \|$/);
     expect(tableLines[1]).toMatch(/^\| \/a \| light \| 0 \| 0 \| 1 \| 0 \| region \(1\) \|$/);
@@ -162,6 +163,25 @@ describe("parseA11yArgs", () => {
     expect(A11Y_TAGS).toEqual(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]);
     expect(THEMES).toEqual(["light", "dark"]);
   });
+
+  it("checks light and dark on a desktop, and light on a phone (v7.2 block 2)", () => {
+    expect(VIEWS).toEqual([
+      { theme: "light", width: 1280 },
+      { theme: "dark", width: 1280 },
+      { theme: "light", width: 390 },
+    ]);
+  });
+
+  it("marks a phone row with its width, in the row, the blocking list and the table", () => {
+    const rows = [
+      summarize("/", "light", axeResult([{ id: "target-size", impact: "serious", nodes: 3 }]), undefined, 390),
+      summarize("/", "light", axeResult([])),
+    ];
+    expect(rows[0].width).toBe(390);
+    expect(rows[1]).not.toHaveProperty("width");
+    expect(blocking(rows)).toEqual([{ path: "/", theme: "light", width: 390, id: "target-size", impact: "serious", nodes: 3 }]);
+    expect(reportMarkdown(rows, { base: "x" })).toContain("| / | light, 390px |");
+  });
 });
 
 describe("a11y-report main()", () => {
@@ -178,24 +198,26 @@ describe("a11y-report main()", () => {
         expect(url).toBe("http://srv:9/sitemap.xml");
         return new Response(SITEMAP, { status: 200 });
       },
-      runPage: async (url: string, theme: string) => {
-        visited.push(`${theme} ${url}`);
-        const r = results[`${theme} ${new URL(url).pathname}`];
+      runPage: async (url: string, theme: string, width = 1280) => {
+        const view = width === 390 ? "phone" : theme;
+        visited.push(`${view} ${url}`);
+        const r = results[`${view} ${new URL(url).pathname}`];
         if (r instanceof Error) throw r;
         return r ?? axeResult([]);
       },
     };
   }
 
-  it("checks every sitemap path in both themes, writes the report and exits 0 when nothing blocks", async () => {
+  it("checks every sitemap path in both themes and on a phone, writes the report and exits 0 when nothing blocks", async () => {
     out = mkdtempSync(path.join(tmpdir(), "a11y-"));
     const d = deps({ "dark /zh": axeResult([{ id: "region", impact: "moderate", nodes: 1 }]) });
     const code = await main({ argv: ["--base", "http://srv:9", "--out", out], fetchImpl: d.fetchImpl, runPage: d.runPage, log: () => {} });
     expect(code).toBe(0);
-    expect(d.visited).toHaveLength(10);
+    expect(d.visited).toHaveLength(15);
     expect(d.visited).toContain("dark http://srv:9/zh/projects/walkie");
+    expect(d.visited).toContain("phone http://srv:9/zh/projects/walkie");
     const report = JSON.parse(readFileSync(path.join(out, "report.json"), "utf8"));
-    expect(report.summary).toMatchObject({ checks: 10, clean: 9, blocking: 0 });
+    expect(report.summary).toMatchObject({ checks: 15, clean: 14, blocking: 0 });
     expect(readFileSync(path.join(out, "report.md"), "utf8")).toContain("| /zh | dark |");
   });
 
@@ -204,22 +226,24 @@ describe("a11y-report main()", () => {
     const d = deps({
       "light /projects/walkie": axeResult([{ id: "color-contrast", impact: "serious", nodes: 1 }]),
       "dark /": new Error("Timeout 30000ms exceeded"),
+      "phone /zh": axeResult([{ id: "target-size", impact: "serious", nodes: 2 }]),
     });
     const code = await main({ argv: ["--base", "http://srv:9", "--out", out], fetchImpl: d.fetchImpl, runPage: d.runPage, log: () => {} });
     expect(code).toBe(1);
     const report = JSON.parse(readFileSync(path.join(out, "report.json"), "utf8"));
-    expect(report.summary.blocking).toBe(2);
+    expect(report.summary.blocking).toBe(3);
+    expect(report.blocking).toContainEqual({ path: "/zh", theme: "light", width: 390, id: "target-size", impact: "serious", nodes: 2 });
   });
 
   it("skips a document that is not HTML and still exits 0", async () => {
     out = mkdtempSync(path.join(tmpdir(), "a11y-"));
     const d = deps({});
-    const runPage = async (url: string, theme: string) =>
-      new URL(url).pathname === "/blog/a&b" ? { skipped: "application/rss+xml" } : d.runPage(url, theme);
+    const runPage = async (url: string, theme: string, width?: number) =>
+      new URL(url).pathname === "/blog/a&b" ? { skipped: "application/rss+xml" } : d.runPage(url, theme, width);
     const code = await main({ argv: ["--base", "http://srv:9", "--out", out], fetchImpl: d.fetchImpl, runPage, log: () => {} });
     expect(code).toBe(0);
     const report = JSON.parse(readFileSync(path.join(out, "report.json"), "utf8"));
-    expect(report.summary).toMatchObject({ checks: 10, clean: 8, skipped: 2, blocking: 0 });
+    expect(report.summary).toMatchObject({ checks: 15, clean: 12, skipped: 3, blocking: 0 });
   });
 
   it("exits 2 when the sitemap cannot be read", async () => {

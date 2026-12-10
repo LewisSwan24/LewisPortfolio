@@ -11,7 +11,7 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { A11Y_TAGS, blocking, parseA11yArgs, parseSitemap, reportMarkdown, summarize, THEMES } from "./lib/a11y-core.mjs";
+import { A11Y_TAGS, blocking, parseA11yArgs, parseSitemap, reportMarkdown, summarize, VIEWS } from "./lib/a11y-core.mjs";
 
 /** Playwright + axe, loaded only when the script really runs. */
 async function playwrightRunner() {
@@ -19,11 +19,13 @@ async function playwrightRunner() {
   const { default: AxeBuilder } = await import("@axe-core/playwright");
   const browser = await chromium.launch();
   return {
-    async runPage(url, theme) {
+    async runPage(url, theme, width) {
+      const phone = width < 768;
       const context = await browser.newContext({
         colorScheme: theme,
         reducedMotion: "reduce",
-        viewport: { width: 1280, height: 900 },
+        viewport: { width, height: phone ? 844 : 900 },
+        ...(phone ? { isMobile: true, hasTouch: true, deviceScaleFactor: 3 } : {}),
       });
       // next-themes reads its choice from localStorage before first paint.
       await context.addInitScript((t) => {
@@ -52,7 +54,7 @@ async function playwrightRunner() {
  * @param {{
  *   argv?: string[],
  *   fetchImpl?: (url: string) => Promise<Response>,
- *   runPage?: (url: string, theme: string) => Promise<{ violations?: any[], skipped?: string }>,
+ *   runPage?: (url: string, theme: string, width: number) => Promise<{ violations?: any[], skipped?: string }>,
  *   log?: (line: string) => void,
  * }} [options]
  * @returns {Promise<number>} the exit code
@@ -74,7 +76,7 @@ export async function main({ argv = process.argv.slice(2), fetchImpl = fetch, ru
   }
 
   const runner = runPage ? { runPage, close: async () => {} } : await playwrightRunner();
-  const jobs = paths.flatMap((p) => THEMES.map((theme) => ({ path: p, theme })));
+  const jobs = paths.flatMap((p) => VIEWS.map((view) => ({ path: p, ...view })));
   const rows = new Array(jobs.length);
   let next = 0;
   try {
@@ -82,11 +84,11 @@ export async function main({ argv = process.argv.slice(2), fetchImpl = fetch, ru
       Array.from({ length: Math.min(args.concurrency, jobs.length) }, async () => {
         while (next < jobs.length) {
           const i = next++;
-          const { path: p, theme } = jobs[i];
+          const { path: p, theme, width } = jobs[i];
           try {
-            rows[i] = summarize(p, theme, await runner.runPage(`${args.base}${p}`, theme));
+            rows[i] = summarize(p, theme, await runner.runPage(`${args.base}${p}`, theme, width), undefined, width);
           } catch (err) {
-            rows[i] = summarize(p, theme, null, String(err?.message ?? err).split("\n")[0]);
+            rows[i] = summarize(p, theme, null, String(err?.message ?? err).split("\n")[0], width);
           }
         }
       }),
