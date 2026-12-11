@@ -37,6 +37,11 @@ export function BackToTop({ threshold = 400, className }: BackToTopProps) {
     };
 
     window.addEventListener("scroll", toggleVisibility, { passive: true });
+    // v7.2 block 1: the page may already be scrolled when this mounts (scrolled
+    // before hydration, or a restored position); without this check the button
+    // stayed hidden on desktop until the next scroll. On phones delta is 0 here,
+    // so it stays hidden until the reader scrolls up.
+    toggleVisibility();
     return () => window.removeEventListener("scroll", toggleVisibility);
   }, [threshold]);
 

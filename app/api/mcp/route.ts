@@ -9,6 +9,13 @@ const MCP_CORS_HEADERS = {
   "Cache-Control": "private, no-store",
 } as const;
 
+/** A JSON-RPC 2.0 notification: a method and no `id` member at all (`id: null` is still a request). */
+function isNotification(body: unknown): boolean {
+  if (!body || typeof body !== "object" || Array.isArray(body)) return false;
+  const message = body as Record<string, unknown>;
+  return message.jsonrpc === "2.0" && typeof message.method === "string" && !("id" in message);
+}
+
 export async function OPTIONS() {
   return new NextResponse(null, {
     status: 204,
@@ -57,6 +64,13 @@ export async function POST(req: Request) {
       },
       { status: 400, headers: MCP_CORS_HEADERS }
     );
+  }
+
+  // A notification gets no reply (JSON-RPC 2.0). MCP 2025-03-26 Streamable
+  // HTTP says a server that accepts one "MUST return HTTP status code 202
+  // Accepted with no body".
+  if (isNotification(body)) {
+    return new NextResponse(null, { status: 202, headers: MCP_CORS_HEADERS });
   }
 
   const rpcResponse = await handleMcpRpcRequest(body);

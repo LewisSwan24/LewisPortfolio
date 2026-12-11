@@ -36,24 +36,47 @@ function reports(page: Page) {
   return sent;
 }
 
+// The page is thrown at again until the reporter is listening: on a slow
+// runner WebKit can still be hydrating after networkidle, and before v7.2 the
+// listener was attached only once hydration had finished. The reporter sends
+// one error once per page, so repeating it must still give exactly one report.
+async function untilReported(mine: () => unknown[], fire: () => Promise<unknown>, seen: () => unknown[]) {
+  try {
+    await expect
+      .poll(
+        async () => {
+          if (mine().length === 0) await fire();
+          return mine().length;
+        },
+        { timeout: 15_000 },
+      )
+      .toBe(1);
+  } catch (error) {
+    // Say what did arrive, for example if the per-page cap was already used.
+    throw new Error(`${(error as Error).message}\nreports seen on this page: ${JSON.stringify(seen())}`);
+  }
+}
+
 test("an uncaught error on a page is reported once, scrubbed, under its route group", async ({ page }) => {
   await asVisitor(page);
   await withoutBeacon(page);
-  await page.goto("/projects/walkie", { waitUntil: "networkidle" });
   const sent = reports(page);
+  await page.goto("/projects/walkie", { waitUntil: "networkidle" });
   const id = tag();
-  await page.evaluate((word) => {
-    setTimeout(() => {
-      throw new Error(`e2e ${word} for jane@example.com at https://lewisdong.dev/x?token=abc`);
-    }, 0);
-  }, id);
   const mine = () => sent.filter((r) => String(r.body.message).includes(`e2e ${id}`));
-  await expect.poll(() => mine().length, { timeout: 15_000 }).toBe(1);
+  const fire = () =>
+    page.evaluate((word) => {
+      setTimeout(() => {
+        throw new Error(`e2e ${word} for jane@example.com at https://lewisdong.dev/x?token=abc`);
+      }, 0);
+    }, id);
+  await untilReported(mine, fire, () => sent);
   expect(mine()[0]).toMatchObject({
     body: { kind: "error", message: `Error: e2e ${id} for [email] at https://lewisdong.dev/x`, routeGroup: "case" },
     stored: true,
   });
-  // Once: nothing more arrives for the same error.
+  // Once: the same error thrown again sends nothing more.
+  await fire();
   await page.waitForTimeout(1000);
   expect(mine()).toHaveLength(1);
 });
@@ -61,14 +84,15 @@ test("an uncaught error on a page is reported once, scrubbed, under its route gr
 test("an unhandled rejection is reported with its kind", async ({ page }) => {
   await asVisitor(page);
   await withoutBeacon(page);
-  await page.goto("/hire", { waitUntil: "networkidle" });
   const sent = reports(page);
+  await page.goto("/hire", { waitUntil: "networkidle" });
   const id = tag();
-  await page.evaluate((word) => {
-    void Promise.reject(new Error(`e2e rejection ${word}`));
-  }, id);
   const mine = () => sent.filter((r) => r.body.message === `Error: e2e rejection ${id}`);
-  await expect.poll(() => mine().length, { timeout: 15_000 }).toBe(1);
+  const fire = () =>
+    page.evaluate((word) => {
+      void Promise.reject(new Error(`e2e rejection ${word}`));
+    }, id);
+  await untilReported(mine, fire, () => sent);
   expect(mine()[0]).toMatchObject({ body: { kind: "unhandledrejection", routeGroup: "hire" }, stored: true });
 });
 
