@@ -7,7 +7,9 @@ import type { CaseStory } from "./types";
  * (summary, depth decisions, evidence, limits). On The Beat has no entry of
  * its own in case-depth.ts; that file spreads recent-cases.ts in. The fact
  * sheet rules in recent-cases.ts hold: no claim that Lewis wrote the firmware,
- * no participant or wear test, no haptics, and the concept is a teammate's.
+ * no wear test and no test at a gig, no haptics, and the concept is a
+ * teammate's. The one user test on record is the four-user end-to-end test
+ * whose fixes landed on 13 Oct 2026 (on-the-beat commit c41cb8b).
  */
 export const onthebeatStory: CaseStory = {
   en: {
@@ -73,7 +75,7 @@ export const onthebeatStory: CaseStory = {
       tested: [
         "Real hardware, 25 September 2026: both wristbands showed MEET at the same time through the cloud relay, with no laptop involved.",
         "Staff-page push notifications arrived on my Android phone on 30 September, with a VPN on. An iPhone clip that disappeared on 6 October was fixed but not retested.",
-        "None of this is participant testing. There is no record of any participant testing the app.",
+        "A four-user end-to-end test found more than ten numbered problems; nine were fixed in the commit of 13 October 2026. None of these checks happened at a gig.",
       ],
       states: [
         {
@@ -110,8 +112,8 @@ export const onthebeatStory: CaseStory = {
       ],
       limits: [
         {
-          title: "There is no record of any participant testing the app.",
-          body: "Whether the cards make two strangers start talking is the point of the project, and it is untested.",
+          title: "No one has tried it at a gig, live or staged.",
+          body: "The four-user end-to-end test found problems in the flow, but whether the cards make two strangers start talking is the point of the project, and it is untested.",
         },
         {
           title: "The bands' timing values, such as staying awake for six seconds or a 1.5-second long press, are estimates.",
@@ -189,7 +191,7 @@ export const onthebeatStory: CaseStory = {
       tested: [
         "真机，2026 年 9 月 25 日：两支手环经云端中继同时显示 MEET，链路里没有笔记本。",
         "员工页推送在 9 月 30 日送达过我的 Android 手机，当时开着 VPN。10 月 6 日 iPhone 片段消失的问题修好了，但没有复测。",
-        "这些都不是参与者测试。没有任何参与者测试这个 App 的记录。",
+        "一次四人端到端测试找出十多个编号问题，其中九个在 2026 年 10 月 13 日的提交里修好。这些检查都不是在演出现场做的。",
       ],
       states: [
         {
@@ -226,8 +228,8 @@ export const onthebeatStory: CaseStory = {
       ],
       limits: [
         {
-          title: "尚无任何参与者测试这个 App 的记录。",
-          body: "卡片能不能让两个陌生人开口，正是这个项目要回答的问题，目前没有测过。",
+          title: "还没在真实或模拟演出现场试过。",
+          body: "四人端到端测试找出了流程里的问题。但卡片能不能让两个陌生人开口，正是这个项目要回答的问题，目前没有测过。",
         },
         {
           title: "手环的时间参数，例如保持唤醒六秒、长按 1.5 秒，都是估计值。",
