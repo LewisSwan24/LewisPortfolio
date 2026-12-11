@@ -29,6 +29,21 @@ async function tapPill(page: Page) {
   await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
 }
 
+/** The scroll position once the document height has held still for two reads in a row. */
+async function settledScrollY(page: Page): Promise<number> {
+  const read = () => page.evaluate(() => `${document.documentElement.scrollHeight}:${Math.round(scrollY)}`);
+  let last = await read();
+  await expect
+    .poll(async () => {
+      const next = await read();
+      const same = next === last;
+      last = next;
+      return same;
+    }, { intervals: [250] })
+    .toBe(true);
+  return Number(last.split(":")[1]);
+}
+
 async function scrollToY(page: Page, y: number) {
   await page.evaluate((y) => window.scrollTo({ top: y, behavior: "instant" }), y);
   await page.waitForTimeout(250);
@@ -113,12 +128,16 @@ test.describe("D02 chapter pill and sheet on case pages", () => {
     await page.goto("/projects/walkie", { waitUntil: "load" });
     for (let i = 0; i < 6; i += 1) {
       await scrollToY(page, 3000);
+      // Sections above mount and grow after load; in WebKit that moved the
+      // first position by a pixel (3000 vs 2999) before the pill was touched.
+      // Measure from where the page is once its height has stopped changing.
+      const at = await settledScrollY(page);
       await tapPill(page);
       await expect(sheet(page)).toBeVisible();
-      expect(await page.evaluate(() => Math.round(scrollY)), `open ${i}`).toBe(3000);
+      expect(await page.evaluate(() => Math.round(scrollY)), `open ${i}`).toBe(at);
       await page.keyboard.press("Escape");
       await expect(sheet(page)).toBeHidden();
-      expect(await page.evaluate(() => Math.round(scrollY)), `closed ${i}`).toBe(3000);
+      expect(await page.evaluate(() => Math.round(scrollY)), `closed ${i}`).toBe(at);
     }
   });
 
