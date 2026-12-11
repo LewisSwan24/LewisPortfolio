@@ -11,6 +11,9 @@ const baseURL = process.env.PLAYWRIGHT_BASE_URL ?? `http://localhost:${e2ePort}`
  * Without it, tests run against `next dev` at 1 worker, for local iteration.
  */
 const prod = process.env.E2E_PROD === "1";
+
+/** Screenshot comparison runs only in the `visual` project. */
+const VISUAL_SPEC = /v72-visual\.spec\.ts/;
 const workers = Number(process.env.E2E_WORKERS ?? (prod ? 4 : 1));
 
 /**
@@ -46,23 +49,38 @@ export default defineConfig({
         {
             name: "chromium",
             use: { ...devices["Desktop Chrome"] },
+            testIgnore: VISUAL_SPEC,
         },
         {
             name: "firefox",
             use: { ...devices["Desktop Firefox"] },
+            testIgnore: VISUAL_SPEC,
         },
         {
             name: "webkit",
             use: { ...devices["Desktop Safari"] },
+            testIgnore: VISUAL_SPEC,
         },
         /* Test against mobile viewports. */
         {
             name: "Mobile Chrome",
             use: { ...devices["Pixel 5"] },
+            testIgnore: VISUAL_SPEC,
         },
         {
             name: "Mobile Safari",
             use: { ...devices["iPhone 12"] },
+            testIgnore: VISUAL_SPEC,
+        },
+        /*
+         * v7.2 block 4: screenshot comparison, Chromium on Linux only, run by
+         * .github/workflows/visual.yml. Baselines differ by OS, so a run on
+         * Windows or macOS has no baseline to compare with.
+         */
+        {
+            name: "visual",
+            testMatch: VISUAL_SPEC,
+            use: { ...devices["Desktop Chrome"], deviceScaleFactor: 1 },
         },
     ],
 
