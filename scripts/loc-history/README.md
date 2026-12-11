@@ -26,3 +26,6 @@ with that tree's own unit tests and e2e specs, and this repository's `knip.json`
 
 `v7.1.0.json` (with `v7.1.0.md`) was measured on 10 Dec 2026 on the release branch, on top of master `7040ce6`,
 with the recipe above. The tag did not exist yet, so `git describe` named a `v7.0.0-15-g…` commit and `ref` was set to `v7.1.0` by hand.
+
+`v7.2.0.json` (with `v7.2.0.md`) was measured on 11 Dec 2026 on the release branch, on top of master `30ed079`,
+with the recipe above (vitest needed `--coverage.reportOnFailure` while the release-record test still failed). As for v7.1.0, `ref` was set to `v7.2.0` by hand.
