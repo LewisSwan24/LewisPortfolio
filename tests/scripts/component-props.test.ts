@@ -188,6 +188,15 @@ describe("extractComponentProps", () => {
   it("ignores a function that is not exported", () => {
     expect(() => propsOf(`function Hidden() { return null; }`, "Hidden")).toThrow(/Hidden/);
   });
+
+  // A Windows checkout has CRLF files (core.autocrlf) and CI has LF, so the
+  // manifest must not depend on which one wrote it.
+  it("gives the same result for CRLF and LF sources", () => {
+    const lf = `/**\n * First line.\n * Second line.\n */\nexport function C({ a = "x" }: {\n  /** One\n   * two. */\n  a?: string;\n}) { return null; }\n`;
+    const crlf = lf.replace(/\n/g, "\r\n");
+    expect(propsOf(crlf, "C")).toEqual(propsOf(lf, "C"));
+    expect(propsOf(crlf, "C").description).toBe("First line.\nSecond line.");
+  });
 });
 
 describe("the real component sources", () => {

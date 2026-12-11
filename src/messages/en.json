@@ -562,7 +562,7 @@
         }
       },
       "availability-pill": {
-        "summary": "A small rounded status label in the success colour, announced to screen readers as a status.",
+        "summary": "A small rounded status label. Its dot and border use the success colour, and screen readers announce it as a status.",
         "states": {
           "default": "With a sample label"
         },

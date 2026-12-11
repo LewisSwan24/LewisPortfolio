@@ -12,7 +12,7 @@ export function AvailabilityPill({ label }: AvailabilityPillProps) {
         borderStyle: "solid",
         borderColor: "color-mix(in srgb, var(--success) 30%, transparent)",
         backgroundColor: "color-mix(in srgb, var(--success) 10%, transparent)",
-        color: "var(--success)",
+        color: "var(--text)",
       }}
     >
       <span

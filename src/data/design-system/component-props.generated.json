@@ -117,7 +117,7 @@
       "id": "foldable",
       "name": "Foldable",
       "file": "src/components/ui/Foldable.tsx",
-      "description": "Shows the first screen of a long module and keeps the rest in the DOM\r\nbehind a \"Show all\" toggle (v7.0 L2). Nothing is removed, so find-in-page\r\nstill works, and keyboard focus that lands in the clipped part opens it.",
+      "description": "Shows the first screen of a long module and keeps the rest in the DOM\nbehind a \"Show all\" toggle (v7.0 L2). Nothing is removed, so find-in-page\nstill works, and keyboard focus that lands in the clipped part opens it.",
       "props": [
         {
           "name": "children",
@@ -294,7 +294,7 @@
       "id": "diagram-viewer",
       "name": "DiagramViewer",
       "file": "src/components/case/DiagramViewer.tsx",
-      "description": "v6.9 (review R01): a drawing whose labels shrink below reading size on a\r\nphone gets a tap-to-enlarge button. The viewer draws the same diagram wide\r\nenough that its smallest label is ~12px, and the reader pans sideways.\r\nUses the existing gallery badge and lightbox styles.",
+      "description": "v6.9 (review R01): a drawing whose labels shrink below reading size on a\nphone gets a tap-to-enlarge button. The viewer draws the same diagram wide\nenough that its smallest label is ~12px, and the reader pans sideways.\nUses the existing gallery badge and lightbox styles.",
       "props": [
         {
           "name": "children",

@@ -375,7 +375,9 @@ function makeReader(sf, options) {
  * @returns {ComponentDoc}
  */
 export function extractComponentProps(source, fileName, exportName, options = {}) {
-  const sf = ts.createSourceFile(fileName, source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+  // CRLF (a Windows checkout) and LF (CI) must give the same manifest.
+  const text = source.replace(/\r\n?/g, "\n");
+  const sf = ts.createSourceFile(fileName, text, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
   const { node, param } = findComponent(sf, exportName);
   const reader = makeReader(sf, options);
 
