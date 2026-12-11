@@ -598,5 +598,156 @@
         "other": "Unsorted"
       }
     }
+  },
+  "labSystemComponents": {
+    "metaTitle": "Component gallery · UI Lab",
+    "metaDescription": "The site's shared UI components, each rendered live in each of its states, with props tables read from the TypeScript source.",
+    "eyebrow": "UI Lab · Design system",
+    "title": "Every shared component, in each of its states",
+    "intro": "Each demo below is the real component, rendered with fixed sample props. The props tables are read from each component's TypeScript source by a script, and a unit test fails when a table falls behind the code.",
+    "back": "Back to the design tokens",
+    "contents": "Components on this page",
+    "source": "Source",
+    "states": "States",
+    "props": "Props",
+    "interaction": "Try it",
+    "noProps": "It takes no props.",
+    "inherits": "Also takes every prop of",
+    "union": "The props are a union of these shapes:",
+    "propsCaption": "Props of",
+    "fieldsCaption": "Fields of",
+    "columns": {
+      "prop": "Prop",
+      "type": "Type",
+      "default": "Default",
+      "notes": "Notes"
+    },
+    "required": "required",
+    "optional": "optional",
+    "onlyIn": "Only in",
+    "commentsNote": "The Notes column quotes the JSDoc comment written above each prop in the source.",
+    "generated": "The props tables are written by",
+    "components": {
+      "button": {
+        "summary": "The site's button. It renders a button element, or a link when it gets an href. One filled variant uses the accent colour; the others are outlined or plain.",
+        "interaction": "Hover a button: the filled one gains a thin ink ring, the bordered ones darken their border, and the ghost one gets a background.",
+        "states": {
+          "primary": "Primary",
+          "secondary": "Secondary",
+          "outline": "Outline",
+          "ghost": "Ghost",
+          "sizes": "Small, medium and large",
+          "disabled": "Disabled",
+          "link": "Rendered as a link"
+        },
+        "samples": {
+          "primary": "Primary",
+          "secondary": "Secondary",
+          "outline": "Outline",
+          "ghost": "Ghost",
+          "small": "Small",
+          "medium": "Medium",
+          "large": "Large",
+          "disabled": "Disabled",
+          "link": "Open the Lab"
+        }
+      },
+      "anchor-note": {
+        "summary": "A word with a short note attached. The note opens as a popover next to the word, and works inside a sentence.",
+        "interaction": "Click the underlined word to open its note. Esc closes it.",
+        "states": {
+          "withLabel": "With a label above the note",
+          "withoutLabel": "Without a label"
+        },
+        "samples": {
+          "before": "A sentence with an",
+          "after": "in the middle.",
+          "term": "anchor note",
+          "term2": "unlabelled note",
+          "note": "A short note that opens next to the word it explains.",
+          "label": "Sample label"
+        }
+      },
+      "availability-pill": {
+        "summary": "A small rounded status label. Its dot and border use the success colour, and screen readers announce it as a status.",
+        "states": {
+          "default": "With a sample label"
+        },
+        "samples": {
+          "label": "Sample status"
+        }
+      },
+      "foldable": {
+        "summary": "Shows the first screen of a long module and keeps the rest in the page behind a Show all button, so find-in-page still finds it. A short module gets no button.",
+        "interaction": "Press Show all under the long module to open it, and Show less to close it again.",
+        "states": {
+          "short": "Short content, no toggle",
+          "long": "Long content, folded"
+        },
+        "samples": {
+          "short": "This module is shorter than the preview height, so it shows no toggle.",
+          "line": "Line",
+          "label": "sample module"
+        }
+      },
+      "verified-status-badge": {
+        "summary": "Says how a claim in a case study was checked. Each of the four statuses has its own dot colour and its own label in English and Chinese.",
+        "states": {
+          "observed": "observed",
+          "benchTested": "bench-tested",
+          "syntheticGate": "synthetic-gate",
+          "hypothesis": "unverified-hypothesis"
+        }
+      },
+      "focus-tag-list": {
+        "summary": "The focus tags of a case module, one tag per area. It sits next to the status badge in the same file.",
+        "states": {
+          "all": "All three tags",
+          "one": "A single tag"
+        }
+      },
+      "breadcrumb": {
+        "summary": "A trail of links back up the site. Steps with an href are links, a step without one is plain text, and the last step is marked as the current page.",
+        "states": {
+          "trail": "Link, plain step and current page"
+        },
+        "samples": {
+          "home": "Home",
+          "lab": "UI Lab",
+          "system": "Design system",
+          "page": "Components"
+        }
+      },
+      "skeleton": {
+        "summary": "A pulsing placeholder block for content that is still loading. Its size and shape come from the classes it is given.",
+        "states": {
+          "line": "A line of text",
+          "card": "A card",
+          "avatar": "A round avatar"
+        }
+      },
+      "code-block": {
+        "summary": "A code block with a copy button in its corner. The button shows on hover or keyboard focus.",
+        "interaction": "Hover the block or tab to its button, then press it: the icon changes to a check mark for two seconds.",
+        "states": {
+          "oneLine": "One line",
+          "lines": "Several lines"
+        }
+      },
+      "diagram-viewer": {
+        "summary": "Wraps a diagram with an Enlarge button. The enlarged view draws the diagram wide enough that its smallest label is about 12px, and the reader scrolls sideways.",
+        "interaction": "Press Enlarge to open the wide view. Esc or Close shuts it.",
+        "states": {
+          "inline": "Inline, with the Enlarge button"
+        },
+        "samples": {
+          "label": "How the props tables on this page are made",
+          "source": "TypeScript source",
+          "script": "pnpm ds:props",
+          "json": "JSON file",
+          "page": "This page"
+        }
+      }
+    }
   }
 }

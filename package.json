@@ -33,6 +33,7 @@
     "budget:check": "node scripts/check-bundle-budget.mjs",
     "semantic:build": "node scripts/build-semantic-index.mjs",
     "telemetry:build": "node scripts/build-telemetry-manifest.mjs",
+    "ds:props": "node scripts/build-component-props.mjs",
     "css:check": "node scripts/check-css-warnings.mjs",
     "agent:check": "node scripts/check-agent-readiness.mjs",
     "resume:pdf": "node scripts/build-resume-pdf.mjs",
