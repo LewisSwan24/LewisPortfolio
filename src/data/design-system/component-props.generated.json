@@ -1,0 +1,332 @@
+{
+  "generatedBy": "pnpm ds:props (scripts/build-component-props.mjs)",
+  "components": [
+    {
+      "id": "button",
+      "name": "Button",
+      "file": "src/components/ui/Button.tsx",
+      "description": null,
+      "props": [
+        {
+          "name": "variant",
+          "type": "\"primary\" | \"secondary\" | \"ghost\" | \"outline\"",
+          "required": false,
+          "default": "\"primary\"",
+          "description": null
+        },
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\" | \"lg\"",
+          "required": false,
+          "default": "\"md\"",
+          "description": null
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "children",
+          "type": "React.ReactNode",
+          "required": true,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "href",
+          "type": "string",
+          "required": false,
+          "default": null,
+          "description": null,
+          "onlyIn": [
+            "ButtonAsLinkProps"
+          ]
+        },
+        {
+          "name": "download",
+          "type": "boolean",
+          "required": false,
+          "default": null,
+          "description": null,
+          "onlyIn": [
+            "ButtonAsLinkProps"
+          ]
+        }
+      ],
+      "inherits": [
+        "Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'children'> (ButtonAsButtonProps)"
+      ],
+      "localTypes": {},
+      "union": [
+        "ButtonAsButtonProps",
+        "ButtonAsLinkProps"
+      ]
+    },
+    {
+      "id": "anchor-note",
+      "name": "AnchorNote",
+      "file": "src/components/ui/AnchorNote.tsx",
+      "description": null,
+      "props": [
+        {
+          "name": "term",
+          "type": "string",
+          "required": true,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "note",
+          "type": "string",
+          "required": true,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "default": null,
+          "description": null
+        }
+      ],
+      "inherits": [],
+      "localTypes": {}
+    },
+    {
+      "id": "availability-pill",
+      "name": "AvailabilityPill",
+      "file": "src/components/ui/AvailabilityPill.tsx",
+      "description": null,
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "default": null,
+          "description": null
+        }
+      ],
+      "inherits": [],
+      "localTypes": {}
+    },
+    {
+      "id": "foldable",
+      "name": "Foldable",
+      "file": "src/components/ui/Foldable.tsx",
+      "description": "Shows the first screen of a long module and keeps the rest in the DOM\r\nbehind a \"Show all\" toggle (v7.0 L2). Nothing is removed, so find-in-page\r\nstill works, and keyboard focus that lands in the clipped part opens it.",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "isZh",
+          "type": "boolean",
+          "required": true,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "testId",
+          "type": "string",
+          "required": false,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "default": null,
+          "description": "What is folded, for the toggle's accessible name."
+        }
+      ],
+      "inherits": [],
+      "localTypes": {}
+    },
+    {
+      "id": "verified-status-badge",
+      "name": "VerifiedStatusBadge",
+      "file": "src/components/case/deep/VerifiedStatusBadge.tsx",
+      "description": null,
+      "props": [
+        {
+          "name": "status",
+          "type": "\"observed\" | \"bench-tested\" | \"synthetic-gate\" | \"unverified-hypothesis\"",
+          "required": true,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "locale",
+          "type": "\"en\" | \"zh\"",
+          "required": true,
+          "default": null,
+          "description": null
+        }
+      ],
+      "inherits": [],
+      "localTypes": {}
+    },
+    {
+      "id": "focus-tag-list",
+      "name": "FocusTagList",
+      "file": "src/components/case/deep/VerifiedStatusBadge.tsx",
+      "description": null,
+      "props": [
+        {
+          "name": "tags",
+          "type": "readonly (\"ux-research\" | \"systems-hardware\" | \"ai-trust\")[]",
+          "required": true,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "locale",
+          "type": "\"en\" | \"zh\"",
+          "required": true,
+          "default": null,
+          "description": null
+        }
+      ],
+      "inherits": [],
+      "localTypes": {}
+    },
+    {
+      "id": "breadcrumb",
+      "name": "Breadcrumb",
+      "file": "src/components/layout/Breadcrumb.tsx",
+      "description": null,
+      "props": [
+        {
+          "name": "items",
+          "type": "BreadcrumbItem[]",
+          "required": true,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "locale",
+          "type": "string",
+          "required": false,
+          "default": "\"en\"",
+          "description": null
+        }
+      ],
+      "inherits": [],
+      "localTypes": {
+        "BreadcrumbItem": [
+          {
+            "name": "label",
+            "type": "string",
+            "required": true,
+            "default": null,
+            "description": null
+          },
+          {
+            "name": "href",
+            "type": "string",
+            "required": false,
+            "default": null,
+            "description": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "skeleton",
+      "name": "Skeleton",
+      "file": "src/components/Skeleton.tsx",
+      "description": "Base skeleton component for loading states",
+      "props": [
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "default": null,
+          "description": null
+        }
+      ],
+      "inherits": [
+        "React.HTMLAttributes<HTMLDivElement>"
+      ],
+      "localTypes": {}
+    },
+    {
+      "id": "code-block",
+      "name": "CodeBlock",
+      "file": "src/components/CodeBlock.tsx",
+      "description": null,
+      "props": [
+        {
+          "name": "children",
+          "type": "React.ReactNode",
+          "required": true,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "default": null,
+          "description": null
+        }
+      ],
+      "inherits": [],
+      "localTypes": {}
+    },
+    {
+      "id": "diagram-viewer",
+      "name": "DiagramViewer",
+      "file": "src/components/case/DiagramViewer.tsx",
+      "description": "v6.9 (review R01): a drawing whose labels shrink below reading size on a\r\nphone gets a tap-to-enlarge button. The viewer draws the same diagram wide\r\nenough that its smallest label is ~12px, and the reader pans sideways.\r\nUses the existing gallery badge and lightbox styles.",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "default": null,
+          "description": "Accessible name of the diagram, used for the button and the dialog."
+        },
+        {
+          "name": "isZh",
+          "type": "boolean",
+          "required": true,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "default": "\"\"",
+          "description": null
+        }
+      ],
+      "inherits": [],
+      "localTypes": {}
+    }
+  ]
+}

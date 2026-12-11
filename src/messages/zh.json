@@ -491,5 +491,156 @@
     "toChinese": "中文",
     "ariaLabelToEnglish": "切换到英文",
     "ariaLabelToChinese": "切换到中文"
+  },
+  "labSystemComponents": {
+    "metaTitle": "组件库 · UI 实验室",
+    "metaDescription": "本站共用的 UI 组件，每种状态都用真组件现场渲染，属性表从 TypeScript 源码读取。",
+    "eyebrow": "UI 实验室 · 设计系统",
+    "title": "共用组件，逐个状态展示",
+    "intro": "下面每个示例都是真组件，用固定的示例属性渲染。属性表由脚本从各组件的 TypeScript 源码读出；代码改了而表没有更新，单元测试就会失败。",
+    "back": "返回 UI 实验室",
+    "contents": "本页组件",
+    "source": "源码",
+    "states": "状态",
+    "props": "属性",
+    "interaction": "动手试试",
+    "noProps": "没有属性。",
+    "inherits": "另外接受以下类型的全部属性：",
+    "union": "属性是以下几种形态的联合：",
+    "propsCaption": "属性表：",
+    "fieldsCaption": "字段表：",
+    "columns": {
+      "prop": "属性",
+      "type": "类型",
+      "default": "默认值",
+      "notes": "说明"
+    },
+    "required": "必填",
+    "optional": "可选",
+    "onlyIn": "仅见于",
+    "commentsNote": "说明栏引用源码里写在各属性上方的英文 JSDoc 注释，保留原文。",
+    "generated": "属性表由这个脚本生成：",
+    "components": {
+      "button": {
+        "summary": "本站的按钮。默认渲染成 button 元素，传入 href 时渲染成链接。只有一种填充样式使用强调色，其余是描边或无边框。",
+        "interaction": "把鼠标移到按钮上：填充按钮外圈出现一道细墨线，描边按钮的边框变深，透明按钮出现底色。",
+        "states": {
+          "primary": "主按钮",
+          "secondary": "次按钮",
+          "outline": "描边按钮",
+          "ghost": "透明按钮",
+          "sizes": "小、中、大三种尺寸",
+          "disabled": "不可用",
+          "link": "渲染成链接"
+        },
+        "samples": {
+          "primary": "主按钮",
+          "secondary": "次按钮",
+          "outline": "描边按钮",
+          "ghost": "透明按钮",
+          "small": "小",
+          "medium": "中",
+          "large": "大",
+          "disabled": "不可用",
+          "link": "打开实验室"
+        }
+      },
+      "anchor-note": {
+        "summary": "带一段简短注释的词语。注释以浮层形式在词语旁边打开，可以直接放在句子里。",
+        "interaction": "点击带下划线的词语打开注释，按 Esc 关闭。",
+        "states": {
+          "withLabel": "注释上方带标签",
+          "withoutLabel": "不带标签"
+        },
+        "samples": {
+          "before": "句子中间有一个",
+          "after": "。",
+          "term": "锚点注释",
+          "term2": "无标签注释",
+          "note": "一段简短的注释，在所解释的词语旁边打开。",
+          "label": "示例标签"
+        }
+      },
+      "availability-pill": {
+        "summary": "一枚圆角的小状态标签，使用表示成功的颜色，读屏软件会当作状态信息播报。",
+        "states": {
+          "default": "示例标签"
+        },
+        "samples": {
+          "label": "示例状态"
+        }
+      },
+      "foldable": {
+        "summary": "长模块只显示第一屏，其余内容仍留在页面里，收在“显示全部”按钮后面，所以页内查找依然找得到。短模块不显示按钮。",
+        "interaction": "点击长模块下方的“显示全部”展开，再点“收起”合上。",
+        "states": {
+          "short": "内容较短，没有切换按钮",
+          "long": "内容较长，已折叠"
+        },
+        "samples": {
+          "short": "这个模块比预览高度短，所以不显示切换按钮。",
+          "line": "行",
+          "label": "示例模块"
+        }
+      },
+      "verified-status-badge": {
+        "summary": "说明案例里一条结论是怎样验证的。四种状态各有自己的圆点颜色，以及中英文标签。",
+        "states": {
+          "observed": "observed",
+          "benchTested": "bench-tested",
+          "syntheticGate": "synthetic-gate",
+          "hypothesis": "unverified-hypothesis"
+        }
+      },
+      "focus-tag-list": {
+        "summary": "案例模块的关注领域标签，每个领域一枚。和状态徽章写在同一个文件里。",
+        "states": {
+          "all": "三枚标签全部显示",
+          "one": "只有一枚标签"
+        }
+      },
+      "breadcrumb": {
+        "summary": "逐级返回上层页面的面包屑导航。有 href 的一级是链接，没有 href 的一级是纯文字，最后一级标记为当前页面。",
+        "states": {
+          "trail": "链接、纯文字和当前页面"
+        },
+        "samples": {
+          "home": "首页",
+          "lab": "UI 实验室",
+          "system": "设计系统",
+          "page": "组件"
+        }
+      },
+      "skeleton": {
+        "summary": "内容加载期间显示的闪烁占位块。尺寸和形状由传入的样式类决定。",
+        "states": {
+          "line": "一行文字",
+          "card": "一张卡片",
+          "avatar": "圆形头像"
+        }
+      },
+      "code-block": {
+        "summary": "右上角带复制按钮的代码块。鼠标悬停或键盘聚焦时按钮才出现。",
+        "interaction": "把鼠标移到代码块上，或用 Tab 键移到按钮，再按下按钮：图标会变成对勾，持续两秒。",
+        "states": {
+          "oneLine": "一行",
+          "lines": "多行"
+        }
+      },
+      "diagram-viewer": {
+        "summary": "给图表加上“点击放大”按钮。放大视图把图画到足够宽，让最小的标签约为 12 像素，读者左右滑动查看。",
+        "interaction": "点击“点击放大”打开宽视图，按 Esc 或“关闭”退出。",
+        "states": {
+          "inline": "嵌在页面中，带放大按钮"
+        },
+        "samples": {
+          "label": "本页属性表的生成流程",
+          "source": "TypeScript 源码",
+          "script": "pnpm ds:props",
+          "json": "JSON 文件",
+          "page": "本页"
+        }
+      }
+    }
   }
 }
