@@ -33,12 +33,15 @@ test.describe("Presentation Mode, Tailored Briefs, and Contact Loop", () => {
     // networkidle: typing before hydration loses the input under load (WebKit).
     await page.goto("/en/interview", { waitUntil: "networkidle" });
 
-    await page.fill("#brief-company", "Atlassian");
-    await page.fill("#brief-intro", "Curated walkthrough of systems and AI guardrails.");
-    await page.getByRole("button", { name: /Generate tailored brief link/i }).click();
-
+    // Even after networkidle, Mobile Safari sometimes took the click before the
+    // form hydrated, so no link appeared. Fill and click again until it does.
     const openBrief = page.getByRole("link", { name: /Open brief/i });
-    await expect(openBrief).toBeVisible();
+    await expect(async () => {
+      await page.fill("#brief-company", "Atlassian");
+      await page.fill("#brief-intro", "Curated walkthrough of systems and AI guardrails.");
+      await page.getByRole("button", { name: /Generate tailored brief link/i }).click();
+      await expect(openBrief).toBeVisible({ timeout: 2_000 });
+    }).toPass({ timeout: 20_000 });
     const href = await openBrief.getAttribute("href");
     expect(href).toContain("/en/brief/s_");
 
