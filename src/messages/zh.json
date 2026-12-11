@@ -491,5 +491,112 @@
     "toChinese": "中文",
     "ariaLabelToEnglish": "切换到英文",
     "ariaLabelToChinese": "切换到中文"
+  },
+  "labSystem": {
+    "meta": {
+      "title": "设计系统 · 设计令牌",
+      "description": "本站全部颜色、字号、间距、圆角、边框与动效令牌，构建时直接读取样式表生成，并分别测量浅色与深色主题下的 WCAG 对比度。"
+    },
+    "eyebrow": "UI 实验室 · 设计系统",
+    "title": "直接从样式表读出的设计令牌",
+    "lede": "这一页没有手抄的数值。构建时读取 {file}，在浅色和深色主题里逐个解析自定义属性，再把每种颜色放到它所在的底色上测量对比度。",
+    "summary": "共 {count} 个令牌，分为 {groups} 组。",
+    "backToLab": "返回 UI 实验室",
+    "jumpNav": "本页章节",
+    "light": "浅色",
+    "dark": "深色",
+    "on": "置于 {name}",
+    "sameAs": "与 {name} 同值",
+    "aliasOf": "指向 {name}",
+    "darkOverride": "深色主题另设",
+    "darkInherited": "深色主题沿用",
+    "levels": {
+      "AAA": "AAA",
+      "AA": "AA",
+      "AA-large": "仅大字达到 AA",
+      "pass": "达到 3:1",
+      "fail": "低于最低要求",
+      "na": "不评级",
+      "unknown": "不是纯色值"
+    },
+    "kinds": {
+      "text": "文字：AA 需 4.5:1，AAA 需 7:1。",
+      "non-text": "线条与焦点框：与底色至少 3:1。",
+      "decorative": "装饰线：没有对比度要求。",
+      "surface": "底色：其他颜色以它为准测量。",
+      "reference": "色阶：与 --bg 的对比度仅供参考。"
+    },
+    "colours": {
+      "title": "颜色",
+      "failCount": "已评级的 {graded} 组颜色中，有 {failing} 组低于最低要求。",
+      "semantic": "语义色",
+      "semanticLede": "组件实际使用的颜色。每种都在两个主题下与所有底色逐一测量。",
+      "aliases": "别名",
+      "aliasesLede": "为兼容旧样式保留的名称。每个都指向另一个令牌，对比度与之相同。",
+      "palette": "基础色阶",
+      "paletteLede": "语义色取值所用的原始色阶。",
+      "diagram": "图表配色",
+      "diagramLede": "案例图表专用的颜色，以图表底色为准测量；标签文字则以标签底色为准。"
+    },
+    "type": {
+      "title": "字体",
+      "scale": "字号阶梯",
+      "scaleLede": "每一级都标出与上一级的比例，由实际数值算出。",
+      "ratio": "为 {name} 的 ×{ratio}",
+      "range": "相邻两级的比例在 ×{min} 到 ×{max} 之间。",
+      "families": "字体栈",
+      "familiesLede": "按样式表原样列出。仍写作 var() 的名称由 next/font 在页面加载时填入。",
+      "runtime": "由 next/font 设置：{names}",
+      "sample": "字体 Ag"
+    },
+    "spacing": {
+      "title": "间距",
+      "lede": "各级间距按实际尺寸绘制。"
+    },
+    "radii": {
+      "title": "圆角",
+      "lede": "各级圆角画在同一个方块上。"
+    },
+    "edges": {
+      "title": "阴影与边框",
+      "shadows": "阴影",
+      "shadowsNone": "{count} 个阴影令牌在两个主题下都是 none。",
+      "borders": "边框",
+      "bordersLede": "线条颜色，与每种底色逐一测量。勾勒控件轮廓的线条需要 3:1，分隔线属于装饰。"
+    },
+    "motion": {
+      "title": "动效",
+      "durations": "时长",
+      "durationsLede": "以最长的时长为基准，按比例绘制。",
+      "easings": "缓动曲线",
+      "easingsLede": "纵轴为进度，横轴为时间。",
+      "overshoot": "先越过终点，再回落",
+      "curveLabel": "缓动曲线 {name}：{value}"
+    },
+    "layout": {
+      "title": "布局",
+      "lede": "栅格宽度、槽宽与页边距。"
+    },
+    "method": {
+      "title": "这一页如何生成",
+      "body": "一个小型解析器读取 {file}，只保留 :root 以及浅色、深色主题选择器上的自定义属性。随后在各自主题内展开全部 var()，再用 WCAG 2 公式计算对比度。新增的令牌若在本页没有归属，单元测试就会失败。",
+      "group": "分组",
+      "count": "数量",
+      "groups": {
+        "color-semantic": "语义色",
+        "color-alias": "别名",
+        "color-palette": "基础色阶",
+        "color-diagram": "图表配色",
+        "font": "字体",
+        "type": "字号",
+        "space": "间距",
+        "radius": "圆角",
+        "shadow": "阴影",
+        "duration": "时长",
+        "easing": "缓动曲线",
+        "layout": "布局",
+        "other": "未归类"
+      }
+    }
   }
 }
