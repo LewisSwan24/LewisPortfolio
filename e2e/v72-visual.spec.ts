@@ -43,14 +43,20 @@ function shotName(path: string, theme: string, view: string): string {
 }
 
 async function settle(page: Page): Promise<void> {
-  await page.evaluate(() => document.fonts.ready);
+  await page.evaluate(() =>
+    Promise.race([document.fonts.ready, new Promise((resolve) => setTimeout(resolve, 5_000))]),
+  );
   // Images in the first screen finish decoding before the shot.
+  // Capped at 5 s: on /projects/walkie at 1440 wide one image never settled
+  // on CI, and the wait used up the whole test budget. The screenshot's own
+  // retry until two shots match covers anything still arriving.
   await page.evaluate(async () => {
     const pending = Array.from(document.images).filter((img) => {
       const r = img.getBoundingClientRect();
-      return r.top < window.innerHeight && !img.complete;
+      return r.bottom > 0 && r.top < window.innerHeight && r.width > 0 && !img.complete;
     });
-    await Promise.all(pending.map((img) => img.decode().catch(() => undefined)));
+    const decoded = Promise.all(pending.map((img) => img.decode().catch(() => undefined)));
+    await Promise.race([decoded, new Promise((resolve) => setTimeout(resolve, 5_000))]);
   });
 }
 
