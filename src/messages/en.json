@@ -492,13 +492,120 @@
     "ariaLabelToEnglish": "Switch language to English",
     "ariaLabelToChinese": "切换到中文"
   },
+  "labSystem": {
+    "meta": {
+      "title": "Design System · Tokens",
+      "description": "Every colour, type size, space, radius, border and motion token on this site, read from its stylesheet at build time, with WCAG contrast measured in light and dark."
+    },
+    "eyebrow": "UI Lab · Design system",
+    "title": "Design tokens, read from the stylesheet",
+    "lede": "Nothing on this page is typed in by hand. At build time it reads {file}, resolves every custom property in the light and dark themes, and measures each colour against the surfaces it sits on.",
+    "summary": "{count} tokens in {groups} groups.",
+    "backToLab": "Back to the UI Lab",
+    "jumpNav": "Sections on this page",
+    "light": "Light",
+    "dark": "Dark",
+    "on": "on {name}",
+    "sameAs": "same value as {name}",
+    "aliasOf": "points at {name}",
+    "darkOverride": "set again in dark",
+    "darkInherited": "same in dark",
+    "levels": {
+      "AAA": "AAA",
+      "AA": "AA",
+      "AA-large": "AA large text only",
+      "pass": "meets 3:1",
+      "fail": "below the minimum",
+      "na": "not graded",
+      "unknown": "not a plain colour"
+    },
+    "kinds": {
+      "text": "Text: AA needs 4.5:1, AAA needs 7:1.",
+      "non-text": "Lines and focus rings: 3:1 against what they sit on.",
+      "decorative": "Decorative: no contrast requirement.",
+      "surface": "Surface: other colours are measured against it.",
+      "reference": "Palette step: the ratio against --bg is shown for reference."
+    },
+    "colours": {
+      "title": "Colour",
+      "failCount": "{failing} of {graded} graded pairs fall below their minimum.",
+      "semantic": "Semantic colours",
+      "semanticLede": "The colours components use, each measured against every surface in both themes.",
+      "aliases": "Aliases",
+      "aliasesLede": "Older names kept so existing styles still work. Each points at another token and shares its contrast.",
+      "palette": "Palette ramps",
+      "paletteLede": "The raw steps the semantic colours are built from.",
+      "diagram": "Diagram palette",
+      "diagramLede": "Colours for the case-study diagrams, measured against the diagram surface. Pill text is measured on the pill."
+    },
+    "type": {
+      "title": "Type",
+      "scale": "Size scale",
+      "scaleLede": "Each step with its ratio to the step below, measured from the values.",
+      "ratio": "×{ratio} on {name}",
+      "range": "Steps grow by ×{min} to ×{max}.",
+      "families": "Families",
+      "familiesLede": "Font stacks as declared. Names left in var() are filled in by next/font when the page loads.",
+      "runtime": "set by next/font: {names}",
+      "sample": "Ag Type 字"
+    },
+    "spacing": {
+      "title": "Spacing",
+      "lede": "The spacing steps, drawn at their real size."
+    },
+    "radii": {
+      "title": "Radii",
+      "lede": "Corner radii, drawn on a square."
+    },
+    "edges": {
+      "title": "Shadows and borders",
+      "shadows": "Shadows",
+      "shadowsNone": "All {count} shadow tokens are none in both themes.",
+      "borders": "Borders",
+      "bordersLede": "Line colours, each measured against every surface. A line that outlines a control needs 3:1; the rule is decorative."
+    },
+    "motion": {
+      "title": "Motion",
+      "durations": "Durations",
+      "durationsLede": "Bars are drawn to scale against the longest duration.",
+      "easings": "Easing curves",
+      "easingsLede": "Progress runs up, time runs right.",
+      "overshoot": "goes past the end, then settles",
+      "curveLabel": "Easing curve {name}: {value}"
+    },
+    "layout": {
+      "title": "Layout",
+      "lede": "Grid width, gutter and margin."
+    },
+    "method": {
+      "title": "How this page is made",
+      "body": "A small parser reads {file}. It keeps the custom properties on :root and on the light and dark theme selectors, follows every var() inside each theme, and measures contrast with the WCAG 2 formula. Unit tests fail when a new token has no section on this page.",
+      "group": "Group",
+      "count": "Tokens",
+      "groups": {
+        "color-semantic": "Semantic colours",
+        "color-alias": "Aliases",
+        "color-palette": "Palette ramps",
+        "color-diagram": "Diagram palette",
+        "font": "Font families",
+        "type": "Type sizes",
+        "space": "Spacing",
+        "radius": "Radii",
+        "shadow": "Shadows",
+        "duration": "Durations",
+        "easing": "Easing curves",
+        "layout": "Layout",
+        "other": "Unsorted"
+      }
+    }
+  },
   "labSystemComponents": {
     "metaTitle": "Component gallery · UI Lab",
     "metaDescription": "The site's shared UI components, each rendered live in each of its states, with props tables read from the TypeScript source.",
     "eyebrow": "UI Lab · Design system",
     "title": "Every shared component, in each of its states",
     "intro": "Each demo below is the real component, rendered with fixed sample props. The props tables are read from each component's TypeScript source by a script, and a unit test fails when a table falls behind the code.",
-    "back": "Back to the UI Lab",
+    "back": "Back to the design tokens",
     "contents": "Components on this page",
     "source": "Source",
     "states": "States",

@@ -6,8 +6,8 @@ import type { GalleryCopy } from "@/components/lab/system/components/types";
 import { buildAlternates, buildOpenGraph, buildTwitter } from "@/lib/metadata";
 
 const PATH = "/lab/system/components";
-/** `/lab/system` is built in parallel (block 6a); until it is on master, back goes to `/lab`. */
-const BACK_HREF = "/lab";
+/** Back goes up one level, to the tokens page (block 6a). */
+const BACK_HREF = "/lab/system";
 
 async function readCopy() {
   const locale = ((await getLocale()) === "zh" ? "zh" : "en") as "en" | "zh";

@@ -73,6 +73,11 @@ export default async function LabPage() {
                 <Link href="/studio/replay" className="btn btn-ghost">
                   {isZh ? "进入协议重放台 →" : "Protocol Replay Studio →"}
                 </Link>
+                {/* /lab/system is static, so a viewport prefetch pulls its whole
+                    payload (about 20 KB) onto /lab; it loads on click instead. */}
+                <Link href="/lab/system" className="btn btn-ghost" prefetch={false}>
+                  {isZh ? "查看设计令牌 →" : "Design tokens →"}
+                </Link>
               </div>
             </div>
           </div>

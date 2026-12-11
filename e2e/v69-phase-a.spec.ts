@@ -133,10 +133,16 @@ test.describe("R18 back-to-top on phones", () => {
       await page.evaluate((target) => window.scrollTo(0, target), y);
       await page.waitForTimeout(450);
     }
-    const opacity = await page.evaluate(
-      () => Number(getComputedStyle(document.querySelector("[data-testid=back-to-top], button[aria-label=\"Back to top\"]")!).opacity)
-    );
-    expect(opacity).toBe(1);
+    // These scrolls can all land before hydration (seen in WebKit). Since v7.2
+    // the button checks the position when it mounts, so it shows anyway; poll
+    // for the end of its 300ms fade rather than read it once.
+    await expect
+      .poll(() =>
+        page.evaluate(
+          () => Number(getComputedStyle(document.querySelector("[data-testid=back-to-top], button[aria-label=\"Back to top\"]")!).opacity)
+        )
+      )
+      .toBe(1);
     await ctx.close();
   });
 });

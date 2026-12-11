@@ -40,6 +40,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: "/resume/compose", changeFrequency: "monthly" as const, priority: 0.75 },
     { path: "/blog", changeFrequency: "weekly" as const, priority: 0.8 },
     { path: "/lab", changeFrequency: "monthly" as const, priority: 0.7 },
+    { path: "/lab/system", changeFrequency: "monthly" as const, priority: 0.6 },
     { path: "/lab/system/components", changeFrequency: "monthly" as const, priority: 0.6 },
     { path: "/studio/replay", changeFrequency: "monthly" as const, priority: 0.75 },
     { path: "/ai", changeFrequency: "weekly" as const, priority: 0.85 },

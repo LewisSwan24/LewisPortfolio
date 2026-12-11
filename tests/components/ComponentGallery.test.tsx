@@ -12,7 +12,7 @@ const copyZh = (zh as unknown as { labSystemComponents: GalleryCopy }).labSystem
 
 function renderGallery(locale: "en" | "zh") {
   return render(
-    <ComponentGallery locale={locale} copy={locale === "zh" ? copyZh : copyEn} manifest={manifest} backHref="/lab" />
+    <ComponentGallery locale={locale} copy={locale === "zh" ? copyZh : copyEn} manifest={manifest} backHref="/lab/system" />
   );
 }
 
@@ -108,10 +108,10 @@ describe("ComponentGallery", () => {
     expect(tables[1].querySelector("caption")!.textContent).toContain("BreadcrumbItem");
   });
 
-  it("links each component to its source path and back to the lab", () => {
+  it("links each component to its source path and back to the tokens page", () => {
     renderGallery("en");
     expect(screen.getAllByText("src/components/ui/Button.tsx").length).toBeGreaterThan(0);
-    expect(screen.getByRole("link", { name: copyEn.back })).toHaveAttribute("href", "/lab");
+    expect(screen.getByRole("link", { name: copyEn.back })).toHaveAttribute("href", "/lab/system");
   });
 
   it("renders in Chinese with the zh copy and zh labels from the components themselves", () => {
@@ -121,6 +121,6 @@ describe("ComponentGallery", () => {
     expect(container.querySelector('section[data-component="verified-status-badge"]')!.textContent).toContain(
       "待验证假设"
     );
-    expect(screen.getByRole("link", { name: copyZh.back })).toHaveAttribute("href", "/zh/lab");
+    expect(screen.getByRole("link", { name: copyZh.back })).toHaveAttribute("href", "/zh/lab/system");
   });
 });

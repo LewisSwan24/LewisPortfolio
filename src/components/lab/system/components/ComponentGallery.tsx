@@ -109,7 +109,7 @@ export function ComponentGallery({
   locale: "en" | "zh";
   copy: GalleryCopy;
   manifest: { components: ComponentDoc[] };
-  /** Where "back" goes: `/lab/system` once that page exists, `/lab` until then. */
+  /** Where "back" goes: the tokens page, `/lab/system`. */
   backHref: string;
 }) {
   return (

@@ -1,0 +1,414 @@
+/* v7.2 block 6a: /lab/system. Only tokens, so the page is drawn with what it documents. */
+
+.root {
+  display: grid;
+  gap: var(--s-8);
+  padding-bottom: var(--s-9);
+}
+
+.section {
+  display: grid;
+  gap: var(--s-4);
+  min-width: 0;
+  scroll-margin-top: var(--s-9);
+}
+
+.h2 {
+  margin: 0;
+  font-size: var(--t-2xl);
+  line-height: 1.15;
+  border-top: 1px solid var(--border-strong);
+  padding-top: var(--s-5);
+}
+
+.h3 {
+  margin: var(--s-5) 0 0;
+  font-size: var(--t-md);
+  line-height: 1.3;
+}
+
+.lede,
+.kindLine {
+  margin: 0;
+  max-width: 68ch;
+  color: var(--text-2);
+  font-size: var(--t-sm);
+}
+
+.kindLine {
+  font-family: var(--font-mono);
+  font-size: var(--t-xs);
+}
+
+.tokenName,
+.value {
+  font-family: var(--font-mono);
+  font-size: var(--t-sm);
+  overflow-wrap: anywhere;
+}
+
+.tokenName {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.value {
+  color: var(--text-2);
+}
+
+.stack {
+  display: block;
+  font-size: var(--t-xs);
+}
+
+.note {
+  font-size: var(--t-xs);
+  color: var(--text-2);
+}
+
+/* ---- jump nav (page hero) */
+
+.jumpNav {
+  margin-top: var(--s-5);
+}
+
+.jumpList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+
+.jumpLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 var(--s-3);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-pill);
+  color: var(--text);
+  font-size: var(--t-sm);
+  text-decoration: none;
+}
+
+.jumpLink:hover {
+  border-color: var(--accent);
+}
+
+/* ---- colour cards */
+
+.cards {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--s-4);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+}
+
+.card {
+  display: grid;
+  gap: var(--s-3);
+  align-content: start;
+  min-width: 0;
+  padding: var(--s-4);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-md);
+}
+
+.cardHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--s-2);
+}
+
+.kind {
+  margin: 0;
+  font-size: var(--t-xs);
+  color: var(--text-2);
+}
+
+.themeBlock {
+  display: grid;
+  gap: var(--s-2);
+  padding-top: var(--s-3);
+  border-top: 1px solid var(--rule);
+}
+
+.themeHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2);
+}
+
+.themeName {
+  font-size: var(--t-sm);
+  font-weight: 600;
+  color: var(--text);
+}
+
+.swatch {
+  width: 28px;
+  height: 28px;
+  flex: none;
+  border-radius: var(--r-xs);
+  border: 1px solid var(--border-strong);
+}
+
+.pairs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--s-1);
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: var(--s-2);
+  row-gap: 2px;
+  font-size: var(--t-xs);
+}
+
+.pairSwatch {
+  grid-row: span 2;
+  position: relative;
+  width: 32px;
+  height: 24px;
+  border-radius: var(--r-xs);
+  border: 1px solid var(--border-strong);
+}
+
+.pairInk {
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  top: 9px;
+  height: 4px;
+  border-radius: 2px;
+}
+
+.pairOn {
+  font-family: var(--font-mono);
+  color: var(--text-2);
+  overflow-wrap: anywhere;
+}
+
+.ratio {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+  text-align: right;
+}
+
+.badge {
+  grid-column: 2 / -1;
+  justify-self: start;
+  padding: 0 var(--s-2);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-pill);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+.badge[data-level="fail"] {
+  border-color: var(--accent);
+  border-width: 2px;
+  font-weight: 600;
+}
+
+/* ---- lists and rows */
+
+.plainList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--s-3);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--s-2) var(--s-3);
+}
+
+.ramp {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--s-2);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 180px), 1fr));
+}
+
+.rampStep {
+  display: grid;
+  gap: 2px;
+  padding: var(--s-2);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+}
+
+.rampChip {
+  height: 32px;
+  border-radius: var(--r-xs);
+  border: 1px solid var(--border-strong);
+}
+
+.rampRatio {
+  font-family: var(--font-mono);
+  font-size: var(--t-xs);
+  color: var(--text-2);
+}
+
+/* ---- type */
+
+.typeRow {
+  display: grid;
+  gap: var(--s-2);
+  padding-bottom: var(--s-3);
+  border-bottom: 1px solid var(--rule);
+  min-width: 0;
+}
+
+.typeSample,
+.familySample {
+  color: var(--text);
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+
+.familySample {
+  font-size: var(--t-lg);
+}
+
+/* ---- spacing, radii, motion */
+
+.measureRow {
+  display: grid;
+  grid-template-columns: minmax(64px, max-content) minmax(56px, max-content) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--s-2) var(--s-3);
+}
+
+.measureRow > .note {
+  grid-column: 1 / -1;
+}
+
+.spaceBar {
+  display: block;
+  height: 12px;
+  max-width: 100%;
+  background: var(--accent);
+  border-radius: 2px;
+}
+
+.tiles {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--s-4);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 160px), 1fr));
+}
+
+.tile {
+  display: grid;
+  gap: var(--s-1);
+  align-content: start;
+  min-width: 0;
+}
+
+.radiusBox {
+  width: 64px;
+  height: 64px;
+  background: var(--surface-2);
+  border: 2px solid var(--text);
+}
+
+.shadowBox {
+  width: 48px;
+  height: 32px;
+  background: var(--surface);
+}
+
+.durationTrack {
+  display: block;
+  height: 8px;
+  background: var(--surface-2);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.durationBar {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+}
+
+.curve {
+  width: 120px;
+  max-width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.curveFrame {
+  fill: var(--surface);
+  stroke: var(--border-strong);
+  stroke-width: 1;
+}
+
+.curvePath {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2.5;
+}
+
+/* ---- method table */
+
+.table {
+  border-collapse: collapse;
+  font-size: var(--t-sm);
+  width: min(100%, 420px);
+}
+
+.table th,
+.table td {
+  text-align: left;
+  padding: var(--s-2) var(--s-3);
+  border-bottom: 1px solid var(--rule);
+}
+
+.table th {
+  color: var(--text);
+}
+
+.table td {
+  color: var(--text-2);
+}
+
+.table td:last-child,
+.table th:last-child {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (forced-colors: active) {
+  .swatch,
+  .pairSwatch,
+  .rampChip {
+    forced-color-adjust: none;
+  }
+}
