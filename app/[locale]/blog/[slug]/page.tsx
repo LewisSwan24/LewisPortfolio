@@ -190,7 +190,7 @@ export default async function BlogPostPage({ params }: Props) {
                 tagline={
                   isZh
                     ? "昆士兰大学交互设计硕士 · 把想法做成可测原型的交互设计师"
-                    : "Master of Interaction Design candidate at UQ · interaction designer who prototypes to test real behavior"
+                    : "Master of Interaction Design, UQ (2026) · interaction designer who prototypes to test real behavior"
                 }
                 email={siteConfig.author.email}
                 linkedin={siteConfig.social.linkedin}

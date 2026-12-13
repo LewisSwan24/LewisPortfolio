@@ -8,7 +8,7 @@ const sharedInterviewDecisionRoom: InterviewDecisionRoom = {
     subhead:
       "A quick guide to role fit, core interaction cases, interview prompts, and project scope.",
     status:
-      "UQ Master of Interaction Design candidate in Brisbane, graduating November 2026. Open to full-time graduate UX, Product, and Interaction Design roles.",
+      "UQ Master of Interaction Design (2026), based in Brisbane. Open to full-time graduate UX, Product, and Interaction Design roles.",
     signals: [
       {
         label: "Role fit",
@@ -244,7 +244,7 @@ const zhInterviewDecisionRoom: InterviewDecisionRoom = {
     subhead:
       "把岗位契合度、关键交互决策、可追问的设计问题和项目真实边界收在一页，方便面试前快速浏览。",
     status:
-      "昆士兰大学交互设计硕士在读（2026 年 11 月毕业），常驻布里斯班。正在寻找全职交互设计、UX / 产品设计毕业生岗位。",
+      "昆士兰大学交互设计硕士（2026 年毕业），常驻布里斯班。正在寻找全职交互设计、UX / 产品设计毕业生岗位。",
     signals: [
       {
         label: "岗位契合",
