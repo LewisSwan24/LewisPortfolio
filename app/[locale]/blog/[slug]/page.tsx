@@ -14,7 +14,7 @@ import {
 import { buildAlternates, buildOpenGraph, buildTwitter } from "@/lib/metadata";
 import { TOC } from "@/components/TOC";
 import { ShareButtons } from "@/components/ShareButtons";
-import { ReadingProgressChapters } from "@/components/content/ReadingProgressChapters";
+import { ReadingProgress } from "@/components/content/ReadingProgress";
 import { RelatedPosts } from "@/components/content/RelatedPosts";
 import { Comments } from "@/components/content/Comments";
 import { AuthorBio } from "@/components/AuthorBio";
@@ -100,9 +100,7 @@ export default async function BlogPostPage({ params }: Props) {
 
   return (
     <>
-      <ReadingProgressChapters
-        chapters={tocItems.map((t) => ({ id: t.id, title: t.text, level: t.level }))}
-      />
+      <ReadingProgress />
       <StructuredData
         data={generateArticleSchema({
           title: post.metadata.title,
