@@ -56,11 +56,11 @@ export function ShareButtons({ url, title, description, isZh = false }: ShareBut
                 <button
                     onClick={handleShare}
                     className={cn(
-                        "flex h-9 w-9 items-center justify-center rounded-lg",
-                        "border border-border/60 bg-[var(--surface)]",
+                        "flex h-11 w-11 items-center justify-center rounded-lg",
+                        "border border-border bg-[var(--surface)]",
                         "text-muted-foreground transition-colors",
-                        "hover:bg-accent hover:text-[var(--on-accent)] hover:border-accent",
-                        "focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2"
+                        "hover:bg-muted hover:text-foreground",
+                        "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                     )}
                     aria-label={isZh ? "分享" : "Share"}
                 >
@@ -76,11 +76,11 @@ export function ShareButtons({ url, title, description, isZh = false }: ShareBut
                 target="_blank"
                 rel="noopener noreferrer"
                 className={cn(
-                    "flex h-9 w-9 items-center justify-center rounded-lg",
-                    "border border-border/60 bg-[var(--surface)]",
+                    "flex h-11 w-11 items-center justify-center rounded-lg",
+                    "border border-border bg-[var(--surface)]",
                     "text-muted-foreground transition-colors",
-                    "hover:bg-[#1DA1F2] hover:text-white hover:border-[#1DA1F2]",
-                    "focus:outline-none focus:ring-2 focus:ring-[#1DA1F2] focus:ring-offset-2"
+                    "hover:bg-muted hover:text-foreground",
+                    "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 )}
                 aria-label={isZh ? "分享到 Twitter" : "Share on Twitter"}
             >
@@ -95,11 +95,11 @@ export function ShareButtons({ url, title, description, isZh = false }: ShareBut
                 target="_blank"
                 rel="noopener noreferrer"
                 className={cn(
-                    "flex h-9 w-9 items-center justify-center rounded-lg",
-                    "border border-border/60 bg-[var(--surface)]",
+                    "flex h-11 w-11 items-center justify-center rounded-lg",
+                    "border border-border bg-[var(--surface)]",
                     "text-muted-foreground transition-colors",
-                    "hover:bg-[#0A66C2] hover:text-white hover:border-[#0A66C2]",
-                    "focus:outline-none focus:ring-2 focus:ring-[#0A66C2] focus:ring-offset-2"
+                    "hover:bg-muted hover:text-foreground",
+                    "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 )}
                 aria-label={isZh ? "分享到 LinkedIn" : "Share on LinkedIn"}
             >
@@ -112,11 +112,11 @@ export function ShareButtons({ url, title, description, isZh = false }: ShareBut
             <Link
                 href={shareLinks.email(url, title, description)}
                 className={cn(
-                    "flex h-9 w-9 items-center justify-center rounded-lg",
-                    "border border-border/60 bg-[var(--surface)]",
+                    "flex h-11 w-11 items-center justify-center rounded-lg",
+                    "border border-border bg-[var(--surface)]",
                     "text-muted-foreground transition-colors",
-                    "hover:bg-accent hover:text-[var(--on-accent)] hover:border-accent",
-                    "focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2"
+                    "hover:bg-muted hover:text-foreground",
+                    "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 )}
                 aria-label={isZh ? "通过邮件分享" : "Share via Email"}
             >
@@ -132,11 +132,11 @@ export function ShareButtons({ url, title, description, isZh = false }: ShareBut
                     // You can add a toast notification here
                 }}
                 className={cn(
-                    "flex h-9 w-9 items-center justify-center rounded-lg",
-                    "border border-border/60 bg-[var(--surface)]",
+                    "flex h-11 w-11 items-center justify-center rounded-lg",
+                    "border border-border bg-[var(--surface)]",
                     "text-muted-foreground transition-colors",
-                    "hover:bg-accent hover:text-[var(--on-accent)] hover:border-accent",
-                    "focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2"
+                    "hover:bg-muted hover:text-foreground",
+                    "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 )}
                 aria-label={isZh ? "复制链接" : "Copy link"}
             >

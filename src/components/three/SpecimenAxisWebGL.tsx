@@ -81,8 +81,8 @@ export function SpecimenAxisWebGL({
     const disposables: Array<{ dispose: () => void }> = [];
 
     // Drafting instrument box frame & 3 orthogonal axes
-    const axisColor = new Color(isDark ? "#726F67" : "#6E675C");
-    const subtleColor = new Color(isDark ? "#33322E" : "#D6D1C6");
+    const axisColor = new Color(isDark ? "#77777f" : "#8a8a8e");
+    const subtleColor = new Color(isDark ? "#34343a" : "#e0e0e4");
 
     const frameGeom = new EdgesGeometry(new BoxGeometry(2.2, 2.2, 2.2));
     const frameMat = new LineBasicMaterial({ color: subtleColor, transparent: true, opacity: 0.45 });
@@ -104,7 +104,7 @@ export function SpecimenAxisWebGL({
 
     const activeRingGeom = new RingGeometry(0.14, 0.17, 24);
     const activeRingMat = new MeshBasicMaterial({
-      color: new Color(isDark ? "#F4F2ED" : "#151412"),
+      color: new Color(isDark ? "#f5f5f5" : "#2c2c2e"),
       side: 2,
     });
     const activeRing = new Mesh(activeRingGeom, activeRingMat);
@@ -116,7 +116,7 @@ export function SpecimenAxisWebGL({
       const wireGeom = new EdgesGeometry(geom);
       const hex = isDark ? node.colorDark : node.colorLight;
       const mat = new MeshBasicMaterial({ color: new Color(hex), transparent: true, opacity: 0.92 });
-      const wireMat = new LineBasicMaterial({ color: new Color(isDark ? "#F4F2ED" : "#151412") });
+      const wireMat = new LineBasicMaterial({ color: new Color(isDark ? "#f5f5f5" : "#2c2c2e") });
       const mesh = new Mesh(geom, mat);
       const wire = new LineSegments(wireGeom, wireMat);
       mesh.add(wire);

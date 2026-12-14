@@ -309,7 +309,7 @@ function RowBlock({ row }: { row: Row }) {
 const sideText = {
   margin: 0,
   fontFamily: "var(--font-ui)",
-  fontSize: 14,
+  fontSize: 15,
   color: "var(--text-2)",
   lineHeight: 1.7,
 } as const;

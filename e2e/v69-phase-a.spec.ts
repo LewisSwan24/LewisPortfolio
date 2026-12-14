@@ -49,7 +49,8 @@ test.describe("R19 hiring pages share the site's left edge", () => {
       const page = await ctx.newPage();
       await page.goto(path);
       const edges = await page.evaluate(() => {
-        const logo = document.querySelector("header a")!.getBoundingClientRect().left;
+        // The header is a framed bar, so its frame is the site's edge, not the logo inside it.
+        const bar = document.querySelector("header .pd-nav-inner")!.getBoundingClientRect().left;
         const boxes = [...document.querySelectorAll("main .container")].map((el) => {
           const r = el.getBoundingClientRect();
           const cs = getComputedStyle(el);
@@ -59,11 +60,11 @@ test.describe("R19 hiring pages share the site's left edge", () => {
             right: Math.round(r.right - parseFloat(cs.paddingRight)),
           };
         });
-        return { logo: Math.round(logo), right: Math.round(innerWidth - logo), boxes };
+        return { bar: Math.round(bar), right: Math.round(innerWidth - bar), boxes };
       });
       expect(edges.boxes.length).toBeGreaterThan(0);
       for (const b of edges.boxes) {
-        expect(b.left, `${b.cls} left`).toBe(edges.logo);
+        expect(b.left, `${b.cls} left`).toBe(edges.bar);
         expect(b.right, `${b.cls} right`).toBe(edges.right);
       }
       await ctx.close();

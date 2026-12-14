@@ -24,7 +24,7 @@ const KEEP_ENGLISH = [
   // case slugs used as tags
   /^(walkie|maze|autofill|lamplight|onthebeat|grassland|fencepost)( \/ (walkie|maze|autofill|lamplight|onthebeat|grassland))?$/,
   // fonts, easing curves, tokens
-  /^(Space Grotesk|Inter|Geist Mono|Noto Sans SC)\b/,
+  /^(Shantell Sans|Lexend|ZCOOL KuaiLe|Geist Mono|Noto Sans SC)\b/,
   /^(power\d|back|expo|sine)\.(in|out|inOut)(\(.*\))?$/,
   /^#[0-9A-F]{6}$/i,
   // identifiers and values: snake/camel case, paths, URLs, emails, HTTP, protocols

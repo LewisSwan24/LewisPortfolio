@@ -34,7 +34,7 @@ export default async function NotFound() {
 
         <div
           className="hand"
-          style={{ fontSize: 28, display: "inline-block", marginBottom: 32 }}
+          style={{ fontSize: 15, display: "inline-block", marginBottom: 32 }}
         >
           {t("notFound.hand")}
         </div>

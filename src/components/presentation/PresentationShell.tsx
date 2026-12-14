@@ -180,7 +180,7 @@ export function PresentationShell({ deck, open, onClose }: PresentationShellProp
                 {String(slideIdx + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
               </span>
               <span className="eyebrow">{deck.deckSubtitle}</span>
-              <h2 id={headingId} style={{ margin: 0, fontSize: "clamp(18px, 2vw, 24px)" }}>
+              <h2 id={headingId} style={{ margin: 0, fontSize: 20 }}>
                 {current.stepLabel} · {current.title}
               </h2>
             </div>

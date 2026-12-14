@@ -89,7 +89,7 @@ export function CaseDesignDecisions({ decisions, locale }: CaseDesignDecisionsPr
         </div>
 
         <div style={{ marginTop: 18, display: "flex", flexWrap: "wrap", gap: 12, alignItems: "center" }}>
-          <Link href={localizeInternalHref("/ai", locale)} className="u-underline" style={{ fontSize: 13.5, fontWeight: 600 }}>
+          <Link href={localizeInternalHref("/ai", locale)} className="u-underline" style={{ fontSize: 13, fontWeight: 600 }}>
             {isZh
               ? "在 AI 实验室核验本案与其他项目的冲突及边界依据 →"
               : "Interrogate tradeoffs & cross-case receipts in AI Lab →"}

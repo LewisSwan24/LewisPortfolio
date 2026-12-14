@@ -205,7 +205,7 @@ export default async function HomePage() {
             <p className="prose">{t("approach.body")}</p>
           </div>
           <div className="v4-span-8">
-            <ManuscriptReveal withHairline itemSelector="[data-reveal-item]">
+            <ManuscriptReveal itemSelector="[data-reveal-item]">
               <div className="approach-steps">
                 {[1, 2, 3, 4].map((i) => (
                   <div className="approach-step" key={i} data-reveal-item="">

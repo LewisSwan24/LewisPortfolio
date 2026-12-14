@@ -42,7 +42,7 @@ test.describe("v5.1 Raw Research Vault, UQ/Swansea Education & Archive Vault", (
     expect(blocking).toEqual([]);
   });
 
-  test("renders bilingual Archive Vault (/vault) with 7 autopsies, lineage filtering, Dark #141413 & Mobile 375px", async ({
+  test("renders bilingual Archive Vault (/vault) with 7 autopsies, lineage filtering, Dark #111113 & Mobile 375px", async ({
     page,
   }) => {
     for (const route of ["/en/vault", "/zh/vault"]) {

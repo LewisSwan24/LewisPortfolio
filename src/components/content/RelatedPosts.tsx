@@ -26,14 +26,14 @@ export function RelatedPosts({
 
   return (
     <section className={cn("border-t border-border pt-12", className)}>
-      <h2 className="text-2xl font-bold text-foreground mb-8">{locale === "zh" ? "相关文章" : "Related Articles"}</h2>
+      <h2 className="text-xl font-semibold text-foreground mb-8">{locale === "zh" ? "相关文章" : "Related Articles"}</h2>
 
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {relatedPosts.map((post) => (
           <Link
             key={post.slug}
             href={localizeInternalHref(`/blog/${post.slug}`, locale)}
-            className="group block rounded-xl border border-border bg-card p-5 transition-all duration-300 hover:border-accent/50 hover:shadow-layered"
+            className="group block rounded-xl border border-border bg-card p-5 transition-colors hover:border-border-strong"
           >
             <div className="space-y-3">
               <div className="flex items-center gap-2 text-xs text-muted-foreground">

@@ -62,7 +62,7 @@ export function DecisionComparator({
       <div className="comparator-head">
         <div>
           <div className="label">{copy.eyebrow}</div>
-          <h2 id="decision-comparator-heading" className="h-display" style={{ fontSize: "clamp(24px, 2.8vw, 34px)", marginTop: 8 }}>
+          <h2 id="decision-comparator-heading" className="h-display" style={{ fontSize: 20, marginTop: 8 }}>
             {copy.title}
           </h2>
           <p className="prose" style={{ marginTop: 8, maxWidth: "66ch" }}>

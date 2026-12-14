@@ -184,8 +184,8 @@ export default async function BriefPrintPage({
                       role="img"
                       aria-label={isZh ? `扫码打开 ${card.title} 在线原型` : `QR code for live ${card.title} prototype`}
                     >
-                      <rect width={qr.viewBoxSize} height={qr.viewBoxSize} fill="#FCFBF8" />
-                      <path d={qr.path} fill="#151412" />
+                      <rect width={qr.viewBoxSize} height={qr.viewBoxSize} fill="#ffffff" />
+                      <path d={qr.path} fill="#2c2c2e" />
                     </svg>
                     <div>
                       <span className="eyebrow">{isZh ? "扫码直达可运行原型" : "Scan for Live Prototype"}</span>

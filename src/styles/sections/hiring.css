@@ -22,20 +22,21 @@
   gap: var(--s-5);
   align-items: end;
   padding-bottom: var(--s-4);
-  border-bottom: 1px dashed var(--border);
+  border-bottom: 1px solid var(--border);
 }
 .hiring-role-fit-head h2,
 .evidence-matrix-head h2,
 .case-interview-pack-head h2 {
   margin: var(--s-3) 0 0;
-  font-family: var(--font-display);
-  font-size: clamp(28px, 4vw, 44px);
-  font-weight: 400;
+  font-family: var(--font-ui);
+  font-size: 20px;
+  font-weight: 600;
   line-height: 1.05;
   letter-spacing: 0;
 }
 .case-interview-pack-head h2 {
-  font-size: clamp(24px, 3vw, 36px);
+  font-size: 20px;
+  font-weight: 600;
 }
 .hiring-role-fit-head p,
 .evidence-matrix-head p {
@@ -45,11 +46,12 @@
 }
 .hiring-role-fit-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0;
   margin-top: var(--s-4);
-  border-top: 1px solid var(--border);
-  border-left: 1px solid var(--border);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  overflow: hidden;
 }
 .hiring-role-card {
   min-width: 0;
@@ -57,15 +59,16 @@
   flex-direction: column;
   gap: var(--s-4);
   padding: var(--s-4);
-  border-right: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
+  border-left: 1px solid var(--border);
+  border-top: 1px solid var(--border);
+  margin: -1px 0 0 -1px;
   background: var(--surface);
 }
 .hiring-role-card h3 {
   margin: 0 0 8px;
-  font-family: var(--font-display);
-  font-size: 1.25rem;
-  font-weight: 400;
+  font-family: var(--font-ui);
+  font-size: 20px;
+  font-weight: 600;
   line-height: 1.15;
 }
 .hiring-role-card p {
@@ -83,7 +86,7 @@
 .case-interview-answer a {
   color: var(--accent);
   text-decoration: none;
-  border-bottom: 1px dashed color-mix(in srgb, var(--accent) 38%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--accent) 38%, transparent);
 }
 .hiring-role-links a:hover,
 .hiring-role-links a:focus-visible,
@@ -102,10 +105,8 @@
 .evidence-matrix-cell small,
 .case-interview-answer small {
   font-family: var(--font-ui);
-  font-size: 0.6875rem; /* 11px floor (v7.0 R26) */
+  font-size: 12px; /* 11px floor (v7.0 R26) */
   font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
   color: var(--text-3);
 }
 .evidence-matrix-mobile-label {
@@ -124,8 +125,8 @@
   --matrix-lead: 180px;
   --matrix-col: 150px;
   margin-top: var(--s-4);
-  border-top: 1px solid var(--border);
-  border-left: 1px solid var(--border);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
   /* One column per listed case, so a narrow window scrolls the table
      sideways instead of squeezing the cells to a few characters. */
   overflow-x: auto;
@@ -142,10 +143,8 @@
 }
 .evidence-matrix-row.is-header {
   font-family: var(--font-ui);
-  font-size: 0.72rem;
+  font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
   color: var(--text-3);
 }
 .evidence-matrix-row > * {
@@ -160,9 +159,9 @@
   background: color-mix(in srgb, var(--bg-alt) 70%, var(--surface));
 }
 .evidence-matrix-capability strong {
-  font-family: var(--font-display);
-  font-size: 1.08rem;
-  font-weight: 400;
+  font-family: var(--font-ui);
+  font-size: 15px;
+  font-weight: 600;
 }
 .evidence-matrix-capability span,
 .evidence-matrix-cell span {
@@ -194,7 +193,7 @@
   margin-top: var(--s-6);
   padding-top: var(--s-6);
   padding-bottom: var(--s-6);
-  border-top: 1px dashed var(--border);
+  border-top: 1px solid var(--border);
 }
 .case-interview-accordion {
   margin-top: var(--s-5);
@@ -212,7 +211,7 @@
   justify-content: space-between;
   gap: 8px 16px;
   padding-top: 6px;
-  border-top: 1px dashed var(--border);
+  border-top: 1px solid var(--border);
 }
 @media (max-width: 1100px) {
   .hiring-role-fit-grid {
@@ -280,18 +279,12 @@
 }
 .interview-room-hero h1 {
   margin: var(--s-3) 0 var(--s-4);
-  max-width: 760px;
-  font-family: var(--font-title);
-  font-size: clamp(44px, 5.8vw, 72px);
-  font-weight: 700;
-  line-height: 1.02;
-  letter-spacing: 0;
 }
 .interview-room-hero-copy > p {
   max-width: 720px;
   color: var(--text-2);
-  font-size: clamp(18px, 2vw, 24px);
-  line-height: 1.45;
+  font-size: 15px;
+  line-height: 1.5;
 }
 .interview-room-status {
   margin-top: var(--s-4);
@@ -299,7 +292,7 @@
   border-top: 1px solid var(--border);
   color: var(--text-1) !important;
   font-family: var(--font-ui);
-  font-size: 0.95rem !important;
+  font-size: 15px !important;
   line-height: 1.55 !important;
 }
 .interview-room-actions {
@@ -314,12 +307,13 @@
 }
 .interview-room-more-grid .btn {
   padding: 8px 11px;
-  font-size: 0.82rem;
+  font-size: 13px;
 }
 .interview-room-signal-card {
   min-width: 0;
-  border-top: 1px solid var(--border);
-  border-left: 1px solid var(--border);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  overflow: hidden;
   background: color-mix(in srgb, var(--surface) 72%, var(--bg));
 }
 .interview-room-signal {
@@ -327,24 +321,23 @@
   gap: 8px;
   min-width: 0;
   padding: var(--s-4);
-  border-right: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
+  border-left: 1px solid var(--border);
+  border-top: 1px solid var(--border);
+  margin: -1px 0 0 -1px;
 }
 .interview-room-signal small,
 .interview-evidence-item small,
 .interview-question-card small,
 .interview-boundary-card small {
   font-family: var(--font-ui);
-  font-size: 0.6875rem; /* 11px floor (v7.0 R26) */
+  font-size: 12px; /* 11px floor (v7.0 R26) */
   font-weight: 600;
-  letter-spacing: 0.14em;
   color: var(--text-3);
-  text-transform: uppercase;
 }
 .interview-room-signal strong {
-  font-family: var(--font-display);
-  font-size: clamp(22px, 2vw, 30px);
-  font-weight: 400;
+  font-family: var(--font-ui);
+  font-size: 20px;
+  font-weight: 600;
   line-height: 1.1;
 }
 .interview-room-signal span {
@@ -357,14 +350,14 @@
   gap: var(--s-5);
   align-items: end;
   padding-bottom: var(--s-3);
-  border-bottom: 1px dashed var(--border);
+  border-bottom: 1px solid var(--border);
 }
 .interview-section-head h2,
 .interview-room-close h2 {
   margin: var(--s-3) 0 0;
-  font-family: var(--font-display);
-  font-size: clamp(28px, 4vw, 48px);
-  font-weight: 400;
+  font-family: var(--font-ui);
+  font-size: 20px;
+  font-weight: 600;
   line-height: 1.05;
 }
 .interview-section-head p,
@@ -377,16 +370,18 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   margin-top: var(--s-4);
-  border-top: 1px solid var(--border);
-  border-left: 1px solid var(--border);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  overflow: hidden;
 }
 .interview-evidence-item,
 .interview-question-card,
 .interview-boundary-card {
   min-width: 0;
   padding: var(--s-4);
-  border-right: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
+  border-left: 1px solid var(--border);
+  border-top: 1px solid var(--border);
+  margin: -1px 0 0 -1px;
   background: var(--surface);
 }
 .interview-evidence-item {
@@ -405,9 +400,9 @@
 .interview-question-card h3,
 .interview-boundary-card h3 {
   margin: 0;
-  font-family: var(--font-display);
-  font-size: clamp(20px, 2vw, 26px);
-  font-weight: 400;
+  font-family: var(--font-ui);
+  font-size: 20px;
+  font-weight: 600;
   line-height: 1.15;
 }
 .interview-evidence-item p,
@@ -426,8 +421,9 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   margin-top: var(--s-4);
-  border-top: 1px solid var(--border);
-  border-left: 1px solid var(--border);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  overflow: hidden;
 }
 .interview-question-card,
 .interview-boundary-card {
@@ -440,7 +436,7 @@
   width: fit-content;
   color: var(--accent);
   text-decoration: none;
-  border-bottom: 1px dashed color-mix(in srgb, var(--accent) 38%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--accent) 38%, transparent);
 }
 .interview-question-card a:hover,
 .interview-question-card a:focus-visible,
@@ -473,11 +469,6 @@
 @media (max-width: 760px) {
   .interview-room-hero {
     padding-top: var(--s-5);
-  }
-  .interview-room-hero h1 {
-    max-width: 100%;
-    font-size: clamp(34px, 12vw, 52px);
-    overflow-wrap: anywhere;
   }
   .interview-room-hero-copy > p,
   .interview-room-status {
@@ -544,10 +535,6 @@
 }
 .follow-through-hero h1 {
   margin: var(--s-3) 0 var(--s-4);
-  font-family: var(--font-title);
-  font-size: clamp(40px, 6vw, 82px);
-  font-weight: 700;
-  line-height: 0.98;
 }
 .follow-through-hero p,
 .follow-through-email p,
@@ -566,33 +553,35 @@
 }
 .follow-through-section h2 {
   margin: 0 0 var(--s-4);
-  font-family: var(--font-display);
-  font-size: clamp(26px, 3vw, 40px);
-  font-weight: 400;
+  font-family: var(--font-ui);
+  font-size: 20px;
+  font-weight: 600;
   line-height: 1.05;
 }
 .follow-through-evidence {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  border-top: 1px solid var(--border);
-  border-left: 1px solid var(--border);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  overflow: hidden;
 }
 .follow-through-evidence-item {
   display: grid;
   gap: var(--s-2);
   min-width: 0;
   padding: var(--s-4);
-  border-right: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
+  border-left: 1px solid var(--border);
+  border-top: 1px solid var(--border);
+  margin: -1px 0 0 -1px;
   background: var(--surface);
   color: inherit;
   text-decoration: none;
 }
 .follow-through-evidence-item h3 {
   margin: 0;
-  font-family: var(--font-display);
-  font-size: clamp(20px, 2vw, 26px);
-  font-weight: 400;
+  font-family: var(--font-ui);
+  font-size: 20px;
+  font-weight: 600;
   line-height: 1.15;
 }
 .follow-through-list {
@@ -637,10 +626,6 @@
 }
 .proof-maintenance-hero h1 {
   margin: var(--s-3) 0 var(--s-4);
-  font-family: var(--font-title);
-  font-size: clamp(40px, 6vw, 82px);
-  font-weight: 700;
-  line-height: 0.98;
 }
 .proof-maintenance-hero p,
 .proof-maintenance-row p {
@@ -665,12 +650,12 @@
 }
 .proof-maintenance-bucket span {
   color: var(--text-3);
-  font-size: 0.85rem;
+  font-size: 13px;
 }
 .proof-maintenance-bucket strong {
-  font-family: var(--font-display);
-  font-size: clamp(30px, 4vw, 52px);
-  font-weight: 400;
+  font-family: var(--font-ui);
+  font-size: 20px;
+  font-weight: 600;
   line-height: 1;
 }
 .proof-maintenance-section {
@@ -679,14 +664,15 @@
 }
 .proof-maintenance-section h2 {
   margin: 0 0 var(--s-4);
-  font-family: var(--font-display);
-  font-size: clamp(26px, 3vw, 40px);
-  font-weight: 400;
+  font-family: var(--font-ui);
+  font-size: 20px;
+  font-weight: 600;
   line-height: 1.05;
 }
 .proof-maintenance-table {
-  border-top: 1px solid var(--border);
-  border-left: 1px solid var(--border);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  overflow: hidden;
 }
 .proof-maintenance-row {
   display: grid;
@@ -701,15 +687,15 @@
   align-items: start;
   min-width: 0;
   padding: var(--s-3);
-  border-right: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
+  border-left: 1px solid var(--border);
+  border-top: 1px solid var(--border);
+  margin: -1px 0 0 -1px;
   background: var(--surface);
 }
 .proof-maintenance-row-head {
   background: var(--surface-2);
   color: var(--text-3);
-  font-size: 0.82rem;
-  text-transform: uppercase;
+  font-size: 13px;
 }
 .proof-maintenance-entry-link {
   color: inherit;
@@ -719,7 +705,7 @@
 }
 .proof-maintenance-row p {
   margin: var(--s-2) 0 0;
-  font-size: 0.92rem;
+  font-size: 15px;
 }
 @media (max-width: 900px) {
   .proof-maintenance-buckets,
@@ -750,34 +736,32 @@
 }
 
 /* APPROACH */
-.approach-text .h-display { margin: var(--s-3) 0 var(--s-5); }
+.approach-text .h-display { margin: 0 0 8px; }
 .approach-text .prose { margin: 0; }
 .approach-steps {
-  display: grid; grid-template-columns: 1fr 1fr; gap: 0;
-  border-top: 1px solid var(--border);
-  border-left: 1px solid var(--border);
+  display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
 }
 .approach-step {
-  padding: var(--s-5);
-  border-right: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
   background: var(--surface);
-  position: relative;
-  min-height: 180px;
-  display: flex; flex-direction: column; gap: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
 }
-.approach-step .num { font-family: var(--font-mono); font-size: 11px; color: var(--text-4); letter-spacing: 0.06em; }
+.approach-step .num { font-family: var(--font-ui); font-size: 13px; color: var(--text-4); letter-spacing: 0; }
 .approach-step h3 {
-  font-family: var(--font-display);
-  font-size: 28px; margin: 0;
-  color: var(--text); font-weight: 400; letter-spacing: -0.01em;
+  font-family: var(--font-ui);
+  font-size: 15px; margin: 0;
+  color: var(--text); font-weight: 600; letter-spacing: 0; line-height: 1.4;
 }
 .approach-step h3 em { font-style: normal; color: var(--text-3); }
 .approach-step p {
-  font-family: var(--font-body);
+  font-family: var(--font-ui);
   font-size: 15px; line-height: 1.5;
-  color: var(--text-2); margin: auto 0 0;
-  max-width: 28ch; text-wrap: pretty;
+  color: var(--text-2); margin: 0;
+  max-width: none; text-wrap: pretty;
 }
 @media (max-width: 960px) {
   .approach { grid-template-columns: 1fr; gap: var(--s-6); }
@@ -802,16 +786,16 @@
   align-items: flex-end;
   gap: var(--s-4);
   padding-bottom: var(--s-4);
-  border-bottom: 1px dashed var(--border);
+  border-bottom: 1px solid var(--border);
 }
 .role-lens-head > div {
   max-width: 68ch;
 }
 .role-lens-head h2 {
   margin: var(--s-3) 0 var(--s-2);
-  font-family: var(--font-display);
-  font-size: clamp(26px, 3.4vw, 40px);
-  font-weight: 400;
+  font-family: var(--font-ui);
+  font-size: 20px;
+  font-weight: 600;
   line-height: 1.08;
 }
 .role-lens-head p {
@@ -835,7 +819,7 @@
   background: var(--surface);
   color: var(--text-2);
   font-family: var(--font-ui);
-  font-size: 0.84rem;
+  font-size: 13px;
   font-weight: 600;
   transition: background var(--dur-2) var(--ease-out), border-color var(--dur-2) var(--ease-out), color var(--dur-2) var(--ease-out);
 }
@@ -848,24 +832,26 @@
   outline-offset: 2px;
 }
 .role-lens-tab[aria-selected="true"] {
-  border-color: var(--accent);
-  background: var(--accent);
-  color: var(--on-accent);
+  border-color: var(--on-selected);
+  background: var(--selected);
+  color: var(--on-selected);
 }
 .role-lens-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   margin-top: var(--s-4);
-  border-top: 1px solid var(--border);
-  border-left: 1px solid var(--border);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  overflow: hidden;
 }
 .role-lens-card {
   display: grid;
   gap: 6px;
   min-width: 0;
   padding: 14px 18px;
-  border-right: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
+  border-left: 1px solid var(--border);
+  border-top: 1px solid var(--border);
+  margin: -1px 0 0 -1px;
   background: var(--surface);
   color: inherit;
   text-decoration: none;
@@ -890,9 +876,9 @@
 }
 .role-lens-card h3 {
   margin: 0;
-  font-family: var(--font-display);
-  font-size: 1.12rem;
-  font-weight: 400;
+  font-family: var(--font-ui);
+  font-size: 15px;
+  font-weight: 600;
   line-height: 1.2;
 }
 @media (max-width: 1024px) {
@@ -905,9 +891,12 @@
     grid-template-columns: 1fr;
     border: 0;
     gap: var(--s-3);
+    border-radius: 0;
   }
   .role-lens-card {
     border: 1px solid var(--border);
+    border-radius: var(--r-md);
+    margin: 0;
   }
 }
 
@@ -926,7 +915,6 @@
 :lang(zh) .interview-question-card small,
 :lang(zh) .interview-boundary-card small {
   font-size: 12px;
-  letter-spacing: 0.06em;
 }
 
 /* v7.0 R28 */
@@ -936,8 +924,11 @@
   padding: 8px 10px;
   min-height: 40px;
   border: 1px solid var(--border);
-  border-radius: var(--r-sm, 6px);
+  border-radius: var(--r-sm);
   background: var(--surface);
   color: var(--text);
   width: 100%;
+}
+.approach-text {
+  gap: 4px;
 }

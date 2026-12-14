@@ -35,7 +35,7 @@ export async function getGsapWithScrollTrigger() {
 }
 
 /**
- * Lively Icons paper-motion presets — crisp, restrained, zero glow or float.
+ * Paper-motion presets — crisp, restrained, zero glow or float.
  */
 export const MOTION_PRESETS = {
   deckSettle: { duration: 0.36, ease: "power3.out" },

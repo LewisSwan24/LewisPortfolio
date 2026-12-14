@@ -131,7 +131,7 @@ export function BundleObservatoryPanel({
           <h2
             id="bundle-observatory-heading"
             className="h-display"
-            style={{ fontSize: "clamp(20px, 2.2vw, 26px)", marginTop: 8 }}
+            style={{ fontSize: 20, marginTop: 8 }}
           >
             {isZh
               ? "把路由体积天花板、零泄露红线与 CSS 零告警摆上台面"

@@ -146,16 +146,16 @@ export default async function AboutPage() {
 
         <div className="v4-editorial-grid" style={{ marginTop: 24 }}>
           <article className="v4-span-6 v4-studio-plate" style={{ padding: 20 }}>
-            <h3 style={{ marginTop: 0, fontSize: 17 }}>{charter.leftHeading}</h3>
-            <ul style={{ margin: "12px 0 0", paddingLeft: 18, display: "grid", gap: 8, color: "var(--text-2)", fontSize: 14, lineHeight: 1.6 }}>
+            <h3 style={{ marginTop: 0, fontSize: 15 }}>{charter.leftHeading}</h3>
+            <ul style={{ margin: "12px 0 0", paddingLeft: 18, listStyle: "disc", display: "grid", gap: 8, color: "var(--text-2)", fontSize: 15, lineHeight: 1.6 }}>
               {charter.leftItems.map((item) => (
                 <li key={item}>{item}</li>
               ))}
             </ul>
           </article>
           <article className="v4-span-6 v4-studio-plate" style={{ padding: 20 }}>
-            <h3 style={{ marginTop: 0, fontSize: 17 }}>{charter.rightHeading}</h3>
-            <ul style={{ margin: "12px 0 0", paddingLeft: 18, display: "grid", gap: 8, color: "var(--text-2)", fontSize: 14, lineHeight: 1.6 }}>
+            <h3 style={{ marginTop: 0, fontSize: 15 }}>{charter.rightHeading}</h3>
+            <ul style={{ margin: "12px 0 0", paddingLeft: 18, listStyle: "disc", display: "grid", gap: 8, color: "var(--text-2)", fontSize: 15, lineHeight: 1.6 }}>
               {charter.rightItems.map((item) => (
                 <li key={item}>{item}</li>
               ))}
@@ -224,7 +224,7 @@ export default async function AboutPage() {
         <div className="v4-editorial-grid" style={{ marginTop: 24 }}>
           {toolCategories.map((cat) => (
             <article key={cat.name} className="v4-span-4 v4-studio-plate" style={{ padding: 18 }}>
-              <h3 style={{ margin: "0 0 12px", fontSize: 16 }}>{cat.name}</h3>
+              <h3 style={{ margin: "0 0 12px", fontSize: 15 }}>{cat.name}</h3>
               <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
                 {cat.tools.map((tool) => (
                   <span key={tool} className="tag">
@@ -262,8 +262,8 @@ export default async function AboutPage() {
             <h3>{isZh ? "三视口自动化无障碍检查" : "Automated 3-Viewport Accessibility"}</h3>
             <p>
               {isZh
-                ? "在桌面亮色、真实切换暗黑模式（#141413）和 375px 窄屏上跑 Playwright + Axe 检查，确保键盘可达、焦点环完整。"
-                : "Run Playwright + @axe-core/playwright across Desktop Light, switched Dark Mode (#141413), and 375px mobile viewports so contrast and keyboard focus never regress."}
+                ? "在桌面亮色、真实切换暗黑模式（#111113）和 375px 窄屏上跑 Playwright + Axe 检查，确保键盘可达、焦点环完整。"
+                : "Run Playwright + @axe-core/playwright across Desktop Light, switched Dark Mode (#111113), and 375px mobile viewports so contrast and keyboard focus never regress."}
             </p>
           </div>
           <div className="about-philo-item">

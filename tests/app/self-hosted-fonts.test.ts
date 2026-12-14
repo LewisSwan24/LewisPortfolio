@@ -2,10 +2,16 @@
 // The build must not fetch fonts from Google: twice on 29 Nov 2026 Vercel's
 // builder got font URLs without a file extension, and next/font/google's
 // loader crashed on them (`Cannot read properties of null (reading '1')`),
-// failing every deploy. The two layout faces are committed instead.
+// failing every deploy. The layout faces are committed instead.
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { extname, join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { getAllBlogPosts } from "@/lib/blog";
+import { getCaseCard } from "@/lib/cases/registry";
+import { CURRENT_PROJECT_SLUGS } from "@/lib/project-routes";
+import { getInterviewDecisionRoom } from "@/lib/proof/interview-room";
+import { getProofUiLabels } from "@/lib/proof/locale";
+import zh from "@/messages/zh.json";
 
 const root = process.cwd();
 const FONT_DIR = join(root, "app", "fonts");
@@ -28,27 +34,49 @@ describe("self-hosted fonts", () => {
     expect(offenders).toEqual([]);
   });
 
-  it("ships Inter and Space Grotesk as WOFF2 files with their OFL licence", () => {
-    for (const file of ["inter-latin.woff2", "space-grotesk-latin.woff2"]) {
+  it("ships the three faces as WOFF2 files with their OFL licence", () => {
+    const files = { "lexend-latin.woff2": 80, "shantell-sans-bold-latin.woff2": 80, "zcool-kuaile-titles.woff2": 120 };
+    for (const [file, maxKb] of Object.entries(files)) {
       const buf = readFileSync(join(FONT_DIR, file));
       expect(buf.subarray(0, 4).toString("ascii"), file).toBe("wOF2");
-      expect(buf.length, file).toBeLessThan(80 * 1024);
+      expect(buf.length, file).toBeLessThan(maxKb * 1024);
     }
     const licence = readFileSync(join(FONT_DIR, "OFL.txt"), "utf8");
     expect(licence).toContain("SIL OPEN FONT LICENSE Version 1.1");
-    expect(licence).toContain("Inter");
-    expect(licence).toContain("Space Grotesk");
+    for (const name of ["Lexend", "Shantell Sans", "ZCOOL KuaiLe"]) expect(licence).toContain(name);
   });
 
-  it("the root layout loads both faces locally under the CSS variables the tokens use", () => {
+  it("the root layout loads them locally under the CSS variables the tokens use", () => {
     const layout = readFileSync(join(root, "app", "layout.tsx"), "utf8");
     expect(layout).toMatch(/from "next\/font\/local"/);
-    expect(layout).toContain('"./fonts/inter-latin.woff2"');
-    expect(layout).toContain('"./fonts/space-grotesk-latin.woff2"');
-    expect(layout).toContain('variable: "--font-sans"');
-    expect(layout).toContain('variable: "--font-display-face"');
     const tokens = readFileSync(join(root, "src", "styles", "v4", "tokens.css"), "utf8");
-    expect(tokens).toContain("var(--font-sans)");
-    expect(tokens).toContain("var(--font-display-face)");
+    const faces = {
+      "--font-sans": "lexend-latin.woff2",
+      "--font-title-latin": "shantell-sans-bold-latin.woff2",
+      "--font-title-zh": "zcool-kuaile-titles.woff2",
+    };
+    for (const [variable, file] of Object.entries(faces)) {
+      expect(layout).toContain(`"./fonts/${file}"`);
+      expect(layout).toContain(`variable: "${variable}"`);
+      expect(tokens).toContain(`var(${variable})`);
+    }
+  });
+
+  // The Chinese title face is a subset. A title with a character outside it
+  // would show that one character in another font.
+  it("has every character the Chinese page titles use", async () => {
+    const titles: string[] = [];
+    for (const file of [...sourceFiles(join(root, "app")), ...sourceFiles(join(root, "src"))]) {
+      titles.push(...(readFileSync(file, "utf8").match(/<h1[\s\S]*?<\/h1>/g) ?? []));
+    }
+    titles.push(...(await getAllBlogPosts("zh")).map((p) => p.title));
+    titles.push(...CURRENT_PROJECT_SLUGS.map((slug) => getCaseCard(slug, "zh").title));
+    titles.push(getInterviewDecisionRoom("zh").brief.headline, getProofUiLabels("zh").proofMaintenance);
+    titles.push(zh.hero.headline.a, zh.hero.headline.b, zh.hero.headline.c, zh.notFound.title, zh.resume.headline, zh.labSystem.title, zh.labSystemComponents.title);
+
+    const han = new Set(titles.join("").match(/[\u3400-\u9fff]/g) ?? []);
+    expect(han.size).toBeGreaterThan(100);
+    const shipped = new Set(readFileSync(join(FONT_DIR, "zcool-kuaile-titles.txt"), "utf8"));
+    expect([...han].filter((c) => !shipped.has(c))).toEqual([]);
   });
 });

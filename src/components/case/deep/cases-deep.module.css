@@ -28,24 +28,23 @@
   gap: var(--s-2);
   padding-block-end: var(--s-4);
   margin-block-end: var(--s-5);
-  border-block-end: 1px dashed var(--border);
+  border-block-end: 1px solid var(--border);
 }
 
 .eyebrow {
   font-family: var(--font-ui);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
   color: var(--text-3);
 }
 
 .heading {
   margin: 0;
-  font-family: var(--font-title);
-  font-size: clamp(22px, 2.5vw, 30px);
+  font-family: var(--font-ui);
+  font-size: 20px;
   line-height: 1.2;
   color: var(--text);
+  font-weight: 600;
 }
 
 .lead {
@@ -71,11 +70,11 @@
   gap: 6px;
   padding-inline: 10px;
   padding-block: 3px;
-  border-radius: var(--r-pill);
+  border-radius: var(--r-xs);
   border: 1px solid var(--border);
   background: var(--bg-alt);
-  font-family: var(--font-mono);
-  font-size: 11px;
+  font-family: var(--font-ui);
+  font-size: 12px;
   line-height: 1.4;
   color: var(--text-2);
 }
@@ -83,7 +82,7 @@
 .verifiedDot {
   inline-size: 7px;
   block-size: 7px;
-  border-radius: 999px;
+  border-radius: var(--r-xs);
   flex-shrink: 0;
   background: var(--text-3);
 }
@@ -97,7 +96,7 @@
 }
 
 .verifiedBadge[data-status="synthetic-gate"] .verifiedDot {
-  background: var(--case-mood, var(--accent));
+  background: var(--accent);
 }
 
 .verifiedBadge[data-status="unverified-hypothesis"] {
@@ -117,7 +116,7 @@
   background: var(--surface-2);
   color: var(--text-2);
   font-family: var(--font-ui);
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.4;
 }
 
@@ -167,7 +166,7 @@
   padding-inline: 6px;
   border-radius: var(--r-xs);
   border: 1px solid var(--border-strong);
-  font-family: var(--font-mono);
+  font-family: var(--font-ui);
   font-size: 12px;
   font-weight: 600;
   color: var(--text);
@@ -176,8 +175,8 @@
 
 .cardTitle {
   margin: 0;
-  font-family: var(--font-title);
-  font-size: 17px;
+  font-family: var(--font-ui);
+  font-size: 15px;
   line-height: 1.35;
   color: var(--text);
   overflow-wrap: anywhere;
@@ -204,23 +203,21 @@
 
 .fieldCell dt {
   font-family: var(--font-ui);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: var(--text-3);
 }
 
 .fieldCell dd {
   margin: 0;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.55;
   color: var(--text-2);
   overflow-wrap: anywhere;
 }
 
 .frictionCell {
-  background: var(--case-mood-soft, var(--surface));
+  background: var(--surface);
 }
 
 /* ---------- 5-State Interaction Matrix ---------- */
@@ -241,7 +238,7 @@
   min-inline-size: 760px;
   border-collapse: collapse;
   text-align: start;
-  font-size: 14px;
+  font-size: 13px;
   line-height: 1.5;
 }
 
@@ -259,10 +256,8 @@
   background: var(--surface-2);
   border-block-end: 1px solid var(--border);
   font-family: var(--font-ui);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-size: 12px;
+  font-weight: 600;
   color: var(--text);
   white-space: nowrap;
 }
@@ -304,9 +299,8 @@
   padding-block: 2px;
   border-radius: var(--r-xs);
   border: 1px solid var(--border-strong);
-  font-family: var(--font-mono);
-  font-size: 11px;
-  text-transform: uppercase;
+  font-family: var(--font-code);
+  font-size: 12px;
   color: var(--text);
 }
 
@@ -347,16 +341,14 @@
 
 .mobileStateRow dt {
   font-family: var(--font-ui);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: var(--text-3);
 }
 
 .mobileStateRow dd {
   margin: 0;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.5;
   color: var(--text-2);
   overflow-wrap: anywhere;
@@ -412,7 +404,7 @@
 }
 
 .rejectionDate {
-  font-family: var(--font-mono);
+  font-family: var(--font-ui);
   font-size: 12px;
   color: var(--text-3);
 }
@@ -428,8 +420,8 @@
 .rejectionReceipt {
   margin: 0;
   padding-block-start: var(--s-3);
-  border-block-start: 1px dashed var(--border);
-  font-family: var(--font-mono);
+  border-block-start: 1px solid var(--border);
+  font-family: var(--font-ui);
   font-size: 12px;
   line-height: 1.5;
   color: var(--text-3);
@@ -443,16 +435,14 @@
   gap: 8px 10px;
   padding: 10px 14px;
   border: 1px solid var(--border);
-  border-radius: var(--r-md, 10px);
+  border-radius: var(--r-md);
   background: var(--surface, var(--bg));
   margin-block-end: var(--s-4);
 }
 
 .trackerLabel {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-family: var(--font-ui);
+  font-size: 12px;
   color: var(--text-3);
   margin-inline-end: 4px;
 }
@@ -472,10 +462,10 @@
   gap: 6px;
   padding: 5px 10px;
   border: 1px solid var(--border);
-  border-radius: 999px;
+  border-radius: var(--r-pill);
   background: transparent;
   color: var(--text-2);
-  font-family: var(--font-body);
+  font-family: var(--font-ui);
   font-size: 12px;
   cursor: pointer;
   min-height: 32px;
@@ -484,21 +474,21 @@
 }
 
 .trackerChip:hover {
-  border-color: var(--case-mood, var(--accent));
+  border-color: var(--accent);
   color: var(--text);
 }
 
 .trackerChip[data-active="true"] {
-  border-color: var(--case-mood, var(--accent));
-  background: var(--case-mood-soft, var(--surface-2));
-  color: var(--text);
+  border-color: var(--on-selected);
+  background: var(--selected);
+  color: var(--on-selected);
   font-weight: 600;
 }
 
 .trackerNum {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--case-mood, var(--accent));
+  font-family: var(--font-ui);
+  font-size: 12px;
+  color: var(--accent);
 }
 
 .trackerTitle {

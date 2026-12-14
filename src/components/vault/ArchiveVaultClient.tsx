@@ -206,7 +206,7 @@ export function ArchiveVaultClient({
                     {isZh ? "相关的公开主案" : "Related listed case(s)"}
                   </span>
                   {item.lineageSuccessors.map((succ) => (
-                    <div key={succ.slug} style={{ fontSize: 13.5, lineHeight: 1.55 }}>
+                    <div key={succ.slug} style={{ fontSize: 13, lineHeight: 1.55 }}>
                       <Link href={`/projects/${succ.slug}`} className={styles.successorLink}>
                         {succ.title[locale]} ↗
                       </Link>

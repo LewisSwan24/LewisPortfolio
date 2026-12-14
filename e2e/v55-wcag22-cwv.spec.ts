@@ -115,7 +115,7 @@ test.describe("v5.5 Dual-Market Toggles & WCAG 2.2 AA (2.5.8 / 2.4.11)", () => {
       await auditTargetSize258(page);
       await auditFocusNotObscured2411(page, 12);
 
-      // Dark #141413 parity check
+      // Dark #111113 parity check
       const darkBtn = page.getByRole("button", { name: "Switch theme to dark mode" });
       if (await darkBtn.isVisible()) {
         await darkBtn.click();

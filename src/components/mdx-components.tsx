@@ -103,11 +103,11 @@ export function getMdxComponents(locale = "en"): MDXComponents {
       type?: "info" | "warning" | "tip";
       children: React.ReactNode;
     }) => {
+      // One quiet tile for all three; a warning gets the darker line.
       const styles = {
-        info: "bg-blue-50 dark:bg-blue-950/30 border-blue-200 dark:border-blue-800",
-        warning:
-          "bg-amber-50 dark:bg-amber-950/30 border-amber-200 dark:border-amber-800",
-        tip: "bg-green-50 dark:bg-green-950/30 border-green-200 dark:border-green-800",
+        info: "bg-muted border-transparent",
+        warning: "bg-muted border-border-strong",
+        tip: "bg-muted border-transparent",
       };
 
       return (
