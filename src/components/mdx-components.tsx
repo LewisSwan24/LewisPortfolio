@@ -4,6 +4,7 @@ import { isValidElement } from "react";
 import Image from "next/image";
 import { DynamicImageGallery } from "./DynamicImports";
 import { CodeBlock } from "./CodeBlock";
+import { ArticleTable } from "./content/ArticleTable";
 import { AnchorNote } from "./ui/AnchorNote";
 import { getBlurDataURL } from "@/lib/image-utils";
 import { localizeInternalHref } from "@/lib/locale-href";
@@ -96,6 +97,8 @@ export function getMdxComponents(locale = "en"): MDXComponents {
         {children}
       </code>
     ),
+    table: (props) => <ArticleTable {...props} locale={locale} />,
+    th: (props) => <th scope="col" {...props} />,
     Callout: ({
       type = "info",
       children,

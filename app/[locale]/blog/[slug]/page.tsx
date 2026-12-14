@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import { getAllBlogPosts, getBlogPost } from "@/lib/blog";
 import { getMdxComponents } from "@/components/mdx-components";
+import { articleMdxOptions } from "@/lib/mdx-options";
 import { getLocale, getTranslations } from "next-intl/server";
 import {
   generateArticleSchema,
@@ -173,7 +174,11 @@ export default async function BlogPostPage({ params }: Props) {
             </div>
             <div className="v4-reading-main">
               <article className="blog-article">
-                <MDXRemote source={post.content} components={getMdxComponents(locale)} />
+                <MDXRemote
+                  source={post.content}
+                  components={getMdxComponents(locale)}
+                  options={articleMdxOptions}
+                />
               </article>
 
               <div className="blog-share">
