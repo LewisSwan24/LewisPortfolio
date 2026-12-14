@@ -22,7 +22,7 @@
     "tagline": "interaction & product designer · design technologist"
   },
   "hero": {
-    "eyebrow": "Interaction & Product Designer · Design Technologist · Swansea CS BSc + UQ Interaction Design (Nov 2026)",
+    "eyebrow": "Interaction & Product Designer · Design Technologist · Swansea CS BSc + UQ Interaction Design (2026)",
     "headline": {
       "a": "Shape the human rule,",
       "b": "then prove it in",
@@ -43,7 +43,7 @@
     "label": "Hiring snapshot",
     "reading": {
       "label": "Degrees",
-      "val": "BSc (Hons) CS (Swansea 2:1) · Master of IxD (UQ, Nov 2026)"
+      "val": "BSc (Hons) CS (Swansea 2:1) · Master of IxD (UQ, 2026)"
     },
     "learning": {
       "label": "Strength",
@@ -51,7 +51,7 @@
     },
     "location": {
       "label": "Availability",
-      "val": "Brisbane · Graduating Nov 2026 · Open to AU & APAC full-time roles"
+      "val": "Brisbane · Graduated 2026 · Open to AU & APAC full-time roles"
     }
   },
   "approach": {
@@ -171,7 +171,7 @@
   "home": {
     "greeting": "Hi, I'm ",
     "name": "Lewis",
-    "subHeadline": "Interaction & Product Designer · UQ Master of Interaction Design (Nov 2026), Swansea CS BSc.",
+    "subHeadline": "Interaction & Product Designer · UQ Master of Interaction Design (2026), Swansea CS BSc.",
     "findMeOn": "Find me on",
     "portfolioLabel": "Portfolio",
     "featuredProjects": "Featured Projects",
@@ -180,7 +180,7 @@
     "skillsAndTools": "Skills & Tools",
     "skillsAndToolsDescription": "Core competencies developed through academic study and hands-on projects.",
     "letsWorkTogether": "Let's Work Together",
-    "letsWorkTogetherDescription": "I'm graduating November 2026 and looking for full-time graduate roles, and excited to contribute to meaningful design projects.",
+    "letsWorkTogetherDescription": "I finished my Master of Interaction Design at UQ in 2026. I'm looking for full-time graduate roles, and excited to contribute to meaningful design projects.",
     "featuredProjectsEmpty": "Featured projects coming soon.",
     "stats": {
       "userInterviews": "User Interviews",
@@ -200,7 +200,7 @@
       "suffix": " interaction boundaries"
     },
     "intro": {
-      "p1": "Completing a Master of Interaction Design at The University of Queensland (Nov 2026) after a BSc (Hons) in Computer Science at Swansea University (2:1).",
+      "p1": "Master of Interaction Design from The University of Queensland (2026), after a BSc (Hons) in Computer Science at Swansea University (2:1).",
       "p2": "I treat every interface as a testable contract: surface where automation overreaches human control, reject brittle shortcuts early, and ship running software or hardware to falsify weak assumptions."
     },
     "profilePhoto": "Profile Photo",
@@ -314,7 +314,7 @@
       "text": "I design interactions that help people stay oriented.",
       "em": "oriented"
     },
-    "p1": "I'm finishing my Master of Interaction Design at The University of Queensland in November 2026 after earning a BSc (Hons) in Computer Science (2:1) at Swansea University in Wales. Training in both engineering and design keeps me realistic about what software and hardware can actually handle once latency, permissions, and tired users come into play.",
+    "p1": "I completed my Master of Interaction Design at The University of Queensland in 2026, after earning a BSc (Hons) in Computer Science (2:1) at Swansea University in Wales. Training in both engineering and design keeps me realistic about what software and hardware can actually handle once latency, permissions, and tired users come into play.",
     "p2": "My work sits where people meet complex systems: AI tools that act beyond what users are confident about, multiplayer hardware that pulls people out of solo silence, and workflows that hide failures or privacy risks. Rather than stopping at static slides, I build working prototypes in TypeScript, Electron, Chrome extensions, or ESP32 C++, so a rule can visibly fail and then be revised.",
     "p3": "In AI-assisted builds I am clear about what I own: the human tension, the shortcuts that were rejected, the limits on when the product refuses, and the acceptance checks on real hardware or in Playwright. I treat generated code as a draft to check, not as correct by default.",
     "p4": "If you have a complex interaction problem or a graduate opening, write to me and I'll get back to you quickly.",
@@ -340,7 +340,7 @@
     "cv": "View Resume & Role Decks",
     "tl": {
       "label": "Briefly",
-      "y2026": "Exhibited MazeRunners; built On The Beat, Grassland Iron Tide, Walkie, Lamplight Nook, and Resume Autofill. Graduating in Nov, open to product/interaction design & design engineering teams.",
+      "y2026": "Exhibited MazeRunners; built On The Beat, Grassland Iron Tide, Walkie, Lamplight Nook, and Resume Autofill. Completed the UQ master's; open to product/interaction design & design engineering teams.",
       "y2025": "Started the Master of Interaction Design at UQ in Feb: research methods, IA, physical computing.",
       "y2024": "Graduated from Swansea University in Jul with a BSc (Hons) in Computer Science, 2:1.",
       "y2020": "Moved to Wales to study Computer Science at Swansea University."

@@ -139,8 +139,8 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
             </h3>
             <p className="prose" style={{ fontSize: 14, margin: 0 }}>
               {isZh
-                ? "先确认团队目前卡在产品定义、AI 边界设计还是全栈原型交付。同时同步我的时间安排：2026 年 11 月毕业，常驻布里斯班，可接澳新和亚太全职岗位。"
-                : "Confirm whether your team prioritizes interaction architecture, AI guardrails, or full-stack prototyping—aligned with my Nov 2026 graduation and AU/APAC full-time availability."}
+                ? "先确认团队目前卡在产品定义、AI 边界设计还是全栈原型交付。同时同步我的情况：2026 年硕士毕业，常驻布里斯班，可接澳新和亚太全职岗位。"
+                : "Confirm whether your team prioritizes interaction architecture, AI guardrails, or full-stack prototyping—and how that fits my availability for AU/APAC full-time roles."}
             </p>
           </article>
           <article className="v4-studio-plate" style={{ padding: 20 }}>

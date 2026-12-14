@@ -131,8 +131,8 @@ export default async function HomePage() {
               <span>{isZh ? "教育经历 · 技能" : "Education · Skills"}</span>
               <strong>
                 {isZh
-                  ? "斯旺西 CS 本科 (2:1) × UQ 交互硕士 (2026.11 毕业)"
-                  : "Swansea CS BSc (2:1) × UQ IxD Master (Nov 2026)"}
+                  ? "斯旺西 CS 本科 (2:1) × UQ 交互硕士 (2026)"
+                  : "Swansea CS BSc (2:1) × UQ IxD Master (2026)"}
               </strong>
               <strong>
                 {isZh

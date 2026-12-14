@@ -33,9 +33,9 @@ type Row = { name: string; text: string; href?: string; linkLabel?: string };
 const COPY = {
   en: {
     strip:
-      "Interaction & Product Designer · Turning ideas into working AI prototypes · Graduating November 2026 · Brisbane",
+      "Interaction & Product Designer · Turning ideas into working AI prototypes · Master of Interaction Design, 2026 · Brisbane",
     lede:
-      "Computer science graduate finishing a master's in interaction design at the University of Queensland. I start from user needs, turn them into clear design rules, and build working prototypes to test them: phone apps, wristbands, and tools that act for users. AI coding tools write most of the code; I own the problem framing, rules, acceptance checks and iteration decisions. Each entry below separates my work from the team's.",
+      "Computer science graduate with a Master of Interaction Design from the University of Queensland (2026). I start from user needs, turn them into clear design rules, and build working prototypes to test them: phone apps, wristbands, and tools that act for users. AI coding tools write most of the code; I own the problem framing, rules, acceptance checks and iteration decisions. Each entry below separates my work from the team's.",
     projects: "Projects",
     other: "Other projects",
     coursework: "Coursework",
@@ -134,9 +134,9 @@ const COPY = {
     languages: "Mandarin (native) · English (UK bachelor's and Australian master's, both taught in English)",
   },
   zh: {
-    strip: "交互与产品设计师｜能把想法做成可运行的 AI 原型 · 2026 年 11 月毕业 · 布里斯班",
+    strip: "交互与产品设计师｜能把想法做成可运行的 AI 原型 · 交互设计硕士，2026 年毕业 · 布里斯班",
     lede:
-      "计算机科学本科，2026 年 11 月昆士兰大学交互设计硕士毕业。我从用户需求出发，定出明确的设计规则，再做成可运行原型去验证。原型包括手机 App、手环和代用户执行操作的工具。代码大部分由 AI 编码工具编写，我负责问题定义、规则、验收和迭代判断。各项目均分开标明个人职责与团队贡献。",
+      "计算机科学本科，2026 年昆士兰大学交互设计硕士毕业。我从用户需求出发，定出明确的设计规则，再做成可运行原型去验证。原型包括手机 App、手环和代用户执行操作的工具。代码大部分由 AI 编码工具编写，我负责问题定义、规则、验收和迭代判断。各项目均分开标明个人职责与团队贡献。",
     projects: "项目经验",
     other: "其他项目",
     coursework: "课程",
