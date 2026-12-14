@@ -99,6 +99,7 @@ h1.h-display {
 .btn-ghost { background: var(--surface); color: var(--text); border-color: var(--border-strong); }
 .btn-ghost:hover { border-color: var(--text); box-shadow: inset 0 0 0 1px var(--text); }
 .btn .arrow { transition: transform var(--dur-2) var(--ease-spring); display: inline-block; flex: none; width: 16px; height: 16px; font-size: 12px; overflow: hidden; text-indent: 100%; white-space: nowrap; background: currentColor; mask: var(--icon-arrow) center / contain no-repeat; }
+.btn .arrow-out { width: 12px; height: 12px; mask-image: var(--icon-out); }
 .btn:hover .arrow { transform: translateX(4px); }
 
 .tag {
@@ -168,7 +169,6 @@ html {
     font-size: 15px;
     white-space: nowrap;
   }
-  .pd-nav-tools { gap: 4px; }
 }
 .pd-nav-brand {
   display: inline-flex; align-items: baseline; gap: 10px;
@@ -227,6 +227,11 @@ html {
   }
 }
 .pd-nav-tools { display: flex; align-items: center; gap: 8px; font-family: var(--font-ui); font-size: 13px; }
+/* The Chinese name is the longest; on the narrowest phones it pushed the theme button out of the frame. */
+@media (max-width: 352px) {
+  .pd-nav-brand { font-size: 13px; }
+  .pd-nav-tools { gap: 2px; }
+}
 .pd-nav-tools button, .pd-nav-tools a.tool {
   display: inline-flex; align-items: center; justify-content: center;
   min-width: 36px; min-height: 36px;

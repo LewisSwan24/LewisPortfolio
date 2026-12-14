@@ -195,8 +195,7 @@ html { scroll-behavior: smooth; }
   h4 { font-size: 10.5pt !important; }
   /* v7.0 block 4: these moved up a heading level (h4→h3, h3→h2) for the
      outline; keep the size and spacing they printed at before. */
-  .approach-step h3, .about-philo-item h3 { font-size: 10.5pt !important; }
-  .approach-step h3 { margin-bottom: 0 !important; }
+  .about-philo-item h3 { font-size: 10.5pt !important; }
   .about-philo-item h3 { margin-bottom: 10px !important; }
   .idx-flag-title { font-size: 10pt !important; margin-bottom: 6pt !important; }
   p, li, dd, dt, .prose { font-size: 9pt !important; line-height: 1.38 !important; color: #000 !important; }

@@ -42,7 +42,7 @@
   color: var(--text-3);
   text-decoration: none;
   display: inline-flex; gap: 8px; margin-bottom: var(--s-6);
-  align-items: center; min-height: 24px; /* WCAG 2.5.8 target size */
+  align-items: center; min-height: 28px; /* WCAG 2.5.8 target size, 24px, with room to spare */
 }
 .cs-back:hover { color: var(--accent); }
 /* The shared h1 rule caps the width in em, not ch: ch follows whichever font is

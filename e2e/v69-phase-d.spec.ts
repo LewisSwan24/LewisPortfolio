@@ -16,6 +16,9 @@ const PHONE = { width: 390, height: 844 };
 async function tapPill(page: Page) {
   const el = page.locator("[data-chapter-pill]");
   await expect(el).toBeVisible();
+  // While the page-in animation (720ms) moves .page, this fixed pill is laid out
+  // against the page instead of the screen, so its box is thousands of pixels down.
+  await page.locator(".page").first().evaluate((page) => Promise.all(page.getAnimations().map((a) => a.finished)));
   // Wait for the pill to finish sliding in, as locator.click() would.
   let box = (await el.boundingBox())!;
   await expect

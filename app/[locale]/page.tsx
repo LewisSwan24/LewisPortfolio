@@ -3,6 +3,9 @@ import { getTranslations, getLocale } from "next-intl/server";
 import { LocalizedServerLink as Link } from "@/components/LocalizedServerLink";
 import { TransitionLink } from "@/components/navigation/TransitionLink";
 import { PracticeDeck } from "@/components/hero/PracticeDeck";
+import { ProjectMosaic } from "@/components/hero/ProjectMosaic";
+import { DashedSteps } from "@/components/ui/DashedSteps";
+import { Icon, type IconName } from "@/components/ui/Icon";
 import { ManuscriptReveal } from "@/components/motion/ManuscriptReveal";
 import { VizMaze } from "@/components/viz/ProjectViz";
 import { ProjectCoverImage } from "@/components/viz/ProjectCoverImage";
@@ -32,14 +35,15 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-type ProjKey = CurrentProjectSlug;
+const APPROACH_ICONS: readonly IconName[] = ["search", "lock", "play", "check"];
 
-function FeatCard({ n, k, href, priority = false, viz, t, locale, externalLinks }: {
+function FeatCard({ n, k, href, wide = false, viz, t, locale, externalLinks }: {
   externalLinks: ReadonlyArray<{ label: string; labelZh?: string; href: string; external?: boolean }>;
   n: string;
   k: CurrentProjectSlug;
   href: string;
-  priority?: boolean;
+  /** The first two cases take half the row each. */
+  wide?: boolean;
   viz?: React.ReactNode;
   t: Awaited<ReturnType<typeof getTranslations>>;
   locale: ProofLocale;
@@ -57,8 +61,7 @@ function FeatCard({ n, k, href, priority = false, viz, t, locale, externalLinks 
             <ProjectCoverImage
               cover={cover}
               locale={locale}
-              sizes="(max-width: 600px) 100vw, (max-width: 960px) 50vw, 420px"
-              priority={priority}
+              sizes={wide ? "(max-width: 600px) 100vw, (max-width: 960px) 50vw, 592px" : "(max-width: 600px) 100vw, (max-width: 960px) 50vw, 288px"}
             />
           ) : (
             viz
@@ -105,8 +108,8 @@ export default async function HomePage() {
   return (
     <main className="page v4-home" data-screen-label="01 Home · V4 Studio">
       <section className="hero container">
-        <div className="v4-editorial-grid" style={{ alignItems: "center" }}>
-          <div className="hero-text v4-span-5">
+        <div className="hero-split">
+          <div className="hero-text">
             <div className="eyebrow">{t("hero.eyebrow")}</div>
             <h1 className="h-display h1">
               {t.rich("hero.headline.a", { nobr: (c) => <span className="nobr">{c}</span> })}{" "}
@@ -120,47 +123,44 @@ export default async function HomePage() {
               <Link href="/projects" className="btn btn-primary">
                 {t("hero.cta.work")} <span className="arrow">→</span>
               </Link>
-              <Link href="/ai" className="btn btn-ghost">
-                {isZh ? "AI 实验室" : "AI Lab"} <span className="arrow">→</span>
-              </Link>
+              <a
+                href={`/resume/lewis-dong-resume-${proofLocale}.pdf`}
+                download
+                className="btn btn-ghost hero-pdf-link"
+              >
+                {isZh ? "PDF 简历" : "PDF CV"} <span className="arrow arrow-out">↗</span>
+              </a>
               <Link href="/contact" className="btn btn-ghost">
                 {t("hero.cta.note")} <span className="arrow">→</span>
               </Link>
             </div>
-            <div className="hero-focus-strip" aria-label={isZh ? "招聘与简历及快捷入口" : "Hire & CV and quick links"}>
-              <span>{isZh ? "教育经历 · 技能" : "Education · Skills"}</span>
-              <strong>
-                {isZh
-                  ? "斯旺西 CS 本科 (2:1) × UQ 交互硕士 (2026)"
-                  : "Swansea CS BSc (2:1) × UQ IxD Master (2026)"}
-              </strong>
-              <strong>
-                {isZh
-                  ? "TypeScript · Electron · ESP32 · 可验证真实原型"
-                  : "TypeScript · Electron · ESP32 · Testable builds"}
-              </strong>
-              <strong>
-                {isZh
-                  ? "常驻布里斯班 · 面向澳新全职（可搬迁/远程）及亚太团队"
-                  : "Brisbane · AU & APAC Full-Time Roles"}
-              </strong>
-              <div className="hero-hr-links">
-                <a
-                  href={`/resume/lewis-dong-resume-${proofLocale}.pdf`}
-                  download
-                  className="hero-pdf-link"
-                >
-                  {isZh ? "PDF 简历 ↗" : "PDF CV ↗"}
-                </a>
-                <Link href="/hire" className="hero-hire-link">
-                  {isZh ? "招聘与简历 ↗" : "Hire & CV ↗"}
-                </Link>
-              </div>
-            </div>
           </div>
-          <div className="hero-visual v4-span-7 v4-studio-plate">
-            <PracticeDeck />
-          </div>
+          <ProjectMosaic locale={proofLocale} label={t("feat.label")} />
+        </div>
+
+        <div className="hero-focus-strip" aria-label={isZh ? "招聘与简历及快捷入口" : "Hire & CV and quick links"}>
+          <span className="hero-focus-label">{isZh ? "教育经历 · 技能" : "Education · Skills"}</span>
+          <strong>
+            <Icon name="file" />
+            {isZh
+              ? "斯旺西 CS 本科 (2:1) × UQ 交互硕士 (2026)"
+              : "Swansea CS BSc (2:1) × UQ IxD Master (2026)"}
+          </strong>
+          <strong>
+            <Icon name="laptop" />
+            {isZh
+              ? "TypeScript · Electron · ESP32 · 可验证真实原型"
+              : "TypeScript · Electron · ESP32 · Testable builds"}
+          </strong>
+          <strong>
+            <Icon name="place" />
+            {isZh
+              ? "常驻布里斯班 · 面向澳新全职（可搬迁/远程）及亚太团队"
+              : "Brisbane · AU & APAC Full-Time Roles"}
+          </strong>
+          <Link href="/hire" className="hero-hire-link">
+            {isZh ? "招聘与简历" : "Hire & CV"}
+          </Link>
         </div>
       </section>
 
@@ -184,7 +184,7 @@ export default async function HomePage() {
                 n={String(index + 1).padStart(2, "0")}
                 k={record.slug}
                 href={`/projects/${record.slug}`}
-                priority={index < 3}
+                wide={index < 2}
                 t={t}
                 locale={proofLocale}
                 viz={record.slug === "maze" ? <VizMaze locale={proofLocale} /> : undefined}
@@ -196,26 +196,29 @@ export default async function HomePage() {
       </section>
 
       <section className="section container">
-        <div className="v4-editorial-grid">
-          <div className="approach-text v4-span-4 v4-rail-sticky">
-            <div className="label">{t("approach.label")}</div>
-            <h2 className="h-display h2">
-              {t("approach.title.text")} <em>{t("approach.title.em")}</em>
-            </h2>
-            <p className="prose">{t("approach.body")}</p>
-          </div>
-          <div className="v4-span-8">
+        <div className="approach">
+          <div>
+            <div className="approach-text">
+              <div className="label">{t("approach.label")}</div>
+              <h2 className="h-display h2">
+                {t("approach.title.text")} <em>{t("approach.title.em")}</em>
+              </h2>
+              <p className="prose">{t("approach.body")}</p>
+            </div>
             <ManuscriptReveal itemSelector="[data-reveal-item]">
-              <div className="approach-steps">
-                {[1, 2, 3, 4].map((i) => (
-                  <div className="approach-step" key={i} data-reveal-item="">
-                    <div className="num">0{i}</div>
-                    <h3>{t(`approach.step.${i}.t`)}</h3>
-                    <p>{t(`approach.step.${i}.b`)}</p>
-                  </div>
-                ))}
-              </div>
+              <DashedSteps
+                label={t("approach.label")}
+                steps={([1, 2, 3, 4] as const).map((i) => ({
+                  key: String(i),
+                  icon: APPROACH_ICONS[i - 1],
+                  title: t(`approach.step.${i}.t`),
+                  body: t(`approach.step.${i}.b`),
+                }))}
+              />
             </ManuscriptReveal>
+          </div>
+          <div className="hero-visual">
+            <PracticeDeck />
           </div>
         </div>
       </section>
@@ -245,11 +248,12 @@ export default async function HomePage() {
                 >
                   <div className="latest-meta">
                     <span>{dateFmt}</span>
-                    <span aria-hidden>·</span>
                     <span>{post.readingTime}</span>
                   </div>
-                  <h3 className="latest-title">{post.title}</h3>
-                  <p className="latest-excerpt">{post.excerpt}</p>
+                  <div className="latest-words">
+                    <h3 className="latest-title">{post.title}</h3>
+                    <p className="latest-excerpt">{post.excerpt}</p>
+                  </div>
                   {post.tags[0] && (
                     <span className="latest-tag">{post.tags[0]}</span>
                   )}
@@ -262,6 +266,9 @@ export default async function HomePage() {
 
       <section className="container">
         <div className="end-cta">
+          <span className="end-cta-tile">
+            <Icon name="envelope" size={20} />
+          </span>
           <h3 className="h-display">
             {isZh ? (
               <>
@@ -274,15 +281,15 @@ export default async function HomePage() {
             )}
           </h3>
           <div>
-            <p className="prose" style={{ marginBottom: 24 }}>
+            <p className="prose">
               {isZh
                 ? "每一封认真来信，48 小时内必回。可以直接发邮件，也可以填联系页的快速留言表。"
                 : "Write to me directly or leave a quick note on /contact. I reply within 48 hours."}
             </p>
-            <Link href="/contact" className="btn btn-primary">
-              {t("hero.cta.note")} <span className="arrow">→</span>
-            </Link>
           </div>
+          <Link href="/contact" className="btn btn-primary">
+            {t("hero.cta.note")} <span className="arrow">→</span>
+          </Link>
         </div>
       </section>
     </main>
