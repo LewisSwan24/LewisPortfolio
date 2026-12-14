@@ -1,0 +1,48 @@
+/* Markdown tables in articles. Kept out of the global sheet: only articles
+   load it. */
+.wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  /* A dark line on the edge that hides more columns. The first two layers move
+     with the content and cover the line once that end is reached. */
+  background:
+    linear-gradient(var(--surface), var(--surface)) left / 2px 100% no-repeat local,
+    linear-gradient(var(--surface), var(--surface)) right / 2px 100% no-repeat local,
+    linear-gradient(var(--text), var(--text)) left / 2px 100% no-repeat scroll,
+    linear-gradient(var(--text), var(--text)) right / 2px 100% no-repeat scroll,
+    var(--surface);
+}
+
+.wrap:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.table {
+  width: 100%;
+  min-width: 560px;
+  border-collapse: collapse;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.table th,
+.table td {
+  /* Chinese wraps between any two characters, so a column needs a floor. */
+  min-width: 88px;
+  padding: var(--s-3) var(--s-4);
+  text-align: left;
+  vertical-align: top;
+  color: var(--text-2);
+}
+
+.table thead th {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-3);
+}
+
+.table tbody td {
+  border-top: 1px solid var(--border);
+}
