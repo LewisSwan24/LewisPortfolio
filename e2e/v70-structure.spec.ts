@@ -139,6 +139,24 @@ test.describe("L2 /lab folds the token and state-graph modules", () => {
     await expect(fold.getByRole("button", { name: /^(Show less|收起)/ })).toBeVisible();
   });
 
+  // Find-in-page can scroll the folded part. Opening the fold drops that scroll,
+  // which used to pull the button from under the pointer halfway through a click.
+  test("a click in folded content that was scrolled still lands", async ({ page }) => {
+    await page.setViewportSize(PHONE);
+    await page.goto("/lab", { waitUntil: "networkidle" });
+    const fold = page.getByTestId("lab-fold-fsm");
+    const button = fold.locator("[data-testid^=fsm-state-btn-]").nth(1);
+    await button.scrollIntoViewIfNeeded();
+    await fold.locator(".foldable-body").evaluate((el) => el.scrollTo(0, 60));
+    const before = (await button.boundingBox())!;
+    await page.mouse.move(before.x + before.width / 2, before.y + before.height / 2);
+    await page.mouse.down();
+    await expect(fold).toHaveAttribute("data-folded", "false");
+    expect(Math.abs((await button.boundingBox())!.y - before.y)).toBeLessThanOrEqual(1);
+    await page.mouse.up();
+    await expect(button).toHaveAttribute("aria-pressed", "true");
+  });
+
   test("/lab on a phone is at least 5 screens shorter", async ({ page }) => {
     await page.setViewportSize(PHONE);
     await page.goto("/lab");

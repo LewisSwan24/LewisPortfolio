@@ -20,9 +20,6 @@ importers:
       feed:
         specifier: ^5.2.0
         version: 5.2.0
-      geist:
-        specifier: 1.3.1
-        version: 1.3.1(next@15.5.29(@babel/core@7.29.0)(@opentelemetry/api@1.10.0)(@playwright/test@1.65.1)(@types/node@22.19.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))
       github-slugger:
         specifier: ^2.0.0
         version: 2.0.0
@@ -3048,11 +3045,6 @@ packages:
 
   functions-have-names@1.2.3:
     resolution: {integrity: sha512-xckBUXyTIqT97tq2x2AMb+g163b5JFysYk0x4qxNFwbfQkmNZoiRHb6sPzI9/QV33WeuvVYBUIiD4NzNIyqaRQ==}
-
-  geist@1.3.1:
-    resolution: {integrity: sha512-Q4gC1pBVPN+D579pBaz0TRRnGA4p9UK6elDY/xizXdFk/g4EKR5g0I+4p/Kj6gM0SajDBZ/0FvDV9ey9ud7BWw==}
-    peerDependencies:
-      next: '>=13.2.0'
 
   generator-function@2.0.1:
     resolution: {integrity: sha512-SFdFmIJi+ybC0vjlHN0ZGVGHc3lgE0DxPAT0djjVg+kjOnSqclqmj0KQ7ykTOLP6YxoqOvuAODGdcHJn+43q3g==}
@@ -7820,10 +7812,6 @@ snapshots:
       is-callable: 1.2.7
 
   functions-have-names@1.2.3: {}
-
-  geist@1.3.1(next@15.5.29(@babel/core@7.29.0)(@opentelemetry/api@1.10.0)(@playwright/test@1.65.1)(@types/node@22.19.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)):
-    dependencies:
-      next: 15.5.29(@babel/core@7.29.0)(@opentelemetry/api@1.10.0)(@playwright/test@1.65.1)(@types/node@22.19.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
 
   generator-function@2.0.1: {}
 

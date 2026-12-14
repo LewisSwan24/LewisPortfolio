@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
-import { GeistMono } from "geist/font/mono";
 import { getLocale } from "next-intl/server";
 import "@/styles/globals.css";
 import { siteConfig } from "@/lib/site";
@@ -38,6 +37,16 @@ const zcoolKuaiLe = localFont({
   declarations: [{ prop: "unicode-range", value: "U+3000-303F, U+4E00-9FFF, U+FF00-FFEF" }],
 });
 
+// Code blocks only, so it is not preloaded: pages without code never fetch it.
+const geistMono = localFont({
+  src: "./fonts/geist-mono.woff2",
+  weight: "100 900",
+  variable: "--font-geist-mono",
+  display: "swap",
+  preload: false,
+  adjustFontFallback: false,
+});
+
 export const viewport: Viewport = {
   colorScheme: "light dark",
 };
@@ -64,7 +73,7 @@ export default async function RootLayout({
   return (
     <html
       lang={locale}
-      className={`${lexend.variable} ${shantellSans.variable} ${zcoolKuaiLe.variable} ${GeistMono.variable}`}
+      className={`${lexend.variable} ${shantellSans.variable} ${zcoolKuaiLe.variable} ${geistMono.variable}`}
       data-theme="light"
       suppressHydrationWarning
     >

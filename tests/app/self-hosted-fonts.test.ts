@@ -34,8 +34,8 @@ describe("self-hosted fonts", () => {
     expect(offenders).toEqual([]);
   });
 
-  it("ships the three faces as WOFF2 files with their OFL licence", () => {
-    const files = { "lexend-latin.woff2": 80, "shantell-sans-bold-latin.woff2": 80, "zcool-kuaile-titles.woff2": 120 };
+  it("ships the four faces as WOFF2 files with their OFL licence", () => {
+    const files = { "lexend-latin.woff2": 80, "shantell-sans-bold-latin.woff2": 80, "zcool-kuaile-titles.woff2": 120, "geist-mono.woff2": 60 };
     for (const [file, maxKb] of Object.entries(files)) {
       const buf = readFileSync(join(FONT_DIR, file));
       expect(buf.subarray(0, 4).toString("ascii"), file).toBe("wOF2");
@@ -43,7 +43,7 @@ describe("self-hosted fonts", () => {
     }
     const licence = readFileSync(join(FONT_DIR, "OFL.txt"), "utf8");
     expect(licence).toContain("SIL OPEN FONT LICENSE Version 1.1");
-    for (const name of ["Lexend", "Shantell Sans", "ZCOOL KuaiLe"]) expect(licence).toContain(name);
+    for (const name of ["Lexend", "Shantell Sans", "ZCOOL KuaiLe", "Geist Mono"]) expect(licence).toContain(name);
   });
 
   it("the root layout loads them locally under the CSS variables the tokens use", () => {
@@ -54,6 +54,7 @@ describe("self-hosted fonts", () => {
       "--font-sans": "lexend-latin.woff2",
       "--font-title-latin": "shantell-sans-bold-latin.woff2",
       "--font-title-zh": "zcool-kuaile-titles.woff2",
+      "--font-geist-mono": "geist-mono.woff2",
     };
     for (const [variable, file] of Object.entries(faces)) {
       expect(layout).toContain(`"./fonts/${file}"`);

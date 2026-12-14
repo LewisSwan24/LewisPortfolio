@@ -1,8 +1,9 @@
 Copyright 2018 The Lexend Project Authors (https://github.com/googlefonts/lexend), with Reserved Font Name “RevReading Lexend”.
 Copyright 2022 The Shantell Sans Project Authors (https://github.com/arrowtype/shantell-sans)
 Copyright 2018 The ZCOOL KuaiLe Project Authors (https://github.com/googlefonts/zcool-kuaile)
+Copyright (c) 2023 Vercel, in collaboration with basement.studio (Geist Mono, https://github.com/vercel/geist-font)
 
-Files: lexend-latin.woff2, shantell-sans-bold-latin.woff2 and zcool-kuaile-titles.woff2, each cut down to the characters the site uses.
+Files: lexend-latin.woff2, shantell-sans-bold-latin.woff2 and zcool-kuaile-titles.woff2, each cut down to the characters the site uses, and geist-mono.woff2, unchanged.
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
