@@ -146,11 +146,11 @@ test.describe("L2 /lab folds the token and state-graph modules", () => {
     await page.goto("/lab", { waitUntil: "networkidle" });
     const fold = page.getByTestId("lab-fold-fsm");
     const button = fold.locator("[data-testid^=fsm-state-btn-]").nth(1);
-    await button.scrollIntoViewIfNeeded();
-    await fold.locator(".foldable-body").evaluate((el) => el.scrollTo(0, 60));
+    // Centred, so the button is in the part that shows at any screen height.
+    await button.evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
+    expect(await fold.locator(".foldable-body").evaluate((el) => el.scrollTop)).toBeGreaterThan(20);
     const before = (await button.boundingBox())!;
     await page.mouse.move(before.x + before.width / 2, before.y + before.height / 2);
-    // Focus opens the fold here, except on iOS Safari, where a tap does not focus a button.
     await page.mouse.down();
     expect(Math.abs((await button.boundingBox())!.y - before.y)).toBeLessThanOrEqual(1);
     await page.mouse.up();
