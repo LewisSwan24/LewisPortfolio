@@ -5,7 +5,6 @@ import robots from "../../app/robots";
 import manifest from "../../app/manifest";
 import { siteConfig } from "@/lib/site";
 import { CURRENT_PROJECT_SLUGS, PROJECT_OG_COPY } from "@/lib/project-routes";
-import { getCaseMood } from "@/lib/cases/mood";
 import { getAllBlogPosts } from "@/lib/blog";
 
 vi.mock("next/og", () => ({
@@ -91,7 +90,7 @@ describe("Open Graph images", () => {
     expect(mod.generateStaticParams()).toEqual(CURRENT_PROJECT_SLUGS.map((slug) => ({ slug })));
   });
 
-  it("project image carries the case title, one-liner, mood colour and URL, and still renders without fonts", async () => {
+  it("project image carries the case title, one-liner, accent line and URL, and still renders without fonts", async () => {
     const { default: Image } = await import("../../app/[locale]/projects/[slug]/opengraph-image");
     const slug = CURRENT_PROJECT_SLUGS[0];
     const res = (await Image({ params: Promise.resolve({ slug }) })) as unknown as Captured;
@@ -100,7 +99,7 @@ describe("Open Graph images", () => {
     expect(text).toContain(PROJECT_OG_COPY[slug].oneLiner);
     expect(text).toContain(`CASE STUDY · ${slug.toUpperCase()}`);
     expect(text).toContain(`${host}/projects/${slug}`);
-    expect(stylesOf(res.element)[0].borderTop).toBe(`8px solid ${getCaseMood(slug).light}`);
+    expect(stylesOf(res.element)[0].borderTop).toBe("8px solid #0066cc");
     expect(res.options).toMatchObject({ width: 1200, height: 630, fonts: undefined });
   });
 
@@ -108,7 +107,7 @@ describe("Open Graph images", () => {
     const { default: Image } = await import("../../app/[locale]/projects/[slug]/opengraph-image");
     const res = (await Image({ params: Promise.resolve({ slug: "nope" }) })) as unknown as Captured;
     expect(textOf(res.element)).toContain("Project");
-    expect(stylesOf(res.element)[0].borderTop).toBe("8px solid #A63F2A");
+    expect(stylesOf(res.element)[0].borderTop).toBe("8px solid #0066cc");
   });
 
   it("blog image: one per post, with the post's title and excerpt", async () => {

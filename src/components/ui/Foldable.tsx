@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 
 /**
  * Shows the first screen of a long module and keeps the rest in the DOM
@@ -35,6 +35,15 @@ export function Foldable({
     return () => ro.disconnect();
   }, [open]);
 
+  // The folded part can have been scrolled (find-in-page does it). Opening drops
+  // that scroll, so the page takes it over and the focused control stays put.
+  const scrolled = useRef(0);
+  useLayoutEffect(() => {
+    if (!open || scrolled.current === 0) return;
+    window.scrollBy({ top: scrolled.current, behavior: "instant" });
+    scrolled.current = 0;
+  }, [open]);
+
   const folded = needed && !open;
 
   return (
@@ -43,7 +52,9 @@ export function Foldable({
         ref={bodyRef}
         className="foldable-body"
         onFocus={(e) => {
-          if (folded && e.target !== e.currentTarget) setOpen(true);
+          if (!folded || e.target === e.currentTarget) return;
+          scrolled.current = e.currentTarget.scrollTop;
+          setOpen(true);
         }}
       >
         {children}

@@ -97,7 +97,7 @@ export default async function InterviewPackPage() {
             <span className="eyebrow">
               {isZh ? "A4 设计论证评注本与角色 PDF Deck" : "Editorial Critique Print & Role Decks"}
             </span>
-            <h2 id="hire-decks-heading" className="h-display" style={{ fontSize: "clamp(20px, 2.2vw, 28px)", marginTop: 6 }}>
+            <h2 id="hire-decks-heading" className="h-display" style={{ fontSize: 20, marginTop: 6 }}>
               {isZh
                 ? "带进面试会议室的论证手稿（附直达可运行原型的 QR 二维码）"
                 : "Bringable A4 critique manuscripts with live QR jump codes"}

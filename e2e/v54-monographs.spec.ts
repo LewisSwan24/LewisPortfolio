@@ -28,7 +28,7 @@ test.describe("v5.4+ Monograph Library & Cluster Filtering", () => {
     );
   });
 
-  test("renders new Chinese monographs, Dark #141413, and Mobile 375px zero overflow", async ({
+  test("renders new Chinese monographs, Dark #111113, and Mobile 375px zero overflow", async ({
     page,
   }) => {
     await page.setViewportSize({ width: 1440, height: 900 });

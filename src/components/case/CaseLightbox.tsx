@@ -37,7 +37,7 @@ function supportsTopLayerExit(): boolean {
 }
 
 /**
- * Native `<dialog>` top-layer evidence inspector styled in Lively Icons tokens.
+ * Native `<dialog>` top-layer evidence inspector styled in Pencil & Rule tokens.
  * Supports Esc/backdrop dismissal (`closedby="any"` + fallback), left/right
  * keyboard navigation, and `@starting-style` / `allow-discrete` transitions.
  */

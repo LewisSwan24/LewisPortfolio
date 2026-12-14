@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type CSSProperties } from "react";
+import { useRef, useState } from "react";
 import { Foldable } from "@/components/ui/Foldable";
 import { useTheme } from "next-themes";
 import { getGsap } from "@/lib/motion/gsap";
@@ -11,45 +11,14 @@ type Locale = "en" | "zh";
 type EaseId = "power2.out" | "power3.out" | "back.out(1.2)";
 
 const SWATCHES = [
-  { token: "--bg", hexLight: "#F6F4EF", hexDark: "#111110", ratio: "Warm Bone / Deep Studio", ratioZh: "暖骨白 / 深炭工作室" },
-  { token: "--surface", hexLight: "#FCFBF8", hexDark: "#181816", ratio: "Primary Card Layer", ratioZh: "主卡片层" },
-  { token: "--surface-2", hexLight: "#ECE8DF", hexDark: "#222220", ratio: "Elevated Workbench", ratioZh: "抬升工作台层" },
-  { token: "--text", hexLight: "#151412", hexDark: "#F4F2ED", ratio: "16.4:1 / 16.9:1" },
-  { token: "--text-2", hexLight: "#3E3A33", hexDark: "#D6D3CB", ratio: "10.3:1 / 12.6:1 (AAA)" },
-  { token: "--text-3", hexLight: "#4E4940", hexDark: "#B8B5AD", ratio: "8.1:1 / 9.2:1 (AAA)" },
-  { token: "--border-strong", hexLight: "#6E675C", hexDark: "#726F67", ratio: "1px structural grid", ratioZh: "1px 结构网格" },
-  { token: "--accent", hexLight: "#A63F2A", hexDark: "#F4F2ED", ratio: "5.4:1 · primary action", ratioZh: "5.4:1 · 主要操作" },
-] as const;
-
-const CASE_MOOD_SWATCHES = [
-  {
-    labelEn: "Signal Vermilion · Physical Control",
-    labelZh: "信号朱砂 · 实体控制",
-    token: "#A63F2A",
-    darkHex: "#E69682",
-    cases: "walkie",
-  },
-  {
-    labelEn: "Steel Blue · Hardware & Signal",
-    labelZh: "冷钢蓝 · 硬件与信号",
-    token: "#2B4D6F",
-    darkHex: "#92BAE0",
-    cases: "maze / onthebeat",
-  },
-  {
-    labelEn: "Slate Indigo · Precision Gate",
-    labelZh: "岩板靛 · 精确校验把关",
-    token: "#3B4D70",
-    darkHex: "#A3B6E0",
-    cases: "autofill",
-  },
-  {
-    labelEn: "Warm Umber · Play & Narrative",
-    labelZh: "琥珀棕 · 叙事与游戏",
-    token: "#6E451F",
-    darkHex: "#DAB082",
-    cases: "lamplight / grassland",
-  },
+  { token: "--bg", hexLight: "#f5f5f7", hexDark: "#111113", ratio: "Page background", ratioZh: "页面底色" },
+  { token: "--surface", hexLight: "#ffffff", hexDark: "#1c1c1f", ratio: "Cards and fields", ratioZh: "卡片和输入框" },
+  { token: "--surface-2", hexLight: "#f0f0f3", hexDark: "#2a2a2e", ratio: "Tiles and hover", ratioZh: "小块底色与悬停" },
+  { token: "--text", hexLight: "#2c2c2e", hexDark: "#f5f5f5", ratio: "12.8:1 / 17.3:1 (AAA)" },
+  { token: "--text-3", hexLight: "#636366", hexDark: "#a8a8b0", ratio: "5.5:1 / 8.0:1 (AA / AAA)" },
+  { token: "--border", hexLight: "#8a8a8e", hexDark: "#77777f", ratio: "3.2:1 / 4.3:1 · 1px lines", ratioZh: "3.2:1 / 4.3:1 · 1px 细线" },
+  { token: "--accent", hexLight: "#0066cc", hexDark: "#f5f5f5", ratio: "5.1:1 / 17.3:1 · main action", ratioZh: "5.1:1 / 17.3:1 · 主要操作" },
+  { token: "--selected", hexLight: "#e6f0fa", hexDark: "#3a3a40", ratio: "The current choice", ratioZh: "当前选中" },
 ] as const;
 
 export function LabWorkbench({ locale }: { locale: Locale }) {
@@ -100,20 +69,20 @@ export function LabWorkbench({ locale }: { locale: Locale }) {
 
   return (
     <div className="container lab-grid">
-      {/* Module 01: V4 Swiss Editorial Token & Contrast Inspector.
+      {/* Module 01: Pencil & Rule token and contrast inspector.
           v7.0 L2: first screen shown, the rest behind "Show all". */}
       <Foldable isZh={isZh} testId="lab-fold-tokens" label={isZh ? "设计语言检查器" : "design system inspector"}>
       <section className="lab-module" aria-labelledby="lab-tokens-title">
         <div className="lab-module-head">
           <div>
-            <div className="label">01 · {isZh ? "V4 设计语言检查器" : "V4 Design System Inspector"}</div>
+            <div className="label">01 · {isZh ? "设计语言检查器" : "Design System Inspector"}</div>
             <h2 id="lab-tokens-title">
-              {isZh ? "现代瑞士编辑 · 暖骨白与深炭工作台色板" : "Swiss Editorial · Warm Bone White & Charcoal Studio"}
+              {isZh ? "笔与尺：冷灰纸面，1px 细线，一种蓝" : "Pencil & Rule: cool grey paper, 1px lines, one blue"}
             </h2>
             <p>
               {isZh
-                ? "1px 建筑级分隔线与 12 列不对称编辑网格。旗舰案例在顶栏与交互焦点配有专属 --case-mood 低饱和氛围色带。"
-                : "1px architectural hairlines on a 12-column asymmetric editorial grid. Flagship cases add a restrained AA-verified --case-mood ribbon."}
+                ? "层次靠 1px 细线和留白分开，不用阴影。浅色只有一种蓝，深色完全不带颜色。"
+                : "Layers are separated by 1px lines and space, never by shadows. Light has one blue, and dark has no colour at all."}
             </p>
           </div>
           <button
@@ -157,44 +126,24 @@ export function LabWorkbench({ locale }: { locale: Locale }) {
 
         <div className="lab-type-row">
           <div className="lab-type-card">
-            <div className="eyebrow">01 · {isZh ? "编辑展示字体" : "Editorial Display"} (500 / 700)</div>
+            <div className="eyebrow">01 · {isZh ? "页面标题" : "Page title"} (700)</div>
             <div className="lab-type-sample-title">
               {isZh ? "交互即规则" : "Rules you can feel"}
             </div>
-            <span className="eyebrow">Space Grotesk + Noto Sans SC · {isZh ? "1.25 字阶比例" : "1.25 scale"}</span>
+            <span className="eyebrow">Shantell Sans + ZCOOL KuaiLe · {isZh ? "一页只用一次" : "once per page"}</span>
           </div>
           <div className="lab-type-card">
             <div className="eyebrow">02 · {isZh ? "双语正文与界面" : "Bilingual Body & UI"} (400 / 600)</div>
             <div className="lab-type-sample-ui">
               {isZh ? "清晰胜过装饰，证据先于修辞。" : "Clarity over ornament, proof before prose."}
             </div>
-            <span className="eyebrow">Inter + Noto Sans SC · {isZh ? "高可读性" : "high legibility"}</span>
+            <span className="eyebrow">Lexend + Noto Sans SC · 12 / 13 / 15 / 20px</span>
           </div>
           <div className="lab-type-card">
-            <div className="eyebrow">03 · {isZh ? "技术索引" : "Technical Index"} (400)</div>
-            <div className="lab-type-sample-mono">2026-11-22 · AAA · #151412 / #F6F4EF</div>
-            <span className="eyebrow">Geist Mono · {isZh ? "变量、规格、遥测" : "tokens, specs, telemetry"}</span>
+            <div className="eyebrow">03 · {isZh ? "代码" : "Code"} (400)</div>
+            <code className="lab-type-sample-mono">--text: #2c2c2e; --bg: #f5f5f7;</code>
+            <span className="eyebrow">Geist Mono · {isZh ? "只用在代码里" : "code only"}</span>
           </div>
-        </div>
-
-        <div className="lab-pill-row" aria-label={isZh ? "六大案例氛围色带" : "Listed case mood tokens"}>
-          {CASE_MOOD_SWATCHES.map((m) => (
-            <span
-              key={m.labelEn}
-              className="tag"
-              data-case-mood={m.labelEn}
-              style={
-                {
-                  "--case-mood-light": m.token,
-                  "--case-mood-dark": m.darkHex,
-                  borderColor: "var(--case-mood)",
-                  color: "var(--case-mood)",
-                } as CSSProperties
-              }
-            >
-              {isZh ? m.labelZh : m.labelEn} ({m.cases})
-            </span>
-          ))}
         </div>
       </section>
       </Foldable>

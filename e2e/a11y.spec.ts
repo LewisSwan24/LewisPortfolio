@@ -68,7 +68,7 @@ test.describe("WCAG 2.1 AA Automated Accessibility Audit", () => {
   }
 
   for (const route of DARK_AND_MOBILE_ROUTES) {
-    test(`desktop dark mode (#141413): zero critical/serious violations on ${route}`, async ({
+    test(`desktop dark mode (#111113): zero critical/serious violations on ${route}`, async ({
       page,
     }) => {
       await page.goto(route, { waitUntil: "networkidle" });

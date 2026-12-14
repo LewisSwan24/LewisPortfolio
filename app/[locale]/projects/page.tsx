@@ -97,7 +97,7 @@ export default async function ProjectsPage() {
             <span className={patternStyles.kicker}>
               {isZh ? "跨案例提炼 · 交互模式图谱" : "Cross-Case Primitives · Pattern Atlas"}
             </span>
-            <p style={{ margin: 0, fontSize: 14, color: "var(--text-2)" }}>
+            <p style={{ margin: 0, fontSize: 15, color: "var(--text-2)" }}>
               {isZh
                 ? "把 6 个案例里的实体确权、三态分流与默契退场，整理成可以复现、能直接运行的原型与代码示例。"
                 : "Inspect the 6 reusable interaction rules, live micro-sandboxes, and copyable code extracted from these cases."}

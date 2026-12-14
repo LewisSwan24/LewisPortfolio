@@ -186,7 +186,7 @@ export function BlogIndex({ posts, tags }: { posts: PostItem[]; tags: string[] }
       <section className="container" ref={listRef}>
         {empty ? (
           <div style={{ padding: "64px 0", textAlign: "center" }}>
-            <h2 className="h-display" style={{ fontSize: 28 }}>
+            <h2 className="h-display" style={{ fontSize: 20 }}>
               {t("blog.emptyTitle")}
             </h2>
             <p className="prose" style={{ margin: "16px auto 0", maxWidth: "36em" }}>

@@ -31,7 +31,7 @@ test.describe("v5.2 Hybrid AI Retrieval & 4-Lens Red-Team Critique", () => {
     );
   });
 
-  test("renders 4-Lens Red-Team panel in case footer, Dark #141413, and Mobile 375px", async ({
+  test("renders 4-Lens Red-Team panel in case footer, Dark #111113, and Mobile 375px", async ({
     page,
   }) => {
     await page.setViewportSize({ width: 1440, height: 900 });

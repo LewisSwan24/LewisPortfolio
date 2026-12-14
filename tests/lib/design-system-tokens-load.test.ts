@@ -43,8 +43,8 @@ describe("loadDesignTokens on src/styles/v4/tokens.css", () => {
     expect(byName.get("--focus")!.dark.overridden).toBe(false);
   });
 
-  it("matches the 1.25 scale only where the CSS actually does", () => {
-    expect(byName.get("--t-base")!.light.resolved).toBe("16px");
+  it("reads the text sizes the CSS declares", () => {
+    expect(byName.get("--t-base")!.light.resolved).toBe("15px");
     expect(byName.get("--t-md")!.light.resolved).toBe("20px");
   });
 

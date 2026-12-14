@@ -292,7 +292,7 @@ export function LineageGraphClient({
               </span>
               <VerifiedStatusBadge status={selectedNode.verifiedStatus} locale={locale} />
             </div>
-            <h2 className="h-display" style={{ fontSize: 22, marginTop: 8 }}>
+            <h2 className="h-display" style={{ fontSize: 20, marginTop: 8 }}>
               {selectedNode.title[locale]}
             </h2>
             <p className="prose" style={{ marginTop: 6 }}>
@@ -339,7 +339,7 @@ export function LineageGraphClient({
                       >
                         ← {src.title[locale]}
                       </button>
-                      <span style={{ fontSize: 12.5, color: "var(--text-2)" }}>
+                      <span style={{ fontSize: 12, color: "var(--text-2)" }}>
                         {edge.mechanism[locale]}
                       </span>
                     </li>
@@ -373,7 +373,7 @@ export function LineageGraphClient({
                       >
                         {dst.title[locale]} →
                       </button>
-                      <span style={{ fontSize: 12.5, color: "var(--text-2)" }}>
+                      <span style={{ fontSize: 12, color: "var(--text-2)" }}>
                         {edge.mechanism[locale]}
                       </span>
                     </li>

@@ -8,11 +8,6 @@ type VizLocale = "en" | "zh";
 
 type VizProps = { locale?: VizLocale };
 
-// Synthesised oblique on Chinese glyphs looks like a rendering fault, so the
-// display lines stay upright in zh.
-// Lively Icons rules: no italics, in either locale.
-const displayStyle = (_locale: VizLocale) => "normal";
-
 export function VizConnect({ locale = "en" }: VizProps) {
   const zh = locale === "zh";
   const rounds = [
@@ -45,13 +40,13 @@ export function VizConnect({ locale = "en" }: VizProps) {
           </pattern>
         </defs>
         <rect width="520" height="400" fill="url(#paper-c)" opacity="0.5" />
-        <text x="30" y="34" fontFamily="var(--font-mono)" fontSize="10" letterSpacing="2" fill="var(--viz-muted)">
+        <text x="30" y="34" fontFamily="var(--font-mono)" fontSize="10" fill="var(--viz-muted)">
           {zh ? "三轮研究与测试 · 2025 年 8–11 月" : "THREE ROUNDS · AUG–NOV 2025"}
         </text>
 
         {rounds.map((round, i) => (
           <g key={round.month}>
-            <text x={30} y={64 + i * 84} fontFamily="var(--font-mono)" fontSize="10" letterSpacing="1" fill="var(--viz-focus)">
+            <text x={30} y={64 + i * 84} fontFamily="var(--font-mono)" fontSize="10" fill="var(--viz-focus)">
               {round.month}
             </text>
             <text x={70} y={64 + i * 84} fontFamily="var(--font-ui)" fontSize="11" fill="var(--viz-ink)">
@@ -83,7 +78,7 @@ export function VizConnect({ locale = "en" }: VizProps) {
         ))}
 
         <line x1="30" y1="228" x2="490" y2="228" stroke="var(--viz-focus)" strokeWidth="1" strokeDasharray="3 3" />
-        <text x={30} y={242} fontFamily="var(--font-mono)" fontSize="9" letterSpacing="1" fill="var(--viz-focus)">
+        <text x={30} y={242} fontFamily="var(--font-mono)" fontSize="9" fill="var(--viz-focus)">
           {zh ? "10 月 3 日 · 回到纸面，重画成 5 屏" : "3 OCT · BACK TO PAPER — REDRAWN AS 5 SCREENS"}
         </text>
 
@@ -104,13 +99,12 @@ export function VizConnect({ locale = "en" }: VizProps) {
           x="30"
           y="372"
           fontFamily="var(--font-display)"
-          fontStyle={displayStyle(locale)}
           fontSize="28"
           fill="var(--viz-ink)"
         >
           14 / 71
         </text>
-        <text x="30" y="390" fontFamily="var(--font-mono)" fontSize="10" letterSpacing="1" fill="var(--viz-muted)">
+        <text x="30" y="390" fontFamily="var(--font-mono)" fontSize="10" fill="var(--viz-muted)">
           {zh ? "我主持的场次 / 团队总数" : "sessions I ran, of the team’s total"}
         </text>
       </svg>
@@ -133,7 +127,7 @@ export function VizSpectra({ locale = "en" }: VizProps) {
   return (
     <div className="viz viz-spectra">
       <svg viewBox="0 0 520 400" preserveAspectRatio="xMidYMid meet">
-        <text x="30" y="30" fontFamily="var(--font-mono)" fontSize="11" letterSpacing="2" fill="var(--viz-rule)">
+        <text x="30" y="30" fontFamily="var(--font-mono)" fontSize="11" fill="var(--viz-rule)">
           {zh ? "SPECTRA LENS · 浏览器扩展" : "SPECTRA LENS · BROWSER EXTENSION"}
         </text>
 
@@ -147,10 +141,10 @@ export function VizSpectra({ locale = "en" }: VizProps) {
           <rect key={`s${i}`} x="287" y={74 + i * 38} width={setWidth[i] - 18} height="6" rx="3" fill="var(--viz-paper)" />
         ))}
 
-        <text x="30" y="306" fontFamily="var(--font-mono)" fontSize="11" fill="var(--viz-muted)" letterSpacing="1">
+        <text x="30" y="306" fontFamily="var(--font-mono)" fontSize="11" fill="var(--viz-muted)">
           {zh ? "作者写死的" : "AS THE AUTHOR SET IT"}
         </text>
-        <text x="490" y="306" fontFamily="var(--font-mono)" fontSize="11" fill="var(--viz-muted)" letterSpacing="1" textAnchor="end">
+        <text x="490" y="306" fontFamily="var(--font-mono)" fontSize="11" fill="var(--viz-muted)" textAnchor="end">
           {zh ? "读者调整后" : "AS THE READER SETS IT"}
         </text>
 
@@ -163,7 +157,6 @@ export function VizSpectra({ locale = "en" }: VizProps) {
               y="341"
               fontFamily="var(--font-mono)"
               fontSize="11"
-              letterSpacing="1"
               textAnchor="middle"
               fill="var(--viz-paper)"
             >
@@ -176,7 +169,6 @@ export function VizSpectra({ locale = "en" }: VizProps) {
           x="30"
           y={zh ? 384 : 388}
           fontFamily="var(--font-display)"
-          fontStyle={displayStyle(locale)}
           fontSize="20"
           fill="var(--viz-paper)"
         >
@@ -206,7 +198,7 @@ export function VizMaze({ locale = "en" }: VizProps) {
         </defs>
         <rect width="520" height="400" fill="url(#paper-m)" opacity="0.5" />
 
-        <text x="30" y="34" fontFamily="var(--font-mono)" fontSize="10" letterSpacing="2" fill="var(--viz-muted)">
+        <text x="30" y="34" fontFamily="var(--font-mono)" fontSize="10" fill="var(--viz-muted)">
           {zh ? "一次通过 · 一个事件" : "ONE PASS · ONE EVENT"}
         </text>
 
@@ -241,7 +233,7 @@ export function VizMaze({ locale = "en" }: VizProps) {
                 fill="none"
               />
               <rect x="356" y={y} width="128" height="22" fill="var(--viz-surface)" stroke="var(--viz-focus)" strokeWidth="0.9" />
-              <text x="368" y={y + 15} fontFamily="var(--font-mono)" fontSize="9" letterSpacing="1" fill="var(--viz-ink)">
+              <text x="368" y={y + 15} fontFamily="var(--font-mono)" fontSize="9" fill="var(--viz-ink)">
                 {c}
               </text>
             </g>
@@ -267,13 +259,12 @@ export function VizMaze({ locale = "en" }: VizProps) {
           x="30"
           y="352"
           fontFamily="var(--font-display)"
-          fontStyle={displayStyle(locale)}
           fontSize="22"
           fill="var(--viz-ink)"
         >
           {zh ? "振动比分数先到" : "the buzz lands before the score does"}
         </text>
-        <text x="30" y="378" fontFamily="var(--font-mono)" fontSize="10" letterSpacing="1" fill="var(--viz-muted)">
+        <text x="30" y="378" fontFamily="var(--font-mono)" fontSize="10" fill="var(--viz-muted)">
           {zh ? "arduino mega · 10 个传感器 · 已公开展出" : "arduino mega · 10 sensors · exhibited"}
         </text>
       </svg>
@@ -306,7 +297,7 @@ export function VizHoop({ locale = "en" }: VizProps) {
         </defs>
         <rect width="520" height="400" fill="url(#paper-h)" opacity="0.5" />
 
-        <text x="30" y="34" fontFamily="var(--font-mono)" fontSize="10" letterSpacing="2" fill="var(--viz-muted)">
+        <text x="30" y="34" fontFamily="var(--font-mono)" fontSize="10" fill="var(--viz-muted)">
           {zh ? "六个批次 · 一份登记表" : "SIX BATCHES · ONE REGISTRY"}
         </text>
 
@@ -367,7 +358,7 @@ export function VizHoop({ locale = "en" }: VizProps) {
           {zh ? "原图未核实" : "IMAGES NOT VERIFIED"}
         </text>
 
-        <text x="30" y="288" fontFamily="var(--font-mono)" fontSize="8" letterSpacing="0.5" fill="var(--viz-focus)">
+        <text x="30" y="288" fontFamily="var(--font-mono)" fontSize="8" fill="var(--viz-focus)">
           {zh
             ? "拒收：写实 · 3D · 日系动画 · 霓虹 · 随机文字 · 真实商标"
             : "REJECTED: PHOTOREAL · 3D · ANIME · NEON · RANDOM TEXT · REAL MARKS"}
@@ -377,16 +368,15 @@ export function VizHoop({ locale = "en" }: VizProps) {
           x="30"
           y="336"
           fontFamily="var(--font-display)"
-          fontStyle={displayStyle(locale)}
           fontSize="22"
           fill="var(--viz-ink)"
         >
           {zh ? "说清楚「不要什么」更管用" : "saying what it is not did more work"}
         </text>
-        <text x="30" y="362" fontFamily="var(--font-mono)" fontSize="10" letterSpacing="1" fill="var(--viz-muted)">
+        <text x="30" y="362" fontFamily="var(--font-mono)" fontSize="10" fill="var(--viz-muted)">
           {zh ? "146 个生涯节点 · 10 章 · 1,975 个测试" : "146 career nodes · 10 chapters · 1,975 tests"}
         </text>
-        <text x="30" y="380" fontFamily="var(--font-mono)" fontSize="10" letterSpacing="1" fill="var(--viz-muted)">
+        <text x="30" y="380" fontFamily="var(--font-mono)" fontSize="10" fill="var(--viz-muted)">
           {zh ? "规则写在大量产出之前" : "the rules were written before the volume existed"}
         </text>
       </svg>
@@ -424,7 +414,7 @@ export function VizPricewise({ locale = "en" }: VizProps) {
         </defs>
         <rect width="520" height="400" fill="url(#paper-p)" opacity="0.5" />
 
-        <text x="30" y="34" fontFamily="var(--font-mono)" fontSize="10" letterSpacing="2" fill="var(--viz-muted)">
+        <text x="30" y="34" fontFamily="var(--font-mono)" fontSize="10" fill="var(--viz-muted)">
           {zh ? "三道关卡 · 全部通过" : "THREE GATES · ALL GREEN"}
         </text>
 
@@ -469,7 +459,7 @@ export function VizPricewise({ locale = "en" }: VizProps) {
           {zh ? "全过" : "GOT THROUGH"}
         </text>
 
-        <text x="30" y="288" fontFamily="var(--font-mono)" fontSize="8" letterSpacing="0.5" fill="var(--viz-focus)">
+        <text x="30" y="288" fontFamily="var(--font-mono)" fontSize="8" fill="var(--viz-focus)">
           {zh
             ? "查出来靠的是：打真实接口 · 读返回内容 · 直接查数据库"
             : "FOUND BY: CALLING THE REAL ENDPOINT · READING THE RESPONSE · QUERYING THE DB"}
@@ -479,16 +469,15 @@ export function VizPricewise({ locale = "en" }: VizProps) {
           x="30"
           y="336"
           fontFamily="var(--font-display)"
-          fontStyle={displayStyle(locale)}
           fontSize="22"
           fill="var(--viz-ink)"
         >
           {zh ? "渲染出来了，不等于跑起来了" : "renders correctly is not runs correctly"}
         </text>
-        <text x="30" y="362" fontFamily="var(--font-mono)" fontSize="10" letterSpacing="1" fill="var(--viz-muted)">
+        <text x="30" y="362" fontFamily="var(--font-mono)" fontSize="10" fill="var(--viz-muted)">
           {zh ? "109 条 API 路由 · 36 条页面路由 · 311 个测试" : "109 API routes · 36 page routes · 311 tests"}
         </text>
-        <text x="30" y="380" fontFamily="var(--font-mono)" fontSize="10" letterSpacing="1" fill="var(--viz-muted)">
+        <text x="30" y="380" fontFamily="var(--font-mono)" fontSize="10" fill="var(--viz-muted)">
           {zh ? "没有一道关卡在问「功能有没有真的执行」" : "no gate was asking whether the feature executed"}
         </text>
       </svg>
@@ -518,11 +507,11 @@ export function VizGapmapper({ locale = "en" }: VizProps) {
         </defs>
         <rect width="520" height="400" fill="url(#paper-g)" opacity="0.5" />
 
-        <text x="30" y="34" fontFamily="var(--font-mono)" fontSize="10" letterSpacing="2" fill="var(--viz-muted)">
+        <text x="30" y="34" fontFamily="var(--font-mono)" fontSize="10" fill="var(--viz-muted)">
           {zh ? "两类证据 · 并排 · 不合并" : "TWO KINDS OF EVIDENCE · SIDE BY SIDE · NEVER MERGED"}
         </text>
 
-        <text x="30" y="62" fontFamily="var(--font-mono)" fontSize="8.5" letterSpacing="1" fill="var(--viz-ink)">
+        <text x="30" y="62" fontFamily="var(--font-mono)" fontSize="8.5" fill="var(--viz-ink)">
           {zh ? "客观指标" : "OBJECTIVE"}
         </text>
         {objective.map((item, i) => (
@@ -534,7 +523,7 @@ export function VizGapmapper({ locale = "en" }: VizProps) {
           </g>
         ))}
 
-        <text x="338" y="62" fontFamily="var(--font-mono)" fontSize="8.5" letterSpacing="1" fill="var(--viz-focus)">
+        <text x="338" y="62" fontFamily="var(--font-mono)" fontSize="8.5" fill="var(--viz-focus)">
           {zh ? "感知信号" : "PERCEIVED"}
         </text>
         {perceived.map((item, i) => (
@@ -553,7 +542,6 @@ export function VizGapmapper({ locale = "en" }: VizProps) {
           x="260"
           y="136"
           fontFamily="var(--font-display)"
-          fontStyle={displayStyle(locale)}
           fontSize="19"
           textAnchor="middle"
           fill="var(--viz-ink)"
@@ -567,7 +555,7 @@ export function VizGapmapper({ locale = "en" }: VizProps) {
           {zh ? "不是危险的证明" : "NOT PROOF OF DANGER"}
         </text>
 
-        <text x="30" y="248" fontFamily="var(--font-mono)" fontSize="8" letterSpacing="0.5" fill="var(--viz-focus)">
+        <text x="30" y="248" fontFamily="var(--font-mono)" fontSize="8" fill="var(--viz-focus)">
           {zh
             ? "写进系统要求：匿名上报 · 位置取整到街段 · 显示置信度与偏差 · 不出安全分数"
             : "AS REQUIREMENTS: ANONYMOUS · ROUNDED TO A STREET SEGMENT · CONFIDENCE SHOWN · NO SAFETY SCORE"}
@@ -577,21 +565,20 @@ export function VizGapmapper({ locale = "en" }: VizProps) {
           x="30"
           y="300"
           fontFamily="var(--font-display)"
-          fontStyle={displayStyle(locale)}
           fontSize="22"
           fill="var(--viz-ink)"
         >
           {zh ? "一合并，不确定性就消失了" : "merge them and the uncertainty disappears"}
         </text>
-        <text x="30" y="330" fontFamily="var(--font-mono)" fontSize="10" letterSpacing="1" fill="var(--viz-muted)">
+        <text x="30" y="330" fontFamily="var(--font-mono)" fontSize="10" fill="var(--viz-muted)">
           {zh
             ? "18 个访谈 · 6 人完成 · 我做第 10、11、12 个"
             : "18 interviews · six completed · numbers 10, 11 and 12 are mine"}
         </text>
-        <text x="30" y="350" fontFamily="var(--font-mono)" fontSize="10" letterSpacing="1" fill="var(--viz-muted)">
+        <text x="30" y="350" fontFamily="var(--font-mono)" fontSize="10" fill="var(--viz-muted)">
           {zh ? "18 个访谈撑不起一个安全分数" : "18 interviews cannot support a safety score"}
         </text>
-        <text x="30" y="378" fontFamily="var(--font-mono)" fontSize="10" letterSpacing="1" fill="var(--viz-focus)">
+        <text x="30" y="378" fontFamily="var(--font-mono)" fontSize="10" fill="var(--viz-focus)">
           {zh
             ? "路线原型是我建的，也是我主张放弃的"
             : "I built the route prototype, then argued for abandoning it"}
@@ -634,14 +621,14 @@ export function VizRules({ locale = "en" }: VizProps) {
         </defs>
         <rect width="520" height="400" fill="url(#paper-r)" opacity="0.5" />
 
-        <text x="30" y="34" fontFamily="var(--font-mono)" fontSize="10" letterSpacing="2" fill="var(--viz-muted)">
+        <text x="30" y="34" fontFamily="var(--font-mono)" fontSize="10" fill="var(--viz-muted)">
           {zh ? "谁都同意的一句话 → 能被反驳的一条规则" : "A SENTENCE ANYONE AGREES WITH → A RULE ANYONE CAN REFUTE"}
         </text>
 
-        <text x="30" y="62" fontFamily="var(--font-mono)" fontSize="8.5" letterSpacing="1" fill="var(--viz-muted)">
+        <text x="30" y="62" fontFamily="var(--font-mono)" fontSize="8.5" fill="var(--viz-muted)">
           {zh ? "软要求" : "SOFT"}
         </text>
-        <text x="266" y="62" fontFamily="var(--font-mono)" fontSize="8.5" letterSpacing="1" fill="var(--viz-focus)">
+        <text x="266" y="62" fontFamily="var(--font-mono)" fontSize="8.5" fill="var(--viz-focus)">
           {zh ? "能施工、也能被指着说不对" : "BUILDABLE, AND ARGUABLE"}
         </text>
 
@@ -662,7 +649,7 @@ export function VizRules({ locale = "en" }: VizProps) {
           );
         })}
 
-        <text x="30" y="278" fontFamily="var(--font-mono)" fontSize="8" letterSpacing="0.5" fill="var(--viz-focus)">
+        <text x="30" y="278" fontFamily="var(--font-mono)" fontSize="8" fill="var(--viz-focus)">
           {zh
             ? "按钮写「See safer routes」：比较级，因为没有数据支撑「最安全」"
             : "THE BUTTON READS 'SEE SAFER ROUTES' — COMPARATIVE, BECAUSE NO DATA SUPPORTS 'SAFEST'"}
@@ -672,16 +659,15 @@ export function VizRules({ locale = "en" }: VizProps) {
           x="30"
           y="326"
           fontFamily="var(--font-display)"
-          fontStyle={displayStyle(locale)}
           fontSize="22"
           fill="var(--viz-ink)"
         >
           {zh ? "能被反驳，规则才有用" : "being refutable is what makes it useful"}
         </text>
-        <text x="30" y="354" fontFamily="var(--font-mono)" fontSize="10" letterSpacing="1" fill="var(--viz-muted)">
+        <text x="30" y="354" fontFamily="var(--font-mono)" fontSize="10" fill="var(--viz-muted)">
           {zh ? "两份作业 · 同一个动作 · 均已提交并评分" : "two briefs · one move · both submitted and marked"}
         </text>
-        <text x="30" y="376" fontFamily="var(--font-mono)" fontSize="10" letterSpacing="1" fill="var(--viz-muted)">
+        <text x="30" y="376" fontFamily="var(--font-mono)" fontSize="10" fill="var(--viz-muted)">
           {zh ? "指南里的效果数字出自所引论文，不是我的实验" : "the guide's effect figures are the cited paper's, not mine"}
         </text>
       </svg>

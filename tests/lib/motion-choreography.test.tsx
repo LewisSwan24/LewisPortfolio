@@ -88,7 +88,7 @@ describe("v4.8 motion choreography & SVG theme calibration", () => {
     });
 
     const { container, unmount } = render(
-      <ManuscriptReveal withHairline>
+      <ManuscriptReveal>
         <div data-manuscript-item="">Stage 01</div>
         <div data-manuscript-item="">Stage 02</div>
       </ManuscriptReveal>
@@ -121,7 +121,7 @@ describe("v4.8 motion choreography & SVG theme calibration", () => {
     });
 
     const { unmount } = render(
-      <ManuscriptReveal withHairline>
+      <ManuscriptReveal>
         <div data-manuscript-item="">Stage A</div>
         <div data-manuscript-item="">Stage B</div>
       </ManuscriptReveal>
@@ -155,13 +155,13 @@ describe("v4.8 motion choreography & SVG theme calibration", () => {
     expect(revertMock).toHaveBeenCalledTimes(1);
   });
 
-  it("equips all 8 project vector architecture SVGs with #141413 / #181816 dark-mode CSS variables", () => {
+  it("equips all 8 project vector architecture SVGs with #111113 / #1c1c1f dark-mode CSS variables", () => {
     for (const relPath of VECTOR_DIAGRAM_FILES) {
       const fullPath = path.join(process.cwd(), relPath);
       const svg = fs.readFileSync(fullPath, "utf8");
       expect(svg).toContain("--svg-");
-      expect(svg.toLowerCase()).toContain("#141413");
-      expect(svg.toLowerCase()).toContain("#181816");
+      expect(svg.toLowerCase()).toContain("#111113");
+      expect(svg.toLowerCase()).toContain("#1c1c1f");
     }
   });
 });

@@ -372,6 +372,8 @@ const TEXT_TOKENS = new Set([
 const NON_TEXT_TOKENS = new Set(["--border", "--border-strong", "--focus"]);
 const DECORATIVE_TOKENS = new Set(["--rule"]);
 const ON_ACCENT = "--on-accent";
+const SELECTED = "--selected";
+const ON_SELECTED = "--on-selected";
 const ACCENT = "--accent";
 const DIAGRAM_SURFACES = new Set(["--svg-ground", "--svg-surface", "--svg-card", "--svg-warn", "--svg-pill-bg"]);
 const SEMANTIC_TOKENS = new Set<string>([
@@ -380,12 +382,14 @@ const SEMANTIC_TOKENS = new Set<string>([
   ...NON_TEXT_TOKENS,
   ...DECORATIVE_TOKENS,
   ON_ACCENT,
+  SELECTED,
+  ON_SELECTED,
 ]);
 
 const BARE_VAR = /^var\(\s*(--[\w-]+)\s*\)$/;
 
 export function classifyToken(name: string, declared: string, resolved: string): TokenGroup {
-  if (/^--(paper|terra)-\d+$/.test(name)) return "color-palette";
+  if (/^--(paper|blue)-\d+$/.test(name)) return "color-palette";
   if (name.startsWith("--svg-")) return "color-diagram";
   if (SEMANTIC_TOKENS.has(name)) return "color-semantic";
   if (name.startsWith("--font-")) return "font";
@@ -567,8 +571,9 @@ function rowPlan(token: DesignToken, surfaces: string[]): { kind: ColorRowKind; 
     if (name === "--svg-hairline") return { kind: "decorative", against: ["--svg-surface"] };
     return { kind: "text", against: ["--svg-surface"] };
   }
-  if ((SURFACE_TOKENS as readonly string[]).includes(name)) return { kind: "surface", against: [] };
+  if (name === SELECTED || (SURFACE_TOKENS as readonly string[]).includes(name)) return { kind: "surface", against: [] };
   if (name === ON_ACCENT) return { kind: "text", against: [ACCENT] };
+  if (name === ON_SELECTED) return { kind: "text", against: [SELECTED] };
   if (NON_TEXT_TOKENS.has(name)) return { kind: "non-text", against: surfaces };
   if (DECORATIVE_TOKENS.has(name)) return { kind: "decorative", against: surfaces };
   return { kind: "text", against: surfaces };

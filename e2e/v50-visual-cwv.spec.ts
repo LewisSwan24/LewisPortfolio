@@ -38,7 +38,7 @@ test.describe("v5.0 Hiring Resume Composer & Cross-Route Visual/CWV Gate", () =>
   // One test per route (v7.2 block 1): the single loop over all six routes ran out
   // of its 30 s budget in WebKit every night, before any site check failed.
   for (const route of CORE_VISUAL_ROUTES) {
-    test(`${route}: Light, Dark (#141413) and 375px parity, <= 0.02 CLS, 0px overflow`, async ({ page, isMobile }) => {
+    test(`${route}: Light, Dark (#111113) and 375px parity, <= 0.02 CLS, 0px overflow`, async ({ page, isMobile }) => {
       const errors: string[] = [];
       page.on("pageerror", (err) => errors.push(err.message));
       page.on("console", (msg) => {
@@ -73,14 +73,14 @@ test.describe("v5.0 Hiring Resume Composer & Cross-Route Visual/CWV Gate", () =>
       const lightShot = await page.screenshot({ animations: "disabled" });
       expect(lightShot.byteLength).toBeGreaterThan(15_000);
 
-      // Dark (#111110 / #141413) check
+      // Dark (#111113) check
       const darkBtn = page.getByRole("button", { name: /Switch theme to dark mode/i });
       if (await darkBtn.isVisible()) {
         await darkBtn.click();
         await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
         await page.waitForTimeout(250);
         const darkBg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
-        expect(["rgb(17, 17, 16)", "rgb(20, 20, 19)", "rgb(24, 24, 22)"]).toContain(darkBg);
+        expect(darkBg).toBe("rgb(17, 17, 19)");
         const darkShot = await page.screenshot({ animations: "disabled" });
         expect(darkShot.byteLength).toBeGreaterThan(15_000);
         await page.getByRole("button", { name: /Switch theme to light mode/i }).click();

@@ -1,7 +1,6 @@
 import { ImageResponse } from "next/og";
-import { getCaseMood } from "@/lib/cases/mood";
 import { loadOgFonts } from "@/lib/og/google-font";
-import { CURRENT_PROJECT_SLUGS, PROJECT_OG_COPY, type CurrentProjectSlug } from "@/lib/project-routes";
+import { CURRENT_PROJECT_SLUGS, PROJECT_OG_COPY } from "@/lib/project-routes";
 import { siteConfig } from "@/lib/site";
 
 export const runtime = "nodejs";
@@ -16,10 +15,11 @@ interface Props {
   params: Promise<{ slug: string }>;
 }
 
-const BONE_100 = "#F6F4EF";
-const BONE_300 = "#DBD5C9";
-const MUTED = "#5C564D";
-const INK = "#151412";
+const PAPER = "#f5f5f7";
+const LINE = "#8a8a8e";
+const MUTED = "#636366";
+const INK = "#2c2c2e";
+const ACCENT = "#0066cc";
 
 export default async function Image({ params }: Props) {
   const { slug } = await params;
@@ -29,9 +29,6 @@ export default async function Image({ params }: Props) {
       : null;
   const title = copy?.title || "Project";
   const oneLiner = copy?.oneLiner || "";
-  const moodHex = CURRENT_PROJECT_SLUGS.includes(slug as CurrentProjectSlug)
-    ? getCaseMood(slug as CurrentProjectSlug).light
-    : "#A63F2A";
   const name = siteConfig.name.toUpperCase();
   const kicker = `CASE STUDY · ${slug.toUpperCase()}`;
 
@@ -57,9 +54,9 @@ export default async function Image({ params }: Props) {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "72px 88px",
-          backgroundColor: BONE_100,
-          borderTop: `8px solid ${moodHex}`,
-          fontFamily: "JetBrainsMono",
+          backgroundColor: PAPER,
+          borderTop: `8px solid ${ACCENT}`,
+          fontFamily: "Lexend",
         }}
       >
         <div
@@ -67,13 +64,12 @@ export default async function Image({ params }: Props) {
             display: "flex",
             alignItems: "center",
             gap: 14,
-            fontFamily: "JetBrainsMono",
+            fontFamily: "Lexend",
             fontSize: 18,
-            letterSpacing: "0.2em",
             color: MUTED,
           }}
         >
-          <div style={{ width: 10, height: 10, backgroundColor: moodHex }} />
+          <div style={{ width: 10, height: 10, backgroundColor: ACCENT }} />
           <div style={{ color: INK }}>{name}</div>
           <div>·</div>
           <div>{kicker}</div>
@@ -82,11 +78,10 @@ export default async function Image({ params }: Props) {
         <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
           <div
             style={{
-              fontFamily: "SpaceGrotesk",
+              fontFamily: "ShantellSans",
               fontWeight: 700,
               fontSize: 98,
               lineHeight: 1.02,
-              letterSpacing: "-0.03em",
               color: INK,
               display: "flex",
               maxWidth: 980,
@@ -96,10 +91,10 @@ export default async function Image({ params }: Props) {
           </div>
           {oneLiner && (
             <div style={{ display: "flex", alignItems: "flex-start", gap: 20 }}>
-              <div style={{ width: 56, height: 3, marginTop: 18, backgroundColor: moodHex, flexShrink: 0 }} />
+              <div style={{ width: 56, height: 3, marginTop: 18, backgroundColor: ACCENT, flexShrink: 0 }} />
               <div
                 style={{
-                  fontFamily: "SpaceGrotesk",
+                  fontFamily: "Lexend",
                   fontSize: 28,
                   lineHeight: 1.38,
                   color: MUTED,
@@ -118,12 +113,11 @@ export default async function Image({ params }: Props) {
             display: "flex",
             justifyContent: "space-between",
             alignItems: "center",
-            borderTop: `1px solid ${BONE_300}`,
+            borderTop: `1px solid ${LINE}`,
             paddingTop: 20,
-            fontFamily: "JetBrainsMono",
+            fontFamily: "Lexend",
             fontSize: 14,
             color: MUTED,
-            letterSpacing: "0.18em",
           }}
         >
           <div>— STUDIO LOG</div>

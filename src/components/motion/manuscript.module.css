@@ -2,42 +2,6 @@
   position: relative;
 }
 
-.manuscriptWrap[data-with-hairline="true"] {
-  padding-inline-start: 16px;
-}
-
-.draftHairline {
-  position: absolute;
-  inset-block: 4px;
-  inset-inline-start: 0;
-  inline-size: 2px;
-  background: var(--hairline, #d6cdbc);
-  border-radius: 2px;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.draftHairlineFill {
-  display: block;
-  inline-size: 100%;
-  block-size: 100%;
-  background: var(--case-mood, var(--accent, #a63f2a));
-  transform-origin: top center;
-  will-change: transform;
-}
-
-@media (max-width: 720px) {
-  .manuscriptWrap[data-with-hairline="true"] {
-    padding-inline-start: 12px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .draftHairlineFill {
-    transform: none !important;
-  }
-}
-
 /* v7.0 P1-a: CssManuscriptReveal. The same settle as the GSAP version
    (opacity 0.92 → 1, 12px → 0; 0.96 and 6px on phones), driven by scroll
    instead of a timer. Without view() support, or with reduced motion,
@@ -65,16 +29,6 @@
   }
 }
 
-@keyframes ms-draw {
-  from { transform: scaleY(0.15); }
-  to { transform: scaleY(1); }
-}
-
-/* The CSS version has no transform until a timeline drives it. */
-.cssHairlineFill {
-  will-change: auto;
-}
-
 @media (prefers-reduced-motion: no-preference) {
   @supports ((animation-timeline: view()) and (animation-range: entry)) {
     .cssReveal :global([data-focus-item]) {
@@ -82,17 +36,6 @@
       animation-timing-function: cubic-bezier(0.33, 1, 0.68, 1);
       animation-timeline: view();
       animation-range: entry 0% entry 40%;
-    }
-
-    @media (min-width: 768px) {
-      .cssReveal {
-        view-timeline: --ms-rail block;
-      }
-      .cssHairlineFill {
-        animation: ms-draw linear both;
-        animation-timeline: --ms-rail;
-        animation-range: entry 20% cover 72%;
-      }
     }
   }
 }

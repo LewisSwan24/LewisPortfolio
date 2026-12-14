@@ -84,22 +84,22 @@ export function HardwareFieldCanvas({
           <rect x="24" y="20" width="272" height="140" fill="none" stroke="currentColor" strokeOpacity="0.18" strokeDasharray="3 3" />
           {slug === "walkie" && (
             <g>
-              <rect x="116" y="36" width="88" height="108" rx="4" fill="none" stroke="var(--case-mood, var(--accent))" strokeWidth="1.5" />
-              <rect x="136" y="88" width="48" height="32" rx="2" fill="var(--case-mood, var(--accent))" fillOpacity="0.18" stroke="var(--case-mood, var(--accent))" />
+              <rect x="116" y="36" width="88" height="108" rx="4" fill="none" stroke="var(--accent)" strokeWidth="1.5" />
+              <rect x="136" y="88" width="48" height="32" rx="2" fill="var(--accent)" fillOpacity="0.18" stroke="var(--accent)" />
             </g>
           )}
           {slug === "maze" && (
             <g>
-              <rect x="64" y="42" width="192" height="96" fill="none" stroke="var(--case-mood, var(--accent))" strokeWidth="1.5" />
+              <rect x="64" y="42" width="192" height="96" fill="none" stroke="var(--accent)" strokeWidth="1.5" />
               <circle cx="122" cy="90" r="24" fill="none" stroke="currentColor" strokeOpacity="0.65" />
-              <circle cx="198" cy="90" r="24" fill="none" stroke="var(--case-mood, var(--accent))" />
+              <circle cx="198" cy="90" r="24" fill="none" stroke="var(--accent)" />
             </g>
           )}
           {slug === "onthebeat" && (
             <g>
-              <circle cx="110" cy="90" r="22" fill="none" stroke="var(--case-mood, var(--accent))" strokeWidth="1.5" />
+              <circle cx="110" cy="90" r="22" fill="none" stroke="var(--accent)" strokeWidth="1.5" />
               <circle cx="210" cy="90" r="22" fill="none" stroke="currentColor" strokeOpacity="0.65" strokeWidth="1.5" />
-              <ellipse cx="160" cy="90" rx="92" ry="44" fill="none" stroke="var(--case-mood, var(--accent))" strokeOpacity="0.32" strokeDasharray="4 4" />
+              <ellipse cx="160" cy="90" rx="92" ry="44" fill="none" stroke="var(--accent)" strokeOpacity="0.32" strokeDasharray="4 4" />
             </g>
           )}
         </svg>

@@ -65,7 +65,7 @@ test.describe("v5.6 MCP Agent Protocol, /llms-full.txt & Sandbox Workbench", () 
     expect(blockedData.result.isError).toBe(true);
   });
 
-  test("interacts with MCP Protocol Sandbox on /en/ai and /zh/ai across Light, Dark #141413, and Mobile 375px", async ({
+  test("interacts with MCP Protocol Sandbox on /en/ai and /zh/ai across Light, Dark #111113, and Mobile 375px", async ({
     page,
   }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
@@ -75,7 +75,7 @@ test.describe("v5.6 MCP Agent Protocol, /llms-full.txt & Sandbox Workbench", () 
     await page.getByTestId("mcp-run-btn").click();
     await expect(page.getByTestId("mcp-response-pre")).toContainText("Walkie");
 
-    // Dark #141413 parity on /zh/ai
+    // Dark #111113 parity on /zh/ai
     await page.goto("/zh/ai", { waitUntil: "networkidle" });
     // Before hydration the toggle is a disabled "Loading color mode" placeholder,
     // so a one-shot isVisible() check raced it and skipped the click (CI run

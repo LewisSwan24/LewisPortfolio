@@ -104,7 +104,7 @@ export function CommandPalette({ isOpen, onClose, items }: CommandPaletteProps) 
               <button
                 type="button"
                 className={`idx-filter${mode === "search" ? " active" : ""}`}
-                style={{ padding: "3px 10px", fontSize: 11 }}
+                style={{ padding: "3px 10px", fontSize: 12 }}
                 onClick={() => setMode("search")}
               >
                 {isZh ? "全站搜索" : "Search"}
@@ -112,7 +112,7 @@ export function CommandPalette({ isOpen, onClose, items }: CommandPaletteProps) 
               <button
                 type="button"
                 className={`idx-filter${mode === "rationale" ? " active" : ""}`}
-                style={{ padding: "3px 10px", fontSize: 11 }}
+                style={{ padding: "3px 10px", fontSize: 12 }}
                 onClick={() => setMode("rationale")}
               >
                 {isZh ? "问设计理由" : "Ask Rationale"}
@@ -157,7 +157,7 @@ export function CommandPalette({ isOpen, onClose, items }: CommandPaletteProps) 
                 borderRadius: "var(--r-xs)",
                 padding: "2px 8px",
                 fontFamily: "var(--font-mono)",
-                fontSize: 11,
+                fontSize: 12,
                 background: "var(--surface)",
                 color: "var(--text-3)",
                 cursor: "pointer",
@@ -359,8 +359,8 @@ export function CommandPalette({ isOpen, onClose, items }: CommandPaletteProps) 
               >
                 <span>
                   {isZh
-                    ? `切换到${resolvedTheme === "dark" ? "暖纸亮色" : "无色相暗色"}主题`
-                    : `Switch to ${resolvedTheme === "dark" ? "warm paper light" : "monochrome dark"} theme`}
+                    ? `切换到${resolvedTheme === "dark" ? "亮色" : "暗色"}主题`
+                    : `Switch to ${resolvedTheme === "dark" ? "light" : "dark"} theme`}
                 </span>
                 <span className="cmdk-item-meta">Theme</span>
               </Command.Item>
@@ -397,7 +397,7 @@ export function CommandPalette({ isOpen, onClose, items }: CommandPaletteProps) 
 
           <div className="cmdk-foot">
             <span>{isZh ? "↑↓ 选择 · Enter 打开 · Esc 关闭" : "↑↓ navigate · Enter select · Esc close"}</span>
-            <span>Lively Icons · cmdk</span>
+            <span>Pencil & Rule · cmdk</span>
           </div>
         </Command>
       </div>

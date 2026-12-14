@@ -51,7 +51,7 @@ export function CaseRejectionArchive({
         <p className={styles.lead}>{copy.lead}</p>
       </header>
 
-      <CssManuscriptReveal withHairline>
+      <CssManuscriptReveal>
         <ol className={styles.rejectionList}>
           {entries.map((entry) => (
             <li

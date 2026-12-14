@@ -68,13 +68,13 @@ test.describe("Dedicated Rationale AI Lab & Case Study Enrichment", () => {
     }
   });
 
-  test("/en/lab swatches match mood tokens cleanly and /projects filter pills unhighlight on matrix view", async ({
+  test("/en/lab lists the design tokens and /projects filter pills unhighlight on matrix view", async ({
     page,
   }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/en/lab", { waitUntil: "networkidle" });
-    await expect(page.locator("[data-case-mood='AI Safety Moss']")).toHaveCount(0);
-    await expect(page.locator("[data-case-mood*='Warm Umber']")).toContainText(/lamplight \/ grassland/i);
+    await expect(page.getByText("--selected", { exact: true })).toBeVisible();
+    await expect(page.locator("[data-case-mood]")).toHaveCount(0);
 
     await page.goto("/en/projects", { waitUntil: "networkidle" });
     await page.getByRole("tab", { name: "Capability matrix" }).click();

@@ -101,7 +101,7 @@ export function InterviewDefenseArena({ locale }: { locale: "en" | "zh" }) {
           <span className="eyebrow">
             {activeDrill.roleLabel[locale]} · {activeDrill.marketLabel[locale]}
           </span>
-          <p style={{ margin: 0, fontSize: 17, fontWeight: 600, lineHeight: 1.45 }}>
+          <p style={{ margin: 0, fontSize: 15, fontWeight: 600, lineHeight: 1.45 }}>
             “{activeDrill.challengeQuestion[locale]}”
           </p>
         </div>

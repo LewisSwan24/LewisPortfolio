@@ -99,7 +99,7 @@ export default async function HirePage() {
           one-minute read: role fit, cases, resume and contact. */}
       <section className="section container" aria-labelledby="hire-more-heading">
         <div className="v4-studio-plate" style={{ display: "grid", gap: "var(--s-3)" }}>
-          <h2 id="hire-more-heading" className="h-display" style={{ fontSize: "clamp(20px, 2.2vw, 28px)" }}>
+          <h2 id="hire-more-heading" className="h-display" style={{ fontSize: 20 }}>
             {proofLocale === "zh" ? "简历与面试资料" : "Resume and interview material"}
           </h2>
           <div className="interview-room-actions" style={{ marginTop: 0 }}>

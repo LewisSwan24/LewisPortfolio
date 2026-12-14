@@ -32,14 +32,16 @@ const FIXTURE = `
     color-scheme: light;
     --paper-100: #F6F4EF;
     --paper-900: #151412;
-    --terra-600: #A63F2A;
+    --blue-600: #0066CC;
     --bg: var(--paper-100);
     --surface: #FCFBF8;
     --surface-2: #ECE8DF;
     --bg-alt: var(--surface);
     --text: var(--paper-900);
-    --accent: var(--terra-600);
+    --accent: var(--blue-600);
     --on-accent: var(--surface);
+    --selected: #E6F0FA;
+    --on-selected: #004C99;
     --focus: var(--accent);
     --border: #9E9689;
     --rule: #DBD5C9;
@@ -167,7 +169,7 @@ describe("resolveTheme", () => {
 
   it("resolves inside the theme, so a dark alias follows the dark target", () => {
     expect(dark.get("--focus")!.resolved).toBe("#F4F2ED");
-    expect(light.get("--focus")!.resolved).toBe("#A63F2A");
+    expect(light.get("--focus")!.resolved).toBe("#0066CC");
   });
 
   it("keeps a name nothing in the CSS defines, such as a next/font variable", () => {
@@ -191,8 +193,8 @@ describe("colour maths", () => {
   it("parses hex in 3, 4, 6 and 8 digits and rgb()", () => {
     expect(parseColor("#fff")).toEqual({ r: 255, g: 255, b: 255, a: 1 });
     expect(parseColor("#0008")).toEqual({ r: 0, g: 0, b: 0, a: 0x88 / 255 });
-    expect(parseColor("#A63F2A")).toEqual({ r: 166, g: 63, b: 42, a: 1 });
-    expect(parseColor("#A63F2A80")!.a).toBeCloseTo(128 / 255);
+    expect(parseColor("#0066CC")).toEqual({ r: 0, g: 102, b: 204, a: 1 });
+    expect(parseColor("#0066CC80")!.a).toBeCloseTo(128 / 255);
     expect(parseColor("rgb(10, 20, 30)")).toEqual({ r: 10, g: 20, b: 30, a: 1 });
     expect(parseColor("rgba(10 20 30 / 0.5)")).toEqual({ r: 10, g: 20, b: 30, a: 0.5 });
   });
@@ -240,7 +242,7 @@ describe("colour maths", () => {
 describe("classifyToken", () => {
   it.each([
     ["--paper-100", "#F6F4EF", "color-palette"],
-    ["--terra-600", "#A63F2A", "color-palette"],
+    ["--blue-600", "#0066CC", "color-palette"],
     ["--svg-ink", "#151412", "color-diagram"],
     ["--bg", "#F6F4EF", "color-semantic"],
     ["--on-accent", "#FCFBF8", "color-semantic"],
@@ -375,6 +377,11 @@ describe("colorRows", () => {
     expect(onAccent.pairs[1].ratio).toBeCloseTo(contrastRatio("#111110", "#F4F2ED")!, 6);
   });
 
+  it("pairs --on-selected with --selected only, and shows --selected as a surface", () => {
+    expect(row("--selected").kind).toBe("surface");
+    expect(row("--on-selected").pairs.map((p) => p.against)).toEqual(["--selected", "--selected"]);
+  });
+
   it("grades borders and focus as non-text and the rule as decorative", () => {
     expect(row("--border").kind).toBe("non-text");
     expect(row("--focus").kind).toBe("non-text");
@@ -388,9 +395,9 @@ describe("colorRows", () => {
   });
 
   it("compares palette ramps with --bg and the diagram palette with --svg-surface", () => {
-    expect(row("--terra-600").pairs.map((p) => p.against)).toEqual(["--bg", "--bg"]);
+    expect(row("--blue-600").pairs.map((p) => p.against)).toEqual(["--bg", "--bg"]);
     expect(row("--svg-ink").pairs.map((p) => p.against)).toEqual(["--svg-surface", "--svg-surface"]);
-    expect(row("--terra-600").pairs[1].ratio).toBeCloseTo(contrastRatio("#A63F2A", "#111110")!, 6);
+    expect(row("--blue-600").pairs[1].ratio).toBeCloseTo(contrastRatio("#0066CC", "#111110")!, 6);
   });
 
   it("leaves aliases out, because they share their target's row", () => {

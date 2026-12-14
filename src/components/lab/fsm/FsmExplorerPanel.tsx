@@ -75,7 +75,7 @@ function nodeFillColor(node: FsmStateNode, active: boolean): string {
 
 function nodeStrokeColor(node: FsmStateNode, active: boolean): string {
   if (active) return "var(--accent)";
-  if (node.kind === "error") return "var(--danger, #a63f2a)";
+  if (node.kind === "error") return "var(--danger)";
   if (node.kind === "goal") return "var(--border-strong)";
   return "var(--border)";
 }
@@ -372,7 +372,7 @@ export function FsmExplorerPanel({
               {isZh ? "当前节点与约束保障" : "Active State Guarantee"} ·{" "}
               <strong data-testid="fsm-active-state">{currentState.label[locale]}</strong>
             </span>
-            <p style={{ margin: 0, fontSize: 14, color: "var(--text-2)" }}>
+            <p style={{ margin: 0, fontSize: 15, color: "var(--text-2)" }}>
               {currentState.guarantees[locale]}
             </p>
             <div className={styles.triggerButtons}>

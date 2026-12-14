@@ -1,39 +1,39 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="Walkie 加密传输与主机 g++ 协议验证关卡">
   <defs><style>
   :where(:root) {
-    --svg-ground: #F6F4EF;
-    --svg-surface: #FCFBF8;
-    --svg-card: #ECE8DF;
-    --svg-warn: #FBEFE9;
-    --svg-ink: #151412;
-    --svg-muted: #3E3A33;
-    --svg-subtle: #4E4940;
-    --svg-border: #6E675C;
-    --svg-hairline: #D6CDBC;
-    --svg-accent: #A63F2A;
-    --svg-navy: #2B4D6F;
-    --svg-green: #2F5939;
-    --svg-amber: #9A6B26;
-    --svg-pill-bg: #161412;
-    --svg-pill-fg: #F7F4EC;
+    --svg-ground: #f5f5f7;
+    --svg-surface: #ffffff;
+    --svg-card: #f0f0f3;
+    --svg-warn: #e6f0fa;
+    --svg-ink: #2c2c2e;
+    --svg-muted: #2c2c2e;
+    --svg-subtle: #636366;
+    --svg-border: #8a8a8e;
+    --svg-hairline: #e0e0e4;
+    --svg-accent: #0066cc;
+    --svg-navy: #00478f;
+    --svg-green: #00478f;
+    --svg-amber: #636366;
+    --svg-pill-bg: #2c2c2e;
+    --svg-pill-fg: #f5f5f7;
   }
   @media (prefers-color-scheme: dark) {
     :where(:root) {
-      --svg-ground: #141413;
-      --svg-surface: #181816;
-      --svg-card: #222220;
-      --svg-warn: #291D1A;
-      --svg-ink: #EFECE6;
-      --svg-muted: #C2BDB2;
-      --svg-subtle: #9E988D;
-      --svg-border: #524F48;
-      --svg-hairline: #33312C;
-      --svg-accent: #E27A63;
-      --svg-navy: #7FA7D1;
-      --svg-green: #72B382;
-      --svg-amber: #E0A952;
-      --svg-pill-bg: #EFECE6;
-      --svg-pill-fg: #141413;
+      --svg-ground: #111113;
+      --svg-surface: #1c1c1f;
+      --svg-card: #2a2a2e;
+      --svg-warn: #3a3a40;
+      --svg-ink: #f5f5f5;
+      --svg-muted: #f5f5f5;
+      --svg-subtle: #a8a8b0;
+      --svg-border: #77777f;
+      --svg-hairline: #34343a;
+      --svg-accent: #f5f5f5;
+      --svg-navy: #b4b4ba;
+      --svg-green: #b4b4ba;
+      --svg-amber: #a8a8b0;
+      --svg-pill-bg: #f5f5f5;
+      --svg-pill-fg: #111113;
     }
   }
 </style></defs>

@@ -77,8 +77,8 @@ export class ErrorBoundary extends Component<Props, State> {
             
             {/* Error details in development */}
             {errorDetails && (
-              <div className="mb-6 p-4 rounded-lg bg-red-500/10 border border-red-500/20 text-left overflow-auto max-h-48">
-                <p className="text-sm font-mono text-red-600 dark:text-red-400 break-all">
+              <div className="mb-6 p-4 rounded-lg bg-card border border-error text-left overflow-auto max-h-48">
+                <p className="text-sm text-error break-all">
                   {errorDetails}
                 </p>
               </div>

@@ -19,17 +19,17 @@ export async function loadGoogleFont(family: string, text: string, fetchImpl: Fe
 export type OgFont = { name: string; data: ArrayBuffer; style: "normal"; weight: 500 | 700 };
 
 /**
- * Space Grotesk 700 for titles and JetBrains Mono 500 for labels. A face that
+ * Shantell Sans 700 for titles and Lexend 500 for labels. A face that
  * fails to load is left out, and with neither the image falls back to the
  * renderer's default font rather than failing.
  */
 export async function loadOgFonts(alphabet: string, fetchImpl: FetchLike = fetch): Promise<OgFont[] | undefined> {
-  const [displaySans, mono] = await Promise.all([
-    loadGoogleFont("Space+Grotesk:wght@700", alphabet, fetchImpl).catch(() => null),
-    loadGoogleFont("JetBrains+Mono:wght@500", alphabet, fetchImpl).catch(() => null),
+  const [title, label] = await Promise.all([
+    loadGoogleFont("Shantell+Sans:wght@700", alphabet, fetchImpl).catch(() => null),
+    loadGoogleFont("Lexend:wght@500", alphabet, fetchImpl).catch(() => null),
   ]);
   const fonts: OgFont[] = [];
-  if (displaySans) fonts.push({ name: "SpaceGrotesk", data: displaySans, style: "normal", weight: 700 });
-  if (mono) fonts.push({ name: "JetBrainsMono", data: mono, style: "normal", weight: 500 });
+  if (title) fonts.push({ name: "ShantellSans", data: title, style: "normal", weight: 700 });
+  if (label) fonts.push({ name: "Lexend", data: label, style: "normal", weight: 500 });
   return fonts.length ? fonts : undefined;
 }

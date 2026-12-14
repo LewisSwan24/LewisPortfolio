@@ -1,5 +1,5 @@
 /* ============================================================
-   Modern Swiss 12-Column Editorial Grid & Mood Ribbons
+   12-column page grid
    ============================================================ */
 .v4-editorial-grid {
   display: grid;
@@ -55,33 +55,6 @@
   border-radius: var(--r-md);
   background: var(--surface);
   padding: var(--s-5);
-}
-
-[data-case-mood] {
-  --case-mood: var(--case-mood-light, var(--accent));
-  --case-mood-soft: color-mix(in oklab, var(--case-mood) 8%, var(--surface));
-}
-
-:root[data-theme="dark"] [data-case-mood],
-.dark [data-case-mood] {
-  --case-mood: var(--case-mood-dark, var(--accent));
-  --case-mood-soft: color-mix(in oklab, var(--case-mood) 14%, var(--surface));
-}
-
-.v4-case-ribbon {
-  height: 3px;
-  width: 100%;
-  background: var(--case-mood);
-  margin-bottom: var(--s-5);
-}
-
-[data-case-mood] .cs-scroll-progress {
-  background: var(--case-mood);
-}
-
-[data-case-mood] .cs-jump a:hover {
-  border-color: var(--case-mood);
-  color: var(--case-mood);
 }
 
 @media (max-width: 960px) {
