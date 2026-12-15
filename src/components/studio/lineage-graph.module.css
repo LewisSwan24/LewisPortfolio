@@ -52,62 +52,51 @@
   border-color: var(--on-selected);
 }
 
-.splitLayout {
+.stack {
   display: grid;
-  grid-template-columns: minmax(0, 1.55fr) minmax(290px, 0.85fr);
-  gap: var(--s-5);
-  align-items: start;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-4);
   min-inline-size: 0;
 }
 
-@media (max-width: 1120px) {
-  .splitLayout {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-.canvasScroller {
+/* The whole graph is always in view. From tablet up it is a drawing: nodes sit
+   at their share of the canvas and the lines stretch with it. */
+.canvas {
+  position: relative;
+  block-size: 600px;
   border: 1px solid var(--border-strong);
   border-radius: var(--r-md);
   background: var(--surface);
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  scrollbar-gutter: stable;
   min-inline-size: 0;
 }
 
-.canvasStage {
-  position: relative;
-  width: 1120px;
-  height: 720px;
-}
-
-.colHeaderRow {
-  position: absolute;
-  inset-block-start: 10px;
-  inset-inline: 0;
-  display: flex;
-  pointer-events: none;
+.column,
+.columnNodes {
+  display: contents;
 }
 
 .colHeader {
   position: absolute;
+  inset-block-start: 12px;
+  inset-inline-start: var(--x);
   font-family: var(--font-ui);
   font-size: 12px;
   font-weight: 600;
+  white-space: nowrap;
   color: var(--text-3);
 }
 
 .edgeSvg {
   position: absolute;
   inset: 0;
-  width: 1120px;
-  height: 720px;
+  inline-size: 100%;
+  block-size: 100%;
   pointer-events: none;
 }
 
 .edgePath {
   fill: none;
+  vector-effect: non-scaling-stroke;
   stroke: var(--border-strong);
   stroke-width: 1.5;
   opacity: 0.42;
@@ -126,10 +115,14 @@
 
 .nodeBtn {
   position: absolute;
+  inset-inline-start: var(--x);
+  inset-block-start: var(--y);
+  inline-size: var(--w);
+  block-size: var(--h);
   display: grid;
   align-content: center;
   gap: 2px;
-  padding: 6px 10px;
+  padding: 4px 10px;
   border: 1px solid var(--border-strong);
   border-radius: var(--r-sm);
   background: var(--bg);
@@ -160,12 +153,9 @@
 }
 
 .nodeMeta {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 6px;
   font-family: var(--font-ui);
   font-size: 12px;
+  line-height: 1.25;
   color: var(--text-3);
 }
 
@@ -173,11 +163,58 @@
   font-family: var(--font-ui);
   font-size: 13px;
   font-weight: 600;
-  line-height: 1.2;
+  line-height: 1.25;
   color: var(--text);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+  .nodeBtn {
+    padding: 4px 8px;
+  }
+  .nodeMeta {
+    display: none;
+  }
+}
+
+/* Between a phone and a laptop the columns are narrow: the name matters more. */
+@media (min-width: 768px) and (max-width: 900px) {
+  .colNumber {
+    display: none;
+  }
+}
+
+/* A phone has no room for four columns: the layers stack, two nodes a row, and
+   the highlight shows what connects. */
+@media (max-width: 767px) {
+  .canvas {
+    display: grid;
+    gap: 10px;
+    block-size: auto;
+    padding: 12px;
+  }
+  .edgeSvg {
+    display: none;
+  }
+  .column {
+    display: grid;
+    gap: 6px;
+  }
+  .columnNodes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .colHeader,
+  .nodeBtn {
+    position: static;
+  }
+  .nodeBtn {
+    inline-size: auto;
+    block-size: auto;
+  }
+  .nodeTitle {
+    font-size: 12px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -189,6 +226,8 @@
 
 .inspectorCard {
   display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
   gap: var(--s-4);
   padding: var(--s-5);
   border: 1px solid var(--border-strong);
@@ -203,6 +242,12 @@
   padding-top: var(--s-3);
   border-top: 1px solid var(--border);
   min-inline-size: 0;
+}
+
+@media (max-width: 767px) {
+  .inspectorCard {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .hopList {
