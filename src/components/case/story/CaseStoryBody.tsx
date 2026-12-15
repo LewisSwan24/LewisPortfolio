@@ -28,8 +28,11 @@ export const STORY_SECTION_ALIASES: Readonly<Record<string, string>> = {
   "interview-takeaway": "outcome-limits",
 };
 
-/** `withLimits` is false for a story that lists no limits, so the heading does not promise any. */
-export function storyCopyLabels(isZh: boolean, withLimits = true) {
+/**
+ * `withLimits` is false for a story that lists no limits, so the heading does not promise any.
+ * `withDemo` is false for a project that is shown as a clip, so nobody looks for something to press.
+ */
+export function storyCopyLabels(isZh: boolean, withLimits = true, withDemo = true) {
   return isZh
     ? {
         problemLabel: "问题",
@@ -37,7 +40,7 @@ export function storyCopyLabels(isZh: boolean, withLimits = true) {
         resultLabel: "结果",
         problem: "问题",
         decisions: "三个关键决策",
-        tryIt: "亲手试一试",
+        tryIt: withDemo ? "亲手试一试" : "看一段实际画面",
         built: "做出来与测试",
         outcome: withLimits ? "结果、局限与下一步" : "结果与下一步",
         appendix: "给面试官",
@@ -70,7 +73,7 @@ export function storyCopyLabels(isZh: boolean, withLimits = true) {
         resultLabel: "Result",
         problem: "The problem",
         decisions: "Three decisions",
-        tryIt: "Try it yourself",
+        tryIt: withDemo ? "Try it yourself" : "Watch it play",
         built: "Built and tested",
         outcome: withLimits ? "Results, limits and next steps" : "Results and next steps",
         appendix: "For interviewers",

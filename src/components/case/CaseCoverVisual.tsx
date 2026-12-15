@@ -20,6 +20,7 @@ const SCREENSHOT_COVER_SLUGS: readonly CurrentProjectSlug[] = [
   "autofill",
   "walkie",
   "pencil-and-rule",
+  "going-straight",
   "fencepost",
 ];
 

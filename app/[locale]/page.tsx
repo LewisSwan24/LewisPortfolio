@@ -184,7 +184,7 @@ export default async function HomePage() {
                 n={String(index + 1).padStart(2, "0")}
                 k={record.slug}
                 href={`/projects/${record.slug}`}
-                wide={index < 4}
+                wide={index < 2}
                 t={t}
                 locale={proofLocale}
                 viz={record.slug === "maze" ? <VizMaze locale={proofLocale} /> : undefined}

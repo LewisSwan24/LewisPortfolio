@@ -24,6 +24,7 @@ const SLUG_FOCUS_MAP: Record<string, Exclude<ComparatorFocusFilter, "all">[]> = 
   onthebeat: ["physical", "ai-trust"],
   grassland: ["rules"],
   "pencil-and-rule": ["rules"],
+  "going-straight": ["rules"],
 };
 
 export function getDecisionComparatorRows(locale: ProofLocale): DecisionComparatorRow[] {

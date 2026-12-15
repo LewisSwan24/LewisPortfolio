@@ -8,6 +8,7 @@ import { lamplightDepth, lamplightPrompts, lamplightScan, lamplightSummary } fro
 import { autofillDepth, autofillPrompts, autofillScan, autofillSummary } from "./case-autofill";
 import { walkieDepth, walkiePrompts, walkieScan, walkieSummary } from "./case-walkie";
 import { pencilAndRuleDepth, pencilAndRulePrompts, pencilAndRuleScan, pencilAndRuleSummary } from "./case-pencil-and-rule";
+import { goingStraightDepth, goingStraightPrompts, goingStraightScan, goingStraightSummary } from "./case-going-straight";
 import { fencepostDepth, fencepostPrompts, fencepostScan, fencepostSummary } from "./case-fencepost";
 import type {
   CaseDepth,
@@ -125,6 +126,7 @@ const caseSummaries: Record<ProofLocale, Record<ProjectEvidenceSlug, CaseSummary
     ...autofillSummary.en,
     ...walkieSummary.en,
     ...pencilAndRuleSummary.en,
+    ...goingStraightSummary.en,
     ...fencepostSummary.en,
   },
   zh: {
@@ -213,6 +215,7 @@ const caseSummaries: Record<ProofLocale, Record<ProjectEvidenceSlug, CaseSummary
     ...autofillSummary.zh,
     ...walkieSummary.zh,
     ...pencilAndRuleSummary.zh,
+    ...goingStraightSummary.zh,
     ...fencepostSummary.zh,
   },
 };
@@ -1025,6 +1028,7 @@ const caseDepth: Record<ProofLocale, Record<ProjectEvidenceSlug, CaseDepth>> = {
     ...autofillDepth.en,
     ...walkieDepth.en,
     ...pencilAndRuleDepth.en,
+    ...goingStraightDepth.en,
     ...fencepostDepth.en,
   },
   zh: {
@@ -1749,6 +1753,7 @@ const caseDepth: Record<ProofLocale, Record<ProjectEvidenceSlug, CaseDepth>> = {
     ...autofillDepth.zh,
     ...walkieDepth.zh,
     ...pencilAndRuleDepth.zh,
+    ...goingStraightDepth.zh,
     ...fencepostDepth.zh,
   },
 };
@@ -1881,6 +1886,7 @@ const caseInterviewScans: Record<ProofLocale, Record<ProjectEvidenceSlug, CaseIn
     ...autofillScan.en,
     ...walkieScan.en,
     ...pencilAndRuleScan.en,
+    ...goingStraightScan.en,
     ...fencepostScan.en,
   },
   zh: {
@@ -2008,6 +2014,7 @@ const caseInterviewScans: Record<ProofLocale, Record<ProjectEvidenceSlug, CaseIn
     ...autofillScan.zh,
     ...walkieScan.zh,
     ...pencilAndRuleScan.zh,
+    ...goingStraightScan.zh,
     ...fencepostScan.zh,
   },
 };
@@ -2233,6 +2240,7 @@ const sharedCaseReaderPrompts: Record<ProjectEvidenceSlug, CaseInterviewPrompt[]
   ...autofillPrompts,
   ...walkiePrompts,
   ...pencilAndRulePrompts,
+  ...goingStraightPrompts,
   ...fencepostPrompts,
 };
 

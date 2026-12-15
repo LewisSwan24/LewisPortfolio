@@ -362,6 +362,17 @@ const projectEvidence: Record<ProofLocale, ProjectEvidence[]> = {
       proves: "I can set rules that hold across products, and change one of my own when it stops working.",
     },
     {
+      slug: "going-straight",
+      href: "/projects/going-straight",
+      problemType: "A long story in a game",
+      challenge: "Part of the story ran for 590 lines in which players could only press next.",
+      methods: ["pacing dialogue", "one-key small games", "automated playthroughs"],
+      sample:
+        "Solo; Claude Code wrote the code. 70 parts, 996 checks, and a bot that finishes the game in Chinese and in English.",
+      outcome: "At most 17 lines between two actions in that part, with every line kept.",
+      proves: "I can find the moment where people have nothing to do, and fix it without cutting the content.",
+    },
+    {
       slug: "fencepost",
       href: "/projects/fencepost",
       problemType: "Community wildlife AI storyboard with strict access invariants",
@@ -527,6 +538,16 @@ const projectEvidence: Record<ProofLocale, ProjectEvidence[]> = {
       sample: "独立项目，代码由 Claude Code 编写。113 个组件、41 个整页、95 个图标，并用一个 14 页的示例产品试过。",
       outcome: "一套中英双语、深浅两色的系统，这个网站就用它搭建。",
       proves: "我能定出跨产品都管用的规则，也会在规则不管用时自己推翻。",
+    },
+    {
+      slug: "going-straight",
+      href: "/projects/going-straight",
+      problemType: "在游戏里讲一个很长的故事",
+      challenge: "有一段剧情 590 句连在一起，玩家只能按下一句。",
+      methods: ["对白节奏", "单键小玩法", "自动通关测试"],
+      sample: "独立项目，代码由 Claude Code 编写。70 段剧情，996 项测试，机器人用中文和英文各通关一遍。",
+      outcome: "那一段改成最多 17 句就动一次手，台词一句不删。",
+      proves: "我能找出用户没事可做的那一刻，不删内容也把它修好。",
     },
     {
       slug: "fencepost",

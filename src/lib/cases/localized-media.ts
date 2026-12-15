@@ -14,9 +14,13 @@ const ZH_TWINS = new Set([
   "/projects/pencil-and-rule/02-left-out.png",
   "/projects/pencil-and-rule/03-components.png",
   "/projects/pencil-and-rule/04-pages.png",
+  "/projects/going-straight/02-dialogue.jpg",
+  "/projects/going-straight/03-small-games.jpg",
+  "/projects/going-straight/05-play.mp4",
+  "/projects/going-straight/05-play-poster.jpg",
 ]);
 
 export function localizeMediaSrc(src: string, locale: string): string {
   if (locale !== "zh" || !ZH_TWINS.has(src)) return src;
-  return src.replace(/\.(svg|png)$/, ".zh.$1");
+  return src.replace(/\.(svg|png|jpg|mp4)$/, ".zh.$1");
 }

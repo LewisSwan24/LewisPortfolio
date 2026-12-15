@@ -192,7 +192,7 @@ test.describe("Site-Wide Crawler, Interactive Dialog & Endpoints", () => {
       const searchRes = await page.request.get(`/search-index/${locale}`);
       expect(searchRes.status(), locale).toBe(200);
       const items = (await searchRes.json()) as Array<{ type: string; slug: string }>;
-      expect(items.filter((i) => i.type === "project").length).toBe(7);
+      expect(items.filter((i) => i.type === "project").length).toBe(8);
       expect(items.some((i) => i.type === "blog")).toBe(true);
     }
   });
