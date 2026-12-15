@@ -71,6 +71,13 @@
   background: var(--surface);
 }
 
+/* The 3D view fits itself to the frame, so a phone can give it more height. */
+@media (max-width: 640px) {
+  .stageFrame[data-view="3d"] {
+    aspect-ratio: 4 / 3;
+  }
+}
+
 .webglWrap {
   position: absolute;
   inset: 0;

@@ -1,60 +1,113 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import {
-  BoxGeometry,
-  Color,
-  EdgesGeometry,
-  Group,
-  LineSegments,
-  LineBasicMaterial,
-  Mesh,
-  MeshBasicMaterial,
-  PerspectiveCamera,
-  Scene,
-  TorusGeometry,
-  CylinderGeometry,
-  WebGLRenderer,
-  type Object3D,
-} from "three";
-import type { HardwareTwinRenderState, HardwareZoneId } from "@/lib/replay/hardware-twin-map";
-import type { HardwareSpecimenSlug } from "./types";
+import { useEffect, useRef, useState } from "react";
+import { AmbientLight, DirectionalLight, PerspectiveCamera, Scene, Vector3, WebGLRenderer } from "three";
+import type { HardwareTwinRenderState } from "@/lib/replay/hardware-twin-map";
+import { buildHardwareModel, modelCorners, type HardwarePalette, type HardwareView } from "./hardware-model";
+import type { HardwareSpecimenSlug, ThreeLocale } from "./types";
 
 interface HardwareFieldWebGLProps {
   slug: HardwareSpecimenSlug;
+  locale: ThreeLocale;
   twinState?: HardwareTwinRenderState;
   onContextLost?: () => void;
   onContextRestored?: () => void;
 }
 
-interface ZoneVisualRig {
-  group: Group;
-  meshMats: MeshBasicMaterial[];
-  lineMats: LineBasicMaterial[];
-  baseScale: number;
+/** The page's colours as plain values. Tokens can point at other tokens, so the browser resolves them. */
+function readPalette(host: HTMLElement): HardwarePalette {
+  const probe = document.createElement("span");
+  host.appendChild(probe);
+  const read = (token: string) => {
+    probe.style.color = `var(${token})`;
+    return getComputedStyle(probe).color;
+  };
+  const palette = {
+    bg: read("--bg"),
+    surface: read("--surface"),
+    text: read("--text"),
+    line: read("--text-2"),
+    hot: read("--accent"),
+    danger: read("--danger"),
+  };
+  probe.remove();
+  return palette;
+}
+
+const DEG = Math.PI / 180;
+const FOV = 24;
+
+/** Stands the camera where every corner of the model is in the picture, looking from `view`. */
+function placeCamera(camera: PerspectiveCamera, corners: Vector3[], view: HardwareView): void {
+  const yaw = view.yaw * DEG;
+  const pitch = view.pitch * DEG;
+  const back = new Vector3(Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch));
+  const right = new Vector3(Math.cos(yaw), 0, -Math.sin(yaw));
+  const up = new Vector3().crossVectors(back, right);
+  const tanV = Math.tan((FOV / 2) * DEG);
+  const tanH = tanV * camera.aspect;
+  // Each side of the picture is a plane through the eye: find how far out each has to sit.
+  let toRight = -Infinity;
+  let toLeft = -Infinity;
+  let toTop = -Infinity;
+  let toBottom = -Infinity;
+  let span = 0;
+  for (const p of corners) {
+    const x = p.dot(right);
+    const y = p.dot(up);
+    const z = p.dot(back);
+    toRight = Math.max(toRight, x + z * tanH);
+    toLeft = Math.max(toLeft, -x + z * tanH);
+    toTop = Math.max(toTop, y + z * tanV);
+    toBottom = Math.max(toBottom, -y + z * tanV);
+    span = Math.max(span, p.length());
+  }
+  const eye = Math.max((toRight + toLeft) / (2 * tanH), (toTop + toBottom) / (2 * tanV)) + span * 0.25;
+  camera.position
+    .copy(right)
+    .multiplyScalar((toRight - toLeft) / 2)
+    .addScaledVector(up, (toTop - toBottom) / 2)
+    .addScaledVector(back, eye);
+  camera.up.copy(up);
+  camera.near = eye / 50;
+  camera.far = eye + span * 3;
+  camera.lookAt(camera.position.clone().sub(back));
+  camera.updateProjectionMatrix();
 }
 
 export function HardwareFieldWebGL({
   slug,
+  locale,
   twinState,
   onContextLost,
   onContextRestored,
 }: HardwareFieldWebGLProps) {
   const hostRef = useRef<HTMLDivElement>(null);
   const twinStateRef = useRef<HardwareTwinRenderState | undefined>(twinState);
-  const renderOnceRef = useRef<(() => void) | null>(null);
+  const wakeRef = useRef<(() => void) | null>(null);
+  const [theme, setTheme] = useState<string | null>(null);
 
+  const activeZoneId = twinState?.activeZoneId;
+  const faultState = twinState?.faultState;
   useEffect(() => {
     twinStateRef.current = twinState;
-    renderOnceRef.current?.();
-  }, [twinState]);
+    wakeRef.current?.();
+    // Only these two change the picture, and a drag should survive the rest.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeZoneId, faultState]);
+
+  useEffect(() => {
+    const root = document.documentElement;
+    const read = () => setTheme(`${root.dataset.theme ?? ""} ${root.className}`);
+    read();
+    const observer = new MutationObserver(read);
+    observer.observe(root, { attributes: true, attributeFilter: ["data-theme", "class"] });
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     const host = hostRef.current;
-    if (!host) return;
-
-    const width = Math.max(host.clientWidth || 360, 240);
-    const height = Math.max(host.clientHeight || 220, 180);
+    if (!host || theme === null) return;
 
     let renderer: WebGLRenderer;
     try {
@@ -63,223 +116,125 @@ export function HardwareFieldWebGL({
       onContextLost?.();
       return;
     }
-
+    const canvas = renderer.domElement;
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-    renderer.setSize(width, height);
-    renderer.domElement.style.display = "block";
-    renderer.domElement.style.width = "100%";
-    renderer.domElement.style.height = "100%";
-    renderer.domElement.setAttribute("aria-hidden", "true");
-    host.appendChild(renderer.domElement);
+    canvas.style.display = "block";
+    canvas.style.cursor = "grab";
+    canvas.style.touchAction = "pan-y";
+    canvas.setAttribute("aria-hidden", "true");
+    host.appendChild(canvas);
 
     const handleContextLost = (e: Event) => {
       e.preventDefault();
       onContextLost?.();
     };
-    const handleContextRestored = () => {
-      onContextRestored?.();
-    };
-    renderer.domElement.addEventListener("webglcontextlost", handleContextLost);
-    renderer.domElement.addEventListener("webglcontextrestored", handleContextRestored);
-
-    const isDark =
-      document.documentElement.dataset.theme === "dark" ||
-      document.documentElement.classList.contains("dark");
-    const ink = new Color(isDark ? "#f5f5f5" : "#2c2c2e");
-    const nominalAccent = new Color(
-      slug === "walkie"
-        ? isDark
-          ? "#f5f5f5"
-          : "#0066cc"
-        : isDark
-          ? "#b4b4ba"
-          : "#00478f"
-    );
-    const faultAccent = new Color(isDark ? "#ff8a80" : "#b3261e");
-    const recoveredAccent = new Color(isDark ? "#f5f5f5" : "#2c2c2e");
+    const handleContextRestored = () => onContextRestored?.();
+    canvas.addEventListener("webglcontextlost", handleContextLost);
+    canvas.addEventListener("webglcontextrestored", handleContextRestored);
 
     const scene = new Scene();
-    const camera = new PerspectiveCamera(36, width / height, 0.1, 100);
-    camera.position.set(2.4, 1.8, 3.2);
-    camera.lookAt(0, 0, 0);
+    scene.add(new AmbientLight("#ffffff", 2.5));
+    const sun = new DirectionalLight("#ffffff", 0.8);
+    sun.position.set(-0.5, 1, 0.9);
+    scene.add(sun);
+    const camera = new PerspectiveCamera(FOV, 1, 0.1, 100);
+    const model = buildHardwareModel(slug, readPalette(host), locale);
+    scene.add(model.root);
+    const corners = modelCorners(model.root);
 
-    const root = new Group();
-    scene.add(root);
+    const state = () => ({
+      activeZoneId: twinStateRef.current?.activeZoneId ?? null,
+      faultState: twinStateRef.current?.faultState ?? ("nominal" as const),
+    });
+    const now: HardwareView = { ...model.view(state().activeZoneId) };
+    let goal: HardwareView = { ...now };
+    let raf = 0;
+    let last = 0;
 
-    const disposables: Array<{ dispose: () => void }> = [];
-    const zoneRigs = new Map<HardwareZoneId, ZoneVisualRig>();
-
-    const makeZoneRig = (zoneId: HardwareZoneId, baseScale = 1): ZoneVisualRig => {
-      const group = new Group();
-      root.add(group);
-      const rig: ZoneVisualRig = { group, meshMats: [], lineMats: [], baseScale };
-      zoneRigs.set(zoneId, rig);
-      return rig;
-    };
-
-    const addPart = (
-      rig: ZoneVisualRig,
-      meshOrLine: Object3D,
-      meshMat?: MeshBasicMaterial,
-      lineMat?: LineBasicMaterial
-    ) => {
-      rig.group.add(meshOrLine);
-      if (meshMat) {
-        rig.meshMats.push(meshMat);
-        disposables.push(meshMat);
-      }
-      if (lineMat) {
-        rig.lineMats.push(lineMat);
-        disposables.push(lineMat);
-      }
-    };
-
-    if (slug === "walkie") {
-      const chassisRig = makeZoneRig("chassis", 1);
-      const bodyGeom = new BoxGeometry(1.1, 1.8, 0.42);
-      const bodyWire = new EdgesGeometry(bodyGeom);
-      const cMeshMat = new MeshBasicMaterial({ color: nominalAccent, transparent: true, opacity: 0.22 });
-      const cLineMat = new LineBasicMaterial({ color: ink, transparent: true, opacity: 0.72 });
-      addPart(chassisRig, new Mesh(bodyGeom, cMeshMat), cMeshMat);
-      addPart(chassisRig, new LineSegments(bodyWire, cLineMat), undefined, cLineMat);
-
-      const keyRig = makeZoneRig("front-key", 1);
-      const btnGeom = new BoxGeometry(0.46, 0.34, 0.16);
-      const btnWire = new EdgesGeometry(btnGeom);
-      const kMeshMat = new MeshBasicMaterial({ color: nominalAccent, transparent: true, opacity: 0.32 });
-      const kLineMat = new LineBasicMaterial({ color: nominalAccent, transparent: true, opacity: 0.92 });
-      const btnMesh = new Mesh(btnGeom, kMeshMat);
-      btnMesh.position.set(0, -0.35, 0.24);
-      const btnLines = new LineSegments(btnWire, kLineMat);
-      btnLines.position.copy(btnMesh.position);
-      addPart(keyRig, btnMesh, kMeshMat);
-      addPart(keyRig, btnLines, undefined, kLineMat);
-
-      const relayRig = makeZoneRig("usb-relay", 1);
-      const linkGeom = new TorusGeometry(1.25, 0.02, 8, 48);
-      const rMeshMat = new MeshBasicMaterial({ color: nominalAccent, transparent: true, opacity: 0.28 });
-      const linkMesh = new Mesh(linkGeom, rMeshMat);
-      linkMesh.rotation.x = Math.PI / 2.4;
-      addPart(relayRig, linkMesh, rMeshMat);
-
-      disposables.push(bodyGeom, bodyWire, btnGeom, btnWire, linkGeom);
-    } else if (slug === "maze") {
-      const trayRig = makeZoneRig("tray", 1);
-      const trayGeom = new BoxGeometry(2.1, 0.2, 2.1);
-      const trayWire = new EdgesGeometry(trayGeom);
-      const tMeshMat = new MeshBasicMaterial({ color: nominalAccent, transparent: true, opacity: 0.22 });
-      const tLineMat = new LineBasicMaterial({ color: ink, transparent: true, opacity: 0.72 });
-      addPart(trayRig, new Mesh(trayGeom, tMeshMat), tMeshMat);
-      addPart(trayRig, new LineSegments(trayWire, tLineMat), undefined, tLineMat);
-
-      const bandARig = makeZoneRig("wristband-a", 1);
-      const bandBRig = makeZoneRig("wristband-b", 1);
-      const ringGeom = new TorusGeometry(0.46, 0.045, 10, 32);
-      const aMat = new MeshBasicMaterial({ color: nominalAccent, transparent: true, opacity: 0.3 });
-      const bMat = new MeshBasicMaterial({ color: nominalAccent, transparent: true, opacity: 0.24 });
-      const r1 = new Mesh(ringGeom, aMat);
-      r1.position.set(-0.48, 0.45, 0);
-      r1.rotation.y = Math.PI / 4;
-      const r2 = new Mesh(ringGeom, bMat);
-      r2.position.set(0.48, 0.45, 0);
-      r2.rotation.y = -Math.PI / 4;
-      addPart(bandARig, r1, aMat);
-      addPart(bandBRig, r2, bMat);
-
-      const irRig = makeZoneRig("ir-gate", 1);
-      const irGeom = new CylinderGeometry(0.06, 0.06, 0.9, 12);
-      const irWire = new EdgesGeometry(irGeom);
-      const irMat = new MeshBasicMaterial({ color: nominalAccent, transparent: true, opacity: 0.35 });
-      const irLineMat = new LineBasicMaterial({ color: nominalAccent, transparent: true, opacity: 0.9 });
-      const irMesh = new Mesh(irGeom, irMat);
-      irMesh.position.set(0, 0.55, 0.78);
-      const irLines = new LineSegments(irWire, irLineMat);
-      irLines.position.copy(irMesh.position);
-      addPart(irRig, irMesh, irMat);
-      addPart(irRig, irLines, undefined, irLineMat);
-
-      disposables.push(trayGeom, trayWire, ringGeom, irGeom, irWire);
-    } else {
-      const bandGeom = new CylinderGeometry(0.32, 0.32, 0.45, 20, 1, true);
-      const bandWire = new EdgesGeometry(bandGeom);
-
-      const bandARig = makeZoneRig("band-a", 1);
-      const aLineMat = new LineBasicMaterial({ color: nominalAccent, transparent: true, opacity: 0.88 });
-      const leftBand = new LineSegments(bandWire, aLineMat);
-      leftBand.position.set(-0.75, 0, 0);
-      addPart(bandARig, leftBand, undefined, aLineMat);
-
-      const bandBRig = makeZoneRig("band-b", 1);
-      const bLineMat = new LineBasicMaterial({ color: ink, transparent: true, opacity: 0.72 });
-      const rightBand = new LineSegments(bandWire, bLineMat);
-      rightBand.position.set(0.75, 0, 0);
-      addPart(bandBRig, rightBand, undefined, bLineMat);
-
-      const rssiRig = makeZoneRig("rssi-ring", 1);
-      const pulseGeom = new TorusGeometry(1.15, 0.018, 8, 48);
-      const pMat = new MeshBasicMaterial({ color: nominalAccent, transparent: true, opacity: 0.28 });
-      const pulse = new Mesh(pulseGeom, pMat);
-      pulse.rotation.x = Math.PI / 2;
-      addPart(rssiRig, pulse, pMat);
-
-      disposables.push(bandGeom, bandWire, pulseGeom);
-    }
-
-    const applyTwinHighlights = () => {
-      const st = twinStateRef.current;
-      if (!st) return;
-
-      const stateColor =
-        st.faultState === "fault"
-          ? faultAccent
-          : st.faultState === "recovered"
-            ? recoveredAccent
-            : nominalAccent;
-      const pulseScale = 1 + Math.max(0, Math.min(1, st.signalLevel / 100)) * 0.08;
-
-      for (const [zoneId, rig] of zoneRigs.entries()) {
-        const isActive = zoneId === st.activeZoneId;
-        rig.group.scale.setScalar(isActive ? rig.baseScale * pulseScale : rig.baseScale * 0.98);
-        for (const mat of rig.meshMats) {
-          mat.color.copy(isActive ? stateColor : nominalAccent);
-          mat.opacity = isActive ? 0.56 : 0.12;
-        }
-        for (const lMat of rig.lineMats) {
-          lMat.color.copy(isActive ? stateColor : ink);
-          lMat.opacity = isActive ? 1 : 0.34;
-        }
-      }
-    };
-
-    const renderFrame = () => {
-      applyTwinHighlights();
+    const draw = () => {
+      placeCamera(camera, corners, now);
       renderer.render(scene, camera);
     };
-    renderOnceRef.current = renderFrame;
-
-    let rafId = 0;
-    const renderLoop = () => {
-      const reduced = twinStateRef.current?.reducedMotion ?? false;
-      if (!reduced) {
-        root.rotation.y += 0.004;
-      }
-      renderFrame();
-      if (!reduced) {
-        rafId = window.requestAnimationFrame(renderLoop);
-      }
+    // Runs only while something is moving, then stops.
+    const tick = (time: number) => {
+      const seconds = Math.max(0, Math.min((time - last) / 1000, 0.05));
+      last = time;
+      const share = 1 - Math.exp(-seconds * 6);
+      now.yaw += (goal.yaw - now.yaw) * share;
+      now.pitch += (goal.pitch - now.pitch) * share;
+      const turning = Math.abs(goal.yaw - now.yaw) + Math.abs(goal.pitch - now.pitch) > 0.05;
+      const tilting = model.step(seconds);
+      draw();
+      raf = turning || tilting ? window.requestAnimationFrame(tick) : 0;
     };
-    renderLoop();
+    const wake = () => {
+      if (raf) return;
+      last = performance.now();
+      raf = window.requestAnimationFrame(tick);
+    };
+    wakeRef.current = () => {
+      const next = state();
+      model.apply(next);
+      goal = { ...model.view(next.activeZoneId) };
+      wake();
+    };
+    model.apply(state());
+
+    const resize = () => {
+      const width = Math.max(host.clientWidth, 1);
+      const height = Math.max(host.clientHeight, 1);
+      renderer.setSize(width, height);
+      camera.aspect = width / height;
+      draw();
+    };
+    const sizes = new ResizeObserver(resize);
+    sizes.observe(host);
+    resize();
+    wake();
+
+    let alive = true;
+    void document.fonts?.ready.then(() => {
+      if (!alive) return;
+      model.redraw();
+      draw();
+    });
+
+    // Drag to look round it. The buttons under the picture turn it without a pointer.
+    let grab: { x: number; y: number; from: HardwareView } | null = null;
+    const down = (e: PointerEvent) => {
+      grab = { x: e.clientX, y: e.clientY, from: { ...now } };
+      canvas.setPointerCapture(e.pointerId);
+      canvas.style.cursor = "grabbing";
+    };
+    const move = (e: PointerEvent) => {
+      if (!grab) return;
+      goal = {
+        yaw: grab.from.yaw - (e.clientX - grab.x) * 0.5,
+        pitch: Math.max(-50, Math.min(85, grab.from.pitch + (e.clientY - grab.y) * 0.4)),
+      };
+      wake();
+    };
+    const release = () => {
+      grab = null;
+      canvas.style.cursor = "grab";
+    };
+    canvas.addEventListener("pointerdown", down);
+    canvas.addEventListener("pointermove", move);
+    canvas.addEventListener("pointerup", release);
+    canvas.addEventListener("pointercancel", release);
 
     return () => {
-      renderOnceRef.current = null;
-      window.cancelAnimationFrame(rafId);
-      renderer.domElement.removeEventListener("webglcontextlost", handleContextLost);
-      renderer.domElement.removeEventListener("webglcontextrestored", handleContextRestored);
-      for (const d of disposables) d.dispose();
+      alive = false;
+      wakeRef.current = null;
+      window.cancelAnimationFrame(raf);
+      sizes.disconnect();
+      canvas.removeEventListener("webglcontextlost", handleContextLost);
+      canvas.removeEventListener("webglcontextrestored", handleContextRestored);
+      model.dispose();
       renderer.dispose();
-      renderer.domElement.remove();
+      canvas.remove();
     };
-  }, [slug, onContextLost, onContextRestored]);
+  }, [slug, locale, theme, onContextLost, onContextRestored]);
 
   return <div ref={hostRef} className="hardware-webgl-host" data-testid="hardware-twin-webgl" />;
 }

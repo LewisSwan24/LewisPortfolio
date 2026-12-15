@@ -16,6 +16,15 @@ export interface StickSpec {
   sideKey: { y: number; h: number; out: number; pin: string };
 }
 
+/** Both sockets on the bottom end. Distances run from the face and from the back to the middle. */
+export const STICK_PORTS = {
+  usb: { w: 9, h: 2.6, fromFace: 3.3 },
+  grove: { w: 10, h: 5, fromBack: 4.5 },
+} as const;
+
+/** The strap crosses the body between these two points along its length. */
+export const STRAP = { from: 0.27, to: 0.73 } as const;
+
 export const STICK_S3: StickSpec = {
   name: "M5StickS3",
   body: { w: 24, h: 48, d: 15, r: 3.2 },

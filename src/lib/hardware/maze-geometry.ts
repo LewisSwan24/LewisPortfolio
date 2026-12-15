@@ -17,6 +17,8 @@ export const MAZE = {
   wallThickness: 0.3,
   rimHeight: 5,
   boxHeight: 24,
+  /** Plate above the floor of the box. */
+  plateHeight: 20,
   holeRadius: 2.35,
   ballRadius: 1.25,
   maxTiltDeg: 30,
@@ -43,6 +45,8 @@ export function cellCentre(ref: Cell): readonly [number, number] {
   return [ref.charCodeAt(0) - 64.5, Number(ref.slice(1)) - 0.5];
 }
 
+/** Where the drawing and the model rest the ball. */
+export const MAZE_BALL: Cell = "G6";
 export const MAZE_START: Cell = "A1";
 export const MAZE_FINISH: Cell = "L12";
 /** Stars on the plate, each with an infrared sensor underneath. */

@@ -131,6 +131,7 @@ export function HardwareTwinCanvas({
       <div
         className={styles.stageFrame}
         data-fault={mapped.faultState}
+        data-view={showWebGL ? "3d" : "2d"}
         onContextMenu={(e) => e.preventDefault()}
       >
         {!showWebGL && (
@@ -146,6 +147,7 @@ export function HardwareTwinCanvas({
           <div className={styles.webglWrap}>
             <HardwareFieldWebGL
               slug={slug}
+              locale={locale}
               twinState={{
                 activeZoneId,
                 faultState: mapped.faultState,

@@ -56,8 +56,9 @@ test.describe("Shared Three.js Specimen Kernel, DecisionComparator & Essay #1", 
 
     // v6.6: the hardware scene sits in the collapsed appendix; the hash opens it.
     await page.goto("/en/projects/onthebeat#for-interviewers", { waitUntil: "networkidle" });
-    const hardwareSvg = page.getByTestId("hardware-field-svg");
-    await expect(hardwareSvg).toBeVisible();
+    // The 2D drawing, or the 3D model where WebGL runs.
+    const hardware = page.getByTestId("hardware-field-svg").or(page.getByTestId("hardware-twin-webgl"));
+    await expect(hardware).toBeVisible();
 
     const otbSim = page.locator("#interactive-demo[data-simulator-id='onthebeat-handshake']");
     await otbSim.scrollIntoViewIfNeeded();

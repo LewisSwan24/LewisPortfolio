@@ -1,7 +1,8 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useState } from "react";
+import { useCallback, useState } from "react";
+import { HardwareDrawing } from "./HardwareDrawing";
 import type { HardwareSpecimenSlug, ThreeLocale } from "./types";
 import { useWebGLSupport } from "./useWebGLSupport";
 
@@ -58,6 +59,7 @@ export function HardwareFieldCanvas({
 }) {
   const [webglLost, setWebglLost] = useState(false);
   const webgl = useWebGLSupport(!webglLost);
+  const handleContextLost = useCallback(() => setWebglLost(true), []);
   const copy = HARDWARE_SPECS[slug][locale];
 
   return (
@@ -73,40 +75,12 @@ export function HardwareFieldCanvas({
         <p>{copy.summary}</p>
       </div>
 
-      <div className="hardware-field-stage">
-        <svg
-          viewBox="0 0 320 180"
-          className="hardware-field-svg"
-          data-testid="hardware-field-svg"
-          aria-hidden="true"
-          style={{ opacity: webgl.supported ? 0 : 1 }}
-        >
-          <rect x="24" y="20" width="272" height="140" fill="none" stroke="currentColor" strokeOpacity="0.18" strokeDasharray="3 3" />
-          {slug === "walkie" && (
-            <g>
-              <rect x="116" y="36" width="88" height="108" rx="4" fill="none" stroke="var(--accent)" strokeWidth="1.5" />
-              <rect x="136" y="88" width="48" height="32" rx="2" fill="var(--accent)" fillOpacity="0.18" stroke="var(--accent)" />
-            </g>
-          )}
-          {slug === "maze" && (
-            <g>
-              <rect x="64" y="42" width="192" height="96" fill="none" stroke="var(--accent)" strokeWidth="1.5" />
-              <circle cx="122" cy="90" r="24" fill="none" stroke="currentColor" strokeOpacity="0.65" />
-              <circle cx="198" cy="90" r="24" fill="none" stroke="var(--accent)" />
-            </g>
-          )}
-          {slug === "onthebeat" && (
-            <g>
-              <circle cx="110" cy="90" r="22" fill="none" stroke="var(--accent)" strokeWidth="1.5" />
-              <circle cx="210" cy="90" r="22" fill="none" stroke="currentColor" strokeOpacity="0.65" strokeWidth="1.5" />
-              <ellipse cx="160" cy="90" rx="92" ry="44" fill="none" stroke="var(--accent)" strokeOpacity="0.32" strokeDasharray="4 4" />
-            </g>
-          )}
-        </svg>
+      <div className="hardware-field-stage" data-view={webgl.supported ? "3d" : "2d"}>
+        {!webgl.supported && <HardwareDrawing slug={slug} locale={locale} testId="hardware-field-svg" />}
 
         {webgl.supported && (
           <div className="hardware-field-webgl-layer">
-            <HardwareFieldWebGL slug={slug} onContextLost={() => setWebglLost(true)} />
+            <HardwareFieldWebGL slug={slug} locale={locale} onContextLost={handleContextLost} />
           </div>
         )}
       </div>

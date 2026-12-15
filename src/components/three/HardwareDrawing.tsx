@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import {
   MAZE,
+  MAZE_BALL,
   MAZE_FINISH,
   MAZE_START,
   MAZE_TELEPORTS,
@@ -9,7 +10,7 @@ import {
   MAZE_WALLS,
   cellCentre,
 } from "@/lib/hardware/maze-geometry";
-import { STICK_C_PLUS, STICK_S3, type StickSpec } from "@/lib/hardware/stick-geometry";
+import { STICK_C_PLUS, STICK_PORTS, STICK_S3, STRAP, type StickSpec } from "@/lib/hardware/stick-geometry";
 import type { HardwareZoneId } from "@/lib/replay/hardware-twin-map";
 import type { ReplayTrackSlug } from "@/lib/replay/schema";
 import styles from "./hardware-drawing.module.css";
@@ -17,7 +18,7 @@ import styles from "./hardware-drawing.module.css";
 type Locale = "en" | "zh";
 
 /** A part of the drawing that lights up when the replay reaches it. */
-function Zone({ id, active, children }: { id: HardwareZoneId; active: HardwareZoneId; children: ReactNode }) {
+function Zone({ id, active, children }: { id: HardwareZoneId; active: HardwareZoneId | null; children: ReactNode }) {
   return (
     <g className={styles.zone} data-zone={id} data-active={id === active}>
       {children}
@@ -50,7 +51,7 @@ const star = (cx: number, cy: number, r: number) =>
 
 /* ---------- Walkie: one StickS3, three sides, and its two ways to the PC ---------- */
 
-function WalkieDrawing({ active, locale }: { active: HardwareZoneId; locale: Locale }) {
+function WalkieDrawing({ active, locale }: { active: HardwareZoneId | null; locale: Locale }) {
   const zh = locale === "zh";
   const s = STICK_S3;
   const k = 4.5;
@@ -59,6 +60,7 @@ function WalkieDrawing({ active, locale }: { active: HardwareZoneId; locale: Loc
   const side = { x: 214, y: top };
   const end = { x: 344, y: 188 };
   const { w, h, d, r } = s.body;
+  const { usb, grove } = STICK_PORTS;
   return (
     <>
       <Dim x={front.x} y={30} w={w * k} text="24 mm" />
@@ -125,8 +127,8 @@ function WalkieDrawing({ active, locale }: { active: HardwareZoneId; locale: Loc
         <rect className={styles.body} x={end.x} y={end.y} width={w * k} height={d * k} rx={7} />
         <path className={styles.seam} d={`M${end.x} ${end.y + 5.2 * k}h${w * k}`} />
         {/* USB-C, then the Grove socket on the back half. */}
-        <rect className={styles.port} x={end.x + (w / 2 - 4.5) * k} y={end.y + 2 * k} width={9 * k} height={2.6 * k} rx={1.3 * k} />
-        <rect className={styles.port} x={end.x + (w / 2 - 5) * k} y={end.y + 8 * k} width={10 * k} height={5 * k} rx={2} />
+        <rect className={styles.port} x={end.x + (w / 2 - usb.w / 2) * k} y={end.y + (usb.fromFace - usb.h / 2) * k} width={usb.w * k} height={usb.h * k} rx={(usb.h / 2) * k} />
+        <rect className={styles.port} x={end.x + (w / 2 - grove.w / 2) * k} y={end.y + (d - grove.fromBack - grove.h / 2) * k} width={grove.w * k} height={grove.h * k} rx={2} />
         <path className={styles.link} d={`M${end.x + w * k} ${end.y + 3.3 * k}H548V150`} />
         <text className={styles.label} x={end.x + (w / 2) * k} y={end.y + d * k + 17} textAnchor="middle">{zh ? "底端" : "bottom end"}</text>
         <text className={styles.label} x={494} y={end.y + 3.3 * k + 17} textAnchor="middle">USB</text>
@@ -148,7 +150,7 @@ function WalkieDrawing({ active, locale }: { active: HardwareZoneId; locale: Loc
 
 /* ---------- MazeRunners: the plate from above, a cut through the box, the hand straps ---------- */
 
-function MazeDrawing({ active, locale }: { active: HardwareZoneId; locale: Locale }) {
+function MazeDrawing({ active, locale }: { active: HardwareZoneId | null; locale: Locale }) {
   const zh = locale === "zh";
   const k = 3.3;
   const c = MAZE.cell * k;
@@ -164,8 +166,8 @@ function MazeDrawing({ active, locale }: { active: HardwareZoneId; locale: Local
   // The cut: box, frame, and the plate tipped about its middle.
   const s = { x: 316, w: MAZE.box * k, base: 154 };
   const mid = s.x + s.w / 2;
-  const plateY = 88;
-  const [bx, by] = at("G6");
+  const plateY = s.base - MAZE.plateHeight * k;
+  const [bx, by] = at(MAZE_BALL);
   return (
     <>
       <Dim x={x0} y={20} w={MAZE.plate * k} text={zh ? "60 cm · 12 格" : "60 cm · 12 cells"} />
@@ -256,7 +258,7 @@ function Band({ spec, x, y, k }: { spec: StickSpec; x: number; y: number; k: num
   const sy = y + (w / 2 - spec.screen.w / 2) * k;
   return (
     <>
-      <path className={styles.strap} d={`M${x + W * 0.27} ${y}v-46h${W * 0.46}v46M${x + W * 0.27} ${y + H}v46h${W * 0.46}v-46`} />
+      <path className={styles.strap} d={`M${x + W * STRAP.from} ${y}v-46h${W * (STRAP.to - STRAP.from)}v46M${x + W * STRAP.from} ${y + H}v46h${W * (STRAP.to - STRAP.from)}v-46`} />
       <rect className={styles.key} x={x + (spec.sideKey.y - spec.sideKey.h / 2) * k} y={y - 4} width={spec.sideKey.h * k} height={6} rx={1.5} />
       <rect className={styles.body} x={x} y={y} width={W} height={H} rx={r * k} />
       <rect className={styles.glass} x={sx} y={sy} width={spec.screen.h * k} height={spec.screen.w * k} rx={2.5} />
@@ -275,7 +277,7 @@ function Band({ spec, x, y, k }: { spec: StickSpec; x: number; y: number; k: num
   );
 }
 
-function OnTheBeatDrawing({ active, locale }: { active: HardwareZoneId; locale: Locale }) {
+function OnTheBeatDrawing({ active, locale }: { active: HardwareZoneId | null; locale: Locale }) {
   const zh = locale === "zh";
   const k = 4.1;
   const y = 96;
@@ -301,21 +303,24 @@ function OnTheBeatDrawing({ active, locale }: { active: HardwareZoneId; locale: 
 
 export function HardwareDrawing({
   slug,
-  activeZoneId,
-  faultState,
+  activeZoneId = null,
+  faultState = "nominal",
   locale,
+  testId = "hardware-twin-svg",
 }: {
   slug: ReplayTrackSlug;
-  activeZoneId: HardwareZoneId;
-  faultState: "nominal" | "fault" | "recovered";
+  /** Leave out to draw the hardware with nothing lit. */
+  activeZoneId?: HardwareZoneId | null;
+  faultState?: "nominal" | "fault" | "recovered";
   locale: Locale;
+  testId?: string;
 }) {
   const Drawing = slug === "walkie" ? WalkieDrawing : slug === "maze" ? MazeDrawing : OnTheBeatDrawing;
   return (
     <svg
       viewBox="0 0 640 300"
       className={styles.drawing}
-      data-testid="hardware-twin-svg"
+      data-testid={testId}
       data-fault={faultState}
       aria-hidden="true"
     >
