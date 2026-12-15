@@ -3,7 +3,7 @@ import type { CaseRecord } from "@/lib/cases/schema";
 export const autofillCase: CaseRecord = {
   "slug": "autofill",
   "status": "listed",
-  "featuredOrder": 5,
+  "featuredOrder": 6,
   "roleTracks": [
     "product",
     "ai-ux",

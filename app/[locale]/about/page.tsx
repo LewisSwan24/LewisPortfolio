@@ -333,14 +333,14 @@ export default async function AboutPage() {
             <p>
               {isZh ? (
                 <>
-                  浏览 <Link href="/projects" className="u-underline">六大精选案例</Link>、前往{" "}
+                  浏览 <Link href="/projects" className="u-underline">精选案例</Link>、前往{" "}
                   <Link href="/ai" className="u-underline">AI 实验室</Link> 拷问取舍理由，或打开{" "}
                   <Link href="/lab" className="u-underline">实验室</Link> 与{" "}
                   <Link href="/blog" className="u-underline">设计专栏</Link>。
                 </>
               ) : (
                 <>
-                  Browse the <Link href="/projects" className="u-underline">6 main cases</Link>, question the trade-offs in the{" "}
+                  Browse the <Link href="/projects" className="u-underline">main cases</Link>, question the trade-offs in the{" "}
                   <Link href="/ai" className="u-underline">AI Lab</Link>, or look through the <Link href="/lab" className="u-underline">Lab</Link> and{" "}
                   <Link href="/blog" className="u-underline">Writing</Link>.
                 </>
