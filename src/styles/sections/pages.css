@@ -1447,7 +1447,64 @@
     page-break-after: auto;
   }
   .brief-print-grid {
-    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+    gap: 9mm;
+  }
+  /* The decks in public/decks, in Pencil & Rule. base.css prints everything
+     black with !important, so these need it too. */
+  .brief-print-sheet {
+    color: var(--text);
+    gap: 5mm;
+    border-radius: 0;
+  }
+  .brief-print-sheet .eyebrow,
+  .brief-print-meta,
+  .brief-print-sidebar p + p {
+    color: var(--text-2) !important;
+  }
+  .brief-print-sheet :is(h2, h3, p, li, strong) {
+    color: var(--text) !important;
+    font-family: var(--font-ui);
+  }
+  .brief-print-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 6mm;
+    padding-bottom: 4mm;
+  }
+  .brief-print-sheet .brief-print-header h1 {
+    color: var(--text) !important;
+    font-size: 28pt !important;
+    line-height: 1.15 !important;
+    margin: 3mm 0 1mm;
+  }
+  .brief-print-sheet .brief-print-sub { font-size: 10.5pt !important; }
+  .brief-print-sheet .brief-print-meta { font-size: 8.5pt; }
+  .brief-print-sheet .brief-print-block h2 { font-size: 13pt !important; }
+  .brief-print-sheet .brief-print-block h3 { font-size: 11pt !important; }
+  .brief-print-sheet .brief-print-block :is(p, li) {
+    font-size: 9.2pt !important;
+    line-height: 1.45 !important;
+  }
+  .brief-print-header .eyebrow { white-space: nowrap; }
+  .brief-print-sheet :is(.brief-print-rejected ul, .brief-print-metrics) { padding: 0; }
+  /* A line above each later rule, instead of a gap */
+  .brief-print-block + .brief-print-block {
+    border-top: 1px solid var(--border);
+    padding-top: 3mm;
+    margin-top: 0 !important;
+  }
+  .brief-print-sidebar {
+    border: 0;
+    /* Keeps the boxes' right edge inside the page */
+    padding: 0 1px 0 0;
+  }
+  .brief-print-side-box,
+  .brief-print-qr-box {
+    background: none;
+    border-radius: var(--r-md);
+    break-inside: avoid;
   }
 }
 
