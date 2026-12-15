@@ -109,7 +109,7 @@ test.describe("D02 chapter pill and sheet on case pages", () => {
     await expect(chapters).toHaveCount(6);
     await expect(dialog.locator("ol a[aria-current='location']")).toHaveText(/Three decisions/);
     await expect(dialog.getByRole("button", { name: /Back to top/ })).toBeVisible();
-    await expect(dialog.getByRole("link", { name: /Next project/ })).toHaveAttribute("href", /\/projects\/[a-z]+$/);
+    await expect(dialog.getByRole("link", { name: /Next project/ })).toHaveAttribute("href", /\/projects\/[a-z-]+$/);
     expect(await page.evaluate(() => getComputedStyle(document.documentElement).overflow)).toBe("hidden");
 
     // Choosing a chapter closes the sheet and lands on it.

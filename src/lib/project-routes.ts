@@ -11,6 +11,7 @@ export const CURRENT_PROJECT_SLUGS = [
   "lamplight",
   "autofill",
   "walkie",
+  "pencil-and-rule",
   "fencepost",
 ] as const;
 
@@ -108,6 +109,10 @@ export const PROJECT_OG_COPY: Record<
   walkie: {
     title: "Walkie",
     oneLiner: "A wrist voice remote for Claude Code on M5StickS3 with AES-256-GCM sealed transport and physical approval buttons.",
+  },
+  "pencil-and-rule": {
+    title: "Pencil & Rule",
+    oneLiner: "The design system behind this site. Lines replace shadows, and words replace colour.",
   },
   fencepost: {
     title: "Fencepost",

@@ -20,6 +20,7 @@ const projectLabels: Record<ProjectEvidenceSlug, string> = {
   lamplight: "Lamplight Nook",
   autofill: "Resume Autofill",
   walkie: "Walkie",
+  "pencil-and-rule": "Pencil & Rule",
   fencepost: "Fencepost",
 };
 

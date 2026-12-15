@@ -74,6 +74,8 @@ describe("self-hosted fonts", () => {
     titles.push(...CURRENT_PROJECT_SLUGS.map((slug) => getCaseCard(slug, "zh").title));
     titles.push(getInterviewDecisionRoom("zh").brief.headline, getProofUiLabels("zh").proofMaintenance);
     titles.push(zh.hero.headline.a, zh.hero.headline.b, zh.hero.headline.c, zh.notFound.title, zh.resume.headline, zh.labSystem.title, zh.labSystemComponents.title);
+    // The example page inside the Pencil & Rule demo.
+    titles.push("这一周");
 
     const han = new Set(titles.join("").match(/[\u3400-\u9fff]/g) ?? []);
     expect(han.size).toBeGreaterThan(100);

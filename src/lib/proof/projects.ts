@@ -350,6 +350,18 @@ const projectEvidence: Record<ProofLocale, ProjectEvidence[]> = {
         "I can compress autonomous AI agent workflows into tiny physical hardware with explicit security and confirmation boundaries.",
     },
     {
+      slug: "pencil-and-rule",
+      href: "/projects/pencil-and-rule",
+      problemType: "A design system across several products",
+      challenge:
+        "Products built with AI coding tools each came out with their own buttons, greys and tone of voice.",
+      methods: ["design tokens", "drawn comparisons", "a 23-rule page checker"],
+      sample:
+        "Solo; Claude Code wrote the code. 113 components, 41 finished pages and 95 icons, tried out on a 14-page product.",
+      outcome: "One system in English and Chinese, light and dark, used by this website.",
+      proves: "I can set rules that hold across products, and change one of my own when it stops working.",
+    },
+    {
       slug: "fencepost",
       href: "/projects/fencepost",
       problemType: "Community wildlife AI storyboard with strict access invariants",
@@ -505,6 +517,16 @@ const projectEvidence: Record<ProofLocale, ProjectEvidence[]> = {
       sample: "独立负责（AI 编码工具辅助实现）。通过宿主机 g++ 单测与三组真机/中继门禁（gate-h / gate-p5 / gate-l）；尚无外部用户与实拍照片。",
       outcome: "交付可运行的手腕语音遥控器，具备 USB 优先、Fly.io 加密中继兜底与实体工具审批。",
       proves: "证明我能把自主 AI Agent 工作流压缩进微型硬件，并落出清晰的安全与物理确认边界。",
+    },
+    {
+      slug: "pencil-and-rule",
+      href: "/projects/pencil-and-rule",
+      problemType: "让几个产品统一的设计系统",
+      challenge: "用 AI 编码工具做的产品，按钮、灰色和语气各有一套。",
+      methods: ["设计变量", "多方案对照", "23 条规则的页面检查"],
+      sample: "独立项目，代码由 Claude Code 编写。113 个组件、41 个整页、95 个图标，并用一个 14 页的示例产品试过。",
+      outcome: "一套中英双语、深浅两色的系统，这个网站就用它搭建。",
+      proves: "我能定出跨产品都管用的规则，也会在规则不管用时自己推翻。",
     },
     {
       slug: "fencepost",

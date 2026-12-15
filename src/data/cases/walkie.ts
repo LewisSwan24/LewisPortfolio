@@ -3,7 +3,7 @@ import type { CaseRecord } from "@/lib/cases/schema";
 export const walkieCase: CaseRecord = {
   slug: "walkie",
   status: "listed",
-  featuredOrder: 2,
+  featuredOrder: 3,
   roleTracks: ["interaction", "design-eng", "ai-ux"],
   workSummary: {
     order: 9,

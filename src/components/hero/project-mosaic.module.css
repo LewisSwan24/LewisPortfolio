@@ -45,8 +45,8 @@
 
 @media (max-width: 640px) {
   .wall { gap: 8px; aspect-ratio: 1; }
-  /* Lifts the icon clear of the label on small blocks. */
-  .solid svg { transform: translateY(-9px); }
+  /* Keeps the icon clear of a label that takes two lines. */
+  .drawn { align-items: flex-start; padding-top: 10px; }
   .name { left: 4px; bottom: 4px; max-width: calc(100% - 8px); padding: 1px 4px; font-weight: 400; }
 }
 @media (prefers-reduced-motion: reduce) {

@@ -1,13 +1,13 @@
 import { expect, test } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-import { LISTED_PROJECT_SLUGS } from "../src/lib/project-routes";
+import { LAB_CASE_SLUGS } from "../tests/helpers/lab-cases";
 
 // v6.5 removed the Review Lens switcher (review row 05); its test went with it.
 // v6.6: journey and rejection archive moved into the collapsed "For
 // interviewers" appendix; the state matrix became a five-row table under
 // "Built and tested" with capitalised state names.
 test.describe("v4.6 Case Study Depth Modules", () => {
-  for (const slug of LISTED_PROJECT_SLUGS) {
+  for (const slug of LAB_CASE_SLUGS) {
     test(`/en/projects/${slug} renders Journey, 5-State Matrix & Rejection Archive`, async ({
       page,
     }) => {

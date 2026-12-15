@@ -28,7 +28,7 @@ describe("Unified Case Registry (Zod schema & integrity)", () => {
     expect(report.listed).toBe(LISTED_PROJECT_SLUGS.length);
   });
 
-  it("keeps listed and unlisted status aligned with project-routes.ts (6 listed, 8 unlisted)", () => {
+  it("keeps listed and unlisted status aligned with project-routes.ts (7 listed, 7 unlisted)", () => {
     const listedSlugs = getListedCases().map((c) => c.slug);
     expect(listedSlugs).toEqual(LISTED_PROJECT_SLUGS);
     expect([...LISTED_PROJECT_SLUGS].sort()).toEqual([
@@ -37,6 +37,7 @@ describe("Unified Case Registry (Zod schema & integrity)", () => {
       "lamplight",
       "maze",
       "onthebeat",
+      "pencil-and-rule",
       "walkie",
     ]);
     expect([...UNLISTED_PROJECT_SLUGS].sort()).toEqual([
@@ -58,7 +59,7 @@ describe("Unified Case Registry (Zod schema & integrity)", () => {
 
   it("requires structured designDecisions (>= 2) on every listed case", () => {
     const listed = getListedCases();
-    expect(listed).toHaveLength(6);
+    expect(listed).toHaveLength(7);
     for (const record of listed) {
       expect(record.designDecisions).toBeDefined();
       expect(record.designDecisions!.length).toBeGreaterThanOrEqual(2);
@@ -74,9 +75,9 @@ describe("Unified Case Registry (Zod schema & integrity)", () => {
     }
   });
 
-  it("orders featured deck cases monotonically across all 6 listed cases and excludes unlisted cases", () => {
+  it("orders featured deck cases monotonically across all 7 listed cases and excludes unlisted cases", () => {
     const deck = getFeaturedDeckCases();
-    expect(deck).toHaveLength(6);
+    expect(deck).toHaveLength(7);
     expect(deck.every((c) => c.status === "listed")).toBe(true);
     const orders = deck.map((c) => c.featuredOrder ?? 0);
     expect(orders).toEqual([...orders].sort((a, b) => a - b));
@@ -131,11 +132,11 @@ describe("Unified Case Registry (Zod schema & integrity)", () => {
     }
 
     const window = getRegistryReviewWindow();
-    expect(window.reviewedAt).toBe("2026-11-21");
+    expect(window.reviewedAt).toBe("2026-12-15");
     expect(window.nextReviewAt).toBe("2027-02-21");
   });
 
-  it("configures bilingual interactiveDemo metadata for all 6 flagship cases", () => {
+  it("configures bilingual interactiveDemo metadata for the cases that have a demo", () => {
     const expectedDemos = [
       { slug: "maze", id: "maze-contact", placement: "after-summary" },
       { slug: "walkie", id: "walkie-wrist", placement: "after-summary" },
@@ -143,6 +144,7 @@ describe("Unified Case Registry (Zod schema & integrity)", () => {
       { slug: "autofill", id: "autofill-confidence", placement: "mid-narrative" },
       { slug: "fencepost", id: "fencepost-revoke", placement: "after-summary" },
       { slug: "connect", id: "connect-ia-reset", placement: "mid-narrative" },
+      { slug: "pencil-and-rule", id: "pencil-rule-page", placement: "after-summary" },
     ] as const;
 
     for (const expected of expectedDemos) {
@@ -159,7 +161,7 @@ describe("Unified Case Registry (Zod schema & integrity)", () => {
     }
   });
 
-  it("configures processArtifacts and >= 3 designDecisions across all 6 listed cases", () => {
+  it("configures processArtifacts and >= 3 designDecisions on the six lab cases", () => {
     for (const slug of [
       "walkie",
       "lamplight",

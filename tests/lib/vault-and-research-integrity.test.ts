@@ -16,6 +16,7 @@ import {
   getAllVaultAutopsies,
   VaultAutopsyRecordSchema,
 } from "@/data/vault/autopsies";
+import { LAB_CASE_SLUGS } from "../helpers/lab-cases";
 
 function collectLocalizedText(value: unknown, enOut: string[], zhOut: string[]) {
   if (!value || typeof value !== "object") return;
@@ -76,11 +77,11 @@ describe("v5.1 Research Vault, Editorial Voice & Archive Lineage Invariants", ()
     expect(enClean).toEqual([]);
   });
 
-  it("provides schema-valid Raw Research Vaults for all 6 listed flagships with clean editorial voice", () => {
+  it("provides schema-valid Raw Research Vaults for all 6 lab cases with clean editorial voice", () => {
     const vaults = getAllResearchVaults();
     expect(vaults).toHaveLength(6);
 
-    for (const slug of LISTED_PROJECT_SLUGS) {
+    for (const slug of LAB_CASE_SLUGS) {
       const vault = getCaseResearchVault(slug);
       expect(vault, `Missing research vault for ${slug}`).not.toBeNull();
       const parsed = RawResearchVaultRecordSchema.safeParse(vault);
@@ -140,7 +141,7 @@ describe("v5.1 Research Vault, Editorial Voice & Archive Lineage Invariants", ()
     for (const locale of ["en", "zh"] as const) {
       const items = await buildSearchIndexItems(locale);
       const projects = items.filter((item) => item.type === "project");
-      expect(projects).toHaveLength(6);
+      expect(projects).toHaveLength(LISTED_PROJECT_SLUGS.length);
     }
   });
 });

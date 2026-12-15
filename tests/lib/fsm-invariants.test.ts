@@ -1,13 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { LISTED_PROJECT_SLUGS, UNLISTED_PROJECT_SLUGS } from "@/lib/project-routes";
+import { UNLISTED_PROJECT_SLUGS } from "@/lib/project-routes";
 import { analyzeFsmGraph, computeFsmTelemetry } from "@/lib/fsm/schema";
 import { CASE_FSM_SPECS } from "@/data/fsm/case-fsms";
 import { CASE_HEURISTIC_AUDITS } from "@/data/heuristics/case-heuristics";
+import { LAB_CASE_SLUGS } from "../helpers/lab-cases";
 
 describe("v4.9 FSM Graph & Heuristic Audit Invariants", () => {
-  it("provides a valid FSM for all 6 listed cases and zero unlisted slugs", () => {
+  it("provides a valid FSM for all 6 lab cases and zero unlisted slugs", () => {
     const slugs = CASE_FSM_SPECS.map((s) => s.slug);
-    for (const listed of LISTED_PROJECT_SLUGS) {
+    for (const listed of LAB_CASE_SLUGS) {
       expect(slugs).toContain(listed);
     }
     for (const unlisted of UNLISTED_PROJECT_SLUGS) {
@@ -42,9 +43,9 @@ describe("v4.9 FSM Graph & Heuristic Audit Invariants", () => {
     expect(base.deadlockCount).toBe(0);
   });
 
-  it("covers all 6 listed cases with Nielsen H1-H10 & WCAG 2.1 audit entries cleanly", () => {
+  it("covers all 6 lab cases with Nielsen H1-H10 & WCAG 2.1 audit entries cleanly", () => {
     const auditedSlugs = new Set(CASE_HEURISTIC_AUDITS.map((a) => a.slug));
-    for (const listed of LISTED_PROJECT_SLUGS) {
+    for (const listed of LAB_CASE_SLUGS) {
       expect(auditedSlugs.has(listed)).toBe(true);
       const entries = CASE_HEURISTIC_AUDITS.filter((a) => a.slug === listed);
       expect(entries.length).toBeGreaterThanOrEqual(4);
