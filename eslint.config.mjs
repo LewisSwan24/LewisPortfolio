@@ -22,6 +22,8 @@ const eslintConfig = [
       "lighthouse-report/**",
       "test-results/**",
       "next-env.d.ts",
+      // Packed lessons from other projects, not source.
+      "public/demos/**",
     ],
   },
   ...compat.extends("next/core-web-vitals"),

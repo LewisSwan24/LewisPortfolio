@@ -25,6 +25,7 @@ const SLUG_FOCUS_MAP: Record<string, Exclude<ComparatorFocusFilter, "all">[]> = 
   grassland: ["rules"],
   "pencil-and-rule": ["rules"],
   "going-straight": ["rules"],
+  "primers": ["rules"],
 };
 
 export function getDecisionComparatorRows(locale: ProofLocale): DecisionComparatorRow[] {

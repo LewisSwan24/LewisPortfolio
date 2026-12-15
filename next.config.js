@@ -255,6 +255,28 @@ const nextConfig = {
           },
         ],
       },
+      {
+        // The lesson embedded in the Primers case. Only this site may frame it,
+        // and it may load nothing from anywhere else. These come last, so they
+        // replace the two values above for /demos only.
+        source: "/demos/:path*",
+        headers: [
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          {
+            key: "Content-Security-Policy",
+            value: [
+              "default-src 'self'",
+              "script-src 'self'",
+              "style-src 'self' 'unsafe-inline'",
+              "img-src 'self' data:",
+              "object-src 'none'",
+              "base-uri 'self'",
+              "form-action 'none'",
+              "frame-ancestors 'self'",
+            ].join("; "),
+          },
+        ],
+      },
     ];
   },
   async rewrites() {

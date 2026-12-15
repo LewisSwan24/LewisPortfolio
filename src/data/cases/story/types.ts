@@ -6,7 +6,7 @@
 
 export type StoryLocale = "en" | "zh";
 
-export const STORY_SLUGS = ["maze", "walkie", "lamplight", "autofill", "onthebeat", "grassland", "pencil-and-rule", "going-straight"] as const;
+export const STORY_SLUGS = ["maze", "walkie", "lamplight", "autofill", "onthebeat", "grassland", "pencil-and-rule", "going-straight", "primers"] as const;
 export type StorySlug = (typeof STORY_SLUGS)[number];
 
 export interface StoryDecision {

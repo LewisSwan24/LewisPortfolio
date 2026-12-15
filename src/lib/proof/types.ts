@@ -13,6 +13,7 @@ export type ProjectEvidenceSlug =
   | "walkie"
   | "pencil-and-rule"
   | "going-straight"
+  | "primers"
   | "fencepost";
 export type ProofLocale = "en" | "zh";
 

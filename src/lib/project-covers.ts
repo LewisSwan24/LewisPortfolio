@@ -121,6 +121,16 @@ export const PROJECT_COVERS = {
     },
     fit: "cover",
   },
+  primers: {
+    src: "/projects/primers/01-ball.jpg",
+    width: 1200,
+    height: 675,
+    alt: {
+      en: "The view from a driver's seat: a ball has rolled onto the road just ahead, and the needle is at 60",
+      zh: "坐在驾驶座上往前看：一个球滚到车前的路上，指针停在 60",
+    },
+    fit: "cover",
+  },
   "pencil-and-rule": {
     src: "/projects/pencil-and-rule/01-light-and-dark.png",
     width: 1400,

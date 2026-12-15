@@ -20,6 +20,7 @@ const caseLabels: Record<ProjectEvidenceSlug, string> = {
   walkie: "Walkie",
   "pencil-and-rule": "Pencil & Rule",
   "going-straight": "Going Straight",
+  "primers": "Primers",
   fencepost: "Fencepost",
 };
 
