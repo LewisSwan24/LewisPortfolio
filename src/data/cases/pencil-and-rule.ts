@@ -9,8 +9,8 @@ export const pencilAndRuleCase: CaseRecord = {
     order: 2,
     tags: ["flag", "ai"],
     year: "2026",
-    dur: "Nov 2026 to now",
-    durZh: "2026 年 11 月至今",
+    dur: "Nov to now",
+    durZh: "11 月至今",
     problem: {
       en: "Every product I built with AI coding tools came out looking different",
       zh: "用 AI 编码工具做的产品，每一个长得都不一样",
