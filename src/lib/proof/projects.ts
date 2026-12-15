@@ -362,6 +362,17 @@ const projectEvidence: Record<ProofLocale, ProjectEvidence[]> = {
       proves: "I can set rules that hold across products, and change one of my own when it stops working.",
     },
     {
+      slug: "going-straight",
+      href: "/projects/going-straight",
+      problemType: "A long story in a game",
+      challenge: "Part of the story ran for 590 lines in which players could only press next.",
+      methods: ["pacing dialogue", "one-key small games", "automated playthroughs"],
+      sample:
+        "Solo; Claude Code wrote the code. 70 parts, 996 checks, and a bot that finishes the game in Chinese and in English.",
+      outcome: "At most 17 lines between two actions in that part, with every line kept.",
+      proves: "I can find the moment where people have nothing to do, and fix it without cutting the content.",
+    },
+    {
       slug: "fencepost",
       href: "/projects/fencepost",
       problemType: "Community wildlife AI storyboard with strict access invariants",
@@ -529,6 +540,16 @@ const projectEvidence: Record<ProofLocale, ProjectEvidence[]> = {
       proves: "我能定出跨产品都管用的规则，也会在规则不管用时自己推翻。",
     },
     {
+      slug: "going-straight",
+      href: "/projects/going-straight",
+      problemType: "在游戏里讲一个很长的故事",
+      challenge: "有一段剧情 590 句连在一起，玩家只能按下一句。",
+      methods: ["对白节奏", "单键小玩法", "自动通关测试"],
+      sample: "独立项目，代码由 Claude Code 编写。70 段剧情，996 项测试，机器人用中文和英文各通关一遍。",
+      outcome: "那一段改成最多 17 句就动一次手，台词一句不删。",
+      proves: "我能找出用户没事可做的那一刻，不删内容也把它修好。",
+    },
+    {
       slug: "fencepost",
       href: "/projects/fencepost",
       problemType: "具备严格权限不变量的社区 AI 故事板",
@@ -553,10 +574,10 @@ const hiringConversions: Record<ProofLocale, HiringConversion> = {
     },
     signals: [
       {
-        value: "6",
+        value: "8",
         label: "curated cases with structured tradeoffs",
         detail:
-          "Walkie, Lamplight Nook, Resume Autofill, MazeRunners, On The Beat, and Grassland Iron Tide each document rejected alternatives and limits.",
+          "Walkie, Lamplight Nook, Resume Autofill, MazeRunners, On The Beat, Grassland Iron Tide, Pencil & Rule, and Going Straight each document rejected alternatives and limits.",
       },
       {
         value: "4",
@@ -638,10 +659,10 @@ const hiringConversions: Record<ProofLocale, HiringConversion> = {
     },
     signals: [
       {
-        value: "6",
+        value: "8",
         label: "件精选案例含完整取舍论证",
         detail:
-          "Walkie、Lamplight Nook、Resume Autofill、MazeRunners、On The Beat 与草原铁潮均明确列出否决方案与诚实边界。",
+          "Walkie、Lamplight Nook、Resume Autofill、MazeRunners、On The Beat、草原铁潮、笔与尺和金盆洗手均明确列出否决方案与诚实边界。",
       },
       {
         value: "4",

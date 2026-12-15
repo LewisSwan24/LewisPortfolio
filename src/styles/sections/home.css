@@ -252,10 +252,10 @@
   display: grid; gap: 16px;
   grid-template-columns: repeat(12, minmax(0, 1fr));
 }
-/* Four big, three small: the order is the editing, and every row is full. */
+/* Two big, then rows of three: the order is the editing, and every row is full. */
 .feat-grid > li { grid-column: span 4; }
-.feat-grid > li:nth-child(-n + 4) { grid-column: span 6; }
-.feat-grid > li:nth-child(-n + 4) .feat-card-visual { aspect-ratio: 16/9; }
+.feat-grid > li:nth-child(-n + 2) { grid-column: span 6; }
+.feat-grid > li:nth-child(-n + 2) .feat-card-visual { aspect-ratio: 16/9; }
 .feat-card-link {
   display: flex; flex: 1; flex-direction: column; gap: 4px;
   color: inherit; text-decoration: none; padding-bottom: 12px;
@@ -301,7 +301,7 @@
 }
 @media (max-width: 600px) {
   .feat-grid > li,
-  .feat-grid > li:nth-child(-n + 4) { grid-column: 1 / -1; }
+  .feat-grid > li:nth-child(-n + 2) { grid-column: 1 / -1; }
 }
 
 /* The tick row borrows the ruler vocabulary from the hero deck, so the two

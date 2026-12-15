@@ -2,6 +2,7 @@ import { autofillPack } from "./case-autofill";
 import { lamplightPack } from "./case-lamplight";
 import { walkiePack } from "./case-walkie";
 import { pencilAndRulePack } from "./case-pencil-and-rule";
+import { goingStraightPack } from "./case-going-straight";
 import { fencepostPack } from "./case-fencepost";
 import { recentCaseInterviewPacks } from "./recent-cases";
 import type {
@@ -771,6 +772,7 @@ const sharedCaseInterviewPacks: Record<ProjectEvidenceSlug, CaseInterviewPack> =
   ...autofillPack.en,
   ...walkiePack.en,
   ...pencilAndRulePack.en,
+  ...goingStraightPack.en,
   ...fencepostPack.en,
 };
 
@@ -1053,6 +1055,7 @@ const zhCaseInterviewPacks: Record<ProjectEvidenceSlug, CaseInterviewPack> = {
   ...autofillPack.zh,
   ...walkiePack.zh,
   ...pencilAndRulePack.zh,
+  ...goingStraightPack.zh,
   ...fencepostPack.zh,
 };
 

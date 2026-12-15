@@ -11,6 +11,7 @@ import { lamplightCase } from "./lamplight";
 import { autofillCase } from "./autofill";
 import { walkieCase } from "./walkie";
 import { pencilAndRuleCase } from "./pencil-and-rule";
+import { goingStraightCase } from "./going-straight";
 import { fencepostCase } from "./fencepost";
 import type { CaseRecord } from "@/lib/cases/schema";
 
@@ -28,5 +29,6 @@ export const ALL_CASE_RECORDS: readonly CaseRecord[] = [
   autofillCase,
   walkieCase,
   pencilAndRuleCase,
+  goingStraightCase,
   fencepostCase,
 ];

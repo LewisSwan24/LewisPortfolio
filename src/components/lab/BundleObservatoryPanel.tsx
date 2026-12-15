@@ -43,9 +43,12 @@ type TelemetryLane = "all" | "bundles" | "integrity";
 
 export function BundleObservatoryPanel({
   manifest,
+  listedCases,
   locale,
 }: {
   manifest: TelemetryManifestView;
+  /** Counted on the server, so the list of case names stays out of the browser bundle. */
+  listedCases: number;
   locale: "en" | "zh";
 }) {
   const isZh = locale === "zh";
@@ -89,8 +92,8 @@ export function BundleObservatoryPanel({
       title: isZh ? "未公开项目泄露数" : "Unlisted Slug Leaks",
       value: `${integrity.unlistedLeaks}`,
       note: isZh
-        ? `6 主案公开 / ${integrity.archivalVaultCases} 存档仅限 Vault`
-        : `6 listed / ${integrity.archivalVaultCases} archival vault-only`,
+        ? `${listedCases} 主案公开 / ${integrity.archivalVaultCases} 存档仅限 Vault`
+        : `${listedCases} listed / ${integrity.archivalVaultCases} archival vault-only`,
     },
     {
       id: "css-warnings",
