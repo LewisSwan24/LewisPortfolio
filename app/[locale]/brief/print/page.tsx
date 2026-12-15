@@ -90,6 +90,7 @@ export default async function BriefPrintPage({
           const depth = getCaseDepth(record.slug, locale);
           const card = record.card[locale];
           const { url: liveUrl, ownSite } = getCaseLiveUrl(record, locale);
+          const [, liveHost, liveRest] = liveUrl.match(/^https:\/\/([^.]+)(.*)$/) ?? ["", liveUrl, ""];
           const qr = qrMatrixToPath(encodeQrMatrix(liveUrl), 2);
 
           return (
@@ -194,8 +195,13 @@ export default async function BriefPrintPage({
                       <span className="eyebrow">{ownSite
                           ? isZh ? "扫码打开项目网站" : "Scan for the project's own site"
                           : isZh ? "扫码打开案例页" : "Scan for the case page"}</span>
-                      <p style={{ fontSize: 10, wordBreak: "break-all", margin: "4px 0 0", color: "var(--text-2)" }}>
-                        <a href={liveUrl}>{liveUrl.replace(/^https:\/\//, "")}</a>
+                      <p style={{ fontSize: 10, overflowWrap: "anywhere", margin: "4px 0 0", color: "var(--text-2)" }}>
+                        <a href={liveUrl}>
+                          {/* Too long for the column, it breaks after the project's name. */}
+                          {liveHost}
+                          <wbr />
+                          {liveRest}
+                        </a>
                       </p>
                     </div>
                   </div>
