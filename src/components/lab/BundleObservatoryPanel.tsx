@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { CURRENT_PROJECT_SLUGS } from "@/lib/project-routes";
 import styles from "./bundle-observatory.module.css";
 
 export interface TelemetryManifestView {
@@ -44,9 +43,12 @@ type TelemetryLane = "all" | "bundles" | "integrity";
 
 export function BundleObservatoryPanel({
   manifest,
+  listedCases,
   locale,
 }: {
   manifest: TelemetryManifestView;
+  /** Counted on the server, so the list of case names stays out of the browser bundle. */
+  listedCases: number;
   locale: "en" | "zh";
 }) {
   const isZh = locale === "zh";
@@ -90,8 +92,8 @@ export function BundleObservatoryPanel({
       title: isZh ? "未公开项目泄露数" : "Unlisted Slug Leaks",
       value: `${integrity.unlistedLeaks}`,
       note: isZh
-        ? `${CURRENT_PROJECT_SLUGS.length} 主案公开 / ${integrity.archivalVaultCases} 存档仅限 Vault`
-        : `${CURRENT_PROJECT_SLUGS.length} listed / ${integrity.archivalVaultCases} archival vault-only`,
+        ? `${listedCases} 主案公开 / ${integrity.archivalVaultCases} 存档仅限 Vault`
+        : `${listedCases} listed / ${integrity.archivalVaultCases} archival vault-only`,
     },
     {
       id: "css-warnings",
