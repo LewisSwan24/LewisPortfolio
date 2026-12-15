@@ -183,6 +183,7 @@ export const CaseSimulatorIdSchema = z.enum([
   "connect-ia-reset",
   "grassland-rules",
   "onthebeat-handshake",
+  "pencil-rule-page",
 ]);
 
 export type CaseSimulatorId = z.infer<typeof CaseSimulatorIdSchema>;

@@ -52,12 +52,22 @@ async function scrollToY(page: Page, y: number) {
   await page.waitForTimeout(250);
 }
 
+/** Waits until no element around `selector` is still playing its page-in animation, which moves fixed bars with it. */
+async function pageInFinished(page: Page, selector: string) {
+  await page.waitForFunction((sel) => {
+    let el = document.querySelector(sel)?.parentElement ?? null;
+    if (!el) return false;
+    for (; el; el = el.parentElement) if (el.getAnimations().some((a) => a.playState === "running")) return false;
+    return true;
+  }, selector);
+}
+
 test.describe("D01 fixed bars stay fixed while scrolling", () => {
   for (const viewport of [PHONE, { width: 1440, height: 900 }]) {
     test(`case progress bar at ${viewport.width}px`, async ({ page }) => {
       await page.setViewportSize(viewport);
       await page.goto("/projects/walkie", { waitUntil: "load" });
-      await page.waitForTimeout(800); // let the page-in animation finish
+      await pageInFinished(page, ".cs-scroll-progress");
       await scrollToY(page, 3000);
       const top = await page.locator(".cs-scroll-progress").evaluate((el) => el.getBoundingClientRect().top);
       expect(Math.abs(top)).toBeLessThan(2);
@@ -66,7 +76,7 @@ test.describe("D01 fixed bars stay fixed while scrolling", () => {
     test(`blog progress bar at ${viewport.width}px`, async ({ page }) => {
       await page.setViewportSize(viewport);
       await page.goto("/blog/ux-research-methods-guide", { waitUntil: "load" });
-      await page.waitForTimeout(800);
+      await pageInFinished(page, ".reading-progress-fill");
       await scrollToY(page, 3000);
       const top = await page
         .locator(".reading-progress-fill")
@@ -109,7 +119,7 @@ test.describe("D02 chapter pill and sheet on case pages", () => {
     await expect(chapters).toHaveCount(6);
     await expect(dialog.locator("ol a[aria-current='location']")).toHaveText(/Three decisions/);
     await expect(dialog.getByRole("button", { name: /Back to top/ })).toBeVisible();
-    await expect(dialog.getByRole("link", { name: /Next project/ })).toHaveAttribute("href", /\/projects\/[a-z]+$/);
+    await expect(dialog.getByRole("link", { name: /Next project/ })).toHaveAttribute("href", /\/projects\/[a-z-]+$/);
     expect(await page.evaluate(() => getComputedStyle(document.documentElement).overflow)).toBe("hidden");
 
     // Choosing a chapter closes the sheet and lands on it.

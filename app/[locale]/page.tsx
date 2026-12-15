@@ -175,8 +175,8 @@ export default async function HomePage() {
           </Link>
         </div>
 
-        {/* v6.4: all six cases at once. The carousel showed one at a time, so a
-            recruiter needed five clicks to see what Lewis has built. */}
+        {/* v6.4: all the cases at once. The carousel showed one at a time, so a
+            recruiter needed a click for each one to see what Lewis has built. */}
         <ol className="feat-grid">
           {getFeaturedDeckCases().map((record, index) => (
             <li key={record.slug}>
@@ -184,7 +184,7 @@ export default async function HomePage() {
                 n={String(index + 1).padStart(2, "0")}
                 k={record.slug}
                 href={`/projects/${record.slug}`}
-                wide={index < 2}
+                wide={index < 4}
                 t={t}
                 locale={proofLocale}
                 viz={record.slug === "maze" ? <VizMaze locale={proofLocale} /> : undefined}

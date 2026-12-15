@@ -266,7 +266,7 @@ export default async function CasePage({ params }: Props) {
   // v6.6 story cases carry rewritten copy. v6.7: every other case takes the
   // same layout with its copy untouched (Lewis, 2026-11-26: 「只換版面」).
   const story = getCaseStory(k)?.[proofLocale];
-  const labels = storyCopyLabels(isZh);
+  const labels = storyCopyLabels(isZh, story ? story.outcome.limits.length > 0 : true);
   const ledeLabels = ledeCopyLabels(isZh);
 
   const toc: CaseTocEntry[] = story

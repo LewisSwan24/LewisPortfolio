@@ -17,9 +17,9 @@ import { WalkieWristSim } from "@/components/case/simulators/WalkieWristSim";
  * after hydration, which on a slow device landed mid-scroll (v48, CLS 0.316 in
  * CI run 45813420189). A lazy import rendered on the server would also suspend
  * and stream the workbench in late. Case pages keep the lazy registry: they
- * mount their simulator on demand.
+ * mount their simulator on demand. Only the simulators a pattern uses are listed.
  */
-const PATTERN_SIMULATORS: Record<CaseSimulatorId, ComponentType<SimulatorProps>> = {
+const PATTERN_SIMULATORS: Partial<Record<CaseSimulatorId, ComponentType<SimulatorProps>>> = {
   "maze-contact": MazeContactSim,
   "walkie-wrist": WalkieWristSim,
   "lamplight-triage": LamplightTriageSim,

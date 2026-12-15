@@ -8,16 +8,17 @@ import styles from "./project-mosaic.module.css";
 
 type Block =
   | { kind: "case"; slug: CurrentProjectSlug; area: string; src: string; position: string; sizes: string }
-  | { kind: "solid"; slug: CurrentProjectSlug; area: string; icon: IconName }
+  | { kind: "solid" | "plain"; slug: CurrentProjectSlug; area: string; icon: IconName }
   | { kind: "icon"; area: string; icon: IconName }
   | { kind: "blank"; area: string };
 
 /* `area` is the block's place on a four by four grid: row / column, then where it ends.
    Each picture is a second view of its project, so the wall does not repeat the
-   covers in the list below it. Walkie has no photo yet and takes the one solid block. */
+   covers in the list below it. Walkie has no photo yet and takes the one solid block;
+   Pencil & Rule shows one of its own icons on a plain one. */
 const BLOCKS: readonly Block[] = [
   { kind: "case", slug: "maze", area: "1 / 1 / 3 / 3", src: "/projects/maze/03-wiring-layer.png", position: "85% 50%", sizes: "(max-width: 960px) 50vw, 320px" },
-  { kind: "icon", area: "1 / 3", icon: "pencil" },
+  { kind: "plain", slug: "pencil-and-rule", area: "1 / 3", icon: "pencil" },
   { kind: "case", slug: "onthebeat", area: "1 / 4 / 3 / 5", src: "/projects/onthebeat/01-armed.jpg", position: "50% 46%", sizes: "(max-width: 960px) 25vw, 160px" },
   { kind: "solid", slug: "walkie", area: "2 / 3", icon: "shield" },
   { kind: "case", slug: "autofill", area: "3 / 1", src: "/projects/autofill/03-summary-dark.png", position: "60% 82%", sizes: "(max-width: 960px) 25vw, 160px" },
@@ -28,7 +29,7 @@ const BLOCKS: readonly Block[] = [
   { kind: "icon", area: "4 / 4", icon: "laptop" },
 ];
 
-/** The wall of blocks in the hero: a way into each of the six projects. */
+/** The wall of blocks in the hero: a way into each listed project. */
 export function ProjectMosaic({ locale, label }: { locale: ProofLocale; label: string }) {
   return (
     <nav className={styles.wall} aria-label={label}>
@@ -45,14 +46,15 @@ export function ProjectMosaic({ locale, label }: { locale: ProofLocale; label: s
         }
         const title = getCaseCard(block.slug, locale).title;
         const solid = block.kind === "solid";
+        const drawn = block.kind !== "case";
         return (
           <Link
             key={block.area}
             href={`/projects/${block.slug}`}
-            className={`${styles.block} ${styles.link} ${solid ? styles.solid : ""}`}
+            className={`${styles.block} ${styles.link} ${drawn ? styles.drawn : ""} ${solid ? styles.solid : ""}`}
             style={{ gridArea: block.area }}
           >
-            {solid ? (
+            {block.kind !== "case" ? (
               <Icon name={block.icon} size={20} />
             ) : (
               <Image

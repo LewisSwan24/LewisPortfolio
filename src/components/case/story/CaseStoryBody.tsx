@@ -28,7 +28,8 @@ export const STORY_SECTION_ALIASES: Readonly<Record<string, string>> = {
   "interview-takeaway": "outcome-limits",
 };
 
-export function storyCopyLabels(isZh: boolean) {
+/** `withLimits` is false for a story that lists no limits, so the heading does not promise any. */
+export function storyCopyLabels(isZh: boolean, withLimits = true) {
   return isZh
     ? {
         problemLabel: "问题",
@@ -38,7 +39,7 @@ export function storyCopyLabels(isZh: boolean) {
         decisions: "三个关键决策",
         tryIt: "亲手试一试",
         built: "做出来与测试",
-        outcome: "结果、局限与下一步",
+        outcome: withLimits ? "结果、局限与下一步" : "结果与下一步",
         appendix: "给面试官",
         appendixHint: "过程、研究笔记、丢掉的版本与追问。默认收起，点开查看。",
         conflict: "冲突",
@@ -71,7 +72,7 @@ export function storyCopyLabels(isZh: boolean) {
         decisions: "Three decisions",
         tryIt: "Try it yourself",
         built: "Built and tested",
-        outcome: "Results, limits and next steps",
+        outcome: withLimits ? "Results, limits and next steps" : "Results and next steps",
         appendix: "For interviewers",
         appendixHint: "Process, research notes, rejected versions and hard questions. Collapsed by default.",
         conflict: "The conflict",
@@ -259,6 +260,7 @@ export function StoryBuilt({
           <li key={t}>{t}</li>
         ))}
       </ul>
+      {copy.built.states.length > 0 && (
       <div id="state-matrix" className="cs-story-states-wrap">
       <h3>{labels.states}</h3>
       <div className="cs-story-table-scroll">
@@ -282,6 +284,7 @@ export function StoryBuilt({
         </table>
       </div>
       </div>
+      )}
     </section>
   );
 }
@@ -294,7 +297,7 @@ export function StoryOutcome({ copy, labels }: { copy: CaseStoryCopy; labels: St
       {copy.outcome.body.map((p) => (
         <p key={p}>{p}</p>
       ))}
-      <h3>{labels.limits}</h3>
+      {copy.outcome.limits.length > 0 && <h3>{labels.limits}</h3>}
       {copy.outcome.limits.map((l) => (
         <p key={l.title} className="cs-story-limit">
           {l.title} {l.body}
