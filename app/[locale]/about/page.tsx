@@ -340,7 +340,7 @@ export default async function AboutPage() {
                 </>
               ) : (
                 <>
-                  Browse the <Link href="/projects" className="u-underline">6 main cases</Link>, question the trade-offs in the{" "}
+                  Browse the <Link href="/projects" className="u-underline">main cases</Link>, question the trade-offs in the{" "}
                   <Link href="/ai" className="u-underline">AI Lab</Link>, or look through the <Link href="/lab" className="u-underline">Lab</Link> and{" "}
                   <Link href="/blog" className="u-underline">Writing</Link>.
                 </>
