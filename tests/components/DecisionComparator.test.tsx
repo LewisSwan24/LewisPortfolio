@@ -4,7 +4,7 @@ import { DecisionComparator } from "@/components/case/DecisionComparator";
 import { getDecisionComparatorRows } from "@/lib/cases/comparator";
 
 describe("DecisionComparator", () => {
-  it("compares all 7 listed cases with human tension, rejected paths, chosen tradeoff, and residual cost first", () => {
+  it("compares all 8 listed cases with human tension, rejected paths, chosen tradeoff, and residual cost first", () => {
     render(<DecisionComparator rows={getDecisionComparatorRows("en")} locale="en" />);
 
     expect(screen.getByRole("columnheader", { name: /Case/i })).toBeInTheDocument();
@@ -14,10 +14,10 @@ describe("DecisionComparator", () => {
     expect(screen.getByRole("columnheader", { name: /Residual cost/i })).toBeInTheDocument();
 
     const desktopRows = screen.getAllByTestId("comparator-row");
-    expect(desktopRows).toHaveLength(7);
+    expect(desktopRows).toHaveLength(8);
 
     fireEvent.click(screen.getByRole("button", { name: /AI Trust & Agency/i }));
-    expect(screen.getAllByTestId("comparator-row").length).toBeLessThan(7);
+    expect(screen.getAllByTestId("comparator-row").length).toBeLessThan(8);
     expect(screen.getAllByTestId("comparator-row").length).toBeGreaterThanOrEqual(3);
   });
 
@@ -27,7 +27,7 @@ describe("DecisionComparator", () => {
     );
 
     const summaries = container.querySelectorAll("details > summary");
-    expect(summaries.length).toBe(7);
+    expect(summaries.length).toBe(8);
     for (const summary of summaries) {
       expect(summary.querySelector("h1, h2, h3, h4, h5, h6")).toBeNull();
     }

@@ -8,6 +8,7 @@ import { CaseInterviewPack } from "@/components/hiring/CaseInterviewPack";
 import { DemoEmbed } from "@/components/case/DemoEmbed";
 import { CaseInvariantLink, isLabLinkedCase } from "@/components/case/CaseInvariantLink";
 import { CaseMediaGallery } from "@/components/case/CaseMediaGallery";
+import { CaseVideo } from "@/components/case/CaseVideo";
 import { CaseCoverVisual, hasCaseSchematic, hasScreenshotCover } from "@/components/case/CaseCoverVisual";
 import { HardwareFieldCanvas } from "@/components/three/HardwareFieldCanvas";
 import { CaseSimulatorFrame } from "@/components/case/CaseSimulatorFrame";
@@ -266,7 +267,9 @@ export default async function CasePage({ params }: Props) {
   // v6.6 story cases carry rewritten copy. v6.7: every other case takes the
   // same layout with its copy untouched (Lewis, 2026-11-26: 「只換版面」).
   const story = getCaseStory(k)?.[proofLocale];
-  const labels = storyCopyLabels(isZh, story ? story.outcome.limits.length > 0 : true);
+  // A project with a clip and no demo shows the clip where the demo would be.
+  const leadVideo = story && !interactiveDemo ? record.media?.video : undefined;
+  const labels = storyCopyLabels(isZh, story ? story.outcome.limits.length > 0 : true, !leadVideo);
   const ledeLabels = ledeCopyLabels(isZh);
 
   const toc: CaseTocEntry[] = story
@@ -436,6 +439,8 @@ export default async function CasePage({ params }: Props) {
                 simulator={
                   interactiveDemo ? (
                     <CaseSimulatorFrame demo={interactiveDemo} locale={proofLocale} embedded />
+                  ) : leadVideo ? (
+                    <CaseVideo video={leadVideo} isZh={isZh} />
                   ) : null
                 }
               />
@@ -444,7 +449,7 @@ export default async function CasePage({ params }: Props) {
                 labels={labels}
                 media={
                   <>
-                    {record.media && <CaseMediaGallery media={record.media} isZh={isZh} />}
+                    {record.media && <CaseMediaGallery media={record.media} isZh={isZh} withVideo={!leadVideo} />}
                     {k === "walkie" && (
                       <DiagramViewer label={`${card.title} · ${pageCopy.schematicLabel}`} isZh={isZh}>
                         <WalkieTactileSchematicSvg locale={proofLocale} />

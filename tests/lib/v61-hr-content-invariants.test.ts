@@ -35,7 +35,7 @@ describe("v6.1 HR Content Richness, Natural Copy & Taxonomy Invariants", () => {
 
   it("removes '尚待补充' placeholders across all listed flagship case cards", () => {
     const listed = ALL_CASE_RECORDS.filter((c) => c.status === "listed");
-    expect(listed.length).toBe(7);
+    expect(listed.length).toBe(8);
     for (const item of listed) {
       const text = JSON.stringify(item.card);
       expect(text).not.toContain("尚待补充");

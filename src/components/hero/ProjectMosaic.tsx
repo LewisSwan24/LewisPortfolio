@@ -26,7 +26,7 @@ const BLOCKS: readonly Block[] = [
   { kind: "blank", area: "3 / 4" },
   { kind: "case", slug: "lamplight", area: "4 / 2 / 5 / 4", src: "/projects/lamplight/01-order.jpg", position: "50% 88%", sizes: "(max-width: 960px) 50vw, 320px" },
   { kind: "icon", area: "4 / 1", icon: "eye" },
-  { kind: "icon", area: "4 / 4", icon: "laptop" },
+  { kind: "case", slug: "going-straight", area: "4 / 4", src: "/projects/going-straight/01-sky.jpg", position: "45% 70%", sizes: "(max-width: 960px) 25vw, 160px" },
 ];
 
 /** The wall of blocks in the hero: a way into each listed project. */

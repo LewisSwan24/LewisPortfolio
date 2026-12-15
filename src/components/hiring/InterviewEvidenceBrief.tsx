@@ -19,6 +19,7 @@ const caseLabels: Record<ProjectEvidenceSlug, string> = {
   autofill: "Resume Autofill",
   walkie: "Walkie",
   "pencil-and-rule": "Pencil & Rule",
+  "going-straight": "Going Straight",
   fencepost: "Fencepost",
 };
 

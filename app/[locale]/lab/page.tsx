@@ -5,6 +5,7 @@ import { LocalizedServerLink as Link } from "@/components/LocalizedServerLink";
 import { LabWorkbench } from "@/components/lab/LabWorkbench";
 import { LabErrorsPanel } from "@/components/lab/LabErrorsPanel";
 import { LabTelemetryPanel } from "@/components/lab/LabTelemetryPanel";
+import { LISTED_PROJECT_SLUGS } from "@/lib/project-routes";
 import { BundleObservatoryPanel } from "@/components/lab/BundleObservatoryPanel";
 import telemetryManifest from "@/data/telemetry/bundle-manifest.generated.json";
 import { FsmExplorerPanel } from "@/components/lab/fsm/FsmExplorerPanel";
@@ -97,7 +98,7 @@ export default async function LabPage() {
           heuristicNames={locale === "zh" ? HEURISTIC_ZH : undefined}
         />
       </div>
-      <BundleObservatoryPanel manifest={telemetryManifest} locale={locale} />
+      <BundleObservatoryPanel manifest={telemetryManifest} listedCases={LISTED_PROJECT_SLUGS.length} locale={locale} />
     </main>
   );
 }

@@ -47,6 +47,7 @@ test.describe("v5.9 Defense Arena, Code Diff Inspector & Lab 08 Telemetry Observ
 
     await page.goto("/zh/lab", { waitUntil: "networkidle" });
     const observatory = page.getByTestId("bundle-observatory");
+    await expect(observatory).toContainText("8 主案公开 /");
     await expect(observatory).toBeVisible();
 
     await page.getByTestId("observatory-tab-bundles").click();

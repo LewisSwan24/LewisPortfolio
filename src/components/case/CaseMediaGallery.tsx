@@ -1,13 +1,17 @@
 import type { CaseMedia } from "@/lib/cases/schema";
 import { localizeMediaSrc } from "@/lib/cases/localized-media";
+import { CaseVideo } from "./CaseVideo";
 import { CaseMediaGridClient, type CaseGalleryCardItem } from "./CaseMediaGridClient";
 
 export function CaseMediaGallery({
   media,
   isZh,
+  withVideo = true,
 }: {
   media: CaseMedia;
   isZh: boolean;
+  /** False when the page already shows the clip somewhere else. */
+  withVideo?: boolean;
 }) {
   const allPhones = media.images.every((image) => image.height > image.width);
   const items: CaseGalleryCardItem[] = media.images.map((image) => ({
@@ -28,17 +32,7 @@ export function CaseMediaGallery({
         <p>{isZh ? media.blurbZh : media.blurb}</p>
       </div>
       <CaseMediaGridClient items={items} allPhones={allPhones} isZh={isZh} />
-      {media.video && (
-        <figure className="case-build-video">
-          <video
-            controls
-            preload="none"
-            poster={media.video.poster}
-            src={media.video.src}
-          />
-          <figcaption>{isZh ? media.video.captionZh : media.video.caption}</figcaption>
-        </figure>
-      )}
+      {withVideo && media.video && <CaseVideo video={media.video} isZh={isZh} />}
     </section>
   );
 }

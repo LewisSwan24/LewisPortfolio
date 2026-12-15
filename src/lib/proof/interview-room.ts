@@ -18,9 +18,9 @@ const sharedInterviewDecisionRoom: InterviewDecisionRoom = {
       },
       {
         label: "Case depth",
-        value: "6 curated builds",
+        value: "8 curated builds",
         detail:
-          "Walkie, Lamplight Nook, Resume Autofill, MazeRunners, On The Beat, and Grassland Iron Tide each open with their design trade-offs and an honest account of their limits.",
+          "Walkie, Lamplight Nook, Resume Autofill, MazeRunners, On The Beat, Grassland Iron Tide, Pencil & Rule, and Going Straight each set out their design trade-offs and limits.",
       },
       {
         label: "Decision trail",
@@ -254,9 +254,9 @@ const zhInterviewDecisionRoom: InterviewDecisionRoom = {
       },
       {
         label: "作品落点",
-        value: "6 件精选实作原型",
+        value: "8 件精选实作原型",
         detail:
-          "Walkie、Lamplight Nook、Resume Autofill、MazeRunners、On The Beat 与草原铁潮均提供结构化设计取舍论证与诚实边界。",
+          "Walkie、Lamplight Nook、Resume Autofill、MazeRunners、On The Beat、草原铁潮、笔与尺和金盆洗手均提供结构化设计取舍论证与诚实边界。",
       },
       {
         label: "推理链条",

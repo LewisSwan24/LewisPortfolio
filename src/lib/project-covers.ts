@@ -111,6 +111,16 @@ export const PROJECT_COVERS = {
     },
     fit: "contain",
   },
+  "going-straight": {
+    src: "/projects/going-straight/01-sky.jpg",
+    width: 900,
+    height: 506,
+    alt: {
+      en: "Pixel art: two people in free fall above the clouds, with parachutes opening around them",
+      zh: "像素画面：两个人在云层上方往下落，周围的降落伞已经打开",
+    },
+    fit: "cover",
+  },
   "pencil-and-rule": {
     src: "/projects/pencil-and-rule/01-light-and-dark.png",
     width: 1400,
