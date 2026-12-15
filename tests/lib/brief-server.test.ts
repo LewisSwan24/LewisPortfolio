@@ -3,6 +3,8 @@ import { GET, POST } from "../../app/api/brief/route";
 import {
   decodeStatelessBrief,
   encodeStatelessBrief,
+  generateShortBriefId,
+  isShortBriefId,
   type BriefPayload,
 } from "@/lib/server/brief-codec";
 
@@ -39,6 +41,12 @@ describe("Brief Codec & /api/brief Route", () => {
     expect(decodeStatelessBrief(`${token.slice(0, -1)}X`, "top-secret-key")).toBeNull();
     // Missing signature rejected when secret is configured
     expect(decodeStatelessBrief(token.split(".")[0]!, "top-secret-key")).toBeNull();
+  });
+
+  it("never makes a short id that reads as a signed link", () => {
+    // Signed links start with "s_". Random base64 did too, about once in 4096.
+    const ids = Array.from({ length: 20_000 }, generateShortBriefId);
+    expect(ids.filter((id) => !isShortBriefId(id))).toEqual([]);
   });
 
   it("gracefully degrades to stateless mode in POST/GET /api/brief when KV is unconfigured", async () => {
