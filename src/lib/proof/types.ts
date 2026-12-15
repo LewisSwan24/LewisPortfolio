@@ -11,6 +11,7 @@ export type ProjectEvidenceSlug =
   | "lamplight"
   | "autofill"
   | "walkie"
+  | "pencil-and-rule"
   | "fencepost";
 export type ProofLocale = "en" | "zh";
 

@@ -60,6 +60,11 @@ const OntheBeatHandshakeSim = dynamic<SimulatorProps>(
   { ssr: false, loading: SimulatorChunkLoading }
 );
 
+const PencilRuleSim = dynamic<SimulatorProps>(
+  () => import("./PencilRuleSim").then((mod) => mod.PencilRuleSim),
+  { ssr: false, loading: SimulatorChunkLoading }
+);
+
 const SIMULATOR_REGISTRY: Record<CaseSimulatorId, ComponentType<SimulatorProps>> = {
   "maze-contact": MazeContactSim,
   "walkie-wrist": WalkieWristSim,
@@ -69,6 +74,7 @@ const SIMULATOR_REGISTRY: Record<CaseSimulatorId, ComponentType<SimulatorProps>>
   "connect-ia-reset": ConnectIaResetSim,
   "grassland-rules": GrasslandRulesSim,
   "onthebeat-handshake": OntheBeatHandshakeSim,
+  "pencil-rule-page": PencilRuleSim,
 };
 
 export function getSimulatorComponent(

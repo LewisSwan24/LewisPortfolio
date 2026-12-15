@@ -67,7 +67,7 @@ const PERSPECTIVE_PRESETS: Record<
       },
       {
         en: "What honest user-study gaps and unverified claims are documented across cases?",
-        zh: "六个核心项目各自有哪些尚未完成外部实测的诚实局限？",
+        zh: "各个公开案例有哪些尚未完成外部实测的诚实局限？",
       },
     ],
   },

@@ -108,7 +108,7 @@ export default async function AiWorkbenchPage() {
             <p className="sub">
               {isZh
                 ? "把作品集里每个设计冲突、被否决的常规方案和尚未实测的局限，都放进这个可核查的工作台。问题先在浏览器脱敏，再用加权 BM25 检索公开案例和深度专栏，所有答案都从验证库原样还原。"
-                : "Ask about any design tension, rejected alternative, or honest validation gap. Prompts scrub PII locally before bilingual BM25 scoring across 6 listed cases and technical essays — zero fabricated metrics allowed."}
+                : "Ask about any design tension, rejected alternative, or honest validation gap. Prompts scrub PII locally before bilingual BM25 scoring across the listed cases and technical essays — zero fabricated metrics allowed."}
             </p>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginTop: 18 }}>
               <Link className="btn btn-ghost" href={localizeInternalHref("/hire", locale)}>

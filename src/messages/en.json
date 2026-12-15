@@ -82,7 +82,7 @@
   },
   "feat": {
     "label": "Selected work",
-    "title": "Six projects, from problem framing to working build.",
+    "title": "From problem framing to working build.",
     "footer": "Full index",
     "deckPrev": "Previous case",
     "deckNext": "Next case",
@@ -175,7 +175,7 @@
     "findMeOn": "Find me on",
     "portfolioLabel": "Portfolio",
     "featuredProjects": "Featured Projects",
-    "featuredProjectsDescription": "Six flagship case studies documenting human tension, rejected paths, and testable prototypes.",
+    "featuredProjectsDescription": "Case studies documenting human tension, rejected paths, and testable prototypes.",
     "expertise": "Expertise",
     "skillsAndTools": "Skills & Tools",
     "skillsAndToolsDescription": "Core competencies developed through academic study and hands-on projects.",
@@ -340,7 +340,7 @@
     "cv": "View Resume & Role Decks",
     "tl": {
       "label": "Briefly",
-      "y2026": "Exhibited MazeRunners; built On The Beat, Grassland Iron Tide, Walkie, Lamplight Nook, and Resume Autofill. Completed the UQ master's; open to product/interaction design & design engineering teams.",
+      "y2026": "Exhibited MazeRunners; built On The Beat, Grassland Iron Tide, Walkie, Lamplight Nook, Resume Autofill, and the Pencil & Rule design system. Completed the UQ master's; open to product/interaction design & design engineering teams.",
       "y2025": "Started the Master of Interaction Design at UQ in Feb: research methods, IA, physical computing.",
       "y2024": "Graduated from Swansea University in Jul with a BSc (Hons) in Computer Science, 2:1.",
       "y2020": "Moved to Wales to study Computer Science at Swansea University."
@@ -462,7 +462,7 @@
   },
   "projects": {
     "title": "Projects",
-    "description": "Six flagship systems and hardware prototypes paired with documented trade-offs and ceilings.",
+    "description": "Working systems and hardware prototypes paired with documented trade-offs and ceilings.",
     "searchPlaceholder": "Search projects...",
     "all": "All",
     "empty": "No projects found matching your criteria.",

@@ -111,6 +111,16 @@ export const PROJECT_COVERS = {
     },
     fit: "contain",
   },
+  "pencil-and-rule": {
+    src: "/projects/pencil-and-rule/01-light-and-dark.png",
+    width: 1400,
+    height: 783,
+    alt: {
+      en: "One dashboard split down the middle: light mode with blue charts on the left, dark mode with only greys on the right",
+      zh: "同一个数据看板从中间分开：左边是浅色模式，图表是蓝色；右边是深色模式，只有灰色",
+    },
+    fit: "cover",
+  },
   fencepost: {
     src: "/projects/fencepost/01-ringtail-brisbane.jpg",
     width: 1200,

@@ -22,8 +22,8 @@ export async function generateMetadata(): Promise<Metadata> {
   const title = t("nav.work");
   const description =
     locale === "zh"
-      ? "六个精选公开案例，展示以人为本的设计论证、实体交互原型与诚实边界。"
-      : "Six curated case studies grounding human-centered tradeoffs in working software and hardware prototypes.";
+      ? "精选公开案例，展示以人为本的设计论证、实体交互原型与诚实边界。"
+      : "Curated case studies grounding human-centered tradeoffs in working software and hardware prototypes.";
   return {
     title,
     description,

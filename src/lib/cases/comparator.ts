@@ -23,6 +23,7 @@ const SLUG_FOCUS_MAP: Record<string, Exclude<ComparatorFocusFilter, "all">[]> = 
   maze: ["physical"],
   onthebeat: ["physical", "ai-trust"],
   grassland: ["rules"],
+  "pencil-and-rule": ["rules"],
 };
 
 export function getDecisionComparatorRows(locale: ProofLocale): DecisionComparatorRow[] {

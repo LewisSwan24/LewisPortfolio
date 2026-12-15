@@ -190,7 +190,8 @@ function buildBezierEdge(from: LineageNode, to: LineageNode): string {
 
 export async function buildCausalLineageGraph(): Promise<CausalLineageGraph> {
   const autopsies = getAllVaultAutopsies();
-  const flagships = getListedCases();
+  // Only cases with lab material connect to anything in this graph.
+  const flagships = getListedCases().filter((c) => getCaseResearchVault(c.slug) !== null);
   const patterns = getAllInteractionPatterns();
   const enPosts = await getAllBlogPosts("en");
 

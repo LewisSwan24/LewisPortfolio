@@ -3,7 +3,7 @@ import type { CaseRecord } from "@/lib/cases/schema";
 export const grasslandCase: CaseRecord = {
   "slug": "grassland",
   "status": "listed",
-  "featuredOrder": 6,
+  "featuredOrder": 7,
   "roleTracks": [
     "interaction",
     "design-eng"

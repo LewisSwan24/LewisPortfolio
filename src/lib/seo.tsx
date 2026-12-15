@@ -66,6 +66,7 @@ export function generateResumePersonSchema() {
                 "User research, Information architecture, Interaction design, Prototyping, Usability testing, Accessibility",
         },
         workExample: [
+            { "@type": "CreativeWork", name: "Pencil & Rule", url: `${url}/projects/pencil-and-rule` },
             { "@type": "CreativeWork", name: "Walkie", url: `${url}/projects/walkie` },
             { "@type": "CreativeWork", name: "Lamplight Nook", url: `${url}/projects/lamplight` },
             { "@type": "CreativeWork", name: "Resume Autofill", url: `${url}/projects/autofill` },
