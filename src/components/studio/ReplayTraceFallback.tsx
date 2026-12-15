@@ -18,7 +18,7 @@ export function ReplayTraceFallback({
     <ul className="replay-ssr-list" style={{ listStyle: "none", padding: 0, margin: 0, display: "grid", gap: "var(--s-4)" }}>
       {traces.map((t) => (
         <li key={t.slug} style={{ border: "1px solid var(--border)", padding: "var(--s-4)", background: "var(--bg)" }}>
-          <h2 style={{ fontSize: "clamp(18px, 2vw, 22px)", margin: "0 0 4px" }}>{t.title[locale]}</h2>
+          <h2 style={{ fontSize: 20, margin: "0 0 4px" }}>{t.title[locale]}</h2>
           <p className="prose" style={{ margin: 0 }}>{t.transportSummary[locale]}</p>
           <a href={localizeInternalHref(t.caseHref, locale)} style={{ display: "inline-block", marginTop: 8 }}>
             {isZh ? "看对应案例 →" : "Open the case →"}

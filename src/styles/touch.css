@@ -1,0 +1,33 @@
+/* iOS Safari zooms the page into any field under 16px when it gets focus. */
+@media (max-width: 767px), (pointer: coarse) {
+  main :is(input, textarea, select) { font-size: 16px !important; }
+}
+
+/* Anything people press is at least 44px on touch. Last in the cascade, so no
+   section rule can shrink it again. */
+@media (pointer: coarse) {
+  .pd-nav-brand, .pd-nav-links a, .pd-lang a, .hero-hire-link, .hero-pdf-link, .feat-ext-link, .pd-footer a {
+    min-height: 44px;
+  }
+  .pd-nav-brand {
+    align-items: center;
+  }
+  .pd-nav-tools button, .pd-nav-tools .pd-mobile-toggle {
+    min-width: 44px;
+    width: 44px;
+    height: 44px;
+  }
+  .pd-footer ul {
+    gap: 0;
+  }
+  /* Component modules load after this file, hence !important. */
+  main :is(button, select, .btn, .tag[href], .cs-back, [role="tab"]):not(.anchor-note-trigger),
+  main input:is([type="text"], [type="email"], [type="url"], [type="password"], [type="search"]),
+  .skip-link {
+    min-height: 44px !important;
+  }
+  main a:is(.btn, .tag, .cs-back) {
+    display: inline-flex;
+    align-items: center;
+  }
+}

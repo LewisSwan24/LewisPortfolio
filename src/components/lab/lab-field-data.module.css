@@ -5,35 +5,36 @@
 .plate {
   display: grid;
   gap: var(--s-4);
-  --fd-good: #3b5e42;
-  --fd-warn: #9a6b26;
-  --fd-poor: #a63f2a;
+  --fd-good: #00478f;
+  --fd-warn: #4f94e2;
+  --fd-poor: #b3261e;
   --fd-line: var(--text);
   --fd-muted: var(--text-3);
 }
 
 :global(:root[data-theme="dark"]) .plate,
 :global(.dark) .plate {
-  --fd-good: #8cc79a;
-  --fd-warn: #e0b36a;
+  --fd-good: #f5f5f5;
+  --fd-warn: #b4b4ba;
   --fd-poor: #ff8a80;
 }
 
 .heading {
-  font-size: clamp(20px, 2.2vw, 26px);
+  font-size: 20px;
   margin-top: 8px;
+  font-weight: 600;
 }
 
 .context {
   margin: 8px 0 0;
-  font-size: 14px;
+  font-size: 15px;
   color: var(--text-2);
 }
 
 .method {
   margin-top: 6px;
   max-width: 66ch;
-  font-size: 14px;
+  font-size: 13px;
 }
 
 .tableWrap {
@@ -51,7 +52,7 @@
   width: 100%;
   min-width: 560px;
   border-collapse: collapse;
-  font-size: 14px;
+  font-size: 13px;
 }
 
 .table th,
@@ -63,9 +64,9 @@
 }
 
 .table thead th {
-  font-family: var(--font-mono);
+  font-family: var(--font-ui);
   font-size: 12px;
-  font-weight: 500;
+  font-weight: 600;
   color: var(--text-2);
 }
 
@@ -80,7 +81,7 @@
 
 .path {
   display: block;
-  font-family: var(--font-mono);
+  font-family: var(--font-ui);
   font-size: 12px;
   font-weight: 400;
   color: var(--text-3);
@@ -88,8 +89,8 @@
 
 .value {
   display: block;
-  font-family: var(--font-mono);
-  font-size: 16px;
+  font-family: var(--font-ui);
+  font-size: 15px;
   color: var(--text);
 }
 
@@ -123,7 +124,7 @@
 
 .count {
   display: block;
-  font-family: var(--font-mono);
+  font-family: var(--font-ui);
   font-size: 12px;
   color: var(--text-3);
 }
@@ -147,7 +148,7 @@
 
 .trendTitle {
   margin: 0;
-  font-size: 16px;
+  font-size: 15px;
 }
 
 .switch {
@@ -163,7 +164,7 @@
   border-left: 1px solid var(--border);
   background: transparent;
   color: var(--text-2);
-  font-family: var(--font-mono);
+  font-family: var(--font-ui);
   font-size: 13px;
   cursor: pointer;
 }
@@ -173,8 +174,9 @@
 }
 
 .switchButton[aria-pressed="true"] {
-  background: var(--text);
-  color: var(--bg);
+  background: var(--selected);
+  color: var(--on-selected);
+  border-color: var(--on-selected);
 }
 
 .switchButton:focus-visible {
@@ -210,12 +212,12 @@
 }
 
 .trendLabel {
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 600;
 }
 
 .trendValue {
-  font-family: var(--font-mono);
+  font-family: var(--font-ui);
   font-size: 13px;
   color: var(--text-2);
   text-align: right;
@@ -276,7 +278,7 @@
   caption-side: top;
   padding: 10px 12px 0;
   text-align: left;
-  font-family: var(--font-mono);
+  font-family: var(--font-ui);
   font-size: 12px;
   color: var(--text-2);
 }
@@ -284,9 +286,9 @@
 .selector code {
   display: block;
   max-width: 40ch;
-  font-family: var(--font-mono);
+  font-family: var(--font-code);
   font-size: 13px;
-  font-weight: 500;
+  font-weight: 600;
   overflow-wrap: anywhere;
 }
 

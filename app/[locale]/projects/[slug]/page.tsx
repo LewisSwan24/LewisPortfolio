@@ -17,7 +17,6 @@ import { ResearchQuoteDeck } from "@/components/case/ResearchQuoteDeck";
 import { CaseMicroLoop } from "@/components/case/CaseMicroLoop";
 import { PresentationTrigger } from "@/components/presentation/PresentationTrigger";
 import { buildCaseDeck } from "@/lib/presentation/build-deck";
-import { getCaseMoodStyle } from "@/lib/cases/mood";
 import { CaseNarrative } from "@/components/case/CaseNarrative";
 import { CaseRelatedNav } from "@/components/case/CaseRelatedNav";
 import { CaseChapterPill } from "@/components/case/CaseChapterPill";
@@ -236,7 +235,6 @@ export default async function CasePage({ params }: Props) {
       .map((section) => [section.id, section.label])
   );
 
-  const moodStyle = getCaseMoodStyle(k);
 
   const breadcrumbSchema = (
     <StructuredData
@@ -268,7 +266,7 @@ export default async function CasePage({ params }: Props) {
   // v6.6 story cases carry rewritten copy. v6.7: every other case takes the
   // same layout with its copy untouched (Lewis, 2026-11-26: 「只換版面」).
   const story = getCaseStory(k)?.[proofLocale];
-  const labels = storyCopyLabels(isZh);
+  const labels = storyCopyLabels(isZh, story ? story.outcome.limits.length > 0 : true);
   const ledeLabels = ledeCopyLabels(isZh);
 
   const toc: CaseTocEntry[] = story
@@ -300,10 +298,8 @@ export default async function CasePage({ params }: Props) {
     <main
       className={`page v4-case-page v66-case-story${story ? "" : " v67-case-lede"}`}
       data-screen-label={`03 Case · ${k}`}
-      data-case-mood={k}
       data-case-story={story ? "" : undefined}
       data-case-layout={story ? undefined : "lede"}
-      style={moodStyle}
     >
       <div className="cs-scroll-progress" aria-hidden="true" />
       <CaseChapterPill
@@ -317,7 +313,6 @@ export default async function CasePage({ params }: Props) {
       {breadcrumbSchema}
       <CaseAppendixHashOpener aliases={aliases ?? {}} />
       <section className="container cs-hero cs-story-hero">
-        <div className="v4-case-ribbon" aria-hidden="true" />
         <Breadcrumb
           className="cs-breadcrumb"
           locale={locale}

@@ -26,7 +26,6 @@ export function CrossPracticeArchitectureSvg({ locale }: { locale: "en" | "zh" }
           fill="var(--accent)"
           fontSize="11"
           fontFamily="var(--font-mono)"
-          letterSpacing="1.2"
         >
           2020–2024 · SWANSEA UK
         </text>
@@ -34,7 +33,7 @@ export function CrossPracticeArchitectureSvg({ locale }: { locale: "en" | "zh" }
           x="36"
           y="88"
           fill="var(--text)"
-          fontSize="17"
+          fontSize="15"
           fontWeight="600"
           fontFamily="var(--font-display)"
         >
@@ -101,7 +100,6 @@ export function CrossPracticeArchitectureSvg({ locale }: { locale: "en" | "zh" }
           fill="var(--accent)"
           fontSize="11"
           fontFamily="var(--font-mono)"
-          letterSpacing="1.2"
         >
           2025 · UQ BRISBANE
         </text>
@@ -109,7 +107,7 @@ export function CrossPracticeArchitectureSvg({ locale }: { locale: "en" | "zh" }
           x="336"
           y="88"
           fill="var(--text)"
-          fontSize="17"
+          fontSize="15"
           fontWeight="600"
           fontFamily="var(--font-display)"
         >
@@ -176,7 +174,6 @@ export function CrossPracticeArchitectureSvg({ locale }: { locale: "en" | "zh" }
           fill="var(--accent)"
           fontSize="11"
           fontFamily="var(--font-mono)"
-          letterSpacing="1.2"
         >
           2026 · 6 FLAGSHIP BUILDS
         </text>
@@ -184,11 +181,18 @@ export function CrossPracticeArchitectureSvg({ locale }: { locale: "en" | "zh" }
           x="636"
           y="88"
           fill="var(--text)"
-          fontSize="17"
+          fontSize="15"
           fontWeight="600"
           fontFamily="var(--font-display)"
         >
-          {isZh ? "近一年可验证全栈/硬件交付" : "Verified full-stack & hardware delivery, past year"}
+          {isZh ? (
+            "近一年可验证全栈/硬件交付"
+          ) : (
+            <>
+              <tspan x="636" y="80">Verified full-stack &amp;</tspan>
+              <tspan x="636" dy="18">hardware delivery, past year</tspan>
+            </>
+          )}
         </text>
         <text
           x="636"
@@ -262,7 +266,6 @@ export function WalkieTactileSchematicSvg({ locale }: { locale: "en" | "zh" }) {
           fill="var(--accent)"
           fontSize="11"
           fontFamily="var(--font-mono)"
-          letterSpacing="1"
         >
           {isZh ? "M5STICKS3 · 双启动非对称物理门控" : "M5STICKS3 · DUAL-BOOT TACTILE GATE"}
         </text>

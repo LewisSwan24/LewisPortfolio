@@ -7,14 +7,13 @@ export type MotionChoreographyMode = "idle" | "active" | "reduced";
 
 export interface UseGsapChoreographyOptions {
   itemSelector?: string;
-  hairlineSelector?: string;
   stagger?: number;
   disabled?: boolean;
 }
 
 /**
  * Centralized GSAP + ScrollTrigger + matchMedia choreography hook.
- * Guarantees transform/opacity-only animations (`y`, `autoAlpha`, `scaleY`),
+ * Guarantees transform/opacity-only animations (`y`, `autoAlpha`),
  * immediate `0ms` settlement under `prefers-reduced-motion: reduce`, and
  * deterministic `mm.revert()` teardown on unmount.
  */
@@ -24,7 +23,6 @@ export function useGsapChoreography(
 ): { motionMode: MotionChoreographyMode } {
   const {
     itemSelector = "[data-manuscript-item]",
-    hairlineSelector = "[data-manuscript-hairline]",
     stagger = 0.05,
     disabled = false,
   } = options;
@@ -37,8 +35,6 @@ export function useGsapChoreography(
 
     const getItems = () =>
       Array.from(container.querySelectorAll<HTMLElement>(itemSelector));
-    const getHairlines = () =>
-      Array.from(container.querySelectorAll<HTMLElement | SVGElement>(hairlineSelector));
 
     const reducedMq =
       typeof window.matchMedia === "function"
@@ -48,12 +44,8 @@ export function useGsapChoreography(
     if (disabled || reducedMq?.matches) {
       const { gsap } = getGsap();
       const items = getItems();
-      const hairlines = getHairlines();
       if (items.length > 0) {
         gsap.set(items, { autoAlpha: 1, y: 0, clearProps: "transform" });
-      }
-      if (hairlines.length > 0) {
-        gsap.set(hairlines, { scaleY: 1, opacity: 1 });
       }
       setMotionMode("reduced");
       return;
@@ -78,14 +70,10 @@ export function useGsapChoreography(
           (ctx) => {
             const conditions = ctx.conditions ?? {};
             const items = getItems();
-            const hairlines = getHairlines();
 
             if (conditions.reduce) {
               if (items.length > 0) {
                 gsap.set(items, { autoAlpha: 1, y: 0, clearProps: "transform" });
-              }
-              if (hairlines.length > 0) {
-                gsap.set(hairlines, { scaleY: 1, opacity: 1 });
               }
               setMotionMode("reduced");
               return;
@@ -116,24 +104,6 @@ export function useGsapChoreography(
                 }
               );
             });
-
-            hairlines.forEach((hairline) => {
-              gsap.fromTo(
-                hairline,
-                { scaleY: isDesktop ? 0.15 : 1 },
-                {
-                  scaleY: 1,
-                  ease: "none",
-                  transformOrigin: "top center",
-                  scrollTrigger: {
-                    trigger: container,
-                    start: "top 80%",
-                    end: "bottom 72%",
-                    scrub: isDesktop ? 0.3 : false,
-                  },
-                }
-              );
-            });
           }
         );
 
@@ -153,7 +123,7 @@ export function useGsapChoreography(
       mmInstance?.revert();
       mmInstance = null;
     };
-  }, [containerRef, itemSelector, hairlineSelector, stagger, disabled]);
+  }, [containerRef, itemSelector, stagger, disabled]);
 
   return { motionMode };
 }

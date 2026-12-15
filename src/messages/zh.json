@@ -22,7 +22,7 @@
     "tagline": "交互与产品设计师 · 设计技术"
   },
   "hero": {
-    "eyebrow": "交互与产品设计师 · 设计技术 · 斯旺西 CS 本科 + 昆士兰大学交互硕士（2026.11 毕业）",
+    "eyebrow": "交互与产品设计师 · 设计技术 · 斯旺西 CS 本科 + 昆士兰大学交互硕士（2026）",
     "headline": {
       "a": "先定好<nobr>人的规则，</nobr>",
       "b": "再用能跑的<nobr>软硬件</nobr>",
@@ -43,7 +43,7 @@
     "label": "求职快照",
     "reading": {
       "label": "双背景",
-      "val": "斯旺西大学 CS 荣誉本科 (2:1) · 昆士兰大学交互设计硕士 (2026.11 毕业)"
+      "val": "斯旺西大学 CS 荣誉本科 (2:1) · 昆士兰大学交互设计硕士 (2026)"
     },
     "learning": {
       "label": "核心优势",
@@ -51,7 +51,7 @@
     },
     "location": {
       "label": "到岗地点",
-      "val": "常驻布里斯班 · 2026.11 全职入职 · 欢迎澳新（可搬迁/远程）与亚太机会"
+      "val": "常驻布里斯班 · 2026 年硕士毕业，找全职岗位 · 欢迎澳新（可搬迁/远程）与亚太机会"
     }
   },
   "approach": {
@@ -82,7 +82,7 @@
   },
   "feat": {
     "label": "精选作品",
-    "title": "六件代表项目，每件都能从需求走到可运行验证。",
+    "title": "每个项目都从需求走到可运行验证。",
     "footer": "浏览全部作品",
     "deckPrev": "上一件案例",
     "deckNext": "下一件案例",
@@ -110,7 +110,7 @@
     "groupAbout": "关于我",
     "meta": {
       "built": "基于 Next.js 与 CSS Grid 构建，聚焦可证伪交互取舍、可溯源 AI 论证与软硬实测边界。",
-      "version": "v7.0.0 · 2026 年 11 月更新"
+      "version": "v7.2.0 · 2026 年 12 月更新"
     }
   },
   "tw": {
@@ -175,12 +175,12 @@
     "findMeOn": "社交平台",
     "portfolioLabel": "作品集",
     "featuredProjects": "精选项目",
-    "featuredProjectsDescription": "六件代表案例，各自完整交代用户痛点、否决路径、工程实现与实测上限。",
+    "featuredProjectsDescription": "代表案例，各自完整交代用户痛点、否决路径、工程实现与实测上限。",
     "expertise": "能力",
     "skillsAndTools": "技能与工具",
     "skillsAndToolsDescription": "课程与项目实践积累的核心能力。",
     "letsWorkTogether": "一起合作",
-    "letsWorkTogetherDescription": "我 2026 年 11 月毕业，正在找全职毕业生岗位，期待参与有意义的设计项目。",
+    "letsWorkTogetherDescription": "我 2026 年从昆士兰大学交互设计硕士毕业，正在找全职毕业生岗位，期待参与有意义的设计项目。",
     "featuredProjectsEmpty": "精选项目即将上线。",
     "stats": {
       "userInterviews": "用户访谈",
@@ -200,7 +200,7 @@
       "suffix": "可验证的系统。"
     },
     "intro": {
-      "p1": "昆士兰大学交互设计硕士在读（2026 年 11 月毕业），此前获斯旺西大学计算机科学二等一荣誉学士（2:1）。习惯从状态约束和真实硬件限制出发，推导界面规则。",
+      "p1": "昆士兰大学交互设计硕士（2026 年毕业），此前获斯旺西大学计算机科学二等一荣誉学士（2:1）。习惯从状态约束和真实硬件限制出发，推导界面规则。",
       "p2": "比起静态效果图，我更倾向尽早把规则写进能跑的 TypeScript、Electron、浏览器扩展或 ESP32 原型。这样高风险动作会默认停在安全侧，并接受端到端证伪。"
     },
     "profilePhoto": "个人照片",
@@ -314,7 +314,7 @@
       "text": "我设计的是让人始终有方向感的数字交互。",
       "em": "方向感"
     },
-    "p1": "我正在昆士兰大学读交互设计硕士，2026 年 11 月毕业。此前在英国斯旺西大学拿到计算机科学二等一荣誉学士学位（2:1）。既有工科背景又受过设计训练，解决问题时习惯把用户研究、系统架构和实体原型放在一起看。",
+    "p1": "我 2026 年从昆士兰大学交互设计硕士毕业。此前在英国斯旺西大学拿到计算机科学二等一荣誉学士学位（2:1）。既有工科背景又受过设计训练，解决问题时习惯把用户研究、系统架构和实体原型放在一起看。",
     "p2": "我最投入的问题，大多在复杂的人机边界上。AI 什么时候越界替人做主？实体装置怎么消除现场冷漠？多步工作流为什么把风险和退避态藏在暗处？我不止画静态线框稿，直接用 TypeScript、Electron、Chrome 扩展或 ESP32 C++ 把规则搭出来压测。",
     "p3": "用 AI 编程工具做项目时，我会把署名边界划清楚。人的摩擦怎么定义、哪些方案该否决、拒绝红线画在哪，都由我定。之后逐项做真机烧录和 Playwright 端到端验收。AI 产出如果看着顺滑却漏测边界，一律打回重做。",
     "p4": "如果你正在找能把交互论证落进可运行代码的毕业生工程师，欢迎随时直接联系。",
@@ -340,7 +340,7 @@
     "cv": "查看在线简历与岗位简报",
     "tl": {
       "label": "简要履历",
-      "y2026": "完成 MazeRunners 展出与 On The Beat、草原铁潮、Walkie、Lamplight Nook、Resume Autofill 六大核心交付；11 月毕业，求职交互/产品设计与设计工程全职岗位。",
+      "y2026": "完成 MazeRunners 展出与 On The Beat、草原铁潮、Walkie、Lamplight Nook、Resume Autofill 与设计系统「笔与尺」；交互设计硕士毕业，求职交互/产品设计与设计工程全职岗位。",
       "y2025": "2 月入读昆士兰大学交互设计硕士：修习用户研究、信息架构与物理计算。",
       "y2024": "7 月毕业于斯旺西大学计算机科学本科，获二等一荣誉学位（2:1）。",
       "y2020": "赴威尔士斯旺西大学就读计算机科学本科。"
@@ -462,7 +462,7 @@
   },
   "projects": {
     "title": "项目",
-    "description": "六大代表系统与软硬件案例，完整呈现交互规则、工程实现与诚实上限。",
+    "description": "代表系统与软硬件案例，完整呈现交互规则、工程实现与诚实上限。",
     "searchPlaceholder": "搜索项目…",
     "all": "全部",
     "empty": "没有找到符合条件的项目。",
@@ -491,5 +491,263 @@
     "toChinese": "中文",
     "ariaLabelToEnglish": "切换到英文",
     "ariaLabelToChinese": "切换到中文"
+  },
+  "labSystem": {
+    "meta": {
+      "title": "设计系统 · 设计令牌",
+      "description": "本站全部颜色、字号、间距、圆角、边框与动效令牌，构建时直接读取样式表生成，并分别测量浅色与深色主题下的 WCAG 对比度。"
+    },
+    "eyebrow": "UI 实验室 · 设计系统",
+    "title": "直接从样式表读出的设计令牌",
+    "lede": "这一页没有手抄的数值。构建时读取 {file}，在浅色和深色主题里逐个解析自定义属性，再把每种颜色放到它所在的底色上测量对比度。",
+    "summary": "共 {count} 个令牌，分为 {groups} 组。",
+    "backToLab": "返回 UI 实验室",
+    "jumpNav": "本页章节",
+    "light": "浅色",
+    "dark": "深色",
+    "on": "置于 {name}",
+    "sameAs": "与 {name} 同值",
+    "aliasOf": "指向 {name}",
+    "darkOverride": "深色主题另设",
+    "darkInherited": "深色主题沿用",
+    "levels": {
+      "AAA": "AAA",
+      "AA": "AA",
+      "AA-large": "仅大字达到 AA",
+      "pass": "达到 3:1",
+      "fail": "低于最低要求",
+      "na": "不评级",
+      "unknown": "不是纯色值"
+    },
+    "kinds": {
+      "text": "文字：AA 需 4.5:1，AAA 需 7:1。",
+      "non-text": "线条与焦点框：与底色至少 3:1。",
+      "decorative": "装饰线：没有对比度要求。",
+      "surface": "底色：其他颜色以它为准测量。",
+      "reference": "色阶：与 --bg 的对比度仅供参考。"
+    },
+    "colours": {
+      "title": "颜色",
+      "failCount": "已评级的 {graded} 组颜色中，有 {failing} 组低于最低要求。",
+      "semantic": "语义色",
+      "semanticLede": "组件实际使用的颜色。每种都在两个主题下与所有底色逐一测量。",
+      "aliases": "别名",
+      "aliasesLede": "为兼容旧样式保留的名称。每个都指向另一个令牌，对比度与之相同。",
+      "palette": "基础色阶",
+      "paletteLede": "语义色取值所用的原始色阶。",
+      "diagram": "图表配色",
+      "diagramLede": "案例图表专用的颜色，以图表底色为准测量；标签文字则以标签底色为准。"
+    },
+    "type": {
+      "title": "字体",
+      "scale": "字号阶梯",
+      "scaleLede": "每一级都标出与上一级的比例，由实际数值算出。",
+      "ratio": "为 {name} 的 ×{ratio}",
+      "range": "相邻两级的比例在 ×{min} 到 ×{max} 之间。",
+      "families": "字体栈",
+      "familiesLede": "按样式表原样列出。仍写作 var() 的名称由 next/font 在页面加载时填入。",
+      "runtime": "由 next/font 设置：{names}",
+      "sample": "字体 Ag"
+    },
+    "spacing": {
+      "title": "间距",
+      "lede": "各级间距按实际尺寸绘制。"
+    },
+    "radii": {
+      "title": "圆角",
+      "lede": "各级圆角画在同一个方块上。"
+    },
+    "edges": {
+      "title": "阴影与边框",
+      "shadows": "阴影",
+      "shadowsNone": "{count} 个阴影令牌在两个主题下都是 none。",
+      "borders": "边框",
+      "bordersLede": "线条颜色，与每种底色逐一测量。勾勒控件轮廓的线条需要 3:1，分隔线属于装饰。"
+    },
+    "motion": {
+      "title": "动效",
+      "durations": "时长",
+      "durationsLede": "以最长的时长为基准，按比例绘制。",
+      "easings": "缓动曲线",
+      "easingsLede": "纵轴为进度，横轴为时间。",
+      "overshoot": "先越过终点，再回落",
+      "curveLabel": "缓动曲线 {name}：{value}"
+    },
+    "layout": {
+      "title": "布局",
+      "lede": "栅格宽度、槽宽与页边距。"
+    },
+    "method": {
+      "title": "这一页如何生成",
+      "body": "一个小型解析器读取 {file}，只保留 :root 以及浅色、深色主题选择器上的自定义属性。随后在各自主题内展开全部 var()，再用 WCAG 2 公式计算对比度。新增的令牌若在本页没有归属，单元测试就会失败。",
+      "group": "分组",
+      "count": "数量",
+      "groups": {
+        "color-semantic": "语义色",
+        "color-alias": "别名",
+        "color-palette": "基础色阶",
+        "color-diagram": "图表配色",
+        "font": "字体",
+        "type": "字号",
+        "space": "间距",
+        "radius": "圆角",
+        "shadow": "阴影",
+        "duration": "时长",
+        "easing": "缓动曲线",
+        "layout": "布局",
+        "other": "未归类"
+      }
+    }
+  },
+  "labSystemComponents": {
+    "metaTitle": "组件库 · UI 实验室",
+    "metaDescription": "本站共用的 UI 组件，每种状态都用真组件现场渲染，属性表从 TypeScript 源码读取。",
+    "eyebrow": "UI 实验室 · 设计系统",
+    "title": "共用组件，逐个状态展示",
+    "intro": "下面每个示例都是真组件，用固定的示例属性渲染。属性表由脚本从各组件的 TypeScript 源码读出；代码改了而表没有更新，单元测试就会失败。",
+    "back": "返回设计令牌",
+    "contents": "本页组件",
+    "source": "源码",
+    "states": "状态",
+    "props": "属性",
+    "interaction": "动手试试",
+    "noProps": "没有属性。",
+    "inherits": "另外接受以下类型的全部属性：",
+    "union": "属性是以下几种形态的联合：",
+    "propsCaption": "属性表：",
+    "fieldsCaption": "字段表：",
+    "columns": {
+      "prop": "属性",
+      "type": "类型",
+      "default": "默认值",
+      "notes": "说明"
+    },
+    "required": "必填",
+    "optional": "可选",
+    "onlyIn": "仅见于",
+    "commentsNote": "说明栏引用源码里写在各属性上方的英文 JSDoc 注释，保留原文。",
+    "generated": "属性表由这个脚本生成：",
+    "components": {
+      "button": {
+        "summary": "本站的按钮。默认渲染成 button 元素，传入 href 时渲染成链接。只有一种填充样式使用强调色，其余是描边或无边框。",
+        "interaction": "把鼠标移到按钮上：填充按钮外圈出现一道细墨线，描边按钮的边框变深，透明按钮出现底色。",
+        "states": {
+          "primary": "主按钮",
+          "secondary": "次按钮",
+          "outline": "描边按钮",
+          "ghost": "透明按钮",
+          "sizes": "小、中、大三种尺寸",
+          "disabled": "不可用",
+          "link": "渲染成链接"
+        },
+        "samples": {
+          "primary": "主按钮",
+          "secondary": "次按钮",
+          "outline": "描边按钮",
+          "ghost": "透明按钮",
+          "small": "小",
+          "medium": "中",
+          "large": "大",
+          "disabled": "不可用",
+          "link": "打开实验室"
+        }
+      },
+      "anchor-note": {
+        "summary": "带一段简短注释的词语。注释以浮层形式在词语旁边打开，可以直接放在句子里。",
+        "interaction": "点击带下划线的词语打开注释，按 Esc 关闭。",
+        "states": {
+          "withLabel": "注释上方带标签",
+          "withoutLabel": "不带标签"
+        },
+        "samples": {
+          "before": "句子中间有一个",
+          "after": "。",
+          "term": "锚点注释",
+          "term2": "无标签注释",
+          "note": "一段简短的注释，在所解释的词语旁边打开。",
+          "label": "示例标签"
+        }
+      },
+      "availability-pill": {
+        "summary": "一枚圆角的小状态标签。圆点和边框使用表示成功的颜色，读屏软件会当作状态信息播报。",
+        "states": {
+          "default": "示例标签"
+        },
+        "samples": {
+          "label": "示例状态"
+        }
+      },
+      "foldable": {
+        "summary": "长模块只显示第一屏，其余内容仍留在页面里，收在“显示全部”按钮后面，所以页内查找依然找得到。短模块不显示按钮。",
+        "interaction": "点击长模块下方的“显示全部”展开，再点“收起”合上。",
+        "states": {
+          "short": "内容较短，没有切换按钮",
+          "long": "内容较长，已折叠"
+        },
+        "samples": {
+          "short": "这个模块比预览高度短，所以不显示切换按钮。",
+          "line": "行",
+          "label": "示例模块"
+        }
+      },
+      "verified-status-badge": {
+        "summary": "说明案例里一条结论是怎样验证的。四种状态各有自己的圆点颜色，以及中英文标签。",
+        "states": {
+          "observed": "observed",
+          "benchTested": "bench-tested",
+          "syntheticGate": "synthetic-gate",
+          "hypothesis": "unverified-hypothesis"
+        }
+      },
+      "focus-tag-list": {
+        "summary": "案例模块的关注领域标签，每个领域一枚。和状态徽章写在同一个文件里。",
+        "states": {
+          "all": "三枚标签全部显示",
+          "one": "只有一枚标签"
+        }
+      },
+      "breadcrumb": {
+        "summary": "逐级返回上层页面的面包屑导航。有 href 的一级是链接，没有 href 的一级是纯文字，最后一级标记为当前页面。",
+        "states": {
+          "trail": "链接、纯文字和当前页面"
+        },
+        "samples": {
+          "home": "首页",
+          "lab": "UI 实验室",
+          "system": "设计系统",
+          "page": "组件"
+        }
+      },
+      "skeleton": {
+        "summary": "内容加载期间显示的闪烁占位块。尺寸和形状由传入的样式类决定。",
+        "states": {
+          "line": "一行文字",
+          "card": "一张卡片",
+          "avatar": "圆形头像"
+        }
+      },
+      "code-block": {
+        "summary": "右上角带复制按钮的代码块。鼠标悬停或键盘聚焦时按钮才出现。",
+        "interaction": "把鼠标移到代码块上，或用 Tab 键移到按钮，再按下按钮：图标会变成对勾，持续两秒。",
+        "states": {
+          "oneLine": "一行",
+          "lines": "多行"
+        }
+      },
+      "diagram-viewer": {
+        "summary": "给图表加上“点击放大”按钮。放大视图把图画到足够宽，让最小的标签约为 12 像素，读者左右滑动查看。",
+        "interaction": "点击“点击放大”打开宽视图，按 Esc 或“关闭”退出。",
+        "states": {
+          "inline": "嵌在页面中，带放大按钮"
+        },
+        "samples": {
+          "label": "本页属性表的生成流程",
+          "source": "TypeScript 源码",
+          "script": "pnpm ds:props",
+          "json": "JSON 文件",
+          "page": "本页"
+        }
+      }
+    }
   }
 }

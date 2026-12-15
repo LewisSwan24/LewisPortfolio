@@ -19,6 +19,7 @@ const SCREENSHOT_COVER_SLUGS: readonly CurrentProjectSlug[] = [
   "lamplight",
   "autofill",
   "walkie",
+  "pencil-and-rule",
   "fencepost",
 ];
 

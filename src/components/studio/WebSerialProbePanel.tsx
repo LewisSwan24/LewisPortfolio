@@ -70,7 +70,7 @@ export function WebSerialProbePanel({ locale }: { locale: "en" | "zh" }) {
           <span className={styles.eyebrow}>
             {isZh ? "渐进增强 · 只读 Web Serial 探针" : "Progressive Enhancement · Read-Only Web Serial Probe"}
           </span>
-          <h3 className={styles.stageTitle} style={{ fontSize: 17 }}>
+          <h3 className={styles.stageTitle}>
             {isZh ? "连接真机串口监听（可选）" : "Optional Live Hardware Serial Sniffer"}
           </h3>
         </div>
@@ -95,7 +95,7 @@ export function WebSerialProbePanel({ locale }: { locale: "en" | "zh" }) {
         </button>
       </div>
 
-      <p style={{ margin: 0, fontSize: 13.5, lineHeight: 1.55, color: "var(--text-2)" }}>
+      <p style={{ margin: 0, fontSize: 13, lineHeight: 1.55, color: "var(--text-2)" }}>
         {supported
           ? isZh
             ? "检测到浏览器支持 Web Serial API。插入已烧录 Walkie 或 MazeRunners 固件的设备后，可只读捕获实时帧并对照上方时序；未插设备时始终提供安全离线重放。"

@@ -25,11 +25,11 @@ async function loadGoogleFont(family: string, text: string) {
   return resp.arrayBuffer();
 }
 
-const BONE_100 = "#F6F4EF";
-const BONE_300 = "#DBD5C9";
-const MUTED = "#5C564D";
-const INK = "#151412";
-const ACCENT = "#A63F2A";
+const PAPER = "#f5f5f7";
+const LINE = "#8a8a8e";
+const MUTED = "#636366";
+const INK = "#2c2c2e";
+const ACCENT = "#0066cc";
 
 export default async function Image() {
   const headline = "Studio log.";
@@ -50,8 +50,8 @@ export default async function Image() {
   ]);
 
   const fonts: Array<{ name: string; data: ArrayBuffer; style: "normal"; weight: 500 | 700 }> = [];
-  if (displaySans) fonts.push({ name: "SpaceGrotesk", data: displaySans, style: "normal", weight: 700 });
-  if (mono) fonts.push({ name: "JetBrainsMono", data: mono, style: "normal", weight: 500 });
+  if (displaySans) fonts.push({ name: "ShantellSans", data: displaySans, style: "normal", weight: 700 });
+  if (mono) fonts.push({ name: "Lexend", data: mono, style: "normal", weight: 500 });
 
   return new ImageResponse(
     (
@@ -63,9 +63,9 @@ export default async function Image() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "72px 88px",
-          backgroundColor: BONE_100,
+          backgroundColor: PAPER,
           borderTop: `8px solid ${ACCENT}`,
-          fontFamily: "JetBrainsMono",
+          fontFamily: "Lexend",
         }}
       >
         <div
@@ -73,9 +73,8 @@ export default async function Image() {
             display: "flex",
             alignItems: "center",
             gap: 14,
-            fontFamily: "JetBrainsMono",
+            fontFamily: "Lexend",
             fontSize: 18,
-            letterSpacing: "0.2em",
             color: MUTED,
           }}
         >
@@ -88,11 +87,10 @@ export default async function Image() {
         <div style={{ display: "flex", flexDirection: "column", gap: 26 }}>
           <div
             style={{
-              fontFamily: "SpaceGrotesk",
+              fontFamily: "Lexend",
               fontWeight: 700,
               fontSize: 112,
               lineHeight: 1.0,
-              letterSpacing: "-0.03em",
               color: INK,
               display: "flex",
             }}
@@ -102,7 +100,7 @@ export default async function Image() {
 
           <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
             <div style={{ width: 56, height: 3, backgroundColor: ACCENT }} />
-            <div style={{ fontFamily: "JetBrainsMono", fontSize: 22, color: MUTED }}>
+            <div style={{ fontFamily: "Lexend", fontSize: 22, color: MUTED }}>
               {sub}
             </div>
           </div>
@@ -113,12 +111,11 @@ export default async function Image() {
             display: "flex",
             justifyContent: "space-between",
             alignItems: "center",
-            borderTop: `1px solid ${BONE_300}`,
+            borderTop: `1px solid ${LINE}`,
             paddingTop: 20,
-            fontFamily: "JetBrainsMono",
+            fontFamily: "Lexend",
             fontSize: 14,
             color: MUTED,
-            letterSpacing: "0.18em",
           }}
         >
           <div>— STUDIO LOG</div>

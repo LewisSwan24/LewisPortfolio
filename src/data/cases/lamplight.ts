@@ -3,7 +3,7 @@ import type { CaseRecord } from "@/lib/cases/schema";
 export const lamplightCase: CaseRecord = {
   "slug": "lamplight",
   "status": "listed",
-  "featuredOrder": 3,
+  "featuredOrder": 4,
   "roleTracks": [
     "product",
     "ai-ux",
@@ -13,8 +13,8 @@ export const lamplightCase: CaseRecord = {
     "order": 7,
     "tags": ["ai"],
     "year": "2026",
-    "dur": "1.0, in daily use",
-    "durZh": "1.0 版，日常在用",
+    "dur": "1.9, in daily use",
+    "durZh": "1.9 版，日常在用",
     "problem": {
       "en": "A long AI task shows up as a log nobody can read at a glance",
       "zh": "AI 长任务只是一屏没人能一眼看懂的日志"
@@ -62,8 +62,8 @@ export const lamplightCase: CaseRecord = {
     "posterAltZh": "Lamplight Nook 咖啡馆黑板计划场景，点击载入双语展示网站",
     "label": "Inspect the public product site",
     "labelZh": "查看公开产品展示页",
-    "blurb": "Published at lamplight.lewisdong.com as the Windows 1.0 product presentation with downloadable package details and privacy notes.",
-    "blurbZh": "发布于 lamplight.lewisdong.com 的 Windows 1.0 公开展示页，包含发布说明与隐私边界。",
+    "blurb": "Published at lamplight.lewisdong.com as the public product site for the Windows app, with downloadable package details and privacy notes.",
+    "blurbZh": "发布于 lamplight.lewisdong.com 的 Windows 应用公开展示页，包含发布说明与隐私边界。",
     "action": "Load Lamplight Nook site",
     "actionZh": "载入 Lamplight Nook 展示页"
   },
@@ -394,10 +394,10 @@ export const lamplightCase: CaseRecord = {
       "title": "Lamplight Nook",
       "sub": "把跑在后台的黑盒日志改造成一眼读懂的咖啡馆黑板进度，风险确认弹窗默认锁在「先不要」，防连按误批。",
       "role": "独立产品方向、交互规范与验收",
-      "date": "2026 · 1.0 日常自用中",
+      "date": "2026 · 1.9 日常自用中",
       "m1": "高风险默认聚焦「先不要」",
       "m2": "Electron · Phaser · TS · Agent SDK",
-      "m3": "Windows 1.0 已发布并日常自用"
+      "m3": "Windows 1.9 已发布并日常自用"
     }
   },
   "narrative": {
@@ -407,7 +407,7 @@ export const lamplightCase: CaseRecord = {
         "sub": "A cozy pixel-art desktop app that turns a long-running AI task into the daily life of a small café crew: who is busy, how far the plan has got, and what is waiting for you."
       },
       "roleVal": "Solo: the café metaphor, the decision cards, the art direction and acceptance. The code was written by Claude Code",
-      "timeVal": "October–November 2026 · 1.0 on 5 November, 1.1 to 1.4 in progress",
+      "timeVal": "October–November 2026 · 1.0 on 5 November, 1.9 on 27 November",
       "teamVal": "Solo",
       "toolsVal": "Electron · Phaser · TypeScript · Claude Agent SDK · Vitest · Claude Code",
       "ch": {
@@ -442,17 +442,17 @@ export const lamplightCase: CaseRecord = {
       },
       "pr": {
         "label": "How it got built",
-        "p": "Claude Code wrote the code; the metaphor, the decision cards, the choice of art and what counted as finished were mine. The public history has one squashed commit per version: 0.1.0 on 22 October 2026, 0.6.0 on 30 October, a pass titled 'Safety before 1.0' and then 1.0.0 on 5 November. Since then, 1.1 to 1.4 work has added working only inside a folder you choose to lend, and Word, Excel, PowerPoint and PDF results with previews. It runs on your own Anthropic API key, with no account and no telemetry."
+        "p": "Claude Code wrote the code; the metaphor, the decision cards, the choice of art and what counted as finished were mine. Up to 1.0, the public history has one squashed commit per version: 0.1.0 on 22 October 2026, 0.6.0 on 30 October, a pass titled 'Safety before 1.0' and then 1.0.0 on 5 November. 1.8.0, on 27 November, added working only inside a folder you choose to lend, Word, Excel, PowerPoint and PDF results with previews, and spending caps per month and per project. 1.9.0 followed the same day. It runs on your own Anthropic API key, with no account and no telemetry."
       },
       "te": {
         "label": "Testing and iteration",
-        "p": "The repository carries about a hundred Vitest test files, and a debug panel that replays a bundled real recording without calling the API, previews the decision cards and walks characters between anchors, so a scene can be checked the same way each time. The screenshots on this page are made by the app's own simulation script for the store listing, not captured from someone's real task. The real-use check is mine: I run it on my own Claude tasks day to day."
+        "p": "The repository carries 133 Vitest test files at 1.9.0, and a debug panel that replays a bundled real recording without calling the API, previews the decision cards and walks characters between anchors, so a scene can be checked the same way each time. The screenshots on this page are made by the app's own simulation script for the store listing, not captured from someone's real task. The real-use check is mine: I run it on my own Claude tasks day to day."
       },
       "ou": {
         "label": "What it produced",
         "m1": {
           "label": "Version released",
-          "v": "1.0"
+          "v": "1.9"
         },
         "m2": {
           "label": "Languages, following the system",
@@ -475,7 +475,7 @@ export const lamplightCase: CaseRecord = {
         "sub": "一个温馨的像素风桌面应用，把跑很久的 AI 任务变成一家小咖啡馆的日常：谁在忙，计划做到哪，什么在等你。"
       },
       "roleVal": "独立完成：咖啡馆的比喻、决定卡、美术方向与验收由我负责。代码由 Claude Code 编写",
-      "timeVal": "2026 年 10 至 11 月 · 11 月 5 日发布 1.0，1.1 到 1.4 进行中",
+      "timeVal": "2026 年 10 至 11 月 · 11 月 5 日发布 1.0，11 月 27 日发布 1.9",
       "teamVal": "独立完成",
       "toolsVal": "Electron · Phaser · TypeScript · Claude Agent SDK · Vitest · Claude Code",
       "ch": {
@@ -510,17 +510,17 @@ export const lamplightCase: CaseRecord = {
       },
       "pr": {
         "label": "怎么做出来的",
-        "p": "代码由 Claude Code 编写；比喻、决定卡、美术的选择，以及怎样才算做完，是我定的。公开的历史每个版本压成一次提交：2026 年 10 月 22 日 0.1.0，10 月 30 日 0.6.0，先做一轮「Safety before 1.0」，11 月 5 日发布 1.0.0。之后的 1.1 到 1.4 加入了只在你借出的文件夹里工作，以及带预览的 Word、Excel、PowerPoint 和 PDF 结果。运行时用的是你自己的 Anthropic API key，不需要账号，也不收集数据。"
+        "p": "代码由 Claude Code 编写；比喻、决定卡、美术的选择，以及怎样才算做完，是我定的。到 1.0 为止，公开的历史每个版本压成一次提交：2026 年 10 月 22 日 0.1.0，10 月 30 日 0.6.0，先做一轮「Safety before 1.0」，11 月 5 日发布 1.0.0。11 月 27 日的 1.8.0 加入了只在你借出的文件夹里工作，带预览的 Word、Excel、PowerPoint 和 PDF 结果，以及每月和每个项目的花费上限。同一天又发布了 1.9.0。运行时用的是你自己的 Anthropic API key，不需要账号，也不收集数据。"
       },
       "te": {
         "label": "测试与迭代",
-        "p": "仓库里有大约一百个 Vitest 测试文件，还有一个调试面板。面板不调用 API 就能回放随附的一份真实录制，也能预览决定卡、让角色在锚点之间走动。同一个场景，每次都能用同样的方式检查。这一页的截图由应用自带的模拟脚本为商店页生成，并非取自某人的真实任务。真实使用的检验是我自己：我日常拿这个应用跑自己的 Claude 任务。"
+        "p": "1.9.0 的仓库里有 133 个 Vitest 测试文件，还有一个调试面板。面板不调用 API 就能回放随附的一份真实录制，也能预览决定卡、让角色在锚点之间走动。同一个场景，每次都能用同样的方式检查。这一页的截图由应用自带的模拟脚本为商店页生成，并非取自某人的真实任务。真实使用的检验是我自己：我日常拿这个应用跑自己的 Claude 任务。"
       },
       "ou": {
         "label": "产出与边界",
         "m1": {
           "label": "已发布版本",
-          "v": "1.0"
+          "v": "1.9"
         },
         "m2": {
           "label": "语言，跟随系统",

@@ -36,13 +36,13 @@ test.describe("v6.4 UX review fixes", () => {
     });
   }
 
-  test("home lists all six cases at once, no carousel", async ({ page }) => {
+  test("home lists every case at once, no carousel", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/", { waitUntil: "domcontentloaded" });
     await expect(page.locator(".feat-deck")).toHaveCount(0);
     const cards = page.locator(".feat-grid .feat-card");
-    await expect(cards).toHaveCount(6);
-    for (const slug of ["maze", "walkie", "lamplight", "autofill", "onthebeat", "grassland"]) {
+    await expect(cards).toHaveCount(7);
+    for (const slug of ["maze", "pencil-and-rule", "walkie", "lamplight", "autofill", "onthebeat", "grassland"]) {
       const link = page.locator(`.feat-grid a[href="/projects/${slug}"]`).first();
       await link.scrollIntoViewIfNeeded();
       await expect(link, slug).toBeVisible();

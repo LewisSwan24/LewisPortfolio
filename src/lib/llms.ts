@@ -42,7 +42,7 @@ export async function buildLlmsTxt(): Promise<string> {
   );
 
   return [
-    `# ${siteConfig.name} — Interaction & Product Designer Portfolio (v7.0.0)`,
+    `# ${siteConfig.name} — Interaction & Product Designer Portfolio (v7.2.0)`,
     "",
     `> Bilingual static portfolio (English & Simplified Chinese) built with Next.js 15, React 19, TypeScript, Zod 4, Tailwind CSS v4, and GSAP.`,
     `> Focus: interaction systems, physical-digital prototyping, AI safety boundaries, ${posts.length} bilingual engineering monographs, WCAG 2.2 AA accessibility, MCP endpoints, causal lineage mapping, 3D hardware twins, zero-warning telemetry observatory, and offline reading resilience.`,
@@ -60,7 +60,7 @@ export async function buildLlmsTxt(): Promise<string> {
     `- [Interaction Pattern Atlas (/patterns)](${baseUrl}/en/patterns): ${patterns.length} reusable interaction patterns with live micro-sandboxes, anti-pattern contrasts, and copyable reference snippets.`,
     `- [Archive Vault (/vault)](${baseUrl}/en/vault): Retrospectives on ${getAllVaultAutopsies().length} archived projects: why each stopped and which listed case it relates to.`,
     `- [Lineage Graph (/vault#lineage-graph)](${baseUrl}/en/vault#lineage-graph): Folded section of the Archive Vault. Server-computed 4-layer graph relating archived projects, listed cases, patterns and essay clusters (links mean related, not caused by).`,
-    `- [UI Lab (/lab)](${baseUrl}/en/lab): Swiss Editorial token/contrast inspector, GSAP paper-motion sandbox, 3D/SVG specimen coordinates, deadlock-verified FSM Explorer, and Nielsen 10 Heuristics x WCAG 2.1 Auditor.`,
+    `- [UI Lab (/lab)](${baseUrl}/en/lab): Pencil & Rule token and contrast inspector, GSAP paper-motion sandbox, 3D/SVG specimen coordinates, deadlock-verified FSM Explorer, and Nielsen 10 Heuristics x WCAG 2.1 Auditor.`,
     `- [Protocol Replay Studio (/studio/replay)](${baseUrl}/en/studio/replay): Simulated, millisecond-indexed replays of Walkie AES-256-GCM, MazeRunners three-sample IR debounce, and On The Beat ESP-NOW proximity, linked to 3D/SVG hardware twins.`,
     `- [AI Lab (/ai)](${baseUrl}/en/ai): Zero-hallucination bilingual BM25 rationale workbench indexing all ${listedCases.length} listed cases, interaction patterns, FSM/heuristic audits, and ${posts.length} essays with local PII scrubbing.`,
     `- [Hire & CV](${baseUrl}/en/hire): Role-tailored lens (?role=product|interaction|design-eng|ai-ux), JD evidence matcher, A4 critique print dossiers, and honest project limits.`,

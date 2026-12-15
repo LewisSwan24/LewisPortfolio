@@ -22,8 +22,8 @@ describe("LabWorkbench zero-hydration theme inspector", () => {
     expect(container.querySelectorAll(".lab-only-light").length).toBeGreaterThanOrEqual(8);
     expect(container.querySelectorAll(".lab-only-dark").length).toBeGreaterThanOrEqual(8);
 
-    expect(screen.getByText("#F6F4EF")).toBeInTheDocument();
-    expect(screen.getByText("#111110")).toBeInTheDocument();
+    expect(screen.getByText("#f5f5f7")).toBeInTheDocument();
+    expect(screen.getByText("#111113")).toBeInTheDocument();
 
     const toggle = screen.getByRole("button", { name: /Toggle theme/i });
     fireEvent.click(toggle);

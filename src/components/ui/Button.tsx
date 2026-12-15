@@ -23,7 +23,7 @@ interface ButtonAsLinkProps extends ButtonBaseProps {
 
 type ButtonProps = ButtonAsButtonProps | ButtonAsLinkProps;
 
-// Lively Icons rules: one filled button in the accent, no shadows, gradients
+// Pencil & Rule: one filled button in the accent, no shadows, gradients
 // or scaling. Hover deepens the line, or adds a 1px ink ring to a filled button.
 const variantStyles: Record<ButtonVariant, string> = {
   primary: cn(

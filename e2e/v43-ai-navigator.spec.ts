@@ -7,12 +7,18 @@ test.describe("Grounded Design-Defense AI Navigator & Essay #2", () => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/en/interview", { waitUntil: "networkidle" });
 
-    await page.fill(
-      "#jd-matcher-input",
-      "Email recruiter@acme.org or call +61 412 345 678. Looking for AI UX designer building refusal boundaries and default Not now safety gates."
-    );
-    await page.fill("#jd-company-input", "Acme Design Lab");
-    await page.getByRole("button", { name: /Match grounded evidence/i }).click();
+    // Typing before React has hydrated the panel is lost and the button stays
+    // disabled (seen in WebKit), so fill again until the panel has taken it.
+    const match = page.getByRole("button", { name: /Match grounded evidence/i });
+    await expect(async () => {
+      await page.fill(
+        "#jd-matcher-input",
+        "Email recruiter@acme.org or call +61 412 345 678. Looking for AI UX designer building refusal boundaries and default Not now safety gates."
+      );
+      await page.fill("#jd-company-input", "Acme Design Lab");
+      await expect(match).toBeEnabled({ timeout: 1000 });
+    }).toPass({ timeout: 15_000 });
+    await match.click();
 
     const status = page.locator("#jd-matcher [role='status']");
     await expect(status).toContainText(/Redacted 2 PII field/i, { timeout: 10000 });

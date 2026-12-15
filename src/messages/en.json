@@ -22,7 +22,7 @@
     "tagline": "interaction & product designer · design technologist"
   },
   "hero": {
-    "eyebrow": "Interaction & Product Designer · Design Technologist · Swansea CS BSc + UQ Interaction Design (Nov 2026)",
+    "eyebrow": "Interaction & Product Designer · Design Technologist · Swansea CS BSc + UQ Interaction Design (2026)",
     "headline": {
       "a": "Shape the human rule,",
       "b": "then prove it in",
@@ -43,7 +43,7 @@
     "label": "Hiring snapshot",
     "reading": {
       "label": "Degrees",
-      "val": "BSc (Hons) CS (Swansea 2:1) · Master of IxD (UQ, Nov 2026)"
+      "val": "BSc (Hons) CS (Swansea 2:1) · Master of IxD (UQ, 2026)"
     },
     "learning": {
       "label": "Strength",
@@ -51,7 +51,7 @@
     },
     "location": {
       "label": "Availability",
-      "val": "Brisbane · Graduating Nov 2026 · Open to AU & APAC full-time roles"
+      "val": "Brisbane · Graduated 2026 · Open to AU & APAC full-time roles"
     }
   },
   "approach": {
@@ -82,7 +82,7 @@
   },
   "feat": {
     "label": "Selected work",
-    "title": "Six projects, from problem framing to working build.",
+    "title": "From problem framing to working build.",
     "footer": "Full index",
     "deckPrev": "Previous case",
     "deckNext": "Next case",
@@ -110,7 +110,7 @@
     "groupAbout": "About",
     "meta": {
       "built": "Built with Next.js and CSS Grid — verifiable trade-offs, grounded AI citations, and zero-mock hardware specs.",
-      "version": "v7.0.0 · updated November 2026"
+      "version": "v7.2.0 · updated December 2026"
     }
   },
   "tw": {
@@ -171,16 +171,16 @@
   "home": {
     "greeting": "Hi, I'm ",
     "name": "Lewis",
-    "subHeadline": "Interaction & Product Designer · UQ Master of Interaction Design (Nov 2026), Swansea CS BSc.",
+    "subHeadline": "Interaction & Product Designer · UQ Master of Interaction Design (2026), Swansea CS BSc.",
     "findMeOn": "Find me on",
     "portfolioLabel": "Portfolio",
     "featuredProjects": "Featured Projects",
-    "featuredProjectsDescription": "Six flagship case studies documenting human tension, rejected paths, and testable prototypes.",
+    "featuredProjectsDescription": "Case studies documenting human tension, rejected paths, and testable prototypes.",
     "expertise": "Expertise",
     "skillsAndTools": "Skills & Tools",
     "skillsAndToolsDescription": "Core competencies developed through academic study and hands-on projects.",
     "letsWorkTogether": "Let's Work Together",
-    "letsWorkTogetherDescription": "I'm graduating November 2026 and looking for full-time graduate roles, and excited to contribute to meaningful design projects.",
+    "letsWorkTogetherDescription": "I finished my Master of Interaction Design at UQ in 2026. I'm looking for full-time graduate roles, and excited to contribute to meaningful design projects.",
     "featuredProjectsEmpty": "Featured projects coming soon.",
     "stats": {
       "userInterviews": "User Interviews",
@@ -200,7 +200,7 @@
       "suffix": " interaction boundaries"
     },
     "intro": {
-      "p1": "Completing a Master of Interaction Design at The University of Queensland (Nov 2026) after a BSc (Hons) in Computer Science at Swansea University (2:1).",
+      "p1": "Master of Interaction Design from The University of Queensland (2026), after a BSc (Hons) in Computer Science at Swansea University (2:1).",
       "p2": "I treat every interface as a testable contract: surface where automation overreaches human control, reject brittle shortcuts early, and ship running software or hardware to falsify weak assumptions."
     },
     "profilePhoto": "Profile Photo",
@@ -314,7 +314,7 @@
       "text": "I design interactions that help people stay oriented.",
       "em": "oriented"
     },
-    "p1": "I'm finishing my Master of Interaction Design at The University of Queensland in November 2026 after earning a BSc (Hons) in Computer Science (2:1) at Swansea University in Wales. Training in both engineering and design keeps me realistic about what software and hardware can actually handle once latency, permissions, and tired users come into play.",
+    "p1": "I completed my Master of Interaction Design at The University of Queensland in 2026, after earning a BSc (Hons) in Computer Science (2:1) at Swansea University in Wales. Training in both engineering and design keeps me realistic about what software and hardware can actually handle once latency, permissions, and tired users come into play.",
     "p2": "My work sits where people meet complex systems: AI tools that act beyond what users are confident about, multiplayer hardware that pulls people out of solo silence, and workflows that hide failures or privacy risks. Rather than stopping at static slides, I build working prototypes in TypeScript, Electron, Chrome extensions, or ESP32 C++, so a rule can visibly fail and then be revised.",
     "p3": "In AI-assisted builds I am clear about what I own: the human tension, the shortcuts that were rejected, the limits on when the product refuses, and the acceptance checks on real hardware or in Playwright. I treat generated code as a draft to check, not as correct by default.",
     "p4": "If you have a complex interaction problem or a graduate opening, write to me and I'll get back to you quickly.",
@@ -340,7 +340,7 @@
     "cv": "View Resume & Role Decks",
     "tl": {
       "label": "Briefly",
-      "y2026": "Exhibited MazeRunners; built On The Beat, Grassland Iron Tide, Walkie, Lamplight Nook, and Resume Autofill. Graduating in Nov, open to product/interaction design & design engineering teams.",
+      "y2026": "Exhibited MazeRunners; built On The Beat, Grassland Iron Tide, Walkie, Lamplight Nook, Resume Autofill, and the Pencil & Rule design system. Completed the UQ master's; open to product/interaction design & design engineering teams.",
       "y2025": "Started the Master of Interaction Design at UQ in Feb: research methods, IA, physical computing.",
       "y2024": "Graduated from Swansea University in Jul with a BSc (Hons) in Computer Science, 2:1.",
       "y2020": "Moved to Wales to study Computer Science at Swansea University."
@@ -462,7 +462,7 @@
   },
   "projects": {
     "title": "Projects",
-    "description": "Six flagship systems and hardware prototypes paired with documented trade-offs and ceilings.",
+    "description": "Working systems and hardware prototypes paired with documented trade-offs and ceilings.",
     "searchPlaceholder": "Search projects...",
     "all": "All",
     "empty": "No projects found matching your criteria.",
@@ -491,5 +491,263 @@
     "toChinese": "中文",
     "ariaLabelToEnglish": "Switch language to English",
     "ariaLabelToChinese": "切换到中文"
+  },
+  "labSystem": {
+    "meta": {
+      "title": "Design System · Tokens",
+      "description": "Every colour, type size, space, radius, border and motion token on this site, read from its stylesheet at build time, with WCAG contrast measured in light and dark."
+    },
+    "eyebrow": "UI Lab · Design system",
+    "title": "Design tokens, read from the stylesheet",
+    "lede": "Nothing on this page is typed in by hand. At build time it reads {file}, resolves every custom property in the light and dark themes, and measures each colour against the surfaces it sits on.",
+    "summary": "{count} tokens in {groups} groups.",
+    "backToLab": "Back to the UI Lab",
+    "jumpNav": "Sections on this page",
+    "light": "Light",
+    "dark": "Dark",
+    "on": "on {name}",
+    "sameAs": "same value as {name}",
+    "aliasOf": "points at {name}",
+    "darkOverride": "set again in dark",
+    "darkInherited": "same in dark",
+    "levels": {
+      "AAA": "AAA",
+      "AA": "AA",
+      "AA-large": "AA large text only",
+      "pass": "meets 3:1",
+      "fail": "below the minimum",
+      "na": "not graded",
+      "unknown": "not a plain colour"
+    },
+    "kinds": {
+      "text": "Text: AA needs 4.5:1, AAA needs 7:1.",
+      "non-text": "Lines and focus rings: 3:1 against what they sit on.",
+      "decorative": "Decorative: no contrast requirement.",
+      "surface": "Surface: other colours are measured against it.",
+      "reference": "Palette step: the ratio against --bg is shown for reference."
+    },
+    "colours": {
+      "title": "Colour",
+      "failCount": "{failing} of {graded} graded pairs fall below their minimum.",
+      "semantic": "Semantic colours",
+      "semanticLede": "The colours components use, each measured against every surface in both themes.",
+      "aliases": "Aliases",
+      "aliasesLede": "Older names kept so existing styles still work. Each points at another token and shares its contrast.",
+      "palette": "Palette ramps",
+      "paletteLede": "The raw steps the semantic colours are built from.",
+      "diagram": "Diagram palette",
+      "diagramLede": "Colours for the case-study diagrams, measured against the diagram surface. Pill text is measured on the pill."
+    },
+    "type": {
+      "title": "Type",
+      "scale": "Size scale",
+      "scaleLede": "Each step with its ratio to the step below, measured from the values.",
+      "ratio": "×{ratio} on {name}",
+      "range": "Steps grow by ×{min} to ×{max}.",
+      "families": "Families",
+      "familiesLede": "Font stacks as declared. Names left in var() are filled in by next/font when the page loads.",
+      "runtime": "set by next/font: {names}",
+      "sample": "Ag Type 字"
+    },
+    "spacing": {
+      "title": "Spacing",
+      "lede": "The spacing steps, drawn at their real size."
+    },
+    "radii": {
+      "title": "Radii",
+      "lede": "Corner radii, drawn on a square."
+    },
+    "edges": {
+      "title": "Shadows and borders",
+      "shadows": "Shadows",
+      "shadowsNone": "All {count} shadow tokens are none in both themes.",
+      "borders": "Borders",
+      "bordersLede": "Line colours, each measured against every surface. A line that outlines a control needs 3:1; the rule is decorative."
+    },
+    "motion": {
+      "title": "Motion",
+      "durations": "Durations",
+      "durationsLede": "Bars are drawn to scale against the longest duration.",
+      "easings": "Easing curves",
+      "easingsLede": "Progress runs up, time runs right.",
+      "overshoot": "goes past the end, then settles",
+      "curveLabel": "Easing curve {name}: {value}"
+    },
+    "layout": {
+      "title": "Layout",
+      "lede": "Grid width, gutter and margin."
+    },
+    "method": {
+      "title": "How this page is made",
+      "body": "A small parser reads {file}. It keeps the custom properties on :root and on the light and dark theme selectors, follows every var() inside each theme, and measures contrast with the WCAG 2 formula. Unit tests fail when a new token has no section on this page.",
+      "group": "Group",
+      "count": "Tokens",
+      "groups": {
+        "color-semantic": "Semantic colours",
+        "color-alias": "Aliases",
+        "color-palette": "Palette ramps",
+        "color-diagram": "Diagram palette",
+        "font": "Font families",
+        "type": "Type sizes",
+        "space": "Spacing",
+        "radius": "Radii",
+        "shadow": "Shadows",
+        "duration": "Durations",
+        "easing": "Easing curves",
+        "layout": "Layout",
+        "other": "Unsorted"
+      }
+    }
+  },
+  "labSystemComponents": {
+    "metaTitle": "Component gallery · UI Lab",
+    "metaDescription": "The site's shared UI components, each rendered live in each of its states, with props tables read from the TypeScript source.",
+    "eyebrow": "UI Lab · Design system",
+    "title": "Every shared component, in each of its states",
+    "intro": "Each demo below is the real component, rendered with fixed sample props. The props tables are read from each component's TypeScript source by a script, and a unit test fails when a table falls behind the code.",
+    "back": "Back to the design tokens",
+    "contents": "Components on this page",
+    "source": "Source",
+    "states": "States",
+    "props": "Props",
+    "interaction": "Try it",
+    "noProps": "It takes no props.",
+    "inherits": "Also takes every prop of",
+    "union": "The props are a union of these shapes:",
+    "propsCaption": "Props of",
+    "fieldsCaption": "Fields of",
+    "columns": {
+      "prop": "Prop",
+      "type": "Type",
+      "default": "Default",
+      "notes": "Notes"
+    },
+    "required": "required",
+    "optional": "optional",
+    "onlyIn": "Only in",
+    "commentsNote": "The Notes column quotes the JSDoc comment written above each prop in the source.",
+    "generated": "The props tables are written by",
+    "components": {
+      "button": {
+        "summary": "The site's button. It renders a button element, or a link when it gets an href. One filled variant uses the accent colour; the others are outlined or plain.",
+        "interaction": "Hover a button: the filled one gains a thin ink ring, the bordered ones darken their border, and the ghost one gets a background.",
+        "states": {
+          "primary": "Primary",
+          "secondary": "Secondary",
+          "outline": "Outline",
+          "ghost": "Ghost",
+          "sizes": "Small, medium and large",
+          "disabled": "Disabled",
+          "link": "Rendered as a link"
+        },
+        "samples": {
+          "primary": "Primary",
+          "secondary": "Secondary",
+          "outline": "Outline",
+          "ghost": "Ghost",
+          "small": "Small",
+          "medium": "Medium",
+          "large": "Large",
+          "disabled": "Disabled",
+          "link": "Open the Lab"
+        }
+      },
+      "anchor-note": {
+        "summary": "A word with a short note attached. The note opens as a popover next to the word, and works inside a sentence.",
+        "interaction": "Click the underlined word to open its note. Esc closes it.",
+        "states": {
+          "withLabel": "With a label above the note",
+          "withoutLabel": "Without a label"
+        },
+        "samples": {
+          "before": "A sentence with an",
+          "after": "in the middle.",
+          "term": "anchor note",
+          "term2": "unlabelled note",
+          "note": "A short note that opens next to the word it explains.",
+          "label": "Sample label"
+        }
+      },
+      "availability-pill": {
+        "summary": "A small rounded status label. Its dot and border use the success colour, and screen readers announce it as a status.",
+        "states": {
+          "default": "With a sample label"
+        },
+        "samples": {
+          "label": "Sample status"
+        }
+      },
+      "foldable": {
+        "summary": "Shows the first screen of a long module and keeps the rest in the page behind a Show all button, so find-in-page still finds it. A short module gets no button.",
+        "interaction": "Press Show all under the long module to open it, and Show less to close it again.",
+        "states": {
+          "short": "Short content, no toggle",
+          "long": "Long content, folded"
+        },
+        "samples": {
+          "short": "This module is shorter than the preview height, so it shows no toggle.",
+          "line": "Line",
+          "label": "sample module"
+        }
+      },
+      "verified-status-badge": {
+        "summary": "Says how a claim in a case study was checked. Each of the four statuses has its own dot colour and its own label in English and Chinese.",
+        "states": {
+          "observed": "observed",
+          "benchTested": "bench-tested",
+          "syntheticGate": "synthetic-gate",
+          "hypothesis": "unverified-hypothesis"
+        }
+      },
+      "focus-tag-list": {
+        "summary": "The focus tags of a case module, one tag per area. It sits next to the status badge in the same file.",
+        "states": {
+          "all": "All three tags",
+          "one": "A single tag"
+        }
+      },
+      "breadcrumb": {
+        "summary": "A trail of links back up the site. Steps with an href are links, a step without one is plain text, and the last step is marked as the current page.",
+        "states": {
+          "trail": "Link, plain step and current page"
+        },
+        "samples": {
+          "home": "Home",
+          "lab": "UI Lab",
+          "system": "Design system",
+          "page": "Components"
+        }
+      },
+      "skeleton": {
+        "summary": "A pulsing placeholder block for content that is still loading. Its size and shape come from the classes it is given.",
+        "states": {
+          "line": "A line of text",
+          "card": "A card",
+          "avatar": "A round avatar"
+        }
+      },
+      "code-block": {
+        "summary": "A code block with a copy button in its corner. The button shows on hover or keyboard focus.",
+        "interaction": "Hover the block or tab to its button, then press it: the icon changes to a check mark for two seconds.",
+        "states": {
+          "oneLine": "One line",
+          "lines": "Several lines"
+        }
+      },
+      "diagram-viewer": {
+        "summary": "Wraps a diagram with an Enlarge button. The enlarged view draws the diagram wide enough that its smallest label is about 12px, and the reader scrolls sideways.",
+        "interaction": "Press Enlarge to open the wide view. Esc or Close shuts it.",
+        "states": {
+          "inline": "Inline, with the Enlarge button"
+        },
+        "samples": {
+          "label": "How the props tables on this page are made",
+          "source": "TypeScript source",
+          "script": "pnpm ds:props",
+          "json": "JSON file",
+          "page": "This page"
+        }
+      }
+    }
   }
 }

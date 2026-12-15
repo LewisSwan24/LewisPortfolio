@@ -144,7 +144,7 @@ export function McpProtocolSandbox({ locale }: { locale: "en" | "zh" }) {
           ))}
         </div>
 
-        <p style={{ margin: 0, fontSize: 14, color: "var(--text-2)" }}>
+        <p style={{ margin: 0, fontSize: 15, color: "var(--text-2)" }}>
           {activePreset.summary[locale]}
         </p>
 

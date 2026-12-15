@@ -16,42 +16,84 @@ function tag() {
   return Math.random().toString(36).replace(/[^a-z]/g, "").slice(0, 8) || "tagless";
 }
 
-type TopRow = { kind: string; message: string; routeGroup: string; count: number };
-
-// Playwright exposes no body for a sendBeacon Blob, so what was sent is read
-// back from what the server stored.
-async function storedRow(request: APIRequestContext, message: string): Promise<TopRow | null> {
-  const body = await (await request.get("/api/errors")).json();
-  return (body.summary.top as TopRow[]).find((t) => t.message === message) ?? null;
+// Each report is read from its own request and the server's answer to it. The
+// summary from GET /api/errors lists only the top ten rows, and a new row
+// (count 1) dropped out of it once a long run had stored more than ten.
+// sendBeacon is switched off so the reporter falls back to fetch, whose body
+// Playwright can read; WebKit also did not always report the beacon at all.
+function withoutBeacon(page: Page) {
+  return page.addInitScript(() => {
+    Object.defineProperty(Navigator.prototype, "sendBeacon", { value: undefined, configurable: true });
+  });
 }
 
-test("an uncaught error on a page is reported once, scrubbed, under its route group", async ({ page, request }) => {
+function reports(page: Page) {
+  const sent: Array<{ body: Record<string, unknown>; stored: unknown }> = [];
+  page.on("response", async (res) => {
+    if (!res.url().endsWith("/api/errors") || res.request().method() !== "POST") return;
+    sent.push({ body: res.request().postDataJSON(), stored: (await res.json()).stored });
+  });
+  return sent;
+}
+
+// The page is thrown at again until the reporter is listening: on a slow
+// runner WebKit can still be hydrating after networkidle, and before v7.2 the
+// listener was attached only once hydration had finished. The reporter sends
+// one error once per page, so repeating it must still give exactly one report.
+async function untilReported(mine: () => unknown[], fire: () => Promise<unknown>, seen: () => unknown[]) {
+  try {
+    await expect
+      .poll(
+        async () => {
+          if (mine().length === 0) await fire();
+          return mine().length;
+        },
+        { timeout: 15_000 },
+      )
+      .toBe(1);
+  } catch (error) {
+    // Say what did arrive, for example if the per-page cap was already used.
+    throw new Error(`${(error as Error).message}\nreports seen on this page: ${JSON.stringify(seen())}`);
+  }
+}
+
+test("an uncaught error on a page is reported once, scrubbed, under its route group", async ({ page }) => {
   await asVisitor(page);
+  await withoutBeacon(page);
+  const sent = reports(page);
   await page.goto("/projects/walkie", { waitUntil: "networkidle" });
   const id = tag();
-  const beacon = page.waitForRequest((r) => r.url().endsWith("/api/errors") && r.method() === "POST");
-  await page.evaluate((word) => {
-    setTimeout(() => {
-      throw new Error(`e2e ${word} for jane@example.com at https://lewisdong.dev/x?token=abc`);
-    }, 0);
-  }, id);
-  await beacon;
-  const message = `Error: e2e ${id} for [email] at https://lewisdong.dev/x`;
-  await expect.poll(() => storedRow(request, message)).toMatchObject({ kind: "error", routeGroup: "case", count: 1 });
+  const mine = () => sent.filter((r) => String(r.body.message).includes(`e2e ${id}`));
+  const fire = () =>
+    page.evaluate((word) => {
+      setTimeout(() => {
+        throw new Error(`e2e ${word} for jane@example.com at https://lewisdong.dev/x?token=abc`);
+      }, 0);
+    }, id);
+  await untilReported(mine, fire, () => sent);
+  expect(mine()[0]).toMatchObject({
+    body: { kind: "error", message: `Error: e2e ${id} for [email] at https://lewisdong.dev/x`, routeGroup: "case" },
+    stored: true,
+  });
+  // Once: the same error thrown again sends nothing more.
+  await fire();
+  await page.waitForTimeout(1000);
+  expect(mine()).toHaveLength(1);
 });
 
-test("an unhandled rejection is reported with its kind", async ({ page, request }) => {
+test("an unhandled rejection is reported with its kind", async ({ page }) => {
   await asVisitor(page);
+  await withoutBeacon(page);
+  const sent = reports(page);
   await page.goto("/hire", { waitUntil: "networkidle" });
   const id = tag();
-  const beacon = page.waitForRequest((r) => r.url().endsWith("/api/errors") && r.method() === "POST");
-  await page.evaluate((word) => {
-    void Promise.reject(new Error(`e2e rejection ${word}`));
-  }, id);
-  await beacon;
-  await expect
-    .poll(() => storedRow(request, `Error: e2e rejection ${id}`))
-    .toMatchObject({ kind: "unhandledrejection", routeGroup: "hire", count: 1 });
+  const mine = () => sent.filter((r) => r.body.message === `Error: e2e rejection ${id}`);
+  const fire = () =>
+    page.evaluate((word) => {
+      void Promise.reject(new Error(`e2e rejection ${word}`));
+    }, id);
+  await untilReported(mine, fire, () => sent);
+  expect(mine()[0]).toMatchObject({ body: { kind: "unhandledrejection", routeGroup: "hire" }, stored: true });
 });
 
 test("an automated browser sends no error reports", async ({ page }) => {

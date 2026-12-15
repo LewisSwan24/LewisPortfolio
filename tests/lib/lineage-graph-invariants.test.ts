@@ -6,6 +6,7 @@ import {
 import { auditTranslationese } from "@/lib/i18n/editorial-voice";
 import { LISTED_PROJECT_SLUGS, UNLISTED_PROJECT_SLUGS } from "@/lib/project-routes";
 import { BLOG_CLUSTERS } from "@/lib/blog-clusters";
+import { LAB_CASE_SLUGS } from "../helpers/lab-cases";
 
 describe("v5.7 Causal Lineage Knowledge Graph Invariants", () => {
   it("constructs a deterministic 4-layer acyclic graph with 7 Vault, 6 Flagship, 6 Pattern, and 4 Cluster nodes", async () => {
@@ -24,7 +25,7 @@ describe("v5.7 Causal Lineage Knowledge Graph Invariants", () => {
     expect(byLayer.cluster).toHaveLength(BLOG_CLUSTERS.length);
 
     expect(new Set(byLayer.vault.map((n) => n.slug))).toEqual(new Set(UNLISTED_PROJECT_SLUGS));
-    expect(new Set(byLayer.flagship.map((n) => n.slug))).toEqual(new Set(LISTED_PROJECT_SLUGS));
+    expect(new Set(byLayer.flagship.map((n) => n.slug))).toEqual(new Set(LAB_CASE_SLUGS));
 
     const nodeMap = new Map(graph.nodes.map((n) => [n.id, n]));
     for (const edge of graph.edges) {

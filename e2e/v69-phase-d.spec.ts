@@ -16,6 +16,9 @@ const PHONE = { width: 390, height: 844 };
 async function tapPill(page: Page) {
   const el = page.locator("[data-chapter-pill]");
   await expect(el).toBeVisible();
+  // While the page-in animation (720ms) moves .page, this fixed pill is laid out
+  // against the page instead of the screen, so its box is thousands of pixels down.
+  await page.locator(".page").first().evaluate((page) => Promise.all(page.getAnimations().map((a) => a.finished)));
   // Wait for the pill to finish sliding in, as locator.click() would.
   let box = (await el.boundingBox())!;
   await expect
@@ -29,9 +32,34 @@ async function tapPill(page: Page) {
   await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
 }
 
+/** The scroll position once the document height has held still for two reads in a row. */
+async function settledScrollY(page: Page): Promise<number> {
+  const read = () => page.evaluate(() => `${document.documentElement.scrollHeight}:${Math.round(scrollY)}`);
+  let last = await read();
+  await expect
+    .poll(async () => {
+      const next = await read();
+      const same = next === last;
+      last = next;
+      return same;
+    }, { intervals: [250] })
+    .toBe(true);
+  return Number(last.split(":")[1]);
+}
+
 async function scrollToY(page: Page, y: number) {
   await page.evaluate((y) => window.scrollTo({ top: y, behavior: "instant" }), y);
   await page.waitForTimeout(250);
+}
+
+/** Waits until no element around `selector` is still playing its page-in animation, which moves fixed bars with it. */
+async function pageInFinished(page: Page, selector: string) {
+  await page.waitForFunction((sel) => {
+    let el = document.querySelector(sel)?.parentElement ?? null;
+    if (!el) return false;
+    for (; el; el = el.parentElement) if (el.getAnimations().some((a) => a.playState === "running")) return false;
+    return true;
+  }, selector);
 }
 
 test.describe("D01 fixed bars stay fixed while scrolling", () => {
@@ -39,7 +67,7 @@ test.describe("D01 fixed bars stay fixed while scrolling", () => {
     test(`case progress bar at ${viewport.width}px`, async ({ page }) => {
       await page.setViewportSize(viewport);
       await page.goto("/projects/walkie", { waitUntil: "load" });
-      await page.waitForTimeout(800); // let the page-in animation finish
+      await pageInFinished(page, ".cs-scroll-progress");
       await scrollToY(page, 3000);
       const top = await page.locator(".cs-scroll-progress").evaluate((el) => el.getBoundingClientRect().top);
       expect(Math.abs(top)).toBeLessThan(2);
@@ -48,7 +76,7 @@ test.describe("D01 fixed bars stay fixed while scrolling", () => {
     test(`blog progress bar at ${viewport.width}px`, async ({ page }) => {
       await page.setViewportSize(viewport);
       await page.goto("/blog/ux-research-methods-guide", { waitUntil: "load" });
-      await page.waitForTimeout(800);
+      await pageInFinished(page, ".reading-progress-fill");
       await scrollToY(page, 3000);
       const top = await page
         .locator(".reading-progress-fill")
@@ -91,7 +119,7 @@ test.describe("D02 chapter pill and sheet on case pages", () => {
     await expect(chapters).toHaveCount(6);
     await expect(dialog.locator("ol a[aria-current='location']")).toHaveText(/Three decisions/);
     await expect(dialog.getByRole("button", { name: /Back to top/ })).toBeVisible();
-    await expect(dialog.getByRole("link", { name: /Next project/ })).toHaveAttribute("href", /\/projects\/[a-z]+$/);
+    await expect(dialog.getByRole("link", { name: /Next project/ })).toHaveAttribute("href", /\/projects\/[a-z-]+$/);
     expect(await page.evaluate(() => getComputedStyle(document.documentElement).overflow)).toBe("hidden");
 
     // Choosing a chapter closes the sheet and lands on it.
@@ -113,12 +141,16 @@ test.describe("D02 chapter pill and sheet on case pages", () => {
     await page.goto("/projects/walkie", { waitUntil: "load" });
     for (let i = 0; i < 6; i += 1) {
       await scrollToY(page, 3000);
+      // Sections above mount and grow after load; in WebKit that moved the
+      // first position by a pixel (3000 vs 2999) before the pill was touched.
+      // Measure from where the page is once its height has stopped changing.
+      const at = await settledScrollY(page);
       await tapPill(page);
       await expect(sheet(page)).toBeVisible();
-      expect(await page.evaluate(() => Math.round(scrollY)), `open ${i}`).toBe(3000);
+      expect(await page.evaluate(() => Math.round(scrollY)), `open ${i}`).toBe(at);
       await page.keyboard.press("Escape");
       await expect(sheet(page)).toBeHidden();
-      expect(await page.evaluate(() => Math.round(scrollY)), `closed ${i}`).toBe(3000);
+      expect(await page.evaluate(() => Math.round(scrollY)), `closed ${i}`).toBe(at);
     }
   });
 

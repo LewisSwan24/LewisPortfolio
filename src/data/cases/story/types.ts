@@ -6,7 +6,7 @@
 
 export type StoryLocale = "en" | "zh";
 
-export const STORY_SLUGS = ["maze", "walkie", "lamplight", "autofill", "onthebeat", "grassland"] as const;
+export const STORY_SLUGS = ["maze", "walkie", "lamplight", "autofill", "onthebeat", "grassland", "pencil-and-rule"] as const;
 export type StorySlug = (typeof STORY_SLUGS)[number];
 
 export interface StoryDecision {
@@ -50,10 +50,12 @@ export interface CaseStoryCopy {
   built: {
     body: readonly string[];
     tested: readonly string[];
+    /** Five rows, or none when the project has no such states to show. */
     states: readonly StoryStateRow[];
   };
   outcome: {
     body: readonly string[];
+    /** Leave empty to drop the block; the heading follows. */
     limits: readonly StoryLimit[];
     next: string;
   };

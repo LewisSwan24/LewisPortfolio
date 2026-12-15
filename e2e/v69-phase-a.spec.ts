@@ -49,7 +49,8 @@ test.describe("R19 hiring pages share the site's left edge", () => {
       const page = await ctx.newPage();
       await page.goto(path);
       const edges = await page.evaluate(() => {
-        const logo = document.querySelector("header a")!.getBoundingClientRect().left;
+        // The header is a framed bar, so its frame is the site's edge, not the logo inside it.
+        const bar = document.querySelector("header .pd-nav-inner")!.getBoundingClientRect().left;
         const boxes = [...document.querySelectorAll("main .container")].map((el) => {
           const r = el.getBoundingClientRect();
           const cs = getComputedStyle(el);
@@ -59,11 +60,11 @@ test.describe("R19 hiring pages share the site's left edge", () => {
             right: Math.round(r.right - parseFloat(cs.paddingRight)),
           };
         });
-        return { logo: Math.round(logo), right: Math.round(innerWidth - logo), boxes };
+        return { bar: Math.round(bar), right: Math.round(innerWidth - bar), boxes };
       });
       expect(edges.boxes.length).toBeGreaterThan(0);
       for (const b of edges.boxes) {
-        expect(b.left, `${b.cls} left`).toBe(edges.logo);
+        expect(b.left, `${b.cls} left`).toBe(edges.bar);
         expect(b.right, `${b.cls} right`).toBe(edges.right);
       }
       await ctx.close();
@@ -133,10 +134,16 @@ test.describe("R18 back-to-top on phones", () => {
       await page.evaluate((target) => window.scrollTo(0, target), y);
       await page.waitForTimeout(450);
     }
-    const opacity = await page.evaluate(
-      () => Number(getComputedStyle(document.querySelector("[data-testid=back-to-top], button[aria-label=\"Back to top\"]")!).opacity)
-    );
-    expect(opacity).toBe(1);
+    // These scrolls can all land before hydration (seen in WebKit). Since v7.2
+    // the button checks the position when it mounts, so it shows anyway; poll
+    // for the end of its 300ms fade rather than read it once.
+    await expect
+      .poll(() =>
+        page.evaluate(
+          () => Number(getComputedStyle(document.querySelector("[data-testid=back-to-top], button[aria-label=\"Back to top\"]")!).opacity)
+        )
+      )
+      .toBe(1);
     await ctx.close();
   });
 });

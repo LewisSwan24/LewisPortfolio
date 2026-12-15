@@ -4,6 +4,7 @@ import { isValidElement } from "react";
 import Image from "next/image";
 import { DynamicImageGallery } from "./DynamicImports";
 import { CodeBlock } from "./CodeBlock";
+import { ArticleTable } from "./content/ArticleTable";
 import { AnchorNote } from "./ui/AnchorNote";
 import { getBlurDataURL } from "@/lib/image-utils";
 import { localizeInternalHref } from "@/lib/locale-href";
@@ -96,6 +97,8 @@ export function getMdxComponents(locale = "en"): MDXComponents {
         {children}
       </code>
     ),
+    table: (props) => <ArticleTable {...props} locale={locale} />,
+    th: (props) => <th scope="col" {...props} />,
     Callout: ({
       type = "info",
       children,
@@ -103,11 +106,11 @@ export function getMdxComponents(locale = "en"): MDXComponents {
       type?: "info" | "warning" | "tip";
       children: React.ReactNode;
     }) => {
+      // One quiet tile for all three; a warning gets the darker line.
       const styles = {
-        info: "bg-blue-50 dark:bg-blue-950/30 border-blue-200 dark:border-blue-800",
-        warning:
-          "bg-amber-50 dark:bg-amber-950/30 border-amber-200 dark:border-amber-800",
-        tip: "bg-green-50 dark:bg-green-950/30 border-green-200 dark:border-green-800",
+        info: "bg-muted border-transparent",
+        warning: "bg-muted border-border-strong",
+        tip: "bg-muted border-transparent",
       };
 
       return (

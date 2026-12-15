@@ -1,0 +1,139 @@
+name: Visual
+
+# v7.2 block 4: 12 pages x light and dark x 390 and 1440 wide, compared with
+# the baselines in e2e/v72-visual.spec.ts-snapshots/.
+#
+# Screenshots differ between operating systems, so baselines are only ever
+# made here, on the same Linux image that compares them. To make or refresh
+# them, run this workflow by hand on a PR branch with `update` ticked: it
+# commits the new PNGs to that branch, and they reach master only when that
+# PR is reviewed and merged. Nothing updates them on master by itself.
+on:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      update:
+        description: "Write new baselines and commit them to this branch"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: visual-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # Same reason as the e2e job in ci.yml: a fresh runner has no image cache.
+  E2E_UNOPTIMIZED_IMAGES: "1"
+  E2E_PROD: "1"
+
+jobs:
+  compare:
+    if: ${{ !inputs.update }}
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      # Pinned to the commit behind v6.1.1, since this file can also push.
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          version: 9
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+
+      - name: Restore Next.js build cache
+        uses: actions/cache@v6
+        with:
+          path: .next/cache
+          key: nextjs-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-${{ hashFiles('app/**', 'src/**', 'content/**') }}
+          restore-keys: nextjs-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-
+
+      - run: pnpm build
+
+      - name: Compare screenshots
+        run: pnpm exec playwright test --project=visual
+
+      - name: Upload report with diffs
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: visual-report
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 14
+
+  # Making baselines runs the site's code, so it gets a read-only token and
+  # hands the PNGs on as an artifact; only the commit job below can write.
+  shoot:
+    if: ${{ inputs.update && startsWith(github.ref, 'refs/heads/') && github.ref != 'refs/heads/master' }}
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          version: 9
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm build
+
+      - name: Write new baselines
+        run: pnpm exec playwright test --project=visual --update-snapshots --retries=0
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: visual-baselines
+          path: e2e/v72-visual.spec.ts-snapshots/
+          retention-days: 7
+
+  # The only job that can write. It installs and runs nothing from the repo:
+  # it copies the PNGs in and commits them to the branch the run started on.
+  commit:
+    needs: shoot
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/download-artifact@v7
+        with:
+          name: visual-baselines
+          path: e2e/v72-visual.spec.ts-snapshots/
+
+      - name: Commit new baselines to this branch
+        env:
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add e2e/v72-visual.spec.ts-snapshots
+          if git diff --cached --quiet; then
+            echo "Baselines unchanged."
+          else
+            git commit -m "test(visual): update baselines from run $RUN_ID"
+            git push
+          fi

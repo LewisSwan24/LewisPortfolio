@@ -72,7 +72,7 @@ export function HardwareTwinCanvas({
               ? "Spatial 3D Digital Twin · 协议帧联动标本"
               : "Spatial 3D Digital Twin · Frame-Locked Specimen"}
           </span>
-          <div style={{ fontSize: 13.5, fontWeight: 600, marginTop: 2 }}>
+          <div style={{ fontSize: 13, fontWeight: 600, marginTop: 2 }}>
             {activeZone.label[locale]} ·{" "}
             <span style={{ fontFamily: "var(--font-mono)", fontWeight: 400 }}>
               {activeZone.pinOrBus}
@@ -230,9 +230,9 @@ export function HardwareTwinCanvas({
             width={activeZone.svgFocus.w}
             height={activeZone.svgFocus.h}
             rx="5"
-            fill={mapped.faultState === "fault" ? "#c43d2d" : mapped.faultState === "recovered" ? "#226f4c" : "var(--accent)"}
+            fill={mapped.faultState === "fault" ? "var(--danger)" : mapped.faultState === "recovered" ? "var(--text)" : "var(--accent)"}
             fillOpacity="0.22"
-            stroke={mapped.faultState === "fault" ? "#c43d2d" : mapped.faultState === "recovered" ? "#226f4c" : "var(--accent)"}
+            stroke={mapped.faultState === "fault" ? "var(--danger)" : mapped.faultState === "recovered" ? "var(--text)" : "var(--accent)"}
             strokeWidth="2"
             data-testid="twin-svg-focus-box"
           />

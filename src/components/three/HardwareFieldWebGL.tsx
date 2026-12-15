@@ -85,18 +85,18 @@ export function HardwareFieldWebGL({
     const isDark =
       document.documentElement.dataset.theme === "dark" ||
       document.documentElement.classList.contains("dark");
-    const ink = new Color(isDark ? "#F4F2ED" : "#151412");
+    const ink = new Color(isDark ? "#f5f5f5" : "#2c2c2e");
     const nominalAccent = new Color(
       slug === "walkie"
         ? isDark
-          ? "#E69682"
-          : "#A63F2A"
+          ? "#f5f5f5"
+          : "#0066cc"
         : isDark
-          ? "#92BAE0"
-          : "#2B4D6F"
+          ? "#b4b4ba"
+          : "#00478f"
     );
-    const faultAccent = new Color(isDark ? "#F07B68" : "#C43D2D");
-    const recoveredAccent = new Color(isDark ? "#67C496" : "#226F4C");
+    const faultAccent = new Color(isDark ? "#ff8a80" : "#b3261e");
+    const recoveredAccent = new Color(isDark ? "#f5f5f5" : "#2c2c2e");
 
     const scene = new Scene();
     const camera = new PerspectiveCamera(36, width / height, 0.1, 100);

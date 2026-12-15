@@ -1,12 +1,18 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
+import { isWebKitCutOffFetch } from "./webkit-noise";
 
 test.describe("v5.9 Defense Arena, Code Diff Inspector & Lab 08 Telemetry Observatory", () => {
   test("exercises Interview Defense Arena across roles & markets on /en/ai with zero serious/critical a11y violations", async ({
     page,
+    browserName,
+    baseURL,
   }) => {
     const errors: string[] = [];
-    page.on("pageerror", (err) => errors.push(err.message));
+    // WebKit reports a prefetch cut off by the next goto as a page error.
+    page.on("pageerror", (err) => {
+      if (!isWebKitCutOffFetch(browserName, baseURL, err.message)) errors.push(err.message);
+    });
 
     await page.goto("/en/ai", { waitUntil: "networkidle" });
     const arena = page.getByTestId("interview-defense-arena");
@@ -30,9 +36,14 @@ test.describe("v5.9 Defense Arena, Code Diff Inspector & Lab 08 Telemetry Observ
 
   test("renders Lab Section 08 Bundle Observatory tabs and the Walkie case safely across dark mode & mobile 375px", async ({
     page,
+    browserName,
+    baseURL,
   }) => {
     const errors: string[] = [];
-    page.on("pageerror", (err) => errors.push(err.message));
+    // WebKit reports a prefetch cut off by the next goto as a page error.
+    page.on("pageerror", (err) => {
+      if (!isWebKitCutOffFetch(browserName, baseURL, err.message)) errors.push(err.message);
+    });
 
     await page.goto("/zh/lab", { waitUntil: "networkidle" });
     const observatory = page.getByTestId("bundle-observatory");

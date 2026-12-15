@@ -37,7 +37,7 @@ test.describe("v5.3 Hardware & Protocol Frame Replay Studio", () => {
     );
   });
 
-  test("verifies /zh/studio/replay Dark #141413 and Mobile 375px zero overflow", async ({
+  test("verifies /zh/studio/replay Dark #111113 and Mobile 375px zero overflow", async ({
     page,
   }) => {
     await page.setViewportSize({ width: 1440, height: 900 });

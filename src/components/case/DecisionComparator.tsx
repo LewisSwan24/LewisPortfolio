@@ -33,7 +33,7 @@ export function DecisionComparator({
     ? {
         eyebrow: "设计决策横向对照 · 设计主任视角",
         title: "每个方案背后，究竟在解决人的什么摩擦，又拒绝了什么捷径？",
-        sub: "把六个公开案例放在同一张表里比较，重点看人的心理摩擦和明确否决项，不按技术工具清单罗列。",
+        sub: "把公开案例放在同一张表里比较，重点看人的心理摩擦和明确否决项，不按技术工具清单罗列。",
         colCase: "案例",
         colTension: "人的真实痛点",
         colRejected: "明确否决方案",
@@ -43,7 +43,7 @@ export function DecisionComparator({
       }
     : {
         eyebrow: "Design Tradeoff Matrix · Principal Critique View",
-        title: "Across all 6 listed cases: human friction, rejected shortcuts, and honest costs",
+        title: "Across every listed case: human friction, rejected shortcuts, and honest costs",
         sub: "Compare every shipped prototype by what human discomfort triggered the rule, which seductive alternatives were turned down, and what risk remains.",
         colCase: "Case",
         colTension: "Human tension",
@@ -62,7 +62,7 @@ export function DecisionComparator({
       <div className="comparator-head">
         <div>
           <div className="label">{copy.eyebrow}</div>
-          <h2 id="decision-comparator-heading" className="h-display" style={{ fontSize: "clamp(24px, 2.8vw, 34px)", marginTop: 8 }}>
+          <h2 id="decision-comparator-heading" className="h-display" style={{ fontSize: 20, marginTop: 8 }}>
             {copy.title}
           </h2>
           <p className="prose" style={{ marginTop: 8, maxWidth: "66ch" }}>

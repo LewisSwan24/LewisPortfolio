@@ -4,6 +4,18 @@
 
 export const A11Y_TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 export const THEMES = ["light", "dark"];
+/** The desktop width every row has unless it says otherwise. */
+export const DESKTOP_WIDTH = 1280;
+/**
+ * Each page is checked in both themes on a desktop, and in light on a phone
+ * (v7.2 block 2): axe reports target size and reflow problems that only show
+ * at 390px.
+ */
+export const VIEWS = [
+  { theme: "light", width: DESKTOP_WIDTH },
+  { theme: "dark", width: DESKTOP_WIDTH },
+  { theme: "light", width: 390 },
+];
 export const IMPACTS = ["critical", "serious", "moderate", "minor"];
 const BLOCKING = new Set(["critical", "serious"]);
 const MAX_TARGETS = 5;
@@ -34,8 +46,8 @@ export function parseSitemap(xml) {
   return [...paths].sort();
 }
 
-/** One page × theme: violation counts by impact and the rules behind them. */
-export function summarize(path, theme, axeResult, error) {
+/** One page × view: violation counts by impact and the rules behind them. A phone row carries its width. */
+export function summarize(path, theme, axeResult, error, width = DESKTOP_WIDTH) {
   const counts = Object.fromEntries(IMPACTS.map((i) => [i, 0]));
   const rules = [];
   for (const v of axeResult?.violations ?? []) {
@@ -49,7 +61,7 @@ export function summarize(path, theme, axeResult, error) {
       targets: v.nodes.slice(0, MAX_TARGETS).map((n) => [].concat(n.target).join(" ")),
     });
   }
-  const row = { path, theme, counts, rules };
+  const row = { path, theme, ...(width !== DESKTOP_WIDTH ? { width } : {}), counts, rules };
   if (error) row.error = String(error);
   // The sitemap also lists feeds; they are not pages, so axe does not apply.
   if (axeResult?.skipped) row.skipped = String(axeResult.skipped);
@@ -60,9 +72,10 @@ export function summarize(path, theme, axeResult, error) {
 export function blocking(rows) {
   const out = [];
   for (const row of rows) {
-    if (row.error) out.push({ path: row.path, theme: row.theme, id: "page-error", impact: "critical", nodes: 0 });
+    const where = { path: row.path, theme: row.theme, ...(row.width ? { width: row.width } : {}) };
+    if (row.error) out.push({ ...where, id: "page-error", impact: "critical", nodes: 0 });
     for (const r of row.rules) {
-      if (BLOCKING.has(r.impact)) out.push({ path: row.path, theme: row.theme, id: r.id, impact: r.impact, nodes: r.nodes });
+      if (BLOCKING.has(r.impact)) out.push({ ...where, id: r.id, impact: r.impact, nodes: r.nodes });
     }
   }
   return out;
@@ -70,7 +83,11 @@ export function blocking(rows) {
 
 function worstFirst(a, b) {
   for (const i of IMPACTS) if (a.counts[i] !== b.counts[i]) return b.counts[i] - a.counts[i];
-  return a.path.localeCompare(b.path) || THEMES.indexOf(a.theme) - THEMES.indexOf(b.theme);
+  return (
+    a.path.localeCompare(b.path) ||
+    THEMES.indexOf(a.theme) - THEMES.indexOf(b.theme) ||
+    (a.width ?? DESKTOP_WIDTH) - (b.width ?? DESKTOP_WIDTH)
+  );
 }
 
 export function reportMarkdown(rows, { base }) {
@@ -82,7 +99,7 @@ export function reportMarkdown(rows, { base }) {
     "",
     `axe (WCAG 2.2 AA) on every sitemap page of ${base}.`,
     "",
-    `${rows.length} page checks (light and dark), ${clean} clean${skipped ? `, ${skipped} skipped (not HTML)` : ""}. Serious or critical: ${blocking(rows).length}.`,
+    `${rows.length} page checks (light and dark on a desktop, light on a phone), ${clean} clean${skipped ? `, ${skipped} skipped (not HTML)` : ""}. Serious or critical: ${blocking(rows).length}.`,
     "",
   ];
   if (!flagged.length) {
@@ -92,7 +109,8 @@ export function reportMarkdown(rows, { base }) {
   lines.push("| Page | Theme | Critical | Serious | Moderate | Minor | Rules (nodes) |", "|---|---|---|---|---|---|---|");
   for (const r of flagged) {
     const rules = r.error ? `error: ${r.error.replace(/\|/g, "\\|")}` : r.rules.map((x) => `${x.id} (${x.nodes})`).join(", ");
-    lines.push(`| ${r.path} | ${r.theme} | ${IMPACTS.map((i) => r.counts[i]).join(" | ")} | ${rules} |`);
+    const view = r.width ? `${r.theme}, ${r.width}px` : r.theme;
+    lines.push(`| ${r.path} | ${view} | ${IMPACTS.map((i) => r.counts[i]).join(" | ")} | ${rules} |`);
   }
   lines.push("");
   return lines.join("\n");

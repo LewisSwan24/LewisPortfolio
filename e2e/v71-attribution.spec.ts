@@ -15,30 +15,50 @@ const INP_ATTR = {
   script: { invoker: "BUTTON.e2e-play.onclick", source: "lewisdong.dev/_next/static/chunks/e2e.js", duration: 180 },
 };
 
-async function attribution(request: APIRequestContext) {
-  return (await (await request.get("/api/vitals")).json()).summary.attribution;
-}
-
-test("a real visitor's LCP beacon carries its element and phases", async ({ page, request }) => {
+test("a real visitor's LCP beacon carries its element and phases", async ({ page }) => {
   await page.addInitScript(() => {
     Object.defineProperty(Navigator.prototype, "webdriver", { get: () => false, configurable: true });
+    // Without sendBeacon the page falls back to fetch, whose body and answer
+    // Playwright can read. WebKit sent the beacon late or not at all, and the
+    // test used to read it back from the summary, after it had timed out.
+    Object.defineProperty(Navigator.prototype, "sendBeacon", { value: undefined, configurable: true });
   });
-  const before = (await attribution(request)).lcpPhases.case?.count ?? 0;
+  const lcp = page.waitForResponse(
+    (res) =>
+      res.url().endsWith("/api/vitals") &&
+      res.request().method() === "POST" &&
+      res.request().postDataJSON()?.metric === "LCP",
+    { timeout: 15_000 },
+  );
   await page.goto("/projects/walkie", { waitUntil: "networkidle" });
-  // web-vitals finalises LCP at the first input, then reports it when the page is hidden.
+  // web-vitals finalises LCP at the first input, so the input must come after the
+  // browser has an LCP entry.
+  await page.evaluate(
+    () =>
+      new Promise<void>((resolve) => {
+        new PerformanceObserver((list, observer) => {
+          if (list.getEntries().length > 0) {
+            observer.disconnect();
+            resolve();
+          }
+        }).observe({ type: "largest-contentful-paint", buffered: true });
+      }),
+  );
   await page.keyboard.press("Shift");
   await page.waitForTimeout(1000);
+  // Then it reports it when the page is hidden.
   await page.evaluate(() => {
     Object.defineProperty(document, "visibilityState", { value: "hidden", configurable: true });
     document.dispatchEvent(new Event("visibilitychange"));
   });
-  await expect.poll(async () => (await attribution(request)).lcpPhases.case?.count ?? 0, { timeout: 10000 }).toBeGreaterThan(before);
-  const phases = (await attribution(request)).lcpPhases.case;
+  const res = await lcp;
+  expect(await res.json()).toMatchObject({ ok: true, stored: true });
+  const body = res.request().postDataJSON();
+  expect(body).toMatchObject({ metric: "LCP", routeGroup: "case" });
   for (const key of ["ttfb", "resourceLoadDelay", "resourceLoadDuration", "elementRenderDelay"]) {
-    expect(typeof phases[key]).toBe("number");
+    expect(typeof body.attribution[key], key).toBe("number");
   }
-  const lcpTargets = (await attribution(request)).targets.LCP as Array<{ routeGroup: string; target: string }>;
-  expect(lcpTargets.some((t) => t.routeGroup === "case" && t.target.length > 0)).toBe(true);
+  expect(String(body.attribution.target ?? "").length).toBeGreaterThan(0);
 });
 
 async function openLab(page: Page, request: APIRequestContext, path: string) {

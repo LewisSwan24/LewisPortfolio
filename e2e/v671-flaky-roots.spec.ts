@@ -35,7 +35,8 @@ async function focusSkipLink(page: Page, route: string, browserName: string) {
   }
   // Let the slide-in transition finish before measuring.
   await page.evaluate(() =>
-    Promise.all((document.activeElement?.getAnimations() ?? []).map((a) => a.finished)),
+    // WebKit rejects `finished` with AbortError when a transition is cancelled.
+    Promise.all((document.activeElement?.getAnimations() ?? []).map((a) => a.finished.catch(() => undefined))),
   );
 }
 

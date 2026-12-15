@@ -94,7 +94,7 @@ export function SpecimenAxisCanvas({
           <div className="specimen-stage-head">
             <div>
               <div className="label">{copy.eyebrow}</div>
-              <h2 className="h-display" style={{ fontSize: "clamp(22px, 2.4vw, 28px)", marginTop: 6 }}>
+              <h2 className="h-display" style={{ fontSize: 20, marginTop: 6 }}>
                 {copy.title}
               </h2>
             </div>
@@ -145,7 +145,7 @@ export function SpecimenAxisCanvas({
                     )}
                     <circle
                       r={active ? 8 : 6}
-                      fill={node.colorLight}
+                      fill="var(--accent)"
                       stroke="var(--surface)"
                       strokeWidth="1.5"
                     />

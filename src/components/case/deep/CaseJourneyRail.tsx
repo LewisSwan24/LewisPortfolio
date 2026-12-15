@@ -63,7 +63,7 @@ export function CaseJourneyRail({
         locale={locale}
       />
 
-      <CssManuscriptReveal withHairline>
+      <CssManuscriptReveal>
         <ol className={styles.journeyList}>
           {stages.map((stage) => (
             <li

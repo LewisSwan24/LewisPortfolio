@@ -15,7 +15,7 @@ const careerSnapshots: Record<ProofLocale, CareerSnapshot> = {
     headline: "Interaction designer who takes an idea all the way to something that runs.",
     summary:
       "I am looking for full-time graduate roles in interaction and product design, on teams that want a designer who can build, not only specify.",
-    status: "UQ Master of Interaction Design candidate, Brisbane. Graduating November 2026; looking for full-time graduate roles.",
+    status: "UQ Master of Interaction Design (2026), Brisbane. Looking for full-time graduate roles.",
     stats: [
       {
         value: "5",
@@ -44,7 +44,7 @@ const careerSnapshots: Record<ProofLocale, CareerSnapshot> = {
     headline: "会把东西真的做出来的交互设计师，而不只是交一份稿。",
     summary:
       "我在找交互 / 产品设计的全职毕业生岗位，尤其适合希望设计师能自己把想法推到能跑的团队。",
-    status: "昆士兰大学交互设计硕士在读，布里斯班。2026 年 11 月毕业，主要看全职毕业生岗位。",
+    status: "昆士兰大学交互设计硕士（2026 年毕业），布里斯班。主要看全职毕业生岗位。",
     stats: [
       {
         value: "5",
@@ -350,6 +350,18 @@ const projectEvidence: Record<ProofLocale, ProjectEvidence[]> = {
         "I can compress autonomous AI agent workflows into tiny physical hardware with explicit security and confirmation boundaries.",
     },
     {
+      slug: "pencil-and-rule",
+      href: "/projects/pencil-and-rule",
+      problemType: "A design system across several products",
+      challenge:
+        "Products built with AI coding tools each came out with their own buttons, greys and tone of voice.",
+      methods: ["design tokens", "drawn comparisons", "a 23-rule page checker"],
+      sample:
+        "Solo; Claude Code wrote the code. 113 components, 41 finished pages and 95 icons, tried out on a 14-page product.",
+      outcome: "One system in English and Chinese, light and dark, used by this website.",
+      proves: "I can set rules that hold across products, and change one of my own when it stops working.",
+    },
+    {
       slug: "fencepost",
       href: "/projects/fencepost",
       problemType: "Community wildlife AI storyboard with strict access invariants",
@@ -507,6 +519,16 @@ const projectEvidence: Record<ProofLocale, ProjectEvidence[]> = {
       proves: "证明我能把自主 AI Agent 工作流压缩进微型硬件，并落出清晰的安全与物理确认边界。",
     },
     {
+      slug: "pencil-and-rule",
+      href: "/projects/pencil-and-rule",
+      problemType: "让几个产品统一的设计系统",
+      challenge: "用 AI 编码工具做的产品，按钮、灰色和语气各有一套。",
+      methods: ["设计变量", "多方案对照", "23 条规则的页面检查"],
+      sample: "独立项目，代码由 Claude Code 编写。113 个组件、41 个整页、95 个图标，并用一个 14 页的示例产品试过。",
+      outcome: "一套中英双语、深浅两色的系统，这个网站就用它搭建。",
+      proves: "我能定出跨产品都管用的规则，也会在规则不管用时自己推翻。",
+    },
+    {
       slug: "fencepost",
       href: "/projects/fencepost",
       problemType: "具备严格权限不变量的社区 AI 故事板",
@@ -527,7 +549,7 @@ const hiringConversions: Record<ProofLocale, HiringConversion> = {
       subhead:
         "I take ambiguous product problems through research, information architecture, and inclusive interaction decisions — then use Claude Code and Codex to get them running, so what you review is a working prototype rather than a description of one.",
       status:
-        "Graduating November 2026. Looking for full-time graduate UX, product, and design-technologist roles.",
+        "Master of Interaction Design, 2026. Looking for full-time graduate UX, product, and design-technologist roles.",
     },
     signals: [
       {
@@ -549,7 +571,7 @@ const hiringConversions: Record<ProofLocale, HiringConversion> = {
       {
         value: "2026",
         label: "availability",
-        detail: "Graduating November 2026. Open to graduate UX, Product Design, Interaction Design, and Design Engineering roles.",
+        detail: "Master of Interaction Design, 2026. Open to graduate UX, Product Design, Interaction Design, and Design Engineering roles.",
       },
     ],
     proofRoutes: [
@@ -612,7 +634,7 @@ const hiringConversions: Record<ProofLocale, HiringConversion> = {
       subhead:
         "面对模糊的产品问题，我先走完研究、信息架构与包容性交互决策，再用 Claude Code 和 Codex 推到能跑。所以你看到的是一个能用的原型，不是对原型的描述。",
       status:
-        "2026 年 11 月毕业。主要看全职毕业生的交互、产品、design technologist 岗位。",
+        "2026 年交互设计硕士毕业。主要看全职毕业生的交互、产品、design technologist 岗位。",
     },
     signals: [
       {
@@ -634,7 +656,7 @@ const hiringConversions: Record<ProofLocale, HiringConversion> = {
       {
         value: "2026",
         label: "可入职时间",
-        detail: "2026 年 11 月毕业。开放全职毕业生 UX、产品设计、交互设计与 Design Engineer 岗位。",
+        detail: "2026 年交互设计硕士毕业。开放全职毕业生 UX、产品设计、交互设计与 Design Engineer 岗位。",
       },
     ],
     proofRoutes: [
@@ -695,7 +717,7 @@ const hiringConversions: Record<ProofLocale, HiringConversion> = {
 
 const roleFits: Record<ProofLocale, RoleFit> = {
   en: {
-    availability: "Graduating November 2026; looking for full-time graduate UX and product design roles, and research-led product teams.",
+    availability: "Master of Interaction Design, 2026; looking for full-time graduate UX and product design roles, and research-led product teams.",
     roles: ["Graduate Interaction Designer", "Graduate Product Designer", "Graduate UX Designer", "Graduate UX Researcher"],
     bestFit: [
       "Teams with ambiguous problems and enough access to users to learn properly.",
@@ -710,7 +732,7 @@ const roleFits: Record<ProofLocale, RoleFit> = {
     ],
   },
   zh: {
-    availability: "2026 年 11 月毕业，主要看全职毕业生 UX 与产品设计岗位，以及研究驱动型产品团队。",
+    availability: "2026 年交互设计硕士毕业，主要看全职毕业生 UX 与产品设计岗位，以及研究驱动型产品团队。",
     roles: ["交互设计应届生", "产品设计应届生", "用户体验设计应届生", "用户研究应届生"],
     bestFit: [
       "问题足够模糊、也有真实用户可接触的团队。",

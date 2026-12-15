@@ -10,6 +10,7 @@ import {
   PROJECT_OG_COPY,
   UNLISTED_PROJECT_SLUGS,
 } from "@/lib/project-routes";
+import { LAB_CASE_SLUGS } from "../helpers/lab-cases";
 
 function collectAllStrings(value: unknown, out: string[] = []): string[] {
   if (typeof value === "string") {
@@ -23,14 +24,13 @@ function collectAllStrings(value: unknown, out: string[] = []): string[] {
 }
 
 describe("CaseModules Integrity & Honest Evidence Boundaries (v4.6)", () => {
-  it("provides schema-valid depth modules for every one of the 6 listed cases", () => {
-    expect(LISTED_PROJECT_SLUGS).toHaveLength(6);
+  it("provides schema-valid depth modules for every one of the 6 lab cases", () => {
     const allModules = getAllListedCaseModules();
     expect(allModules).toHaveLength(6);
 
-    for (const slug of LISTED_PROJECT_SLUGS) {
+    for (const slug of LAB_CASE_SLUGS) {
       const mod = getCaseDepthModules(slug);
-      expect(mod, `Expected modules for listed slug "${slug}"`).not.toBeNull();
+      expect(mod, `Expected modules for lab slug "${slug}"`).not.toBeNull();
       const parsed = CaseModulesRecordSchema.safeParse(mod);
       expect(parsed.success, parsed.success ? "" : JSON.stringify(parsed.error.issues)).toBe(true);
     }

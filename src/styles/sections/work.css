@@ -2,12 +2,6 @@
    PROJECTS LIST PAGE
    ============================================================ */
 .idx-hero { padding-block: var(--s-8) var(--s-7); }
-.idx-hero .h-display {
-  max-width: 12em;
-  font-size: clamp(44px, 5vw, 66px);
-  line-height: 1.05;
-  letter-spacing: 0;
-}
 @media (max-width: 640px) {
   [data-screen-label="02 Work"] .idx-hero .h-display em {
     display: block;
@@ -15,7 +9,7 @@
 }
 .idx-meta {
   display: flex; gap: var(--s-6); margin-top: var(--s-5);
-  font-family: var(--font-mono); font-size: 12px; color: var(--text-3);
+  font-family: var(--font-ui); font-size: 12px; color: var(--text-3);
   flex-wrap: wrap;
 }
 .idx-meta span { display: inline-flex; gap: 6px; }
@@ -51,8 +45,7 @@
   transition: all var(--dur-2) var(--ease-out);
 }
 .idx-filter:hover { border-color: var(--text-3); color: var(--text); }
-.idx-filter.active { background: var(--paper-900); color: var(--paper-50); border-color: var(--paper-900); }
-:root[data-theme="dark"] .idx-filter.active { background: var(--paper-50); color: var(--paper-900); border-color: var(--paper-50); }
+.idx-filter.active { background: var(--selected); color: var(--on-selected); border-color: var(--on-selected); font-weight: 600; }
 
 .work-index-board {
   padding: var(--s-4) var(--grid-margin) var(--s-6);
@@ -63,10 +56,8 @@
   gap: var(--s-5);
   padding: 0 0 12px;
   border-bottom: 1px solid var(--border);
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-family: var(--font-ui);
+  font-size: 12px;
   color: var(--text-3);
 }
 .work-index-list {
@@ -105,6 +96,7 @@
   overflow: hidden;
   border: 1px solid var(--border);
   background: var(--surface);
+  border-radius: var(--r-sm);
 }
 .work-index-thumb .viz {
   padding: 10px;
@@ -119,14 +111,14 @@
   background: color-mix(in srgb, var(--surface) 88%, transparent);
   color: var(--text-2);
   font-family: var(--font-ui);
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1;
 }
 .work-index-project h3 {
   margin: 0 0 5px;
-  font-family: var(--font-display);
-  font-size: 21px;
-  font-weight: 400;
+  font-family: var(--font-ui);
+  font-size: 20px;
+  font-weight: 600;
   line-height: 1.1;
   letter-spacing: 0;
   color: var(--text);
@@ -155,7 +147,7 @@
 }
 .work-index-arrow {
   justify-self: end;
-  font-size: 25px;
+  font-size: 20px;
   line-height: 1;
   color: var(--text);
   transition: color var(--dur-2) var(--ease-out), transform var(--dur-2) var(--ease-spring);
@@ -190,7 +182,7 @@
   .work-index-thumb-label {
     right: 10px;
     bottom: 10px;
-    font-size: 11px;
+    font-size: 12px;
   }
   .work-index-arrow {
     grid-column: 2;
@@ -212,34 +204,32 @@
 .idx-flag:hover { background: var(--surface); }
 .idx-flag:hover .idx-flag-title { color: var(--accent); }
 .idx-flag-n {
-  font-family: var(--font-mono);
+  font-family: var(--font-ui);
   font-size: 13px;
   color: var(--text-3);
-  letter-spacing: 0.06em;
 }
 .idx-flag-body h3,
 .idx-flag-title {
-  font-family: var(--font-display);
-  font-size: clamp(28px, 4vw, 48px);
+  font-family: var(--font-ui);
+  font-size: 20px;
   line-height: 1;
   margin: 0 0 10px;
-  font-weight: 400;
-  letter-spacing: -0.02em;
+  font-weight: 600;
   transition: color var(--dur-2) var(--ease-out);
 }
 .idx-flag-body p {
-  font-family: var(--font-display);
+  font-family: var(--font-ui);
   font-style: normal;
-  font-size: 18px;
-  line-height: 1.4;
+  font-size: 15px;
+  line-height: 1.5;
   color: var(--text-2);
   margin: 0 0 12px;
-  max-width: 24em;
+  max-width: 40em;
 }
 .idx-flag-tags { display: flex; gap: 8px; flex-wrap: wrap; }
 .idx-flag-side {
   display: flex; flex-direction: column; gap: 8px;
-  font-family: var(--font-mono);
+  font-family: var(--font-ui);
   font-size: 12px;
   color: var(--text-3);
 }
@@ -255,23 +245,24 @@
   align-items: flex-end; gap: var(--s-4);
   padding-top: var(--s-6); border-top: 1px solid var(--border);
 }
-.comparator-table-wrap { overflow-x: auto; border: 1px solid var(--border); background: var(--surface); }
+.comparator-table-wrap { overflow-x: auto; border: 1px solid var(--border); background: var(--surface); border-radius: var(--r-md); }
 .comparator-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 13px; line-height: 1.55; }
 .comparator-table th, .comparator-table td {
-  padding: 14px 16px; border-bottom: 1px solid var(--border); border-right: 1px solid var(--border);
+  padding: 14px 16px; border-bottom: 1px solid var(--border);
   vertical-align: top; color: var(--text-2);
 }
+.comparator-table tbody tr:last-child > * {border-bottom: 0;
+}
 .comparator-table thead th {
-  font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em;
-  text-transform: uppercase; color: var(--text-3); background: var(--bg);
+  font-family: var(--font-ui); font-size: 12px; color: var(--text-3); background: var(--bg);
 }
 .comparator-table td strong { display: block; color: var(--text); margin-bottom: 4px; }
 .comparator-case-cell { display: grid; gap: 4px; min-width: 150px; }
-.comparator-case-cell strong { color: var(--text); font-size: 14px; }
-.comparator-case-cell span { font-size: 11px; color: var(--text-3); font-weight: 400; }
+.comparator-case-cell strong { color: var(--text); font-size: 13px; }
+.comparator-case-cell span { font-size: 12px; color: var(--text-3); font-weight: 400; }
 .comparator-case-cell a { color: var(--accent); text-decoration: none; font-weight: 600; font-size: 12px; }
 .comparator-mobile-list { display: none; gap: var(--s-3); }
-.comparator-accordion { border: 1px solid var(--border); background: var(--surface); }
+.comparator-accordion { border: 1px solid var(--border); background: var(--surface); border-radius: var(--r-md); }
 .comparator-accordion-summary {
   padding: 14px 16px; cursor: pointer; display: grid; gap: 4px; list-style: none;
 }
@@ -279,10 +270,10 @@
 .comparator-acc-meta { font-size: 13px; color: var(--text-2); }
 .comparator-accordion-body { padding: 0 16px 16px; display: grid; gap: var(--s-3); border-top: 1px solid var(--border); }
 .comparator-accordion-body dl { margin: 12px 0 0; display: grid; gap: 10px; }
-.comparator-accordion-body dt { font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; color: var(--text-3); }
+.comparator-accordion-body dt { font-family: var(--font-ui); font-size: 12px; color: var(--text-3); }
 .comparator-accordion-body dd { margin: 2px 0 0; font-size: 13px; line-height: 1.5; color: var(--text-2); }
 @media (max-width: 780px) {
-  .comparator-table-wrap { display: none; }
+  .comparator-table-wrap { display: none; border-radius: var(--r-md); }
   .comparator-mobile-list { display: grid; }
 }
 

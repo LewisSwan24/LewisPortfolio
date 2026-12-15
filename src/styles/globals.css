@@ -1,4 +1,4 @@
-/* Swiss Editorial & Digital Studio Log — layered stylesheet entrypoint */
+/* Pencil & Rule (笔与尺), layered stylesheet entrypoint */
 @import "tailwindcss";
 @import "./v4/tokens.css";
 @import "./v4/grid.css";
@@ -13,3 +13,4 @@
 @import "./sections/presentation.css";
 @import "./sections/pages.css";
 @import "./sections/lab.css";
+@import "./touch.css";

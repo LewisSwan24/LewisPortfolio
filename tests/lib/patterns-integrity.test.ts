@@ -7,6 +7,7 @@ import {
   PROJECT_OG_COPY,
   UNLISTED_PROJECT_SLUGS,
 } from "@/lib/project-routes";
+import { LAB_CASE_SLUGS } from "../helpers/lab-cases";
 
 function collectStrings(value: unknown, out: string[] = []): string[] {
   if (typeof value === "string") out.push(value);
@@ -18,12 +19,12 @@ function collectStrings(value: unknown, out: string[] = []): string[] {
 }
 
 describe("Interaction Pattern Atlas & AI Corpus Integration (v4.7)", () => {
-  it("provides 6 schema-valid patterns covering all 6 listed cases with zero unlisted leaks", () => {
+  it("provides 6 schema-valid patterns covering all 6 lab cases with zero unlisted leaks", () => {
     const patterns = getAllInteractionPatterns();
     expect(patterns).toHaveLength(6);
 
     const sourceCases = new Set(patterns.map((p) => p.sourceCaseSlug));
-    for (const listed of LISTED_PROJECT_SLUGS) {
+    for (const listed of LAB_CASE_SLUGS) {
       expect(sourceCases.has(listed)).toBe(true);
     }
 

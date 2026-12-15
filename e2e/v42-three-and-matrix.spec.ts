@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { isWebKitCutOffFetch } from "./webkit-noise";
 
 test.describe("Shared Three.js Specimen Kernel, DecisionComparator & Essay #1", () => {
   // v6.5: the specimen axes left the home page (review C13) and stay on /lab.
@@ -28,14 +29,14 @@ test.describe("Shared Three.js Specimen Kernel, DecisionComparator & Essay #1", 
     const comparator = page.locator("#decision-comparator");
     await comparator.scrollIntoViewIfNeeded();
     await expect(comparator.getByRole("columnheader", { name: /Human tension/i })).toBeVisible();
-    await expect(comparator.getByTestId("comparator-row")).toHaveCount(6);
+    await expect(comparator.getByTestId("comparator-row")).toHaveCount(7);
 
     await page.setViewportSize({ width: 375, height: 812 });
     const overflow = await page.evaluate(
       () => document.documentElement.scrollWidth - window.innerWidth
     );
     expect(overflow).toBeLessThanOrEqual(0);
-    await expect(comparator.locator("details.comparator-accordion")).toHaveCount(6);
+    await expect(comparator.locator("details.comparator-accordion")).toHaveCount(7);
   });
 
   test("/projects/grassland and /projects/onthebeat run interactive simulators cleanly", async ({
@@ -84,6 +85,8 @@ test.describe("Shared Three.js Specimen Kernel, DecisionComparator & Essay #1", 
 
   test("Graceful silent fallback with WebGL context disabled (zero console/page errors)", async ({
     browser,
+    browserName,
+    baseURL,
   }) => {
     const context = await browser.newContext();
     const page = await context.newPage();
@@ -103,9 +106,11 @@ test.describe("Shared Three.js Specimen Kernel, DecisionComparator & Essay #1", 
 
     const pageErrors: string[] = [];
     const consoleErrors: string[] = [];
-    page.on("pageerror", (e) => pageErrors.push(e.message));
+    page.on("pageerror", (e) => {
+      if (!isWebKitCutOffFetch(browserName, baseURL, e.message)) pageErrors.push(e.message);
+    });
     page.on("console", (m) => {
-      if (m.type() === "error" && !m.text().includes("_vercel/insights")) {
+      if (m.type() === "error" && !m.text().includes("_vercel/insights") && !isWebKitCutOffFetch(browserName, baseURL, m.text())) {
         consoleErrors.push(m.text());
       }
     });

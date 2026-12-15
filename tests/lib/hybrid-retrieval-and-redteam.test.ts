@@ -11,6 +11,7 @@ import {
 } from "@/data/critique/red-team";
 import { POST as critiquePost } from "../../app/api/ai/critique/route";
 import { resetMemoryRateLimiterForTests } from "@/lib/server/rate-limit";
+import { LAB_CASE_SLUGS } from "../helpers/lab-cases";
 
 function collectLocalizedStrings(val: unknown, enOut: string[], zhOut: string[]) {
   if (!val || typeof val !== "object") return;
@@ -72,11 +73,11 @@ describe("v5.2 Hybrid BM25F + Quantized Vector Retrieval & 4-Lens Red-Team", () 
     }
   });
 
-  it("provides schema-valid 4-lens Red-Team defenses for all 6 listed cases with clean EN/ZH voice", () => {
+  it("provides schema-valid 4-lens Red-Team defenses for all 6 lab cases with clean EN/ZH voice", () => {
     const decks = getAllRedTeamDecks();
     expect(decks).toHaveLength(6);
 
-    for (const slug of LISTED_PROJECT_SLUGS) {
+    for (const slug of LAB_CASE_SLUGS) {
       const deck = getCaseRedTeamDeck(slug);
       expect(deck, `Missing red-team deck for ${slug}`).not.toBeNull();
       const parsed = RedTeamDeckSchema.safeParse(deck);

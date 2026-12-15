@@ -1,15 +1,20 @@
 import { expect, test } from "@playwright/test";
+import { isWebKitCutOffFetch } from "./webkit-noise";
 
 test.describe("v4.8 Manuscript Choreography, Dark SVG Calibration & CWV", () => {
   test("maintains CLS <= 0.02 and zero console errors while scrolling Home, Walkie & Patterns", async ({
     page,
+    browserName,
+    baseURL,
   }) => {
     const errors: string[] = [];
-    page.on("pageerror", (err) => errors.push(`pageerror: ${err.message}`));
+    page.on("pageerror", (err) => {
+      if (!isWebKitCutOffFetch(browserName, baseURL, err.message)) errors.push(`pageerror: ${err.message}`);
+    });
     page.on("console", (msg) => {
       if (msg.type() === "error") {
         const text = msg.text();
-        if (!text.includes("_vercel/insights")) {
+        if (!text.includes("_vercel/insights") && !isWebKitCutOffFetch(browserName, baseURL, text)) {
           errors.push(`console.error: ${text}`);
         }
       }
@@ -98,7 +103,7 @@ test.describe("v4.8 Manuscript Choreography, Dark SVG Calibration & CWV", () => 
     expect(errors).toEqual([]);
   });
 
-  test("adapts vector architecture SVGs to #141413 / #181816 in dark mode and supports journey tracker", async ({
+  test("adapts vector architecture SVGs to #111113 / #1c1c1f in dark mode and supports journey tracker", async ({
     page,
   }) => {
     // v6.6: the journey sits in the collapsed appendix; the hash opens it.
@@ -122,7 +127,7 @@ test.describe("v4.8 Manuscript Choreography, Dark SVG Calibration & CWV", () => 
       const firstRect = el.querySelector("rect");
       return firstRect ? getComputedStyle(firstRect).fill : "";
     });
-    expect(["rgb(20, 20, 19)", "rgb(24, 24, 22)", "rgb(34, 34, 32)"]).toContain(bgFill);
+    expect(["rgb(17, 17, 19)", "rgb(28, 28, 31)", "rgb(42, 42, 46)"]).toContain(bgFill);
   });
 
   test("settles immediately at 0ms under prefers-reduced-motion: reduce and avoids mobile overflow", async ({

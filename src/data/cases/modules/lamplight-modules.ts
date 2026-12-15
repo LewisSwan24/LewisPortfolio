@@ -31,8 +31,8 @@ export const lamplightModules: CaseModulesRecord = {
         zh: "缺少预置预算上限和副本隔离时，用户根本不敢把真实项目文件夹交给后台 Agent。",
       },
       edgeRecovery: {
-        en: "1.1–1.4 scope further restricts execution inside a user-lent folder; original source files remain untouched until explicitly accepted.",
-        zh: "1.1–1.4 迭代进一步将读写约束在用户主动借出的文件夹内，原件在人工确认前保持完好。",
+        en: "Since 1.8, execution is further restricted to a folder the user chose to lend; original source files remain untouched until explicitly accepted.",
+        zh: "1.8 起进一步将读写约束在用户主动借出的文件夹内，原件在人工确认前保持完好。",
       },
       focusTags: ["ai-trust", "ux-research"],
       verifiedStatus: "observed",
@@ -257,8 +257,8 @@ export const lamplightModules: CaseModulesRecord = {
         zh: "焦点移至异常摘要卡，提供「检查已有产物」与「调整上限」明确分支。",
       },
       fallbackGuarantee: {
-        en: "Spending cap hard-stops execution before runaway billing; ~100 Vitest suites guard event normalization & state rules.",
-        zh: "预算硬封顶即时切断失控循环；仓库内约百个 Vitest 测试文件守卫事件归一化与状态机。",
+        en: "Spending cap hard-stops execution before runaway billing; 133 Vitest test files guard event normalization & state rules.",
+        zh: "预算硬封顶即时切断失控循环；仓库内 133 个 Vitest 测试文件守卫事件归一化与状态机。",
       },
       focusTags: ["ai-trust", "systems-hardware"],
       verifiedStatus: "synthetic-gate",

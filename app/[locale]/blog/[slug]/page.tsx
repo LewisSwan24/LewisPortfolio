@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import { getAllBlogPosts, getBlogPost } from "@/lib/blog";
 import { getMdxComponents } from "@/components/mdx-components";
+import { articleMdxOptions } from "@/lib/mdx-options";
 import { getLocale, getTranslations } from "next-intl/server";
 import {
   generateArticleSchema,
@@ -13,7 +14,7 @@ import {
 import { buildAlternates, buildOpenGraph, buildTwitter } from "@/lib/metadata";
 import { TOC } from "@/components/TOC";
 import { ShareButtons } from "@/components/ShareButtons";
-import { ReadingProgressChapters } from "@/components/content/ReadingProgressChapters";
+import { ReadingProgress } from "@/components/content/ReadingProgress";
 import { RelatedPosts } from "@/components/content/RelatedPosts";
 import { Comments } from "@/components/content/Comments";
 import { AuthorBio } from "@/components/AuthorBio";
@@ -99,9 +100,7 @@ export default async function BlogPostPage({ params }: Props) {
 
   return (
     <>
-      <ReadingProgressChapters
-        chapters={tocItems.map((t) => ({ id: t.id, title: t.text, level: t.level }))}
-      />
+      <ReadingProgress />
       <StructuredData
         data={generateArticleSchema({
           title: post.metadata.title,
@@ -173,7 +172,11 @@ export default async function BlogPostPage({ params }: Props) {
             </div>
             <div className="v4-reading-main">
               <article className="blog-article">
-                <MDXRemote source={post.content} components={getMdxComponents(locale)} />
+                <MDXRemote
+                  source={post.content}
+                  components={getMdxComponents(locale)}
+                  options={articleMdxOptions}
+                />
               </article>
 
               <div className="blog-share">
@@ -190,7 +193,7 @@ export default async function BlogPostPage({ params }: Props) {
                 tagline={
                   isZh
                     ? "昆士兰大学交互设计硕士 · 把想法做成可测原型的交互设计师"
-                    : "Master of Interaction Design candidate at UQ · interaction designer who prototypes to test real behavior"
+                    : "Master of Interaction Design, UQ (2026) · interaction designer who prototypes to test real behavior"
                 }
                 email={siteConfig.author.email}
                 linkedin={siteConfig.social.linkedin}

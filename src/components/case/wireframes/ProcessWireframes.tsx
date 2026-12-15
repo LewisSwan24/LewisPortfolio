@@ -139,7 +139,12 @@ export function ProcessWireframe({
         </g>
         <rect x="72" y="330" width="656" height="90" rx="8" fill="var(--bg-alt)" stroke="var(--accent)" strokeWidth="1.5" />
         <text x="96" y="380" fill="var(--text)" fontFamily="var(--font-ui)" fontSize="14">
-          {isZh ? "代价：人离开桌面却不敢真正走开，必须一直紧盯终端以防误批准。" : "Cost: You stay paranoid beside the screen because speech alone lacks deliberate commitment."}
+          {isZh ? "代价：人离开桌面却不敢真正走开，必须一直紧盯终端以防误批准。" : (
+            <>
+              <tspan x="96" y="370">Cost: You stay paranoid beside the screen because speech alone</tspan>
+              <tspan x="96" dy="20">lacks deliberate commitment.</tspan>
+            </>
+          )}
         </text>
       </svg>
     );

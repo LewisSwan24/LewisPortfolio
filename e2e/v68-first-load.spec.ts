@@ -4,8 +4,8 @@ import { expect, test, type Browser } from "@playwright/test";
  * v6.8 phase A: the first visit must not jump when the web fonts arrive.
  *
  * The hero h1 was capped at 15ch (20ch on posts). `ch` is the width of "0" in
- * whichever font is rendering, and the Space Grotesk fallback's "0" is about 6%
- * narrower, so the box itself narrowed until the font loaded. On /en/patterns at
+ * whichever font is rendering, and the fallback's "0" is narrower than the
+ * web font's, so the box itself narrowed until the font loaded. On /en/patterns at
  * 1280px that made the headline 4 lines instead of 3, then 3 again: a 0.024
  * layout shift on every first visit.
  */

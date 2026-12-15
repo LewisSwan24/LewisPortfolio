@@ -40,7 +40,7 @@
   color: var(--text-2);
   font-family: var(--font-ui);
   font-size: 13px;
-  font-weight: 500;
+  font-weight: 600;
   cursor: pointer;
 }
 
@@ -55,9 +55,9 @@
 }
 
 .pillBtn[aria-pressed="true"] {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--on-accent);
+  background: var(--selected);
+  border-color: var(--on-selected);
+  color: var(--on-selected);
   font-weight: 600;
 }
 
@@ -70,7 +70,7 @@
   min-block-size: 38px;
   padding-inline: 14px;
   padding-block: 6px;
-  border: 1px dashed var(--border);
+  border: 1px solid var(--border);
   border-radius: var(--r-pill);
   background: var(--bg-alt);
   color: var(--text);
@@ -82,8 +82,9 @@
 
 .faultBtn[aria-pressed="true"] {
   border-style: solid;
-  border-color: var(--accent);
-  background: color-mix(in srgb, var(--accent) 14%, var(--surface));
+  border-color: var(--on-selected);
+  background: var(--selected);
+  color: var(--on-selected);
 }
 
 .faultBtn:focus-visible {
@@ -134,25 +135,24 @@
 
 .eyebrow {
   font-family: var(--font-ui);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
   color: var(--text-3);
 }
 
 .stageTitle {
   margin: 4px 0 0;
-  font-family: var(--font-title);
+  font-family: var(--font-ui);
   font-size: 20px;
   line-height: 1.25;
   color: var(--text);
+  font-weight: 600;
 }
 
 .calibrationNote {
   margin: 0;
   padding: var(--s-3) var(--s-4);
-  border-inline-start: 3px solid var(--accent);
+  border-inline-start: 1px solid var(--border);
   border-radius: var(--r-sm);
   background: var(--bg-alt);
   font-size: 13px;
@@ -198,8 +198,8 @@
   border-radius: var(--r-sm);
   background: var(--bg-alt);
   color: var(--text);
-  font-family: var(--font-mono);
-  font-size: 12.5px;
+  font-family: var(--font-ui);
+  font-size: 12px;
   cursor: pointer;
 }
 
@@ -218,8 +218,8 @@
 }
 
 .kbdHint {
-  font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-family: var(--font-ui);
+  font-size: 12px;
   color: var(--text-3);
 }
 
@@ -240,15 +240,15 @@
   border-radius: var(--r-sm);
   background: var(--bg-alt);
   color: var(--text-2);
-  font-family: var(--font-mono);
+  font-family: var(--font-code);
   font-size: 12px;
   cursor: pointer;
 }
 
 .frameChip[aria-current="step"] {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--on-accent);
+  background: var(--selected);
+  border-color: var(--on-selected);
+  color: var(--on-selected);
   font-weight: 600;
 }
 
@@ -269,8 +269,8 @@
   border: 1px solid var(--border);
   border-radius: var(--r-sm);
   background: var(--bg-alt);
-  font-family: var(--font-mono);
-  font-size: 12.5px;
+  font-family: var(--font-code);
+  font-size: 12px;
   line-height: 1.6;
   color: var(--text);
   overflow-x: auto;
@@ -281,8 +281,8 @@
 .fieldTable {
   width: 100%;
   border-collapse: collapse;
-  font-family: var(--font-mono);
-  font-size: 12.5px;
+  font-family: var(--font-ui);
+  font-size: 12px;
 }
 
 .fieldTable th,
@@ -294,7 +294,7 @@
 
 .fieldTable th {
   color: var(--text-3);
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .fieldTable td {
@@ -304,9 +304,9 @@
 .invariantBox {
   padding: var(--s-3) var(--s-4);
   border-radius: var(--r-sm);
-  border: 1px dashed var(--border);
+  border: 1px solid var(--border);
   background: var(--bg-alt);
-  font-size: 13.5px;
+  font-size: 13px;
   line-height: 1.55;
   color: var(--text);
 }
@@ -334,7 +334,7 @@
   border: 1px solid var(--border);
   border-radius: var(--r-sm);
   background: var(--surface);
-  font-family: var(--font-mono);
+  font-family: var(--font-code);
   font-size: 12px;
   color: var(--text-2);
   min-block-size: 56px;
@@ -352,8 +352,8 @@
   position: absolute;
   top: 0;
   transform: translateX(-50%);
-  font-family: var(--font-mono);
-  font-size: 11px;
+  font-family: var(--font-ui);
+  font-size: 12px;
   line-height: 16px;
   color: var(--text-3);
   white-space: nowrap;

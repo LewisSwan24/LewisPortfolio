@@ -34,7 +34,7 @@ export const lamplightSummary: Record<ProofLocale, { lamplight: CaseSummary }> =
       role: "Solo: the café metaphor, the decision cards, the art direction and acceptance. Claude Code wrote the code",
       methods: ["metaphor-led interface design", "event-to-behaviour rules", "human-in-the-loop decision cards", "risk-gated confirmations", "versioned releases"],
       evidence: [
-        "a Windows desktop app built on the Claude Agent SDK, from 0.1.0 on 22 October 2026 to 1.0.0 on 5 November, with 1.1 to 1.4 work since",
+        "a Windows desktop app built on the Claude Agent SDK, from 0.1.0 on 22 October 2026 to 1.0.0 on 5 November and 1.9.0 on 27 November",
         "risky steps open a plain confirmation card that defaults to 'not now'; questions open a dialog",
         "Chinese and English throughout, following the system language",
       ],
@@ -49,7 +49,7 @@ export const lamplightSummary: Record<ProofLocale, { lamplight: CaseSummary }> =
       role: "独立完成：咖啡馆的比喻、决定卡、美术方向与验收由我负责，代码由 Claude Code 编写",
       methods: ["以比喻带动的界面设计", "事件到角色行为的规则", "人在回路的决定卡", "按风险把关的确认", "按版本发布"],
       evidence: [
-        "基于 Claude Agent SDK 的 Windows 桌面应用，2026 年 10 月 22 日 0.1.0，11 月 5 日 1.0.0，之后在做 1.1 到 1.4",
+        "基于 Claude Agent SDK 的 Windows 桌面应用，2026 年 10 月 22 日 0.1.0，11 月 5 日 1.0.0，11 月 27 日 1.9.0",
         "有风险的步骤弹出一张朴素的确认卡，默认选项是「先不要」；提问则打开对话框",
         "全程中英双语，跟随系统语言",
       ],
@@ -88,9 +88,9 @@ export const lamplightDepth: Record<ProofLocale, { lamplight: CaseDepth }> = {
       evidence: [
         {
           method: "Release history",
-          sample: "25 commits on the public repository, one squashed commit per version, 22 October to 20 November 2026",
+          sample: "37 commits on the public repository up to 1.9.0, one squashed commit per version until 1.0, 22 October to 27 November 2026",
           question: "How far has it gone, and in what order?",
-          finding: "0.1.0 on 22 October, 0.6.0 on 30 October, 'Safety before 1.0' and 1.0.0 on 4 and 5 November, then 1.1 to 1.4 work.",
+          finding: "0.1.0 on 22 October, 0.6.0 on 30 October, 'Safety before 1.0' and 1.0.0 on 4 and 5 November, 1.8.0 and 1.9.0 on 27 November.",
           implication: "The order is visible; the fine-grained process inside each version is not.",
         },
         {
@@ -122,10 +122,10 @@ export const lamplightDepth: Record<ProofLocale, { lamplight: CaseDepth }> = {
           improvement: "1.0.0 on 5 November 2026.",
         },
         {
-          version: "1.1 → 1.4",
-          change: "Working in place only inside a folder chosen to lend, and Word, Excel, PowerPoint and PDF results with previews on the result card.",
+          version: "1.1 → 1.9",
+          change: "Working in place only inside a folder chosen to lend, and Word, Excel, PowerPoint and PDF results with previews on the result card, and spending caps per month and per project.",
           reason: "From the commit subjects; the reasons are not recorded.",
-          improvement: "In the repository since 16 and 19 November 2026; not yet released.",
+          improvement: "Released in 1.8.0 on 27 November 2026, followed by 1.9.0 the same day.",
         },
       ],
       limits: [
@@ -177,9 +177,9 @@ export const lamplightDepth: Record<ProofLocale, { lamplight: CaseDepth }> = {
       evidence: [
         {
           method: "版本记录",
-          sample: "公开仓库 25 次提交，每个版本压成一次，2026 年 10 月 22 日到 11 月 20 日",
+          sample: "公开仓库到 1.9.0 共 37 次提交，1.0 之前每个版本压成一次，2026 年 10 月 22 日到 11 月 27 日",
           question: "做到哪了，按什么顺序做的？",
-          finding: "10 月 22 日 0.1.0，10 月 30 日 0.6.0，11 月 4 日「Safety before 1.0」，5 日 1.0.0，之后做 1.1 到 1.4。",
+          finding: "10 月 22 日 0.1.0，10 月 30 日 0.6.0，11 月 4 日「Safety before 1.0」，5 日 1.0.0，27 日 1.8.0 和 1.9.0。",
           implication: "顺序看得到；每个版本内部的细节过程看不到。",
         },
         {
@@ -211,10 +211,10 @@ export const lamplightDepth: Record<ProofLocale, { lamplight: CaseDepth }> = {
           improvement: "2026 年 11 月 5 日发布 1.0.0。",
         },
         {
-          version: "1.1 → 1.4",
-          change: "只在借出的文件夹里就地工作；结果卡支持 Word、Excel、PowerPoint 和 PDF 预览。",
+          version: "1.1 → 1.9",
+          change: "只在借出的文件夹里就地工作；结果卡支持 Word、Excel、PowerPoint 和 PDF 预览；每月和每个项目都能设花费上限。",
           reason: "出自提交标题；原因没有记录。",
-          improvement: "11 月 16 日和 19 日进了仓库，尚未发布。",
+          improvement: "2026 年 11 月 27 日随 1.8.0 发布，同一天又发布了 1.9.0。",
         },
       ],
       limits: [
@@ -315,7 +315,7 @@ export const lamplightPack: Record<ProofLocale, { lamplight: CaseInterviewPack }
         id: "lamplight-manager-follow-up",
         question: "Only you use it. Why is it in the portfolio?",
         answer:
-          "Because it is the interaction problem AI tools are creating: a person waiting on an agent needs to know what it is doing and step in at the right moment. The case shows one answer, built to 1.0 and used on real tasks.",
+          "Because it is the interaction problem AI tools are creating: a person waiting on an agent needs to know what it is doing and step in at the right moment. The case shows one answer, released up to 1.9 and used on real tasks.",
         evidenceHref: "/projects/lamplight#outcome-limits",
         boundary: "It needs other people running long tasks before it is evidence of more than my own use.",
       },
@@ -350,7 +350,7 @@ export const lamplightPack: Record<ProofLocale, { lamplight: CaseInterviewPack }
       managerFollowUp: {
         id: "lamplight-manager-follow-up",
         question: "只有你自己在用，为什么放进作品集？",
-        answer: "因为这正是 AI 工具带来的交互问题：等着代理干活的人，需要知道代理在做什么，并在对的时候插手。这个案例给出一种回答，做到了 1.0，也用在真实任务上。",
+        answer: "因为这正是 AI 工具带来的交互问题：等着代理干活的人，需要知道代理在做什么，并在对的时候插手。这个案例给出一种回答，已发布到 1.9，也用在真实任务上。",
         evidenceHref: "/projects/lamplight#outcome-limits",
         boundary: "要有其他跑长任务的人用过，这个案例才不只是我个人使用的证据。",
       },

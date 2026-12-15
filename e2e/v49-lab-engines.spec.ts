@@ -52,8 +52,13 @@ test.describe("v4.9 Lab FSM Explorer & Nielsen x WCAG Heuristic Auditor", () => 
     await expect(auditor).toBeVisible();
     await expect(auditor.getByTestId("heuristic-count-status")).toContainText("Showing 24 of 24");
 
-    await auditor.getByRole("button", { name: "Walkie", exact: true }).click();
-    await expect(auditor.getByTestId("heuristic-count-status")).toContainText("Showing 4 of 24");
+    // A click before React has hydrated the filters is lost (seen in WebKit:
+    // still "Showing 24 of 24"), so click again until the filter has taken.
+    // Choosing a filter is idempotent, so a second click changes nothing.
+    await expect(async () => {
+      await auditor.getByRole("button", { name: "Walkie", exact: true }).click();
+      await expect(auditor.getByTestId("heuristic-count-status")).toContainText("Showing 4 of 24", { timeout: 1000 });
+    }).toPass({ timeout: 15_000 });
 
     await auditor.getByRole("button", { name: "Open Risk / Pending", exact: true }).click();
     await expect(auditor.getByTestId("heuristic-count-status")).toContainText("Showing 1 of 24");

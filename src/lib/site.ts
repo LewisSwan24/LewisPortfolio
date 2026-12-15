@@ -40,13 +40,13 @@ export const siteConfig = {
   name: "Lewis Dong",
   title: "Interaction & Product Designer · Design Technologist",
   description:
-    "Swansea CS BSc (Hons) + UQ Master of Interaction Design (Nov 2026) in Brisbane — shipping testable AI boundaries, physical computing builds, and WCAG 2.2 AA web systems.",
+    "Swansea CS BSc (Hons) + UQ Master of Interaction Design (2026) in Brisbane — shipping testable AI boundaries, physical computing builds, and WCAG 2.2 AA web systems.",
   // Single source for the zh surfaces. These used to be inline literals in
   // app/[locale]/page.tsx, which left the RSS feed with no Chinese copy to fall
   // back to — /zh/feed.xml was serving the English description.
   titleZh: "交互与产品设计师 · 设计技术",
   descriptionZh:
-    "斯旺西大学 CS 本科、昆士兰大学交互设计硕士（2026 年 11 月毕业）。专注 AI 交互边界、全栈前端工程，以及软硬结合的真实原型验证。",
+    "斯旺西大学 CS 本科、昆士兰大学交互设计硕士（2026 年毕业）。专注 AI 交互边界、全栈前端工程，以及软硬结合的真实原型验证。",
   url: resolveSiteUrl(),
   author: {
     name: "Lewis Dong",

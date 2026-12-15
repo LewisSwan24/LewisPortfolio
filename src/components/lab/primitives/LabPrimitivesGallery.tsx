@@ -145,7 +145,7 @@ export function LabPrimitivesGallery({ locale }: { locale: Locale }) {
         {activeId === "popover" && <PrimitiveAnchorFocus locale={locale} />}
       </div>
 
-      <p className="prose" style={{ marginTop: 14, fontSize: 13.5, color: "var(--text-2)" }}>
+      <p className="prose" style={{ marginTop: 14, fontSize: 13, color: "var(--text-2)" }}>
         {isZh ? (
           <>
             其余两套多通道实机交互系统，可在对应案例页直接操作：{" "}

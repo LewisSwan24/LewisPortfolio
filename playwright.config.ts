@@ -1,7 +1,7 @@
 import { defineConfig, devices } from "@playwright/test";
 
 const e2ePort = process.env.E2E_PORT ?? "3100";
-const baseURL = process.env.PLAYWRIGHT_BASE_URL ?? `http://127.0.0.1:${e2ePort}`;
+const baseURL = process.env.PLAYWRIGHT_BASE_URL ?? `http://localhost:${e2ePort}`;
 
 /**
  * E2E_PROD=1 serves an existing `next build` with `next start` (run the build
@@ -11,6 +11,9 @@ const baseURL = process.env.PLAYWRIGHT_BASE_URL ?? `http://127.0.0.1:${e2ePort}`
  * Without it, tests run against `next dev` at 1 worker, for local iteration.
  */
 const prod = process.env.E2E_PROD === "1";
+
+/** Screenshot comparison runs only in the `visual` project. */
+const VISUAL_SPEC = /v72-visual\.spec\.ts/;
 const workers = Number(process.env.E2E_WORKERS ?? (prod ? 4 : 1));
 
 /**
@@ -46,23 +49,38 @@ export default defineConfig({
         {
             name: "chromium",
             use: { ...devices["Desktop Chrome"] },
+            testIgnore: VISUAL_SPEC,
         },
         {
             name: "firefox",
             use: { ...devices["Desktop Firefox"] },
+            testIgnore: VISUAL_SPEC,
         },
         {
             name: "webkit",
             use: { ...devices["Desktop Safari"] },
+            testIgnore: VISUAL_SPEC,
         },
         /* Test against mobile viewports. */
         {
             name: "Mobile Chrome",
             use: { ...devices["Pixel 5"] },
+            testIgnore: VISUAL_SPEC,
         },
         {
             name: "Mobile Safari",
             use: { ...devices["iPhone 12"] },
+            testIgnore: VISUAL_SPEC,
+        },
+        /*
+         * v7.2 block 4: screenshot comparison, Chromium on Linux only, run by
+         * .github/workflows/visual.yml. Baselines differ by OS, so a run on
+         * Windows or macOS has no baseline to compare with.
+         */
+        {
+            name: "visual",
+            testMatch: VISUAL_SPEC,
+            use: { ...devices["Desktop Chrome"], deviceScaleFactor: 1 },
         },
     ],
 
@@ -71,13 +89,13 @@ export default defineConfig({
         ? undefined
         : prod
           ? {
-              command: `pnpm start --hostname 127.0.0.1 --port ${e2ePort}`,
+              command: `pnpm start --hostname localhost --port ${e2ePort}`,
               url: baseURL,
               reuseExistingServer: process.env.E2E_REUSE_SERVER === "1",
               timeout: 60 * 1000,
           }
           : {
-              command: `pnpm dev --hostname 127.0.0.1 --port ${e2ePort}`,
+              command: `pnpm dev --hostname localhost --port ${e2ePort}`,
               url: baseURL,
               reuseExistingServer: process.env.E2E_REUSE_SERVER === "1",
               // `next dev` encodes `_next/image` on demand, and in CI some of

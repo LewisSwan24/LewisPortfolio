@@ -16,11 +16,11 @@ interface Props {
   params: Promise<{ slug: string }>;
 }
 
-const BONE_100 = "#F6F4EF";
-const BONE_300 = "#DBD5C9";
-const MUTED = "#5C564D";
-const INK = "#151412";
-const ACCENT = "#A63F2A";
+const PAPER = "#f5f5f7";
+const LINE = "#8a8a8e";
+const MUTED = "#636366";
+const INK = "#2c2c2e";
+const ACCENT = "#0066cc";
 
 export default async function Image({ params }: Props) {
   const { slug } = await params;
@@ -53,9 +53,9 @@ export default async function Image({ params }: Props) {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "72px 88px",
-          backgroundColor: BONE_100,
+          backgroundColor: PAPER,
           borderTop: `8px solid ${ACCENT}`,
-          fontFamily: "JetBrainsMono",
+          fontFamily: "Lexend",
         }}
       >
         <div
@@ -63,9 +63,8 @@ export default async function Image({ params }: Props) {
             display: "flex",
             alignItems: "center",
             gap: 14,
-            fontFamily: "JetBrainsMono",
+            fontFamily: "Lexend",
             fontSize: 18,
-            letterSpacing: "0.2em",
             color: MUTED,
           }}
         >
@@ -78,11 +77,10 @@ export default async function Image({ params }: Props) {
         <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
           <div
             style={{
-              fontFamily: "SpaceGrotesk",
+              fontFamily: "ShantellSans",
               fontWeight: 700,
               fontSize: 90,
               lineHeight: 1.04,
-              letterSpacing: "-0.03em",
               color: INK,
               display: "flex",
               maxWidth: 980,
@@ -95,7 +93,7 @@ export default async function Image({ params }: Props) {
               <div style={{ width: 56, height: 3, marginTop: 18, backgroundColor: ACCENT, flexShrink: 0 }} />
               <div
                 style={{
-                  fontFamily: "SpaceGrotesk",
+                  fontFamily: "Lexend",
                   fontSize: 26,
                   lineHeight: 1.4,
                   color: MUTED,
@@ -114,12 +112,11 @@ export default async function Image({ params }: Props) {
             display: "flex",
             justifyContent: "space-between",
             alignItems: "center",
-            borderTop: `1px solid ${BONE_300}`,
+            borderTop: `1px solid ${LINE}`,
             paddingTop: 20,
-            fontFamily: "JetBrainsMono",
+            fontFamily: "Lexend",
             fontSize: 14,
             color: MUTED,
-            letterSpacing: "0.18em",
           }}
         >
           <div>— STUDIO LOG</div>

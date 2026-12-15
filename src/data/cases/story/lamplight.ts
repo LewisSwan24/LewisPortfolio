@@ -66,10 +66,10 @@ export const lamplightStory: CaseStory = {
     built: {
       body: [
         "The Electron main process runs the agent through the Claude Agent SDK, normalizes its events, classifies risk and records each run. The renderer is a Phaser scene: a director paces the character commands, and a state machine tracks each character.",
-        "0.1.0 shipped on 22 October 2026, 0.6.0 on 30 October and 1.0.0 on 5 November. Working only inside a folder you choose to lend, and Word, Excel, PowerPoint and PDF results with previews, are in the repository since 16 and 19 November, not yet released. It runs on your own Anthropic API key, with no account and no telemetry.",
+        "0.1.0 shipped on 22 October 2026, 0.6.0 on 30 October, 1.0.0 on 5 November, and 1.8.0 and 1.9.0 on 27 November. 1.8.0 added working only inside a folder you choose to lend, Word, Excel, PowerPoint and PDF results with previews, and spending caps per month and per project. It runs on your own Anthropic API key, with no account and no telemetry.",
       ],
       tested: [
-        "The repository carries about a hundred Vitest test files.",
+        "The repository carries 133 Vitest test files at 1.9.0.",
         "A debug panel replays a bundled real recording without calling the API, previews the decision cards and walks characters between anchors, so a scene can be checked the same way each time.",
         "Daily use: I run it on my own Claude tasks.",
         "The screenshots on this page are made by the app's own simulation script for the store listing, not captured from someone's real task.",
@@ -182,10 +182,10 @@ export const lamplightStory: CaseStory = {
     built: {
       body: [
         "Electron 主进程通过 Claude Agent SDK 运行代理，整理代理发出的事件，判断风险，并把每次运行录下来。渲染端是一个 Phaser 场景：导演模块控制角色指令的节奏，状态机记录每个角色的状态。",
-        "2026 年 10 月 22 日发布 0.1.0，10 月 30 日 0.6.0，11 月 5 日 1.0.0。只在你借出的文件夹里工作，以及带预览的 Word、Excel、PowerPoint 和 PDF 结果，11 月 16 日和 19 日进了仓库，尚未发布。运行时用的是你自己的 Anthropic API key，不需要账号，也不收集数据。",
+        "2026 年 10 月 22 日发布 0.1.0，10 月 30 日 0.6.0，11 月 5 日 1.0.0，11 月 27 日 1.8.0 和 1.9.0。1.8.0 加入了只在你借出的文件夹里工作，带预览的 Word、Excel、PowerPoint 和 PDF 结果，以及每月和每个项目的花费上限。运行时用的是你自己的 Anthropic API key，不需要账号，也不收集数据。",
       ],
       tested: [
-        "仓库里有大约一百个 Vitest 测试文件。",
+        "1.9.0 的仓库里有 133 个 Vitest 测试文件。",
         "调试面板不调用 API 就能回放随附的一份真实录制，也能预览决定卡、让角色在锚点之间走动。同一个场景每次都能用同样的方式检查。",
         "日常使用：我拿这个应用跑自己的 Claude 任务。",
         "这一页的截图由应用自带的模拟脚本为商店页生成，并非取自某人的真实任务。",

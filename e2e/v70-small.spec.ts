@@ -150,7 +150,7 @@ test.describe("R31 tab titles", () => {
   });
   test("the 404 tab says not found", async ({ page }) => {
     await page.goto("/this-page-does-not-exist");
-    expect(await page.title()).toMatch(/^404/);
+    await expect(page).toHaveTitle(/^404/);
   });
 });
 

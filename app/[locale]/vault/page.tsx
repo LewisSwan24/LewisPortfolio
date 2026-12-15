@@ -57,12 +57,12 @@ export default async function ArchiveVaultPage() {
         </h1>
         <p className="prose" style={{ maxWidth: "68ch", marginTop: 16 }}>
           {isZh
-            ? `公开主列表只保留 6 件完成度最高的主案。这里是另外 ${autopsies.length} 件退居二线或停在课程阶段的作品：为什么停下，暴露了什么问题，和哪个公开主案相关。`
-            : `The main list stays at six cases. This vault documents the other ${autopsies.length} unlisted builds: why each stopped, what it exposed, and which listed case it relates to.`}
+            ? `公开主列表只保留完成度最高的主案。这里是另外 ${autopsies.length} 件退居二线或停在课程阶段的作品：为什么停下，暴露了什么问题，和哪个公开主案相关。`
+            : `The main list keeps the most finished cases. This vault documents the other ${autopsies.length} unlisted builds: why each stopped, what it exposed, and which listed case it relates to.`}
         </p>
         <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginTop: 20 }}>
           <Link href="/projects" className="btn btn-primary">
-            {isZh ? "回到 6 大公开旗舰 →" : "Back to 6 Listed Flagships →"}
+            {isZh ? "回到公开案例 →" : "Back to the listed cases →"}
           </Link>
           <a href="#lineage-graph" className="btn btn-ghost">
             {isZh ? "关联图谱 ↓" : "Lineage graph ↓"}

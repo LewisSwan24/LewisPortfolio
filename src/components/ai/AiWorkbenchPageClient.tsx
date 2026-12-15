@@ -67,7 +67,7 @@ const PERSPECTIVE_PRESETS: Record<
       },
       {
         en: "What honest user-study gaps and unverified claims are documented across cases?",
-        zh: "六个核心项目各自有哪些尚未完成外部实测的诚实局限？",
+        zh: "各个公开案例有哪些尚未完成外部实测的诚实局限？",
       },
     ],
   },
@@ -139,7 +139,7 @@ export function AiWorkbenchPageClient({
           <span className="eyebrow">
             {isZh ? "四步零幻觉检索与防篡改管线" : "Zero-Hallucination Retrieval & Hydration Pipeline"}
           </span>
-          <h2 id="ai-workbench-heading" className="h-display" style={{ fontSize: "clamp(22px, 2.5vw, 30px)", marginTop: 6 }}>
+          <h2 id="ai-workbench-heading" className="h-display" style={{ fontSize: 20, marginTop: 6 }}>
             {isZh
               ? "输入任何设计取舍问题、架构追问或岗位 JD"
               : "Interrogate design tradeoffs, architecture boundaries, or a role JD"}

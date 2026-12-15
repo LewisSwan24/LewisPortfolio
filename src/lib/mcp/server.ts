@@ -179,10 +179,11 @@ function referencesUnlistedSlug(value: string | undefined): boolean {
 
 export async function handleMcpRpcRequest(rawBody: unknown): Promise<JsonRpcResponse> {
   const reqParsed = McpJsonRpcRequestSchema.safeParse(rawBody);
-  const fallbackId =
-    rawBody && typeof rawBody === "object" && "id" in rawBody
-      ? ((rawBody as { id?: string | number | null }).id ?? null)
-      : null;
+  // JSON-RPC 2.0: when the id cannot be read from an invalid request it MUST be
+  // null. Only a string or number counts as read; anything else is never echoed.
+  const rawId =
+    rawBody && typeof rawBody === "object" && "id" in rawBody ? (rawBody as { id?: unknown }).id : null;
+  const fallbackId = typeof rawId === "string" || typeof rawId === "number" ? rawId : null;
 
   if (!reqParsed.success) {
     return {

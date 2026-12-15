@@ -108,7 +108,7 @@ export function JdMatcherPanel({ locale }: { locale: ProofLocale }) {
       <div className="v4-studio-plate" style={{ display: "grid", gap: "var(--s-4)" }}>
         <div>
           <div className="label">{isZh ? "零幻觉 JD 与设计论证匹配" : "Grounded JD & Rationale Matcher"}</div>
-          <h2 id="jd-matcher-heading" className="h-display" style={{ fontSize: "clamp(22px, 2.5vw, 30px)", marginTop: 8 }}>
+          <h2 id="jd-matcher-heading" className="h-display" style={{ fontSize: 20, marginTop: 8 }}>
             {isZh
               ? "粘贴岗位描述（JD）或面试追问，自动对照真实取舍与诚实边界"
               : "Paste a role JD or interview prompt to inspect grounded design tradeoffs"}
@@ -152,6 +152,7 @@ export function JdMatcherPanel({ locale }: { locale: ProofLocale }) {
                 width: "100%",
                 padding: 12,
                 border: "1px solid var(--border)",
+                borderRadius: "var(--r-sm)",
                 background: "var(--bg)",
                 color: "var(--text)",
               }}
@@ -171,6 +172,7 @@ export function JdMatcherPanel({ locale }: { locale: ProofLocale }) {
                 width: "100%",
                 padding: 10,
                 border: "1px solid var(--border)",
+                borderRadius: "var(--r-sm)",
                 background: "var(--bg)",
                 color: "var(--text)",
               }}
@@ -207,6 +209,7 @@ export function JdMatcherPanel({ locale }: { locale: ProofLocale }) {
                   className="v4-span-6"
                   style={{
                     border: "1px solid var(--border)",
+                borderRadius: "var(--r-sm)",
                     padding: "var(--s-4)",
                     background: "var(--bg)",
                     display: "grid",

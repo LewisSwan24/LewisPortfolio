@@ -25,8 +25,8 @@ export async function generateMetadata(): Promise<Metadata> {
       : "UI Lab · Design System & Primitives";
   const description =
     locale === "zh"
-      ? `${siteConfig.author.nameZh} 的 V4 Swiss Editorial 暖骨白与深炭工作室 Token 检查器、GSAP 动效曲线台与真实硬件/AI 状态机微原型。`
-      : `Interactive V4 Swiss Editorial token inspector, GSAP paper-motion sandbox, and state-machine micro-demos by ${siteConfig.name}.`;
+      ? `${siteConfig.author.nameZh} 的「笔与尺」设计变量检查器、GSAP 动效曲线台与真实硬件/AI 状态机微原型。`
+      : `Interactive Pencil & Rule token inspector, GSAP paper-motion sandbox, and state-machine micro-demos by ${siteConfig.name}.`;
 
   return {
     title,
@@ -60,7 +60,7 @@ export default async function LabPage() {
                 <span className={patternStyles.kicker}>
                   {isZh ? "模式标本库 · Pattern Atlas" : "Pattern Specimen Library"}
                 </span>
-                <p style={{ margin: 0, fontSize: 14, color: "var(--text-2)" }}>
+                <p style={{ margin: 0, fontSize: 15, color: "var(--text-2)" }}>
                   {isZh
                     ? "查看 6 项跨案例交互模式与可复制 TypeScript/React 参考片段。"
                     : "Test all 6 cross-case interaction rules with live sandboxes and copyable code snippets."}
@@ -72,6 +72,11 @@ export default async function LabPage() {
                 </Link>
                 <Link href="/studio/replay" className="btn btn-ghost">
                   {isZh ? "进入协议重放台 →" : "Protocol Replay Studio →"}
+                </Link>
+                {/* /lab/system is static, so a viewport prefetch pulls its whole
+                    payload (about 20 KB) onto /lab; it loads on click instead. */}
+                <Link href="/lab/system" className="btn btn-ghost" prefetch={false}>
+                  {isZh ? "查看设计令牌 →" : "Design tokens →"}
                 </Link>
               </div>
             </div>
