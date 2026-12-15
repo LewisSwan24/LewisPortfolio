@@ -43,11 +43,15 @@ describe("case subdomains", () => {
   it("open the case page at the part that shows the project working", async () => {
     const redirects: Redirect[] = await require("../../next.config.js").redirects();
     for (const { slug, section } of caseDomains) {
-      expect(section).toBe(recordOf(slug).interactiveDemo ? "interactive-demo" : "design-decisions");
+      const record = recordOf(slug);
+      // Only listed cases have these two sections on their page.
+      const expected = record.interactiveDemo ? "interactive-demo" : "design-decisions";
+      expect(section).toBe(record.status === "listed" ? expected : "");
+      const hash = section && `#${section}`;
       const own = redirects.filter((r) => r.has?.some((h) => h.type === "host" && h.value === `${slug}.lewisdong.com`));
       expect(own.map((r) => [r.source, r.destination, r.permanent])).toEqual([
-        ["/zh/:path*", `https://lewisdong.com/zh/projects/${slug}#${section}`, false],
-        ["/:path*", `https://lewisdong.com/en/projects/${slug}#${section}`, false],
+        ["/zh/:path*", `https://lewisdong.com/zh/projects/${slug}${hash}`, false],
+        ["/:path*", `https://lewisdong.com/projects/${slug}${hash}`, false],
       ]);
     }
   });

@@ -80,9 +80,9 @@ function WalkieDrawing({ active, locale }: { active: HardwareZoneId | null; loca
         {/* The face it shows while Claude Code waits for an answer, turned as the wrist sees it. */}
         <g transform={`translate(${front.x + s.screen.x * k} ${front.y + s.screen.y * k}) rotate(90)`}>
           <rect className={styles.bar} x={-56} y={-34} width={112} height={18} />
-          <text className={styles.lcdTitle} x={-50} y={-20.5}>{zh ? "允许 Bash ？" : "Allow Bash?"}</text>
-          <path className={styles.lcdLine} d="M-50 -5H36M-50 6H14" />
-          <text className={styles.lcdFoot} x={-50} y={27}>{zh ? "前键允许 侧键拒绝" : "Front yes · Side no"}</text>
+          <text className={styles.lcdTitle} x={-53} y={-20.5}>{zh ? "允许 Bash ？" : "Allow Bash?"}</text>
+          <path className={styles.lcdLine} d="M-52 -5H36M-52 6H14" />
+          <text className={styles.lcdFoot} x={-53} y={27}>{zh ? "前键允许 侧键拒绝" : "Front yes · Side no"}</text>
         </g>
         <rect className={styles.body} x={side.x} y={side.y} width={d * k} height={h * k} rx={7} />
         <path className={styles.seam} d={`M${side.x + 5.2 * k} ${side.y}v${h * k}`} />

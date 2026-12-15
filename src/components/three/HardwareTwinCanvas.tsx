@@ -8,6 +8,7 @@ import {
   mapReplayFrameToHardwareTwin,
   type HardwareZoneId,
 } from "@/lib/replay/hardware-twin-map";
+import { DiagramViewer } from "@/components/case/DiagramViewer";
 import { HardwareDrawing } from "./HardwareDrawing";
 import { useWebGLSupport } from "./useWebGLSupport";
 import styles from "./hardware-twin.module.css";
@@ -135,12 +136,14 @@ export function HardwareTwinCanvas({
         onContextMenu={(e) => e.preventDefault()}
       >
         {!showWebGL && (
-          <HardwareDrawing
-            slug={slug}
-            activeZoneId={activeZoneId}
-            faultState={mapped.faultState}
-            locale={locale}
-          />
+          <DiagramViewer label={isZh ? "硬件 2D 图纸" : "2D hardware drawing"} isZh={isZh}>
+            <HardwareDrawing
+              slug={slug}
+              activeZoneId={activeZoneId}
+              faultState={mapped.faultState}
+              locale={locale}
+            />
+          </DiagramViewer>
         )}
 
         {showWebGL && (

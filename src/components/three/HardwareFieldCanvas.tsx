@@ -2,6 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { useCallback, useState } from "react";
+import { DiagramViewer } from "@/components/case/DiagramViewer";
 import { HardwareDrawing } from "./HardwareDrawing";
 import type { HardwareSpecimenSlug, ThreeLocale } from "./types";
 import { useWebGLSupport } from "./useWebGLSupport";
@@ -76,7 +77,11 @@ export function HardwareFieldCanvas({
       </div>
 
       <div className="hardware-field-stage" data-view={webgl.supported ? "3d" : "2d"}>
-        {!webgl.supported && <HardwareDrawing slug={slug} locale={locale} testId="hardware-field-svg" />}
+        {!webgl.supported && (
+          <DiagramViewer label={copy.title} isZh={locale === "zh"}>
+            <HardwareDrawing slug={slug} locale={locale} testId="hardware-field-svg" />
+          </DiagramViewer>
+        )}
 
         {webgl.supported && (
           <div className="hardware-field-webgl-layer">

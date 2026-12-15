@@ -131,7 +131,7 @@
 }
 
 .drawing .lcdFoot {
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .drawing .lcdWord {
@@ -145,11 +145,13 @@
 }
 
 /* On a phone the drawing is half the size, so its small type would not be
-   readable. The buttons under it name the same parts. */
+   readable. Enlarging it brings the type back. */
 @media (max-width: 640px) {
-  .drawing .label,
-  .drawing .mark,
-  .dim {
+  .drawing:not(dialog *) .label,
+  .drawing:not(dialog *) .mark,
+  .drawing:not(dialog *) .lcdTitle,
+  .drawing:not(dialog *) .lcdFoot,
+  .drawing:not(dialog *) .dim {
     display: none;
   }
 }

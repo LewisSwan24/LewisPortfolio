@@ -33,12 +33,12 @@ const legacyProjectRedirects = [
 // page. Temporary, so a real site can take the address over later.
 const caseDomainRedirects = require("./src/data/case-domains.json").flatMap(({ slug, section }) =>
   [
-    ["/zh/:path*", "zh"],
-    ["/:path*", "en"],
-  ].map(([source, locale]) => ({
+    ["/zh/:path*", "/zh"],
+    ["/:path*", ""],
+  ].map(([source, prefix]) => ({
     source,
     has: [{ type: "host", value: `${slug}.lewisdong.com` }],
-    destination: `https://lewisdong.com/${locale}/projects/${slug}#${section}`,
+    destination: `https://lewisdong.com${prefix}/projects/${slug}${section && `#${section}`}`,
     permanent: false,
   }))
 );
