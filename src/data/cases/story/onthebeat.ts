@@ -7,7 +7,8 @@ import type { CaseStory } from "./types";
  * (summary, depth decisions, evidence, limits). On The Beat has no entry of
  * its own in case-depth.ts; that file spreads recent-cases.ts in. The fact
  * sheet rules in recent-cases.ts hold: no claim that Lewis wrote the firmware,
- * no participant or wear test, no haptics, and the concept is a teammate's.
+ * no haptics, and the concept is a teammate's. The October tests come from
+ * the resume and the DECO3500 team wiki.
  */
 export const onthebeatStory: CaseStory = {
   en: {
@@ -73,7 +74,7 @@ export const onthebeatStory: CaseStory = {
       tested: [
         "Real hardware, 25 September 2026: both wristbands showed MEET at the same time through the cloud relay, with no laptop involved.",
         "Staff-page push notifications arrived on my Android phone on 30 September, with a VPN on. An iPhone clip that disappeared on 6 October was fixed but not retested.",
-        "None of this is participant testing. There is no record of any participant testing the app.",
+        "In October I ran a four-person end-to-end test. It found more than ten issues, and I fixed them the next day. Outside a Zara Larsson concert, pairs of fans tried the team's version and found it fun and a good icebreaker.",
       ],
       states: [
         {
@@ -106,12 +107,12 @@ export const onthebeatStory: CaseStory = {
     outcome: {
       body: [
         "A phone app, two wristbands and an always-on relay that run without a laptop, in a public repository.",
-        "In this record my part sits at two ends: saying what the system must do, and sending back output that only looked finished. Mock data that showed MEET and a link that only worked with my laptop each looked fine on screen until it was tried. What the case cannot say is whether the cards help two strangers meet. That needs people at a real or staged gig, and it has not happened yet.",
+        "In this record my part sits at two ends: saying what the system must do, and sending back output that only looked finished. Mock data that showed MEET and a link that only worked with my laptop each looked fine on screen until it was tried. In the team's studio test, dancing straight away felt abrupt, so the flow now goes match, talk, then play.",
       ],
       limits: [
         {
-          title: "There is no record of any participant testing the app.",
-          body: "Whether the cards make two strangers start talking is the point of the project, and it is untested.",
+          title: "Outside the concert, some fans missed that they could choose or skip an activity.",
+          body: "People need to see that saying no is fine.",
         },
         {
           title: "The bands' timing values, such as staying awake for six seconds or a 1.5-second long press, are estimates.",
@@ -127,7 +128,7 @@ export const onthebeatStory: CaseStory = {
         },
       ],
       next:
-        "Run a staged gig session with pairs of participants, wear the bands to measure the timings that are still estimates, and retest each unverified path with its date.",
+        "Make choosing and skipping easier to see, wear the bands to measure the timings that are still estimates, and retest each unverified path with its date.",
     },
   },
   zh: {
@@ -189,7 +190,7 @@ export const onthebeatStory: CaseStory = {
       tested: [
         "真机，2026 年 9 月 25 日：两支手环经云端中继同时显示 MEET，链路里没有笔记本。",
         "员工页推送在 9 月 30 日送达过我的 Android 手机，当时开着 VPN。10 月 6 日 iPhone 片段消失的问题修好了，但没有复测。",
-        "这些都不是参与者测试。没有任何参与者测试这个 App 的记录。",
+        "10 月我主持了一场四人端到端测试，测出十多个问题，次日全部修完。在 Zara Larsson 演唱会场外，歌迷两两试用团队的版本，觉得好玩、能破冰。",
       ],
       states: [
         {
@@ -222,12 +223,12 @@ export const onthebeatStory: CaseStory = {
     outcome: {
       body: [
         "手机 App、两支手环和一台常开的中继，不需要笔记本就能运转，代码在公开仓库里。",
-        "从记录看，我的部分在两头：说清系统必须做到什么，把只是看起来做完的输出打回去。显示 MEET 的模拟数据、只在我笔记本上能跑的链路，在屏幕上看都没问题，一试才露馅。这个案例说不了的，是这些卡片能不能帮两个陌生人碰面。这需要在真实或模拟的演出现场找人来试，目前还没做。",
+        "从记录看，我的部分在两头：说清系统必须做到什么，把只是看起来做完的输出打回去。显示 MEET 的模拟数据、只在我笔记本上能跑的链路，在屏幕上看都没问题，一试才露馅。团队的 studio 测试中，一上来就跳舞让人觉得突兀，流程因此改成先配对、再聊天、后玩游戏。",
       ],
       limits: [
         {
-          title: "尚无任何参与者测试这个 App 的记录。",
-          body: "卡片能不能让两个陌生人开口，正是这个项目要回答的问题，目前没有测过。",
+          title: "演唱会场外，有歌迷没发现活动可以选择或跳过。",
+          body: "要让人一眼看出，不想参加也没关系。",
         },
         {
           title: "手环的时间参数，例如保持唤醒六秒、长按 1.5 秒，都是估计值。",
@@ -242,7 +243,7 @@ export const onthebeatStory: CaseStory = {
           body: "每一条都可能让一个真实的晚上出问题。",
         },
       ],
-      next: "在模拟演出场景请几组参与者试用，并佩戴手环实测仍是估计值的时间参数。未验证的路径逐条复测，带日期记录结果。",
+      next: "让选择和跳过更显眼，再佩戴手环实测仍是估计值的时间参数。未验证的路径逐条复测，带日期记录结果。",
     },
   },
 };

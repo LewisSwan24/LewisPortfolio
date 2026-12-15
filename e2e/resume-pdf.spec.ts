@@ -7,6 +7,8 @@ test.describe("Resume A4 Vector PDF Export", () => {
       await page.goto(`/${locale}/resume`, { waitUntil: "networkidle" });
       await expect(page.locator("main[data-screen-label='05 Resume']")).toBeVisible();
       await page.emulateMedia({ media: "print" });
+      // Its off-screen transform still printed it, over the text on each page.
+      await expect(page.locator(".skip-link")).toBeHidden();
 
       const pdfBuffer = await page.pdf({
         format: "A4",

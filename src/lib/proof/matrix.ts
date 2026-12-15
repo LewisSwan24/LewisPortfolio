@@ -291,7 +291,7 @@ const sharedEvidenceMatrix: EvidenceMatrixCapability[] = [
       },
       onthebeat: {
         strength: "supporting",
-        proof: "Verified dual wristbands via Fly.io in 65 min while flagging untested battery, Plus front button, and gig participants.",
+        proof: "Verified dual wristbands via Fly.io in 65 min, then ran a four-person end-to-end test; overnight battery and the Plus front button are still to check.",
         href: "/projects/onthebeat#outcome-limits",
       },
     },

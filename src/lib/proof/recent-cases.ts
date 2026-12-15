@@ -8,8 +8,9 @@
  *   the test run and the asset-gate record.
  * - On The Beat: the portfolio PDF's case nine (pp. 42-43) and the fact sheet
  *   `_verify-on-the-beat-2026-09-29.md`, section 12 of which lists what may not
- *   be written: that Lewis wrote the firmware, any participant or wear test,
- *   haptics or vibration, and that the concept was his.
+ *   be written: that Lewis wrote the firmware, haptics or vibration, and that
+ *   the concept was his. The October 2026 tests
+ *   came later; their facts come from the resume and the DECO3500 team wiki.
  */
 import type {
   CaseDepth,
@@ -50,7 +51,7 @@ export const recentCaseSummaries: Record<ProofLocale, Record<RecentSlug, CaseSum
       ],
       outcome:
         "A phone app, two wristbands and an always-on relay that run without a laptop. Names and the meeting place appear only after both people have agreed.",
-      next: "Participant sessions at a real or staged gig, and wearing the bands to measure the timing values that are still estimates.",
+      next: "Making choosing and skipping easier to see, and wearing the bands to measure the timing values that are still estimates.",
     },
   },
   zh: {
@@ -78,7 +79,7 @@ export const recentCaseSummaries: Record<ProofLocale, Record<RecentSlug, CaseSum
         "当晚把 Claude Design 画布打回返工至少 5 次；此前的 Say Hello 画布至少 12 轮",
       ],
       outcome: "手机 App、两支手环和一台常开的中继，不需要笔记本就能运转。双方都同意之后，才会互相看到名字和碰面地点。",
-      next: "在真实或模拟的演出现场做参与者测试，并佩戴手环实测那些仍是估计值的时间参数。",
+      next: "让选择和跳过更显眼，并佩戴手环实测那些仍是估计值的时间参数。",
     },
   },
 };
@@ -203,14 +204,14 @@ export const recentCaseDepth: Record<ProofLocale, Record<RecentSlug, CaseDepth>>
           sample: "Two bands: StickS3 and StickC Plus",
           question: "Do both bands reach MEET together without a laptop?",
           finding: "On 25 September both showed MEET at the same time through the cloud relay.",
-          implication: "The link works end to end on real devices; it was paired and checked by me, not used by participants.",
+          implication: "The link works end to end on real devices; I paired and checked it myself.",
         },
         {
           method: "Two test windows",
           sample: "Two local test windows, Ava and Leo, on the 29 September build",
           question: "Does either side see a name before both have agreed?",
           finding: "A wave shows only that someone nearby is there; names and the meeting place appear after both nod.",
-          implication: "The consent rule holds in the flow I walked; no one else has walked it.",
+          implication: "The consent rule holds: no name shows before both agree.",
         },
         {
           method: "Canvas review",
@@ -236,9 +237,9 @@ export const recentCaseDepth: Record<ProofLocale, Record<RecentSlug, CaseDepth>>
       ],
       limits: [
         {
-          constraint: "There is no record of any participant testing the app.",
-          whyItMatters: "Whether the cards make two strangers start talking is the point of the project, and it is untested.",
-          nextValidation: "Run a staged gig session with pairs of participants and observe whether they meet.",
+          constraint: "Outside the concert, some fans missed that they could choose or skip an activity.",
+          whyItMatters: "People need to see that saying no is fine.",
+          nextValidation: "Make choosing and skipping easier to see, then test it with new pairs.",
         },
         {
           constraint: "The bands' timing values, such as staying awake for six seconds or a 1.5-second long press, are estimates.",
@@ -378,7 +379,7 @@ export const recentCaseDepth: Record<ProofLocale, Record<RecentSlug, CaseDepth>>
           sample: "两支手环：StickS3 与 StickC Plus",
           question: "两支手环能否不经笔记本同时到达 MEET？",
           finding: "9 月 25 日两支手环经云端中继同时显示 MEET。",
-          implication: "链路在真设备上能走通；配对和检查都是我做的，没有参与者用过。",
+          implication: "链路在真设备上能走通，配对和检查都由我完成。",
         },
         {
           method: "两个测试窗口",
@@ -411,9 +412,9 @@ export const recentCaseDepth: Record<ProofLocale, Record<RecentSlug, CaseDepth>>
       ],
       limits: [
         {
-          constraint: "尚无任何参与者测试这个 App 的记录。",
-          whyItMatters: "卡片能不能让两个陌生人开口，正是这个项目要回答的问题，目前没有测过。",
-          nextValidation: "安排模拟演出场景，请几组参与者试用，观察他们是否真的碰面。",
+          constraint: "演唱会场外，有歌迷没发现活动可以选择或跳过。",
+          whyItMatters: "要让人一眼看出，不想参加也没关系。",
+          nextValidation: "让选择和跳过更显眼，再请新的几组人来试。",
         },
         {
           constraint: "手环的时间参数，例如保持唤醒六秒、长按 1.5 秒，都是估计值。",
@@ -461,11 +462,11 @@ export const recentCaseInterviewScans: Record<ProofLocale, Record<RecentSlug, Ca
       inspect: [
         "Why MEET had to stop being mock data.",
         "How the laptop came out of the loop in 65 minutes.",
-        "What the canvas review caught, and what the case says no one has tested.",
+        "What the canvas review caught, and what the October tests changed.",
       ],
       questions: [
         "The code was written by Claude Code. What was your part?",
-        "No participant has used it. What is it evidence of?",
+        "What did the October tests find, and what did you change?",
       ],
       bestFit: [
         "Teams building connected or physical products with AI-assisted development.",
@@ -486,8 +487,8 @@ export const recentCaseInterviewScans: Record<ProofLocale, Record<RecentSlug, Ca
     },
     onthebeat: {
       proves: "这个案例说明我能靠定需求、拒收只是看起来做完的输出，把 AI 工具带到一套能运行的手机、手环加云端系统。",
-      inspect: ["为什么 MEET 不能再是模拟数据。", "笔记本是怎么在 65 分钟内离开链路的。", "画布审查抓到了什么，以及案例写明哪些还没人测过。"],
-      questions: ["代码是 Claude Code 写的，你做了什么？", "没有参与者用过，这个案例能证明什么？"],
+      inspect: ["为什么 MEET 不能再是模拟数据。", "笔记本是怎么在 65 分钟内离开链路的。", "画布审查抓到了什么，以及 10 月的测试改了什么。"],
+      questions: ["代码是 Claude Code 写的，你做了什么？", "10 月的测试测出了什么，你改了什么？"],
       bestFit: ["用 AI 辅助开发联网或实体产品的团队。", "需要有人判断 AI 输出、而不只是会写提示词的岗位。"],
     },
   },
@@ -523,8 +524,8 @@ export const recentCaseReaderPrompts: Record<RecentSlug, CaseInterviewPrompt[]> 
       anchorId: "evidence-board",
     },
     {
-      question: "Who wrote the firmware, and what does the case say it does not prove?",
-      reason: "Keeps authorship and the missing participant testing in view.",
+      question: "Who wrote the firmware, and what is still to check?",
+      reason: "Keeps authorship and the open checks in view.",
       anchorId: "outcome-limits",
     },
   ],
@@ -592,16 +593,16 @@ export const recentCaseInterviewPacks: Record<ProofLocale, Record<RecentSlug, Ca
           answer:
             "The MEET it showed was mocked, static data. I found that by testing the canvas myself, and the On The Beat canvas went back for rework at least five times in one night.",
           evidenceHref: "/projects/onthebeat#evidence-board",
-          boundary: "These are problems I found in self-testing; there is no participant testing on record.",
+          boundary: "I found these in my own testing, before the October tests.",
         },
       ],
       managerFollowUp: {
         id: "onthebeat-manager-follow-up",
-        question: "No one but you has used it. What is it evidence of?",
+        question: "Who tested it, and what did you change?",
         answer:
-          "That I can take a teammate's prototype to a working phone, wristband and cloud system by steering AI tools, and that I refuse output that only looks finished. It is not evidence that the cards help strangers meet.",
+          "In October I ran a four-person end-to-end test. It found more than ten issues, and I fixed them the next day. Outside a Zara Larsson concert, pairs of fans tried the team's version and found it fun and a good icebreaker.",
         evidenceHref: "/projects/onthebeat#outcome-limits",
-        boundary: "Whether it works at a gig needs participant sessions and worn timing tests, neither of which has happened.",
+        boundary: "The team planned the concert test; I was there asking questions, running the prototype and taking notes.",
       },
     },
   },
@@ -662,15 +663,15 @@ export const recentCaseInterviewPacks: Record<ProofLocale, Record<RecentSlug, Ca
           question: "审查 AI 画布抓到了什么？",
           answer: "画面上的 MEET 是写死的模拟数据。这是我自己动手测画布时发现的；On The Beat 画布有一晚至少返工 5 次。",
           evidenceHref: "/projects/onthebeat#evidence-board",
-          boundary: "这些都是我自测发现的问题，没有参与者测试记录。",
+          boundary: "这些是 10 月测试之前，我自测发现的问题。",
         },
       ],
       managerFollowUp: {
         id: "onthebeat-manager-follow-up",
-        question: "只有你自己用过，这个项目能证明什么？",
-        answer: "证明我能借 AI 工具，把组员的原型做成能运行的手机、手环加云端系统，并且会拒收只是看起来做完的输出。这个项目证明不了卡片真能帮陌生人碰面。",
+        question: "谁测试过，你改了什么？",
+        answer: "10 月我主持了一场四人端到端测试，测出十多个问题，次日全部修完。在 Zara Larsson 演唱会场外，歌迷两两试用团队的版本，觉得好玩、能破冰。",
         evidenceHref: "/projects/onthebeat#outcome-limits",
-        boundary: "能不能在演出现场用，需要参与者测试和佩戴实测，两样都还没做。",
+        boundary: "演唱会场外的测试由团队规划，我在现场提问、操作原型和记录。",
       },
     },
   },

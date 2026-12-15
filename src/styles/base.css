@@ -137,7 +137,6 @@ html { scroll-behavior: smooth; }
 .skip-link:focus { transform: translateY(0); }
 
 @media print {
-  .skip-link { display: none; }
   @page { size: A4; margin: 11mm 14mm; }
 
   html, body { background: white !important; color: black !important; }
@@ -166,6 +165,7 @@ html { scroll-behavior: smooth; }
   .pd-mobile-menu,
   .pd-footer,
   .no-print,
+  .skip-link,
   .reading-progress,
   .res-actions,
   .about-actions,
