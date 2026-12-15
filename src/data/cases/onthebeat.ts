@@ -26,7 +26,7 @@ export const onthebeatCase: CaseRecord = {
   "reviewMeta": {
     "reviewedAt": "2026-11-21",
     "nextReviewAt": "2027-02-21",
-    "auditNote": "Verified dual-wristband pairing proof and unstudied participant limit."
+    "auditNote": "Verified dual-wristband pairing proof; October tests added 2026-12-15."
   },
   "cover": {
     "src": "/projects/onthebeat/03-match.jpg",
@@ -276,8 +276,8 @@ export const onthebeatCase: CaseRecord = {
         "zh": "首次挥手只传递「附近有人在场」的匿名信号，配合组员原型里的三张低压力语义卡（SAY HI / FIRST SONG? / LET'S DANCE!）。双方都点头确认后，才解锁名字与碰面地标，随后手机就能收回口袋，让设备退居二线。"
       },
       "residualCostOrRisk": {
-        "en": "No participant or live-gig wear testing has been run yet; wristband sleep/long-press timings (6s awake, 1.5s hold) remain unmeasured estimates, and the three-card concept came from a teammate.",
-        "zh": "尚未在真实或模拟演出现场做过参与者与佩戴实测，唤醒 6 秒、长按 1.5 秒仍为估计值。此外，三张卡的初始概念源自同组同学的 Figma 原型。"
+        "en": "Some fans outside the concert missed that they could choose or skip an activity. Wristband sleep/long-press timings (6s awake, 1.5s hold) remain unmeasured estimates, and the three-card concept came from a teammate.",
+        "zh": "演唱会场外有歌迷没发现活动可以选择或跳过。唤醒 6 秒、长按 1.5 秒仍为估计值。此外，三张卡的初始概念源自同组同学的 Figma 原型。"
       }
     },
     {
@@ -433,7 +433,7 @@ export const onthebeatCase: CaseRecord = {
       },
       "te": {
         "label": "Testing and iteration",
-        "p": "Two kinds of check, both mine. On real hardware, on 25 September, both wristbands showed MEET at the same time through the cloud relay, with no laptop involved. In software, two local test windows, Ava and Leo, walk the flow on the 29 September build: SAY HI lit, a wave that shows no name, and names only after both nod. The design canvas went back for rework at least 5 times that night, after at least 12 rounds on the earlier Say Hello canvas. None of this is participant testing."
+        "p": "On real hardware, on 25 September, both wristbands showed MEET at the same time through the cloud relay, with no laptop involved. In software, two local test windows, Ava and Leo, walk the flow on the 29 September build: SAY HI lit, a wave that shows no name, and names only after both nod. The design canvas went back for rework at least 5 times that night, after at least 12 rounds on the earlier Say Hello canvas. In October I ran a four-person end-to-end test. It found more than ten issues, and I fixed them the next day. Outside a Zara Larsson concert, pairs of fans tried the team's version and found it fun and a good icebreaker."
       },
       "ou": {
         "label": "What it produced",
@@ -446,10 +446,10 @@ export const onthebeatCase: CaseRecord = {
           "v": "65 min"
         },
         "m3": {
-          "label": "Participant sessions",
-          "v": "None yet"
+          "label": "People in my end-to-end test",
+          "v": "4"
         },
-        "p": "A phone app, two wristbands and an always-on relay that run without a laptop, in a public repository. Evidence status: there is no record of any participant testing the app. The bands' timing values, such as staying awake for six seconds or a 1.5-second long press, are estimates still to be measured on a wrist. A night on battery, the Plus's front button and a wave-back pressed on the band itself are unverified. Staff-page push notifications arrived on my Android phone on 30 September, with a VPN on. An iPhone clip that disappeared on 6 October was fixed but not retested."
+        "p": "A phone app, two wristbands and an always-on relay that run without a laptop, in a public repository. In October I ran a four-person end-to-end test. It found more than ten issues, and I fixed them the next day. Outside a Zara Larsson concert, pairs of fans tried the team's version and found it fun and a good icebreaker. The bands' timing values, such as staying awake for six seconds or a 1.5-second long press, are estimates still to be measured on a wrist. A night on battery, the Plus's front button and a wave-back pressed on the band itself are unverified. Staff-page push notifications arrived on my Android phone on 30 September, with a VPN on. An iPhone clip that disappeared on 6 October was fixed but not retested."
       },
       "rf": {
         "label": "Reflection",
@@ -503,7 +503,7 @@ export const onthebeatCase: CaseRecord = {
       },
       "te": {
         "label": "测试与迭代",
-        "p": "两类检查，都是我自己做的。真机上，9 月 25 日两支手环经云端中继同时显示 MEET，链路里没有笔记本。软件上，用本机两个测试窗口 Ava 与 Leo 在 9 月 29 日的构建上走一遍：点亮 SAY HI，收到不带名字的挥手，双方点头后才显示名字。当晚设计画布至少返工 5 次，此前的 Say Hello 画布至少 12 轮。这些都不是参与者测试。"
+        "p": "真机上，9 月 25 日两支手环经云端中继同时显示 MEET，链路里没有笔记本。软件上，用本机两个测试窗口 Ava 与 Leo 在 9 月 29 日的构建上走一遍：点亮 SAY HI，收到不带名字的挥手，双方点头后才显示名字。当晚设计画布至少返工 5 次，此前的 Say Hello 画布至少 12 轮。10 月我主持了一场四人端到端测试，测出十多个问题，次日全部修完。在 Zara Larsson 演唱会场外，歌迷两两试用团队的版本，觉得好玩、能破冰。"
       },
       "ou": {
         "label": "产出与边界",
@@ -516,10 +516,10 @@ export const onthebeatCase: CaseRecord = {
           "v": "65 分钟"
         },
         "m3": {
-          "label": "参与者测试",
-          "v": "尚无"
+          "label": "端到端测试人数",
+          "v": "4"
         },
-        "p": "手机 App、两支手环和一台常开的中继，不需要笔记本就能运转，代码在公开仓库里。证据状态：没有任何参与者测试这个 App 的记录。手环的时间参数，例如保持唤醒六秒、长按 1.5 秒，都是估计值，还要戴在手上实测。一晚的电池、Plus 的正面键、在手环上按实体键回挥，都没验证。员工页推送在 9 月 30 日送达过我的 Android 手机，当时开着 VPN。10 月 6 日 iPhone 片段消失的问题修好了，但没有复测。"
+        "p": "手机 App、两支手环和一台常开的中继，不需要笔记本就能运转，代码在公开仓库里。10 月我主持了一场四人端到端测试，测出十多个问题，次日全部修完。在 Zara Larsson 演唱会场外，歌迷两两试用团队的版本，觉得好玩、能破冰。手环的时间参数，例如保持唤醒六秒、长按 1.5 秒，都是估计值，还要戴在手上实测。一晚的电池、Plus 的正面键、在手环上按实体键回挥，都没验证。员工页推送在 9 月 30 日送达过我的 Android 手机，当时开着 VPN。10 月 6 日 iPhone 片段消失的问题修好了，但没有复测。"
       },
       "rf": {
         "label": "反思",
