@@ -1,16 +1,18 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { DiagramViewer } from "@/components/case/DiagramViewer";
 import { HardwareDrawing } from "./HardwareDrawing";
 import type { HardwareSpecimenSlug, ThreeLocale } from "./types";
 import { useWebGLSupport } from "./useWebGLSupport";
 
-const HardwareFieldWebGL = dynamic(
-  () => import("./HardwareFieldWebGL").then((mod) => mod.HardwareFieldWebGL),
-  { ssr: false, loading: () => null }
-);
+const loadModel = () => import("./HardwareFieldWebGL");
+
+const HardwareFieldWebGL = dynamic(() => loadModel().then((mod) => mod.HardwareFieldWebGL), {
+  ssr: false,
+  loading: () => null,
+});
 
 const HARDWARE_SPECS: Record<
   HardwareSpecimenSlug,
@@ -62,6 +64,44 @@ export function HardwareFieldCanvas({
   const webgl = useWebGLSupport(!webglLost);
   const handleContextLost = useCallback(() => setWebglLost(true), []);
   const copy = HARDWARE_SPECS[slug][locale];
+  const stageRef = useRef<HTMLDivElement>(null);
+  const [modelReady, setModelReady] = useState(false);
+  const show3D = webgl.supported && modelReady;
+
+  // The card sits in a folded appendix, so Three.js is downloaded only when the
+  // card comes near the screen. The 2D drawing stays until the download is done,
+  // and stays for good if it fails.
+  useEffect(() => {
+    const stage = stageRef.current;
+    if (!webgl.supported || !stage) return;
+    let gone = false;
+    const load = () =>
+      loadModel().then(
+        () => {
+          if (!gone) setModelReady(true);
+        },
+        () => undefined
+      );
+    if (typeof IntersectionObserver === "undefined") {
+      void load();
+      return () => {
+        gone = true;
+      };
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        io.disconnect();
+        void load();
+      },
+      { rootMargin: "400px" }
+    );
+    io.observe(stage);
+    return () => {
+      gone = true;
+      io.disconnect();
+    };
+  }, [webgl.supported]);
 
   return (
     <aside
@@ -76,14 +116,14 @@ export function HardwareFieldCanvas({
         <p>{copy.summary}</p>
       </div>
 
-      <div className="hardware-field-stage" data-view={webgl.supported ? "3d" : "2d"}>
-        {!webgl.supported && (
+      <div ref={stageRef} className="hardware-field-stage" data-view={show3D ? "3d" : "2d"}>
+        {!show3D && (
           <DiagramViewer label={copy.title} isZh={locale === "zh"}>
             <HardwareDrawing slug={slug} locale={locale} testId="hardware-field-svg" />
           </DiagramViewer>
         )}
 
-        {webgl.supported && (
+        {show3D && (
           <div className="hardware-field-webgl-layer">
             <HardwareFieldWebGL slug={slug} locale={locale} onContextLost={handleContextLost} />
           </div>
