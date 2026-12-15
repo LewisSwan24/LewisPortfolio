@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { CURRENT_PROJECT_SLUGS } from "@/lib/project-routes";
 import styles from "./bundle-observatory.module.css";
 
 export interface TelemetryManifestView {
@@ -89,8 +90,8 @@ export function BundleObservatoryPanel({
       title: isZh ? "未公开项目泄露数" : "Unlisted Slug Leaks",
       value: `${integrity.unlistedLeaks}`,
       note: isZh
-        ? `6 主案公开 / ${integrity.archivalVaultCases} 存档仅限 Vault`
-        : `6 listed / ${integrity.archivalVaultCases} archival vault-only`,
+        ? `${CURRENT_PROJECT_SLUGS.length} 主案公开 / ${integrity.archivalVaultCases} 存档仅限 Vault`
+        : `${CURRENT_PROJECT_SLUGS.length} listed / ${integrity.archivalVaultCases} archival vault-only`,
     },
     {
       id: "css-warnings",

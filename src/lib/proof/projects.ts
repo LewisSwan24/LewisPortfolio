@@ -574,10 +574,10 @@ const hiringConversions: Record<ProofLocale, HiringConversion> = {
     },
     signals: [
       {
-        value: "6",
+        value: "8",
         label: "curated cases with structured tradeoffs",
         detail:
-          "Walkie, Lamplight Nook, Resume Autofill, MazeRunners, On The Beat, and Grassland Iron Tide each document rejected alternatives and limits.",
+          "Walkie, Lamplight Nook, Resume Autofill, MazeRunners, On The Beat, Grassland Iron Tide, Pencil & Rule, and Going Straight each document rejected alternatives and limits.",
       },
       {
         value: "4",
@@ -659,10 +659,10 @@ const hiringConversions: Record<ProofLocale, HiringConversion> = {
     },
     signals: [
       {
-        value: "6",
+        value: "8",
         label: "件精选案例含完整取舍论证",
         detail:
-          "Walkie、Lamplight Nook、Resume Autofill、MazeRunners、On The Beat 与草原铁潮均明确列出否决方案与诚实边界。",
+          "Walkie、Lamplight Nook、Resume Autofill、MazeRunners、On The Beat、草原铁潮、笔与尺和金盆洗手均明确列出否决方案与诚实边界。",
       },
       {
         value: "4",
