@@ -53,14 +53,14 @@ describe("v6.1 HR Content Richness, Natural Copy & Taxonomy Invariants", () => {
       path.join(process.cwd(), "app", "[locale]", "resume", "ResumeActions.tsx"),
       "utf8"
     );
-    const resumePageSource = fs.readFileSync(
-      path.join(process.cwd(), "app", "[locale]", "resume", "page.tsx"),
+    const resumeCopySource = fs.readFileSync(
+      path.join(process.cwd(), "src", "lib", "resume", "resume-copy.ts"),
       "utf8"
     );
     expect(homeSource).toContain("/resume/lewis-dong-resume-");
     expect(homeSource).toContain("feat-actions");
     expect(resumeActionsSource).toContain("/resume/lewis-dong-resume-");
-    expect(resumePageSource).toContain("honours dissertation");
-    expect(resumePageSource).toContain("荣誉毕业论文");
+    expect(resumeCopySource).toContain("honours dissertation");
+    expect(resumeCopySource).toContain("荣誉毕业论文");
   });
 });

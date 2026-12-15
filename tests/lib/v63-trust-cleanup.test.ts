@@ -19,6 +19,7 @@ describe("v6.3 trust cleanup", () => {
       read("app", "[locale]", "contact", "page.tsx"),
       read("app", "[locale]", "hire", "page.tsx"),
       read("app", "[locale]", "resume", "page.tsx"),
+      read("src", "lib", "resume", "resume-copy.ts"),
       read("app", "[locale]", "resume", "ResumeActions.tsx"),
       read("src", "components", "resume", "ResumeComposerClient.tsx"),
     ].join("\n");

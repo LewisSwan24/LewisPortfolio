@@ -3,5 +3,5 @@
   "project": ["app/**", "src/**", "scripts/**", "e2e/**", "tests/**"],
   "ignoreExportsUsedInFile": true,
   "ignoreDependencies": ["eslint-config-next", "lighthouse"],
-  "ignoreBinaries": ["ffmpeg"]
+  "ignoreBinaries": ["ffmpeg", "pdftotext"]
 }
