@@ -79,14 +79,13 @@ describe("v6.0 Platform GA Release Invariants", () => {
     expect(nextConfig).toContain("no-cache, no-store, must-revalidate");
   });
 
-  it("refactors ReadingProgressChapters to GPU scaleX, scroll-timeline support & >=24px hit targets", () => {
+  it("draws article reading progress with GPU scaleX and no chapter list of its own", () => {
     const src = fs.readFileSync(
-      path.join(ROOT, "src", "components", "content", "ReadingProgressChapters.tsx"),
+      path.join(ROOT, "src", "components", "content", "ReadingProgress.tsx"),
       "utf8"
     );
     expect(src).toContain("scaleX(");
-    expect(src).toContain("prefers-reduced-motion");
-    expect(src).toMatch(/min-w-6|min-h-6|minHeight:\s*24|minWidth:\s*24/);
+    expect(src).not.toContain("<nav");
   });
 
   it("aligns README, /llms.txt, /llms-full.txt & MCP manifest at v6.0.0 with zero unlisted leaks", async () => {
