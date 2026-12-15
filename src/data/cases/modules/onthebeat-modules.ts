@@ -61,8 +61,8 @@ export const onthebeatModules: CaseModulesRecord = {
         zh: "Fly.io 中继仅向对端推送「附近有人挥手」（无名字、无照片、无个人主页）。",
       },
       cognitiveFriction: {
-        en: "Whether blind waves genuinely help two strangers start talking at a live gig remains unverified without live participant testing.",
-        zh: "三张卡在实际或模拟演出中是否真能帮陌生人开启对话，因尚未做过参与者实验，仍属诚实未验证假设。",
+        en: "In the studio test, dancing straight away felt abrupt, so the flow now goes match, talk, then play.",
+        zh: "studio 测试中，一上来就跳舞让人觉得突兀，流程因此改成先配对、再聊天、后玩游戏。",
       },
       edgeRecovery: {
         en: "Unanswered waves expire quietly with no nagging follow-ups or unilateral identity leaks.",

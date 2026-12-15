@@ -311,13 +311,13 @@ test.describe("Projects Page", () => {
         await expect(page.locator("#long-form")).toContainText("71 research and testing records");
     });
 
-    test("on the beat detail should state who wrote the code and what is untested", async ({ page }) => {
+    test("on the beat detail should state who wrote the code and how it was tested", async ({ page }) => {
         await page.goto("/projects/onthebeat");
 
         // v6.6 story layout: limits sit under "Results, limits and next steps".
         await expect(page.locator("#outcome-limits h2")).toBeVisible();
         await expect(page.locator("main").getByText(/written and flashed by Claude Code/i).first()).toBeVisible();
-        await expect(page.locator("main").getByText(/no record of any participant testing/i).first()).toBeVisible();
+        await expect(page.locator("main").getByText(/four-person end-to-end test/i).first()).toBeVisible();
         await expect(page.locator(".case-build-evidence img")).toHaveCount(3);
     });
 

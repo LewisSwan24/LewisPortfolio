@@ -138,10 +138,10 @@ const rolePackets: Record<ProofLocale, RolePacket[]> = {
           evidence:
             "On The Beat rejected mocked MEET data and laptop dependency; Resume Autofill leaves open ATS answers blank and locks final Submit to humans.",
           boundary:
-            "On The Beat has no participant gig tests yet; Resume Autofill accuracy on real portals is unmeasured beyond solo use.",
+            "Resume Autofill accuracy on real portals is unmeasured beyond solo use.",
           strongestAnchor: "/projects/autofill#decision-timeline",
           nextValidation:
-            "Run staged gig sessions for On The Beat and multi-applicant portal logs for Resume Autofill.",
+            "Make choosing and skipping clearer in On The Beat, and collect multi-applicant portal logs for Resume Autofill.",
         },
       ],
       interviewQuestions: pickInterviewQuestions("en", [
@@ -285,10 +285,10 @@ const rolePackets: Record<ProofLocale, RolePacket[]> = {
           evidence:
             "On The Beat 拒收了假 MEET 数据与笔记本依赖；Resume Autofill 对开放题留空并锁定人工提交。",
           boundary:
-            "On The Beat 尚无现场参与者试戴；Resume Autofill 仅有作者本人真实投递记录。",
+            "Resume Autofill 仅有作者本人真实投递记录。",
           strongestAnchor: "/projects/autofill#decision-timeline",
           nextValidation:
-            "为 On The Beat 补做模拟演出现场测试，为 Autofill 补充多申请人真实门户日志。",
+            "让 On The Beat 的选择和跳过更显眼，为 Autofill 补充多申请人真实门户日志。",
         },
       ],
       interviewQuestions: pickInterviewQuestions("zh", [

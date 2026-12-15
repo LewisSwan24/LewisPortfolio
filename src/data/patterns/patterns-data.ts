@@ -257,8 +257,8 @@ export function classifyField(
     metricsCeiling: {
       verifiedStatus: "bench-tested",
       summary: {
-        en: "Verified live across StickS3 & StickC Plus via Sydney Fly.io relay (65 min after removing localhost blocker on Sep 25) and Ava/Leo twin windows (Sep 29); no live-gig participant study has run yet.",
-        zh: "已于 9 月 25 日完成脱电脑双真机配对与 9 月 29 日双窗口全流转；尚无真实或模拟演出人群参与者测试。",
+        en: "Verified live across StickS3 & StickC Plus via Sydney Fly.io relay (65 min after removing localhost blocker on Sep 25) and Ava/Leo twin windows (Sep 29), then a four-person end-to-end test in October.",
+        zh: "已于 9 月 25 日完成脱电脑双真机配对与 9 月 29 日双窗口全流转，10 月又做了四人端到端测试。",
       },
     },
     codeSnippet: {
