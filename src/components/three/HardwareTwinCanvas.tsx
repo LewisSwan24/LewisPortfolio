@@ -8,6 +8,7 @@ import {
   mapReplayFrameToHardwareTwin,
   type HardwareZoneId,
 } from "@/lib/replay/hardware-twin-map";
+import { HardwareDrawing } from "./HardwareDrawing";
 import { useWebGLSupport } from "./useWebGLSupport";
 import styles from "./hardware-twin.module.css";
 
@@ -81,6 +82,23 @@ export function HardwareTwinCanvas({
         </div>
 
         <div className={styles.twinControls}>
+          <div className={styles.hudCorner} data-testid="twin-hud-mode">
+            {showWebGL
+              ? isZh
+                ? "WebGL 3D 联动"
+                : "WebGL 3D Live"
+              : webglLost
+                ? isZh
+                  ? "上下文丢失 · 2D 安全降级"
+                  : "Context Lost · 2D Fallback"
+                : webgl.reducedMotion
+                  ? isZh
+                    ? "动态减弱 · 2D 图纸"
+                    : "Reduced Motion · 2D"
+                  : isZh
+                    ? "2D 原理图降级"
+                    : "2D Schematic Fallback"}
+          </div>
           {/* v6.9 (review R22): only offer the switch when it can do something. With
               reduced motion on, or no WebGL, "Restore 3D" toggled state that changed
               nothing; the HUD badge already says why the view is 2D. */}
@@ -115,128 +133,14 @@ export function HardwareTwinCanvas({
         data-fault={mapped.faultState}
         onContextMenu={(e) => e.preventDefault()}
       >
-        <div className={styles.hudCorner} data-testid="twin-hud-mode">
-          {showWebGL
-            ? isZh
-              ? "WebGL 3D 联动"
-              : "WebGL 3D Live"
-            : webglLost
-              ? isZh
-                ? "上下文丢失 · 2D 安全降级"
-                : "Context Lost · 2D Fallback"
-              : webgl.reducedMotion
-                ? isZh
-                  ? "动态减弱 · 2D 图纸"
-                  : "Reduced Motion · 2D"
-                : isZh
-                  ? "2D 原理图降级"
-                  : "2D Schematic Fallback"}
-        </div>
-
-        <svg
-          viewBox="0 0 320 180"
-          className={styles.svgStage}
-          data-testid="hardware-twin-svg"
-          aria-hidden="true"
-          style={{ opacity: showWebGL ? 0.14 : 1 }}
-        >
-          <rect
-            x="18"
-            y="16"
-            width="284"
-            height="148"
-            rx="6"
-            fill="none"
-            stroke="currentColor"
-            strokeOpacity="0.18"
-            strokeDasharray="3 3"
+        {!showWebGL && (
+          <HardwareDrawing
+            slug={slug}
+            activeZoneId={activeZoneId}
+            faultState={mapped.faultState}
+            locale={locale}
           />
-
-          {slug === "walkie" && (
-            <g>
-              <rect
-                x="116"
-                y="36"
-                width="88"
-                height="108"
-                rx="6"
-                fill="none"
-                stroke="currentColor"
-                strokeOpacity="0.5"
-                strokeWidth="1.5"
-              />
-              <rect
-                x="136"
-                y="88"
-                width="48"
-                height="32"
-                rx="3"
-                fill="none"
-                stroke="currentColor"
-                strokeOpacity="0.55"
-              />
-              <ellipse
-                cx="160"
-                cy="90"
-                rx="96"
-                ry="42"
-                fill="none"
-                stroke="currentColor"
-                strokeOpacity="0.28"
-                strokeDasharray="4 4"
-              />
-            </g>
-          )}
-
-          {slug === "maze" && (
-            <g>
-              <rect
-                x="64"
-                y="42"
-                width="192"
-                height="96"
-                rx="4"
-                fill="none"
-                stroke="currentColor"
-                strokeOpacity="0.5"
-                strokeWidth="1.5"
-              />
-              <circle cx="122" cy="90" r="24" fill="none" stroke="currentColor" strokeOpacity="0.5" />
-              <circle cx="198" cy="90" r="24" fill="none" stroke="currentColor" strokeOpacity="0.5" />
-              <line x1="160" y1="42" x2="160" y2="138" stroke="currentColor" strokeOpacity="0.5" />
-            </g>
-          )}
-
-          {slug === "onthebeat" && (
-            <g>
-              <circle cx="110" cy="90" r="22" fill="none" stroke="currentColor" strokeOpacity="0.55" strokeWidth="1.5" />
-              <circle cx="210" cy="90" r="22" fill="none" stroke="currentColor" strokeOpacity="0.55" strokeWidth="1.5" />
-              <ellipse
-                cx="160"
-                cy="90"
-                rx="92"
-                ry="44"
-                fill="none"
-                stroke="currentColor"
-                strokeOpacity="0.35"
-                strokeDasharray="4 4"
-              />
-            </g>
-          )}
-
-          <rect
-            x={activeZone.svgFocus.x}
-            y={activeZone.svgFocus.y}
-            width={activeZone.svgFocus.w}
-            height={activeZone.svgFocus.h}
-            rx="5"
-            fill={mapped.faultState === "fault" ? "var(--danger)" : mapped.faultState === "recovered" ? "var(--text)" : "var(--accent)"}
-            fillOpacity="0.22"
-            stroke={mapped.faultState === "fault" ? "var(--danger)" : mapped.faultState === "recovered" ? "var(--text)" : "var(--accent)"}
-            strokeWidth="2"
-            data-testid="twin-svg-focus-box"
-          />
-        </svg>
+        )}
 
         {showWebGL && (
           <div className={styles.webglWrap}>

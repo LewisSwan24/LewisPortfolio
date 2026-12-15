@@ -136,7 +136,7 @@ export const DEFENSE_DRILLS: readonly DefenseDrill[] = [
       zh: "开发者离开桌面走动时，根本没条件在 1.14 寸小屏上盲点弹窗。批准固定在前键，拒绝/中断固定在侧键。靠实体键帽的位置差异，盲操也能准确区分，从物理触觉上切断误批准。",
     },
     verificationReceipt: {
-      en: "Verify Walkie GPIO37/39 dual-key twin and USB-DTR preemption",
+      en: "Verify Walkie G11/G12 dual-key twin and USB-DTR preemption",
       zh: "核查 Walkie 双键数字孪生与 USB 抢占链路",
     },
     evidenceHref: "/studio/replay?track=walkie",

@@ -130,12 +130,12 @@ export const REPLAY_TRACES: readonly ReplayTrace[] = [
         faultState: "nominal",
         rawHex: "AA 55 05 00 52 45 43 41 50 5F 44 4F 4E 45 00 02",
         decodedFields: [
-          { key: "recapLines", value: "3 (1.14in OLED)" },
+          { key: "recapLines", value: "3 (1.14in LCD)" },
           { key: "ttsStatus", value: "DELIVERED" },
           { key: "nextState", value: "IDLE_READY" },
         ],
         humanSummary: {
-          en: "Watch speaks concise two-sentence recap and locks 3-line summary on OLED until next Front Key hold.",
+          en: "Watch speaks concise two-sentence recap and locks 3-line summary on screen until next Front Key hold.",
           zh: "手表播报两句话的精简结论，小屏定格三行摘要，静待下一次按住讲话。",
         },
         invariantCheck: {
@@ -235,7 +235,7 @@ export const REPLAY_TRACES: readonly ReplayTrace[] = [
       {
         id: "w-flt-5",
         timestampMs: 2980,
-        channel: "UI / OLED",
+        channel: "UI / LCD",
         stateLabel: { en: "Ready for Clean Retry", zh: "归位就绪等待重录" },
         signalLevel: 82,
         faultState: "recovered",
@@ -283,7 +283,7 @@ export const REPLAY_TRACES: readonly ReplayTrace[] = [
       {
         id: "m-nom-1",
         timestampMs: 0,
-        channel: "WRISTBAND / ADC",
+        channel: "WRISTBAND / PADS",
         stateLabel: { en: "Co-Touch Axis Coupling", zh: "同色双人腕带导电接通" },
         signalLevel: 70,
         faultState: "nominal",
@@ -700,7 +700,7 @@ export const REPLAY_TRACES: readonly ReplayTrace[] = [
       {
         id: "o-flt-4",
         timestampMs: 3100,
-        channel: "BAND / OLED",
+        channel: "BAND / LCD",
         stateLabel: { en: "Quiet Return to Card 1", zh: "静默退回待机卡片" },
         signalLevel: 44,
         faultState: "recovered",

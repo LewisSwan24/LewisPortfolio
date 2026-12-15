@@ -17,7 +17,6 @@ export interface HardwareZoneSpec {
   pinOrBus: string;
   label: { en: string; zh: string };
   role: { en: string; zh: string };
-  svgFocus: { x: number; y: number; w: number; h: number };
 }
 
 export interface HardwareTwinRenderState {
@@ -45,23 +44,21 @@ export const HARDWARE_TWIN_ZONES: Record<
   walkie: [
     {
       id: "chassis",
-      pinOrBus: "ESP32-S3 / ST7789 OLED",
-      label: { en: "Core MCU & OLED", zh: "主控与 OLED 状态屏" },
+      pinOrBus: "M5StickS3 · ST7789P3 LCD",
+      label: { en: "Body & Screen", zh: "机身与屏幕" },
       role: {
         en: "Displays three-way transport diagnostics and frames 16 kHz / 4-bit ADPCM turns.",
         zh: "显示三段式链路自检，并负责 16 kHz 语音压缩与状态调度。",
       },
-      svgFocus: { x: 116, y: 36, w: 88, h: 52 },
     },
     {
       id: "front-key",
-      pinOrBus: "GPIO37 Front / GPIO39 Side IRQ",
+      pinOrBus: "KEY1 G11 · KEY2 G12",
       label: { en: "Dual-Key Approval Gate", zh: "实体双键审批门禁" },
       role: {
-        en: "Physical thumb tactile lock separates destructive approval (Front) from abort/hold-to-talk (Side).",
-        zh: "前键实体确认高风险动作，侧键负责按住说话与拒批，靠触觉防误触。",
+        en: "Hold the front key to talk and press it to allow. Press the side key to deny, and the two are told apart by touch.",
+        zh: "按住前键说话，短按前键允许；短按侧键拒绝。两个键在不同的面上，不看屏幕也摸得出来。",
       },
-      svgFocus: { x: 132, y: 88, w: 56, h: 42 },
     },
     {
       id: "usb-relay",
@@ -71,71 +68,64 @@ export const HARDWARE_TWIN_ZONES: Record<
         en: "USB DTR cable preempts Wi-Fi relay deterministically; off-cable frames seal under 12B nonces.",
         zh: "插线即由 DTR 硬切直连；离桌则封入 12 字节随机 Nonce 经加密中继送达。",
       },
-      svgFocus: { x: 66, y: 50, w: 188, h: 80 },
     },
   ],
   maze: [
     {
       id: "tray",
-      pinOrBus: "5-Ch Matrix / Web Serial",
-      label: { en: "Shared Coordinate Tray", zh: "四象限共用触点底盘" },
+      pinOrBus: "12 × 12 cells · ±30°",
+      label: { en: "Tilting Maze Plate", zh: "可倾斜的迷宫盘" },
       role: {
-        en: "Maps paired wristband vectors into physical maze clearance without blocking camera views.",
-        zh: "把两名玩家的腕带合力映射为迷宫位移，让实体碰撞反馈直观清晰。",
+        en: "A clear plate 60 cm wide with 5 cm walls, hung inside a clear frame. The frame tips one way and the plate tips the other.",
+        zh: "边长 60 厘米的透明迷宫盘，墙高 5 厘米，装在透明外框里。外框管左右，内盘管前后。",
       },
-      svgFocus: { x: 64, y: 42, w: 192, h: 96 },
     },
     {
       id: "wristband-a",
-      pinOrBus: "ADC A0 · Player A Band",
-      label: { en: "Conductive Wristband A", zh: "导电腕带 A（水平轴）" },
+      pinOrBus: "Uno D2–D5 → servo D12",
+      label: { en: "Hand Straps, Frame Axis", zh: "手带一组 · 外框轴" },
       role: {
-        en: "Holds only one movement axis so two players look up and synchronize physical pace.",
-        zh: "只控制单向坐标轴，迫使共处一室的两名玩家抬头对话协作。",
+        en: "Two players touch matching straps and the outer servo tips the frame one degree every 35 ms. Let go and it stays.",
+        zh: "两名玩家的同色手带相碰，外框舵机每 35 毫秒转一度；松开就停在原处。",
       },
-      svgFocus: { x: 92, y: 62, w: 60, h: 56 },
     },
     {
       id: "wristband-b",
-      pinOrBus: "ADC A1 · Servo Guard",
-      label: { en: "Wristband B & Servo Uno", zh: "导电腕带 B 与舵机 Uno" },
+      pinOrBus: "Uno D6, D7, A0, A1 → servo D11",
+      label: { en: "Hand Straps, Plate Axis", zh: "手带二组 · 内盘轴" },
       role: {
-        en: "Drives the other axis. Tilt servos run on a separate Uno; all boards share one ground.",
-        zh: "驱动另一条轴。倾斜舵机跑在单独的 Uno 上，所有板子共地。",
+        en: "The dotted straps drive the inner servo. Both servos run on their own Uno, and all boards share one ground.",
+        zh: "带圆点的手带驱动内盘舵机。两个舵机都跑在单独的一块 Uno 上，所有板子共地。",
       },
-      svgFocus: { x: 168, y: 62, w: 60, h: 56 },
     },
     {
       id: "ir-gate",
-      pinOrBus: "FC-51 IR[04] · 3-Sample Debounce",
-      label: { en: "Infrared Gate Sensor", zh: "三次取样红外去抖门柱" },
+      pinOrBus: "Mega A0–A9 · 10 × FC-51",
+      label: { en: "Infrared Sensors", zh: "盘底红外传感器" },
       role: {
         en: "Counts a pass only after three consecutive samples, then cools down for 400 ms, so one ball pass scores once.",
         zh: "连续三次取样都被遮断才算一次经过，之后冷却 400 ms，一次过球只记一次分。",
       },
-      svgFocus: { x: 140, y: 38, w: 40, h: 104 },
     },
   ],
   onthebeat: [
     {
       id: "band-a",
-      pinOrBus: "Side Key · Anon Hold",
-      label: { en: "Local Wearable Beacon", zh: "本地手环与盲操侧键" },
+      pinOrBus: "M5StickC Plus · G37 / G39",
+      label: { en: "StickC Plus Band", zh: "StickC Plus 手环" },
       role: {
         en: "Broadcasts coarse anonymous status with one thumb press while concealing personal identifiers.",
         zh: "单键即可发出低功耗匿名信号，在盲操下严格锁死身份信息。",
       },
-      svgFocus: { x: 84, y: 64, w: 52, h: 52 },
     },
     {
       id: "band-b",
-      pinOrBus: "Fly.io WSS · Mutual Nod",
-      label: { en: "Peer Beacon & Reveal Gate", zh: "对端信标与双向揭示门" },
+      pinOrBus: "M5StickS3 · G11 / G12",
+      label: { en: "StickS3 Band", zh: "StickS3 手环" },
       role: {
         en: "Reveals first names and where to meet only after reciprocal confirmation, then shows the same two-digit number on both bands.",
         zh: "双方都确认后才显示名字和碰面地点，随后两支手环显示同一个两位数编号。",
       },
-      svgFocus: { x: 184, y: 64, w: 52, h: 52 },
     },
     {
       id: "rssi-ring",
@@ -145,7 +135,6 @@ export const HARDWARE_TWIN_ZONES: Record<
         en: "Names an area only when a marker is heard at -56 dBm or louder; a knock between two bands needs -45 dBm.",
         zh: "标记信号达到 -56 dBm 或更强才说出所在区域；两支手环相碰要 -45 dBm 才算数。",
       },
-      svgFocus: { x: 68, y: 46, w: 184, h: 88 },
     },
   ],
 };

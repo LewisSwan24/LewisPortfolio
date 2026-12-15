@@ -38,7 +38,7 @@ test.describe("v5.8 Bidirectional 3D Hardware Digital Twin", () => {
     await toggle.waitFor({ timeout: 5000 }).catch(() => {});
     if (await toggle.count()) await toggle.click();
     await expect(twinPanel).toHaveAttribute("data-render-mode", "svg-fallback");
-    await expect(page.getByTestId("twin-svg-focus-box")).toBeVisible();
+    await expect(page.getByTestId("hardware-twin-svg").locator('[data-zone="ir-gate"]')).toHaveAttribute("data-active", "true");
 
     expect(errors).toEqual([]);
   });
