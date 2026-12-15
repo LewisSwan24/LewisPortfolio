@@ -18,6 +18,7 @@ const ZH_TWINS = new Set([
   "/projects/going-straight/03-small-games.jpg",
   "/projects/going-straight/05-play.mp4",
   "/projects/going-straight/05-play-poster.jpg",
+  "/projects/primers/02-three-runs.jpg",
 ]);
 
 export function localizeMediaSrc(src: string, locale: string): string {

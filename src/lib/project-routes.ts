@@ -13,6 +13,7 @@ export const CURRENT_PROJECT_SLUGS = [
   "walkie",
   "pencil-and-rule",
   "going-straight",
+  "primers",
   "fencepost",
 ] as const;
 
@@ -33,7 +34,7 @@ export const UNLISTED_PROJECT_SLUGS: readonly CurrentProjectSlug[] = [
   "spectra",
   "rules",
   "gapmapper",
-  // Curated public portfolio focuses on 6 core cases; these
+  // Curated public portfolio focuses on the listed cases; these
   // four remain buildable and reachable by direct link with noindex.
   "fencepost",
   "connect",
@@ -114,6 +115,10 @@ export const PROJECT_OG_COPY: Record<
   "going-straight": {
     title: "Going Straight",
     oneLiner: "A top assassin quits and comes back as a teacher. Story game, 70 parts.",
+  },
+  primers: {
+    title: "Primers",
+    oneLiner: "Short 3D lessons on things you can't see or safely practise.",
   },
   "pencil-and-rule": {
     title: "Pencil & Rule",

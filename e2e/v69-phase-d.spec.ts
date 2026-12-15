@@ -252,7 +252,8 @@ test.describe("D04 tap targets are at least 24px", () => {
     );
     expect(rows.length).toBeGreaterThan(0);
     for (const r of rows) {
-      expect(r.box, JSON.stringify(r)).toBeGreaterThanOrEqual(18);
+      // 17.5: the same sub-pixel rounding as above (e.g. 17.9999).
+      expect(r.box, JSON.stringify(r)).toBeGreaterThanOrEqual(17.5);
       expect(r.row, JSON.stringify(r)).toBeGreaterThanOrEqual(24);
     }
   });

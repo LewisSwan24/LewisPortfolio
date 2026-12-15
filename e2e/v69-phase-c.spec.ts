@@ -20,7 +20,7 @@ async function open(browser: Browser, path: string, opts: object = DESKTOP) {
 /** Names and code that stay in English on Chinese pages. */
 const KEEP_ENGLISH = [
   // case, product and tool names
-  /^(Walkie|MazeRunners|Lamplight( Nook)?|Resume Autofill|Autofill|On The Beat|Grassland( Iron Tide)?|UQ Connect|PriceWise|Fencepost|Lewis Dong|GitHub|Figma|Miro|GSAP|Three\.js|Arduino Mega|ESP32 \/ M5StickS3|Web Serial|Phaser \/ Canvas|TypeScript|React \/ Next\.js|Tailwind CSS|Playwright \/ Vitest|Next\.js|ESP32-S3|Service Worker|Claude Code|Fly\.io)$/,
+  /^(Walkie|MazeRunners|Lamplight( Nook)?|Resume Autofill|Autofill|On The Beat|Grassland( Iron Tide)?|UQ Connect|PriceWise|Fencepost|Primers|Lewis Dong|GitHub|Figma|Miro|GSAP|Three\.js|Arduino Mega|ESP32 \/ M5StickS3|Web Serial|Phaser \/ Canvas|TypeScript|React \/ Next\.js|Tailwind CSS|Playwright \/ Vitest|Next\.js|ESP32-S3|Service Worker|Claude Code|Fly\.io)$/,
   // case slugs used as tags
   /^(walkie|maze|autofill|lamplight|onthebeat|grassland|fencepost)( \/ (walkie|maze|autofill|lamplight|onthebeat|grassland))?$/,
   // fonts, easing curves, tokens

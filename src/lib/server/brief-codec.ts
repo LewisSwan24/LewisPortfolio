@@ -22,7 +22,7 @@ function signPayload(encoded: string, secret: string): string {
 }
 
 export function generateShortBriefId(): string {
-  return randomBytes(6).toString("base64url");
+  return randomBytes(6).toString("hex");
 }
 
 export function isShortBriefId(id: string): boolean {

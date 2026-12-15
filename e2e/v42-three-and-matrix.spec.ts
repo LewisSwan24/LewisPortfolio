@@ -29,14 +29,14 @@ test.describe("Shared Three.js Specimen Kernel, DecisionComparator & Essay #1", 
     const comparator = page.locator("#decision-comparator");
     await comparator.scrollIntoViewIfNeeded();
     await expect(comparator.getByRole("columnheader", { name: /Human tension/i })).toBeVisible();
-    await expect(comparator.getByTestId("comparator-row")).toHaveCount(8);
+    await expect(comparator.getByTestId("comparator-row")).toHaveCount(9);
 
     await page.setViewportSize({ width: 375, height: 812 });
     const overflow = await page.evaluate(
       () => document.documentElement.scrollWidth - window.innerWidth
     );
     expect(overflow).toBeLessThanOrEqual(0);
-    await expect(comparator.locator("details.comparator-accordion")).toHaveCount(8);
+    await expect(comparator.locator("details.comparator-accordion")).toHaveCount(9);
   });
 
   test("/projects/grassland and /projects/onthebeat run interactive simulators cleanly", async ({
@@ -56,8 +56,9 @@ test.describe("Shared Three.js Specimen Kernel, DecisionComparator & Essay #1", 
 
     // v6.6: the hardware scene sits in the collapsed appendix; the hash opens it.
     await page.goto("/en/projects/onthebeat#for-interviewers", { waitUntil: "networkidle" });
-    const hardwareSvg = page.getByTestId("hardware-field-svg");
-    await expect(hardwareSvg).toBeVisible();
+    // The 2D drawing, or the 3D model where WebGL runs.
+    const hardware = page.getByTestId("hardware-field-svg").or(page.getByTestId("hardware-twin-webgl"));
+    await expect(hardware).toBeVisible();
 
     const otbSim = page.locator("#interactive-demo[data-simulator-id='onthebeat-handshake']");
     await otbSim.scrollIntoViewIfNeeded();

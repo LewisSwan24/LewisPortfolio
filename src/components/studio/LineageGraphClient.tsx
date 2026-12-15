@@ -14,16 +14,16 @@ import styles from "./lineage-graph.module.css";
 
 const COLUMN_HEADERS: ReadonlyArray<{
   layer: LineageLayer;
-  x: number;
+  number: string;
   en: string;
   zh: string;
 }> = [
   // v6.9 (review R02): the counts come from the graph's nodes, not the label.
   // They were typed in, and the vault one said 8 after the vault went to 7.
-  { layer: "vault", x: 24, en: "01 · Archive Vault", zh: "01 · 演进档案馆" },
-  { layer: "flagship", x: 304, en: "02 · Flagship Builds", zh: "02 · 公开旗舰" },
-  { layer: "pattern", x: 584, en: "03 · Patterns", zh: "03 · 模式图谱" },
-  { layer: "cluster", x: 864, en: "04 · Monograph Clusters", zh: "04 · 专文聚类" },
+  { layer: "vault", number: "01", en: "Archive Vault", zh: "演进档案馆" },
+  { layer: "flagship", number: "02", en: "Flagship Builds", zh: "公开旗舰" },
+  { layer: "pattern", number: "03", en: "Patterns", zh: "模式图谱" },
+  { layer: "cluster", number: "04", en: "Monograph Clusters", zh: "专文聚类" },
 ];
 
 const LAYER_ZH: Record<string, string> = {
@@ -44,6 +44,9 @@ const STATUS_FILTERS: ReadonlyArray<{
   { id: "synthetic-gate", en: "Synthetic Gate", zh: "合成自动化门禁" },
   { id: "unverified-hypothesis", en: "Unverified Gaps Only", zh: "仅高亮未测空白" },
 ];
+
+/** A place on the drawing as a share of its size, so the graph scales to the page. */
+const share = (value: number, of: number) => `${((value / of) * 100).toFixed(3)}%`;
 
 export function LineageGraphClient({
   graph,
@@ -112,6 +115,49 @@ export function LineageGraphClient({
     }
   };
 
+  const renderNode = (node: LineageNode) => {
+    const isFocus = node.id === selectedNode.id;
+    const matchesFilter = statusFilter === "all" || node.verifiedStatus === statusFilter;
+    const state = isFocus
+      ? "focus"
+      : !matchesFilter
+        ? "dimmed"
+        : activeTrace.nodeIds.has(node.id)
+          ? "connected"
+          : "idle";
+
+    return (
+      <button
+        key={node.id}
+        ref={(el) => {
+          nodeButtonRefs.current[node.id] = el;
+        }}
+        type="button"
+        data-testid={`graph-node-${node.id}`}
+        data-state={state}
+        aria-pressed={isFocus}
+        className={styles.nodeBtn}
+        style={
+          {
+            "--x": share(node.x, graph.viewBox.width),
+            "--y": share(node.y, graph.viewBox.height),
+            "--w": share(node.width, graph.viewBox.width),
+            "--h": share(node.height, graph.viewBox.height),
+          } as React.CSSProperties
+        }
+        onClick={() => setSelectedId(node.id)}
+        onKeyDown={(e) => handleNodeKeyDown(e, node)}
+      >
+        <span className={styles.nodeMeta}>
+          {node.isArchivedUnlisted ? (isZh ? "归档复盘" : "archived") : statusText(node.verifiedStatus)}
+        </span>
+        <span className={styles.nodeTitle} data-node-title>
+          {node.title[locale]}
+        </span>
+      </button>
+    );
+  };
+
   return (
     <div className={styles.shell}>
       <div className={styles.controlsBar}>
@@ -160,98 +206,56 @@ export function LineageGraphClient({
         </div>
       </div>
 
-      <div className={styles.splitLayout}>
+      <div className={styles.stack}>
         {viewMode === "split" ? (
           <div
-            className={styles.canvasScroller}
+            className={styles.canvas}
+            data-testid="graph-canvas"
             role="region"
             aria-label={isZh ? "四层设计关联图" : "Four-layer design lineage graph"}
           >
-            <div className={styles.canvasStage}>
-              <div className={styles.colHeaderRow} aria-hidden="true">
-                {COLUMN_HEADERS.map((col) => (
-                  <span key={col.layer} className={styles.colHeader} style={{ left: col.x }}>
-                    {col[locale]} ({graph.nodes.filter((n) => n.layer === col.layer).length})
-                  </span>
-                ))}
-              </div>
-
-              <svg
-                className={styles.edgeSvg}
-                viewBox={`0 0 ${graph.viewBox.width} ${graph.viewBox.height}`}
-                aria-hidden="true"
-              >
-                {graph.edges.map((edge) => {
-                  const inTrace = activeTrace.edgeIds.has(edge.id);
-                  const fromNode = nodeMap.get(edge.from);
-                  const toNode = nodeMap.get(edge.to);
-                  const matchesStatus =
-                    statusFilter === "all" ||
-                    fromNode?.verifiedStatus === statusFilter ||
-                    toNode?.verifiedStatus === statusFilter;
-                  const cls = inTrace
-                    ? `${styles.edgePath} ${styles.edgePathActive}`
-                    : !matchesStatus
-                      ? `${styles.edgePath} ${styles.edgePathDimmed}`
-                      : styles.edgePath;
-                  return <path key={edge.id} d={edge.pathD} className={cls} />;
-                })}
-              </svg>
-
-              {graph.nodes.map((node) => {
-                const isFocus = node.id === selectedNode.id;
-                const inTrace = activeTrace.nodeIds.has(node.id);
-                const matchesFilter =
-                  statusFilter === "all" || node.verifiedStatus === statusFilter;
-
-                const state = isFocus
-                  ? "focus"
-                  : inTrace && matchesFilter
-                    ? "connected"
-                    : !matchesFilter
-                      ? "dimmed"
-                      : "idle";
-
-                return (
-                  <button
-                    key={node.id}
-                    ref={(el) => {
-                      nodeButtonRefs.current[node.id] = el;
-                    }}
-                    type="button"
-                    data-testid={`graph-node-${node.id}`}
-                    data-state={state}
-                    aria-pressed={isFocus}
-                    className={styles.nodeBtn}
-                    style={{
-                      left: node.x,
-                      top: node.y,
-                      width: node.width,
-                      height: node.height,
-                    }}
-                    onClick={() => setSelectedId(node.id)}
-                    onKeyDown={(e) => handleNodeKeyDown(e, node)}
-                  >
-                    <span className={styles.nodeMeta}>
-                      <span>{layerText(node.layer)}</span>
-                      <span>
-                        {node.isArchivedUnlisted
-                          ? isZh
-                            ? "归档复盘"
-                            : "archived"
-                          : statusText(node.verifiedStatus)}
-                      </span>
-                    </span>
-                    <span className={styles.nodeTitle}>{node.title[locale]}</span>
-                  </button>
-                );
+            <svg
+              className={styles.edgeSvg}
+              viewBox={`0 0 ${graph.viewBox.width} ${graph.viewBox.height}`}
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              {graph.edges.map((edge) => {
+                const inTrace = activeTrace.edgeIds.has(edge.id);
+                const matchesStatus =
+                  statusFilter === "all" ||
+                  nodeMap.get(edge.from)?.verifiedStatus === statusFilter ||
+                  nodeMap.get(edge.to)?.verifiedStatus === statusFilter;
+                const cls = inTrace
+                  ? `${styles.edgePath} ${styles.edgePathActive}`
+                  : !matchesStatus
+                    ? `${styles.edgePath} ${styles.edgePathDimmed}`
+                    : styles.edgePath;
+                return <path key={edge.id} d={edge.pathD} className={cls} />;
               })}
-            </div>
+            </svg>
+
+            {COLUMN_HEADERS.map((col) => {
+              const colNodes = graph.nodes.filter((n) => n.layer === col.layer);
+              return (
+                <div key={col.layer} className={styles.column}>
+                  <span
+                    className={styles.colHeader}
+                    style={{ "--x": share(colNodes[0]?.x ?? 0, graph.viewBox.width) } as React.CSSProperties}
+                    aria-hidden="true"
+                  >
+                    <span className={styles.colNumber}>{col.number} · </span>
+                    {col[locale]} ({colNodes.length})
+                  </span>
+                  <div className={styles.columnNodes}>{colNodes.map(renderNode)}</div>
+                </div>
+              );
+            })}
           </div>
         ) : (
           <div className={styles.tableWrap}>
             <table className={styles.matrixTable}>
-              <caption className="visually-hidden">
+              <caption className="sr-only">
                 {isZh ? "节点关联列表" : "Lineage node matrix"}
               </caption>
               <thead>
@@ -298,6 +302,9 @@ export function LineageGraphClient({
             <p className="prose" style={{ marginTop: 6 }}>
               {selectedNode.summary[locale]}
             </p>
+            <Link href={selectedNode.href} className="btn btn-primary" style={{ minHeight: 38, marginTop: 14 }}>
+              {isZh ? "查看该节点源记录 →" : "Open Source Record →"}
+            </Link>
           </div>
 
           <div className={styles.gapCallout}>
@@ -306,14 +313,6 @@ export function LineageGraphClient({
             </strong>
             {selectedNode.honestGap[locale]}
           </div>
-
-          <Link
-            href={selectedNode.href}
-            className="btn btn-primary"
-            style={{ minHeight: 38, justifySelf: "start" }}
-          >
-            {isZh ? "查看该节点源记录 →" : "Open Source Record →"}
-          </Link>
 
           <div className={styles.inspectorSection}>
             <span className="eyebrow">
@@ -388,7 +387,7 @@ export function LineageGraphClient({
       {viewMode === "split" && (
         <div className={styles.tableWrap} data-testid="graph-adjacency-table">
           <table className={styles.matrixTable}>
-            <caption className="visually-hidden">
+            <caption className="sr-only">
               {isZh ? "跨层关联同步索引表" : "Synchronized lineage adjacency matrix"}
             </caption>
             <thead>

@@ -1,14 +1,18 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { DiagramViewer } from "@/components/case/DiagramViewer";
+import { HardwareDrawing } from "./HardwareDrawing";
 import type { HardwareSpecimenSlug, ThreeLocale } from "./types";
 import { useWebGLSupport } from "./useWebGLSupport";
 
-const HardwareFieldWebGL = dynamic(
-  () => import("./HardwareFieldWebGL").then((mod) => mod.HardwareFieldWebGL),
-  { ssr: false, loading: () => null }
-);
+const loadModel = () => import("./HardwareFieldWebGL");
+
+const HardwareFieldWebGL = dynamic(() => loadModel().then((mod) => mod.HardwareFieldWebGL), {
+  ssr: false,
+  loading: () => null,
+});
 
 const HARDWARE_SPECS: Record<
   HardwareSpecimenSlug,
@@ -58,7 +62,46 @@ export function HardwareFieldCanvas({
 }) {
   const [webglLost, setWebglLost] = useState(false);
   const webgl = useWebGLSupport(!webglLost);
+  const handleContextLost = useCallback(() => setWebglLost(true), []);
   const copy = HARDWARE_SPECS[slug][locale];
+  const stageRef = useRef<HTMLDivElement>(null);
+  const [modelReady, setModelReady] = useState(false);
+  const show3D = webgl.supported && modelReady;
+
+  // The card sits in a folded appendix, so Three.js is downloaded only when the
+  // card comes near the screen. The 2D drawing stays until the download is done,
+  // and stays for good if it fails.
+  useEffect(() => {
+    const stage = stageRef.current;
+    if (!webgl.supported || !stage) return;
+    let gone = false;
+    const load = () =>
+      loadModel().then(
+        () => {
+          if (!gone) setModelReady(true);
+        },
+        () => undefined
+      );
+    if (typeof IntersectionObserver === "undefined") {
+      void load();
+      return () => {
+        gone = true;
+      };
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        io.disconnect();
+        void load();
+      },
+      { rootMargin: "400px" }
+    );
+    io.observe(stage);
+    return () => {
+      gone = true;
+      io.disconnect();
+    };
+  }, [webgl.supported]);
 
   return (
     <aside
@@ -73,40 +116,16 @@ export function HardwareFieldCanvas({
         <p>{copy.summary}</p>
       </div>
 
-      <div className="hardware-field-stage">
-        <svg
-          viewBox="0 0 320 180"
-          className="hardware-field-svg"
-          data-testid="hardware-field-svg"
-          aria-hidden="true"
-          style={{ opacity: webgl.supported ? 0 : 1 }}
-        >
-          <rect x="24" y="20" width="272" height="140" fill="none" stroke="currentColor" strokeOpacity="0.18" strokeDasharray="3 3" />
-          {slug === "walkie" && (
-            <g>
-              <rect x="116" y="36" width="88" height="108" rx="4" fill="none" stroke="var(--accent)" strokeWidth="1.5" />
-              <rect x="136" y="88" width="48" height="32" rx="2" fill="var(--accent)" fillOpacity="0.18" stroke="var(--accent)" />
-            </g>
-          )}
-          {slug === "maze" && (
-            <g>
-              <rect x="64" y="42" width="192" height="96" fill="none" stroke="var(--accent)" strokeWidth="1.5" />
-              <circle cx="122" cy="90" r="24" fill="none" stroke="currentColor" strokeOpacity="0.65" />
-              <circle cx="198" cy="90" r="24" fill="none" stroke="var(--accent)" />
-            </g>
-          )}
-          {slug === "onthebeat" && (
-            <g>
-              <circle cx="110" cy="90" r="22" fill="none" stroke="var(--accent)" strokeWidth="1.5" />
-              <circle cx="210" cy="90" r="22" fill="none" stroke="currentColor" strokeOpacity="0.65" strokeWidth="1.5" />
-              <ellipse cx="160" cy="90" rx="92" ry="44" fill="none" stroke="var(--accent)" strokeOpacity="0.32" strokeDasharray="4 4" />
-            </g>
-          )}
-        </svg>
+      <div ref={stageRef} className="hardware-field-stage" data-view={show3D ? "3d" : "2d"}>
+        {!show3D && (
+          <DiagramViewer label={copy.title} isZh={locale === "zh"}>
+            <HardwareDrawing slug={slug} locale={locale} testId="hardware-field-svg" />
+          </DiagramViewer>
+        )}
 
-        {webgl.supported && (
+        {show3D && (
           <div className="hardware-field-webgl-layer">
-            <HardwareFieldWebGL slug={slug} onContextLost={() => setWebglLost(true)} />
+            <HardwareFieldWebGL slug={slug} locale={locale} onContextLost={handleContextLost} />
           </div>
         )}
       </div>

@@ -50,4 +50,44 @@ test.describe("v5.7 Causal Lineage Knowledge Graph (/vault#lineage-graph)", () =
     );
     expect(overflow).toBeLessThanOrEqual(1);
   });
+
+  for (const [name, width, height] of [
+    ["laptop", 1280, 720],
+    ["tablet", 820, 1180],
+    ["phone", 375, 812],
+  ] as const) {
+    test(`the whole graph is in view on a ${name}`, async ({ page }) => {
+      await page.setViewportSize({ width, height });
+      for (const path of ["/vault#lineage-graph", "/zh/vault#lineage-graph"]) {
+        await page.goto(path, { waitUntil: "networkidle" });
+        const canvas = page.getByTestId("graph-canvas");
+        await expect(canvas).toBeVisible();
+        const seen = await canvas.evaluate((el) => {
+          const frame = el.getBoundingClientRect();
+          const nodes = [...el.querySelectorAll<HTMLElement>('[data-testid^="graph-node-"]')];
+          const boxes = nodes.map((n) => n.getBoundingClientRect());
+          return {
+            count: nodes.length,
+            height: frame.height,
+            hidden: el.scrollWidth - el.clientWidth,
+            outside: nodes.filter((_, i) => {
+              const b = boxes[i]!;
+              return b.left < frame.left || b.right > frame.right || b.top < frame.top || b.bottom > frame.bottom;
+            }).length,
+            overlapping: boxes.filter((a, i) =>
+              boxes.some((b, j) => j > i && a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1)
+            ).length,
+            // A title cut off by its own box is not "in view" either.
+            cut: nodes.filter((n) => {
+              const t = n.querySelector<HTMLElement>("[data-node-title]");
+              return !t || t.scrollWidth > t.clientWidth + 1 || t.scrollHeight > t.clientHeight + 1 || n.scrollHeight > n.clientHeight + 1;
+            }).map((n) => n.textContent),
+          };
+        });
+        expect(seen).toMatchObject({ count: 23, hidden: 0, outside: 0, overlapping: 0, cut: [] });
+        // One screen: a laptop and tablet show it under the site header; a phone in its own height.
+        expect(seen.height).toBeLessThanOrEqual(width < 768 ? height : height - 72);
+      }
+    });
+  }
 });

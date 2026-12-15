@@ -29,6 +29,20 @@ const legacyProjectRedirects = [
 // never existed, so the cases were removed rather than corrected. There is no
 // honest destination for their URLs, and a 404 on a formerly indexed page is
 // worse than landing on the work index.
+// Cases without a site of their own still get a subdomain, and it opens the case
+// page. Temporary, so a real site can take the address over later.
+const caseDomainRedirects = require("./src/data/case-domains.json").flatMap(({ slug, section }) =>
+  [
+    ["/zh/:path*", "/zh"],
+    ["/:path*", ""],
+  ].map(([source, prefix]) => ({
+    source,
+    has: [{ type: "host", value: `${slug}.lewisdong.com` }],
+    destination: `https://lewisdong.com${prefix}/projects/${slug}${section && `#${section}`}`,
+    permanent: false,
+  }))
+);
+
 const retiredCaseRedirects = ["", "/en", "/zh"].flatMap((prefix) =>
   ["circles", "connect-circles", "ai", "ai-interview-assistant"].map((slug) => ({
     source: `${prefix}/projects/${slug}`,
@@ -255,6 +269,28 @@ const nextConfig = {
           },
         ],
       },
+      {
+        // The lesson embedded in the Primers case. Only this site may frame it,
+        // and it may load nothing from anywhere else. These come last, so they
+        // replace the two values above for /demos only.
+        source: "/demos/:path*",
+        headers: [
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          {
+            key: "Content-Security-Policy",
+            value: [
+              "default-src 'self'",
+              "script-src 'self'",
+              "style-src 'self' 'unsafe-inline'",
+              "img-src 'self' data:",
+              "object-src 'none'",
+              "base-uri 'self'",
+              "form-action 'none'",
+              "frame-ancestors 'self'",
+            ].join("; "),
+          },
+        ],
+      },
     ];
   },
   async rewrites() {
@@ -274,6 +310,7 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      ...caseDomainRedirects,
       ...legacyProjectRedirects,
       ...retiredCaseRedirects,
       ...retiredHiringRedirects,

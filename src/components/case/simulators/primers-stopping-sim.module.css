@@ -1,0 +1,33 @@
+.root {
+  width: 100%;
+}
+
+.frame {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+  aspect-ratio: 16 / 10;
+}
+
+.frame[data-live="true"] {
+  aspect-ratio: auto;
+  height: 680px;
+}
+
+.frame iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+@media (max-width: 720px) {
+  .frame {
+    aspect-ratio: 4 / 3;
+  }
+
+  .frame[data-live="true"] {
+    height: min(640px, 82vh);
+  }
+}

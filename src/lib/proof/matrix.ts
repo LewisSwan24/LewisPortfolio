@@ -3,6 +3,7 @@ import { lamplightPack } from "./case-lamplight";
 import { walkiePack } from "./case-walkie";
 import { pencilAndRulePack } from "./case-pencil-and-rule";
 import { goingStraightPack } from "./case-going-straight";
+import { primersPack } from "./case-primers";
 import { fencepostPack } from "./case-fencepost";
 import { recentCaseInterviewPacks } from "./recent-cases";
 import type {
@@ -773,6 +774,7 @@ const sharedCaseInterviewPacks: Record<ProjectEvidenceSlug, CaseInterviewPack> =
   ...walkiePack.en,
   ...pencilAndRulePack.en,
   ...goingStraightPack.en,
+  ...primersPack.en,
   ...fencepostPack.en,
 };
 
@@ -1056,6 +1058,7 @@ const zhCaseInterviewPacks: Record<ProjectEvidenceSlug, CaseInterviewPack> = {
   ...walkiePack.zh,
   ...pencilAndRulePack.zh,
   ...goingStraightPack.zh,
+  ...primersPack.zh,
   ...fencepostPack.zh,
 };
 

@@ -16,16 +16,16 @@ import {
 export { traceCausalPath };
 
 const VIEWBOX_WIDTH = 1120;
-const VIEWBOX_HEIGHT = 720;
+const VIEWBOX_HEIGHT = 600;
 
 const COLUMN_X: Record<0 | 1 | 2 | 3, number> = {
-  0: 24,
-  1: 304,
-  2: 584,
-  3: 864,
+  0: 12,
+  1: 303,
+  2: 594,
+  3: 885,
 };
 
-const NODE_WIDTH = 228;
+const NODE_WIDTH = 223;
 
 const PATTERN_TO_CLUSTERS: Record<
   string,
@@ -173,10 +173,11 @@ const CLUSTER_DETAILS: Record<
 };
 
 function computeVerticalLayout(count: number, height: number): { startY: number; gap: number } {
-  const paddingY = 44;
-  const usable = VIEWBOX_HEIGHT - paddingY * 2;
+  // The column heading sits above the first node.
+  const top = 40;
+  const usable = VIEWBOX_HEIGHT - top - 12;
   const gap = count > 1 ? (usable - count * height) / (count - 1) : 0;
-  return { startY: paddingY, gap };
+  return { startY: top, gap };
 }
 
 function buildBezierEdge(from: LineageNode, to: LineageNode): string {
@@ -199,7 +200,7 @@ export async function buildCausalLineageGraph(): Promise<CausalLineageGraph> {
   const edges: LineageEdge[] = [];
 
   // Layer 0: Archive Vault autopsies (count comes from the data)
-  const vaultH = 62;
+  const vaultH = 64;
   const vaultLayout = computeVerticalLayout(autopsies.length, vaultH);
   autopsies.forEach((a, idx) => {
     nodes.push({
@@ -221,7 +222,7 @@ export async function buildCausalLineageGraph(): Promise<CausalLineageGraph> {
   });
 
   // Layer 1: 6 Flagship Systems
-  const flagH = 84;
+  const flagH = 72;
   const flagLayout = computeVerticalLayout(flagships.length, flagH);
   flagships.forEach((c, idx) => {
     const vault = getCaseResearchVault(c.slug);
@@ -248,7 +249,7 @@ export async function buildCausalLineageGraph(): Promise<CausalLineageGraph> {
   });
 
   // Layer 2: 6 Interaction Patterns
-  const patH = 84;
+  const patH = 72;
   const patLayout = computeVerticalLayout(patterns.length, patH);
   patterns.forEach((p, idx) => {
     nodes.push({
@@ -270,7 +271,7 @@ export async function buildCausalLineageGraph(): Promise<CausalLineageGraph> {
   });
 
   // Layer 3: 4 Monograph Clusters
-  const clusterH = 112;
+  const clusterH = 96;
   const clusterLayout = computeVerticalLayout(BLOG_CLUSTERS.length, clusterH);
   BLOG_CLUSTERS.forEach((clusterId, idx) => {
     const count = enPosts.filter((p) => p.cluster === clusterId).length;
@@ -291,7 +292,7 @@ export async function buildCausalLineageGraph(): Promise<CausalLineageGraph> {
       href: "/blog",
       x: COLUMN_X[3],
       y: Math.round(clusterLayout.startY + idx * (clusterH + clusterLayout.gap)),
-      width: NODE_WIDTH + 4,
+      width: NODE_WIDTH,
       height: clusterH,
     });
   });

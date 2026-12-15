@@ -6,6 +6,7 @@ import { mazeStory } from "./maze";
 import { onthebeatStory } from "./onthebeat";
 import { pencilAndRuleStory } from "./pencil-and-rule";
 import { goingStraightStory } from "./going-straight";
+import { primersStory } from "./primers";
 import { walkieStory } from "./walkie";
 
 const STORIES: Partial<Record<StorySlug, CaseStory | undefined>> = {
@@ -17,6 +18,7 @@ const STORIES: Partial<Record<StorySlug, CaseStory | undefined>> = {
   grassland: grasslandStory,
   "pencil-and-rule": pencilAndRuleStory,
   "going-straight": goingStraightStory,
+  "primers": primersStory,
 };
 
 export function getCaseStory(slug: string): CaseStory | undefined {

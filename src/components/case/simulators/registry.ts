@@ -65,6 +65,11 @@ const PencilRuleSim = dynamic<SimulatorProps>(
   { ssr: false, loading: SimulatorChunkLoading }
 );
 
+const PrimersStoppingSim = dynamic<SimulatorProps>(
+  () => import("./PrimersStoppingSim").then((mod) => mod.PrimersStoppingSim),
+  { ssr: false, loading: SimulatorChunkLoading }
+);
+
 const SIMULATOR_REGISTRY: Record<CaseSimulatorId, ComponentType<SimulatorProps>> = {
   "maze-contact": MazeContactSim,
   "walkie-wrist": WalkieWristSim,
@@ -75,6 +80,7 @@ const SIMULATOR_REGISTRY: Record<CaseSimulatorId, ComponentType<SimulatorProps>>
   "grassland-rules": GrasslandRulesSim,
   "onthebeat-handshake": OntheBeatHandshakeSim,
   "pencil-rule-page": PencilRuleSim,
+  "primers-stopping": PrimersStoppingSim,
 };
 
 export function getSimulatorComponent(

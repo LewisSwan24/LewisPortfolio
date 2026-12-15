@@ -373,6 +373,17 @@ const projectEvidence: Record<ProofLocale, ProjectEvidence[]> = {
       proves: "I can find the moment where people have nothing to do, and fix it without cutting the content.",
     },
     {
+      slug: "primers",
+      href: "/projects/primers",
+      problemType: "Everyday knowledge you can't see or practise",
+      challenge: "The first lesson taught cooking, which most people can already do.",
+      methods: ["topic tests", "checking sources", "scripted playtests"],
+      sample:
+        "Solo; Claude Code and Antigravity wrote the code. 21 lessons, 230 claims with sources, 603 unit tests.",
+      outcome: "19 lessons on traffic, emergencies, appliances and hardware after the change of topic.",
+      proves: "I can turn a vague idea into a test for what to build, and drop my own work when it fails.",
+    },
+    {
       slug: "fencepost",
       href: "/projects/fencepost",
       problemType: "Community wildlife AI storyboard with strict access invariants",
@@ -550,6 +561,16 @@ const projectEvidence: Record<ProofLocale, ProjectEvidence[]> = {
       proves: "我能找出用户没事可做的那一刻，不删内容也把它修好。",
     },
     {
+      slug: "primers",
+      href: "/projects/primers",
+      problemType: "看不见、练不了的日常知识",
+      challenge: "第一课教做饭，而做饭大多数人本来就会。",
+      methods: ["选题五条", "核对来源", "脚本试玩"],
+      sample: "独立项目，代码由 Claude Code 和 Antigravity 编写。21 节小课，230 条有出处的说法，603 项单元测试。",
+      outcome: "换方向以后，做了 19 节讲交通、避险急救、家电和硬件的课。",
+      proves: "我能把模糊的想法变成一套选题标准，自己做过的东西过不了关，也会放下。",
+    },
+    {
       slug: "fencepost",
       href: "/projects/fencepost",
       problemType: "具备严格权限不变量的社区 AI 故事板",
@@ -574,10 +595,10 @@ const hiringConversions: Record<ProofLocale, HiringConversion> = {
     },
     signals: [
       {
-        value: "8",
+        value: "9",
         label: "curated cases with structured tradeoffs",
         detail:
-          "Walkie, Lamplight Nook, Resume Autofill, MazeRunners, On The Beat, Grassland Iron Tide, Pencil & Rule, and Going Straight each document rejected alternatives and limits.",
+          "Walkie, Lamplight Nook, Resume Autofill, MazeRunners, On The Beat, Grassland Iron Tide, Pencil & Rule, Going Straight, and Primers each document rejected alternatives and limits.",
       },
       {
         value: "4",
@@ -659,10 +680,10 @@ const hiringConversions: Record<ProofLocale, HiringConversion> = {
     },
     signals: [
       {
-        value: "8",
+        value: "9",
         label: "件精选案例含完整取舍论证",
         detail:
-          "Walkie、Lamplight Nook、Resume Autofill、MazeRunners、On The Beat、草原铁潮、笔与尺和金盆洗手均明确列出否决方案与诚实边界。",
+          "Walkie、Lamplight Nook、Resume Autofill、MazeRunners、On The Beat、草原铁潮、笔与尺、金盆洗手和 Primers 均明确列出否决方案与诚实边界。",
       },
       {
         value: "4",
