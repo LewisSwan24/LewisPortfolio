@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getLocale } from "next-intl/server";
 import { PrintDeckSelector, type RoleDeckId } from "@/components/brief/PrintDeckSelector";
+import { getCaseLiveUrl } from "@/lib/cases/live-url";
 import { getListedCases } from "@/lib/cases/registry";
 import { encodeQrMatrix, qrMatrixToPath } from "@/lib/pdf/qr-svg";
 import { getCaseDepth } from "@/lib/proof/case-depth";
@@ -88,9 +89,7 @@ export default async function BriefPrintPage({
           const extraDecisions = record.designDecisions?.slice(1) ?? [];
           const depth = getCaseDepth(record.slug, locale);
           const card = record.card[locale];
-          const liveUrl = `${siteConfig.url}/${locale}/projects/${record.slug}${
-            record.interactiveDemo ? "#interactive-demo" : "#design-decisions"
-          }`;
+          const { url: liveUrl, ownSite } = getCaseLiveUrl(record, locale);
           const qr = qrMatrixToPath(encodeQrMatrix(liveUrl), 2);
 
           return (
@@ -182,15 +181,21 @@ export default async function BriefPrintPage({
                       viewBox={`0 0 ${qr.viewBoxSize} ${qr.viewBoxSize}`}
                       shapeRendering="crispEdges"
                       role="img"
-                      aria-label={isZh ? `扫码打开 ${card.title} 在线原型` : `QR code for live ${card.title} prototype`}
+                      aria-label={
+                        isZh
+                          ? `${card.title} 的二维码：${ownSite ? "项目网站" : "案例页"}`
+                          : `QR code for ${card.title}: ${ownSite ? "project site" : "case page"}`
+                      }
                     >
                       <rect width={qr.viewBoxSize} height={qr.viewBoxSize} fill="#ffffff" />
                       <path d={qr.path} fill="#2c2c2e" />
                     </svg>
                     <div>
-                      <span className="eyebrow">{isZh ? "扫码直达可运行原型" : "Scan for Live Prototype"}</span>
+                      <span className="eyebrow">{ownSite
+                          ? isZh ? "扫码打开项目网站" : "Scan for the project's own site"
+                          : isZh ? "扫码打开案例页" : "Scan for the case page"}</span>
                       <p style={{ fontSize: 10, wordBreak: "break-all", margin: "4px 0 0", color: "var(--text-2)" }}>
-                        {liveUrl}
+                        <a href={liveUrl}>{liveUrl.replace(/^https:\/\//, "")}</a>
                       </p>
                     </div>
                   </div>
