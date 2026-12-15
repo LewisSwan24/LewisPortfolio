@@ -29,6 +29,20 @@ const legacyProjectRedirects = [
 // never existed, so the cases were removed rather than corrected. There is no
 // honest destination for their URLs, and a 404 on a formerly indexed page is
 // worse than landing on the work index.
+// Cases without a site of their own still get a subdomain, and it opens the case
+// page. Temporary, so a real site can take the address over later.
+const caseDomainRedirects = require("./src/data/case-domains.json").flatMap(({ slug, section }) =>
+  [
+    ["/zh/:path*", "zh"],
+    ["/:path*", "en"],
+  ].map(([source, locale]) => ({
+    source,
+    has: [{ type: "host", value: `${slug}.lewisdong.com` }],
+    destination: `https://lewisdong.com/${locale}/projects/${slug}#${section}`,
+    permanent: false,
+  }))
+);
+
 const retiredCaseRedirects = ["", "/en", "/zh"].flatMap((prefix) =>
   ["circles", "connect-circles", "ai", "ai-interview-assistant"].map((slug) => ({
     source: `${prefix}/projects/${slug}`,
@@ -296,6 +310,7 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      ...caseDomainRedirects,
       ...legacyProjectRedirects,
       ...retiredCaseRedirects,
       ...retiredHiringRedirects,

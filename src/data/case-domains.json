@@ -1,0 +1,10 @@
+[
+  { "slug": "walkie", "section": "interactive-demo" },
+  { "slug": "autofill", "section": "interactive-demo" },
+  { "slug": "pencil-and-rule", "section": "interactive-demo" },
+  { "slug": "going-straight", "section": "design-decisions" },
+  { "slug": "primers", "section": "interactive-demo" },
+  { "slug": "spectra", "section": "design-decisions" },
+  { "slug": "gapmapper", "section": "design-decisions" },
+  { "slug": "rules", "section": "design-decisions" }
+]

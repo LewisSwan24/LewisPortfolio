@@ -1,12 +1,21 @@
+// @vitest-environment node
 import { describe, expect, it } from "vitest";
+import caseDomains from "@/data/case-domains.json";
+import { ALL_CASE_RECORDS } from "@/data/cases";
 import { getCaseLiveUrl } from "@/lib/cases/live-url";
-import { getListedCases } from "@/lib/cases/registry";
 
-const liveUrlOf = (slug: string) => {
-  const record = getListedCases().find((c) => c.slug === slug);
-  if (!record) throw new Error(`no listed case ${slug}`);
-  return getCaseLiveUrl(record, "zh");
+const recordOf = (slug: string) => {
+  const record = ALL_CASE_RECORDS.find((c) => c.slug === slug);
+  if (!record) throw new Error(`no case ${slug}`);
+  return record;
 };
+
+interface Redirect {
+  source: string;
+  destination: string;
+  permanent: boolean;
+  has?: Array<{ type: string; value: string }>;
+}
 
 describe("getCaseLiveUrl", () => {
   it.each([
@@ -14,21 +23,32 @@ describe("getCaseLiveUrl", () => {
     ["lamplight", "https://lamplight.lewisdong.com"],
     ["onthebeat", "https://onthebeat.lewisdong.com"],
     ["grassland", "https://irontide.lewisdong.com"],
-  ])("gives %s its own address", (slug, url) => {
-    expect(liveUrlOf(slug)).toEqual({ url, ownSite: true });
+  ])("gives %s its own site", (slug, url) => {
+    expect(getCaseLiveUrl(recordOf(slug), "zh")).toEqual({ url, ownSite: true });
   });
 
-  it("falls back to the case page when the project has no address of its own", () => {
-    for (const slug of ["walkie", "autofill"]) {
-      const { url, ownSite } = liveUrlOf(slug);
-      expect(ownSite).toBe(false);
-      expect(url).toMatch(new RegExp(`/zh/projects/${slug}#(interactive-demo|design-decisions)$`));
+  it("gives every case an address under lewisdong.com", () => {
+    for (const record of ALL_CASE_RECORDS) {
+      expect(new URL(getCaseLiveUrl(record, "en").url).hostname).toMatch(/^[a-z-]+\.lewisdong\.com$/);
     }
   });
 
-  it("never hands out a source-code link as the project's address", () => {
-    for (const record of getListedCases()) {
-      expect(getCaseLiveUrl(record, "en").url).not.toContain("github.com");
+  it("sends a case without its own site to the subdomain, in the reader's language", () => {
+    expect(getCaseLiveUrl(recordOf("walkie"), "en")).toEqual({ url: "https://walkie.lewisdong.com", ownSite: false });
+    expect(getCaseLiveUrl(recordOf("walkie"), "zh")).toEqual({ url: "https://walkie.lewisdong.com/zh", ownSite: false });
+  });
+});
+
+describe("case subdomains", () => {
+  it("open the case page at the part that shows the project working", async () => {
+    const redirects: Redirect[] = await require("../../next.config.js").redirects();
+    for (const { slug, section } of caseDomains) {
+      expect(section).toBe(recordOf(slug).interactiveDemo ? "interactive-demo" : "design-decisions");
+      const own = redirects.filter((r) => r.has?.some((h) => h.type === "host" && h.value === `${slug}.lewisdong.com`));
+      expect(own.map((r) => [r.source, r.destination, r.permanent])).toEqual([
+        ["/zh/:path*", `https://lewisdong.com/zh/projects/${slug}#${section}`, false],
+        ["/:path*", `https://lewisdong.com/en/projects/${slug}#${section}`, false],
+      ]);
     }
   });
 });
