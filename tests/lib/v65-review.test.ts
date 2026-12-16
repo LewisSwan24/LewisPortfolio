@@ -33,9 +33,11 @@ describe("v6.5 core review fixes", () => {
     expect(readFileSync("app/[locale]/about/page.tsx", "utf8")).not.toMatch(/Design Engineering Roles/);
   });
 
-  it("C17: the resume button reads Tailor CV", () => {
-    const src = readFileSync("app/[locale]/resume/ResumeActions.tsx", "utf8");
-    expect(src).toContain("Tailor CV");
-    expect(src).not.toContain("Customize Dossier");
+  // Lewis's call, 2026-12-16: the composer page still answers, but its wording no longer
+  // matches the resume, so neither the resume nor the command palette leads to it.
+  it("C17: the resume and the command palette do not link to the composer", () => {
+    for (const file of ["app/[locale]/resume/ResumeActions.tsx", "src/components/command/CommandPalette.tsx"]) {
+      expect(readFileSync(file, "utf8"), file).not.toContain("/resume/compose");
+    }
   });
 });

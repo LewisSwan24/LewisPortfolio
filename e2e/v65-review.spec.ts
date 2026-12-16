@@ -137,11 +137,11 @@ test.describe("v6.5 core review fixes", () => {
     await expect(page.locator(".pd-nav-links").getByRole("link", { name: "招聘与简历" })).toBeVisible();
   });
 
-  test("C17: /resume leads with the name and the role, and offers Tailor CV", async ({ page }) => {
+  test("C17: /resume leads with the name and the role", async ({ page }) => {
     await page.goto("/resume", { waitUntil: "domcontentloaded" });
     await expect(page.locator("main h1")).toContainText("Lewis Dong");
     await expect(page.locator("main h1")).toContainText("Interaction & Product Designer");
-    await expect(page.getByRole("link", { name: /Tailor CV/ })).toBeVisible();
+    await expect(page.locator("main a[href*='/resume/compose']")).toHaveCount(0);
     await page.goto("/zh/resume", { waitUntil: "domcontentloaded" });
     await expect(page.locator("main h1")).toContainText("交互与产品设计师");
   });
