@@ -34,9 +34,15 @@ describe("v6.5 core review fixes", () => {
   });
 
   // Lewis's call, 2026-12-16: the composer page still answers, but its wording no longer
-  // matches the resume, so neither the resume nor the command palette leads to it.
-  it("C17: the resume and the command palette do not link to the composer", () => {
-    for (const file of ["app/[locale]/resume/ResumeActions.tsx", "src/components/command/CommandPalette.tsx"]) {
+  // matches the resume, so no page, menu or article leads to it.
+  it("C17: nothing a visitor reads links to the composer", () => {
+    for (const file of [
+      "app/[locale]/resume/ResumeActions.tsx",
+      "app/[locale]/interview/page.tsx",
+      "src/components/command/CommandPalette.tsx",
+      "content/blog/bilingual-editorial-voice-without-translationese.mdx",
+      "content/blog/zh/bilingual-editorial-voice-without-translationese.mdx",
+    ]) {
       expect(readFileSync(file, "utf8"), file).not.toContain("/resume/compose");
     }
   });
