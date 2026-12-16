@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 /**
  * v6.9 phase B: what was left of the v6.4 core-pages review (2026-11-25).
  * Lewis's picks, 2026-11-27: plain labels on the /lab chart (C13), Print
- * hidden on phones with Tailor CV kept (C17), the deck ruler readable (C19).
+ * hidden on phones (C17; Tailor CV went on 2026-12-16), the deck ruler readable (C19).
  */
 
 test.describe("/lab chart uses plain labels (C13)", () => {
@@ -42,12 +42,12 @@ test.describe("/lab chart uses plain labels (C13)", () => {
 });
 
 test.describe("/resume actions on a phone (C17)", () => {
-  test("Print is hidden on a phone, Tailor CV and the PDF stay", async ({ page }) => {
+  test("Print is hidden on a phone, Contact and the PDF stay", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/en/resume", { waitUntil: "networkidle" });
     const actions = page.locator(".res-actions");
     await expect(actions.getByRole("button", { name: "Print" })).toBeHidden();
-    await expect(actions.getByRole("link", { name: /Tailor CV/ })).toBeVisible();
+    await expect(actions.getByRole("link", { name: /Contact/ })).toBeVisible();
     await expect(actions.getByRole("link", { name: /Download PDF CV/ })).toBeVisible();
   });
 
