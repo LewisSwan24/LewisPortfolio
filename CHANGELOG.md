@@ -12,7 +12,9 @@ On the live site, waiting for a version number.
 - The On The Beat case says how it was tested, what that found and what changed (#76). The Lamplight Nook case is up to 1.9.0 (#72).
 - The UQ master's is written as finished (#71).
 - Tables in essays show as tables (#74), and the chapter dots at the edge of an article are gone (#75).
-- A test fails when `/resume` and the resume PDFs say different things (#80), and the links to the resume composer are gone (#81).
+- A test fails when `/resume` and the resume PDFs say different things (#80), and the resume composer is gone (#81, #83). `/resume/compose` goes to `/resume`.
+- Code and scripts that nothing used are out of the repository (#83).
+- The README is redrawn to match the site (#82).
 - The last two Mobile Safari tests that passed only on retry are fixed (#70).
 
 ## [7.2.0] - 2026-12-11

@@ -86,17 +86,17 @@ When a page gets slower on purpose, the same pull request updates the Lighthouse
 
 ## Numbers
 
-Measured on master on 16 December 2026, after v7.2.0.
+Measured on master on 17 December 2026, after v7.2.0.
 
 | | |
 |---|---|
-| Pages made by the build | 99 |
-| Unit and component tests | 1,223 in 114 files, covering 63.7% of the lines that count |
-| Browser tests, in Chromium | 600 in 53 files |
-| Accessibility | 62 pages checked three ways, 0 serious or critical problems |
-| Largest route chunk | 19.1 kB gzipped (`/lab`), limit 22 kB |
-| Project pictures and video | 10.76 MB, limit 12 MB |
-| Lines of code that do something | 75,799. It was 72,197 at v7.2.0. [How it's counted](scripts/loc-history/README.md) |
+| Pages made by the build | 95 |
+| Unit and component tests | 1,185 in 109 files, covering 63.4% of the lines that count |
+| Browser tests, in Chromium | 589 in 53 files |
+| Accessibility | 60 pages checked three ways, 0 serious or critical problems |
+| Largest route chunk | 18.9 kB gzipped (`/lab`), limit 22 kB |
+| Project pictures and video | 10.21 MB, limit 12 MB |
+| Lines of code that do something | 72,008. It was 72,197 at v7.2.0. [How it's counted](scripts/loc-history/README.md) |
 
 ## Where things are
 
