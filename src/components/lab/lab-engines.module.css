@@ -207,7 +207,7 @@
 
 .sliderInput {
   width: 100%;
-  /* v6.9 (review D04): at least a 24px tap target (WCAG 2.2 2.5.8). */
+  /* v6.9: at least a 24px tap target (WCAG 2.2 2.5.8). */
   min-height: 24px;
   accent-color: var(--accent);
 }
@@ -334,7 +334,7 @@
   }
 }
 
-/* v6.9 (review R21): phone-only list of the graph's states. */
+/* v6.9: phone-only list of the graph's states. */
 .stateList {
   display: none;
   flex-wrap: wrap;
@@ -350,7 +350,7 @@
   }
 }
 
-/* v6.9 (review R23): on a phone the 24 audit cards were 8.9 screens long;
+/* v6.9: on a phone the 24 audit cards were 8.9 screens long;
    the first six show until the reader asks for the rest. */
 .showAllBtn {
   composes: pillBtn;
@@ -367,7 +367,7 @@
 }
 
 
-/* v6.9 (review D04): at least a 24px tap target (WCAG 2.2 2.5.8). */
+/* v6.9: at least a 24px tap target (WCAG 2.2 2.5.8). */
 .auditFoot a {
   display: inline-flex;
   align-items: center;

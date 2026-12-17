@@ -1,4 +1,4 @@
-// v7.1 block 7: the browser half of client error reporting. Uncaught errors,
+// v7.1: the browser half of client error reporting. Uncaught errors,
 // unhandled rejections and React error-boundary catches become one beacon each
 // to /api/errors, scrubbed, deduplicated and capped per page load.
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";

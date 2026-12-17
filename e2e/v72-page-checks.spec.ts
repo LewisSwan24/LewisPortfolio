@@ -2,7 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { parseSitemap } from "../scripts/lib/a11y-core.mjs";
 import { pageFindings, shardOf, WIDTHS } from "../scripts/lib/page-checks-core.mjs";
 
-// v7.2 block 2: every page in the server's own /sitemap.xml, at a phone and a
+// v7.2: every page in the server's own /sitemap.xml, at a phone and a
 // desktop width, checked for sideways scroll, text fields under 16px, tap
 // targets under 24px (WCAG 2.5.8) and the heading outline. A new page is
 // checked without editing a list. The rules live in page-checks-core.mjs;

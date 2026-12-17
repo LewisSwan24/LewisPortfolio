@@ -328,7 +328,7 @@
   }
 }
 
-/* v6.9 (review D04): at least a 24px tap target (WCAG 2.2 2.5.8). */
+/* v6.9: at least a 24px tap target (WCAG 2.2 2.5.8). */
 .matrixTable th a {
   display: inline-flex;
   align-items: center;

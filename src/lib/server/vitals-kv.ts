@@ -1,7 +1,7 @@
 import { isKvConfigured, kvPipeline } from "./kv";
 import type { AttributionRecord, VitalsBeacon, VitalsSnapshot } from "@/lib/vitals-store";
 
-// v7.1 block 2 (review P3): field data that survives cold starts and is shared
+// v7.1: field data that survives cold starts and is shared
 // by every server instance. One Redis list per UTC day, metric and route group
 // holds the raw values (capped), so p75 is computed from real samples. An index
 // set lists the keys, so a summary reads only keys that exist. Nothing here is
@@ -9,7 +9,7 @@ import type { AttributionRecord, VitalsBeacon, VitalsSnapshot } from "@/lib/vita
 
 export const VITALS_WINDOW_DAYS = 30;
 export const VITALS_DAILY_CAP = 2000;
-/** v7.1 block 6: attribution records kept per day, metric and route group. */
+/** v7.1: attribution records kept per day, metric and route group. */
 export const ATTRIBUTION_DAILY_CAP = 500;
 const KEY_TTL_SECONDS = 31 * 24 * 60 * 60;
 const INDEX_KEY = "rum:v2:index";

@@ -8,7 +8,7 @@ import {
   type StoredClientError,
 } from "@/lib/error-store";
 
-// v7.1 block 7: client error reports shared by every server instance, kept
+// v7.1: client error reports shared by every server instance, kept
 // 31 days. Per UTC day there is one total (for the daily cap) and one counter
 // per fingerprint; each fingerprint keeps one scrubbed sample (kind, message,
 // frame, route group). An index set lists the counters so a summary reads only

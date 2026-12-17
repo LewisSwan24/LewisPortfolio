@@ -1,16 +1,6 @@
 /**
- * Proof data for the two cases added on 2026-11-20, kept in one file so the
+ * Proof data for Grassland Iron Tide and On The Beat, kept in one file so the
  * maps in case-depth.ts and matrix.ts only spread them in.
- *
- * Sources, and nothing beyond them:
- * - Grassland Iron Tide: the portfolio PDF's case six (pp. 32-35), which is
- *   drawn from the chapter-one RC audit, the two-resolution browser captures,
- *   the test run and the asset-gate record.
- * - On The Beat: the portfolio PDF's case nine (pp. 42-43) and the fact sheet
- *   `_verify-on-the-beat-2026-09-29.md`, section 12 of which lists what may not
- *   be written: that Lewis wrote the firmware, haptics or vibration, and that
- *   the concept was his. The October 2026 tests
- *   came later; their facts come from the resume and the DECO3500 team wiki.
  */
 import type {
   CaseDepth,

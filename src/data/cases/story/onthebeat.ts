@@ -5,10 +5,8 @@ import type { CaseStory } from "./types";
  * designDecisions, interactiveDemo), src/data/cases/modules/onthebeat-modules.ts
  * (journey, stateMatrix, rejectionArchive), src/lib/proof/recent-cases.ts
  * (summary, depth decisions, evidence, limits). On The Beat has no entry of
- * its own in case-depth.ts; that file spreads recent-cases.ts in. The fact
- * sheet rules in recent-cases.ts hold: no claim that Lewis wrote the firmware,
- * no haptics, and the concept is a teammate's. The October tests come from
- * the resume and the DECO3500 team wiki.
+ * its own in case-depth.ts; that file spreads recent-cases.ts in. The October
+ * tests come from the DECO3500 team wiki.
  */
 export const onthebeatStory: CaseStory = {
   en: {

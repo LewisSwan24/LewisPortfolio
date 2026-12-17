@@ -4,7 +4,6 @@ import {
   type CaseCardCopy,
   type CaseNarrativeCopy,
   type CaseRecord,
-  type CaseReviewMeta,
   type RoleTrack,
   type WorkTag,
 } from "./schema";
@@ -102,10 +101,6 @@ export function getWorkIndexItems(locale: CaseLocale): WorkIndexDto[] {
         changed: summary.changed[locale],
       };
     });
-}
-
-export function getCaseReviewMeta(slug: string): CaseReviewMeta | undefined {
-  return getCaseBySlug(slug)?.reviewMeta;
 }
 
 export function getRegistryReviewWindow(): {

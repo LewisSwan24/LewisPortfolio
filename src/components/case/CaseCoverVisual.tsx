@@ -52,7 +52,7 @@ export function CaseCoverVisual({
   slug: CurrentProjectSlug;
   locale: ProofLocale;
   /** Only the hero cover. The related-case cards at the bottom used to be
-   * preloaded too and competed with the LCP image (v7.0 review P2). */
+   * preloaded too and competed with the LCP image. */
   priority?: boolean;
 }) {
   if (hasScreenshotCover(slug)) {

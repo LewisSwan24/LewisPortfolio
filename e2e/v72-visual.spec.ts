@@ -1,7 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 
 /**
- * v7.2 block 4: visual regression. Twelve pages, each in light and dark, on a
+ * v7.2: visual regression. Twelve pages, each in light and dark, on a
  * phone and a desktop: 48 screenshots compared with baselines committed in
  * `e2e/v72-visual.spec.ts-snapshots/`.
  *

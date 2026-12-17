@@ -171,14 +171,10 @@ describe("check-bundle-budget main", () => {
 });
 
 describe("build-telemetry-manifest", () => {
-  const proofFiles = {
+  const sourceFiles = {
     "src/data/cases/walkie.ts": `export const x = { reviewedAt: "2026-11-21", nextReviewAt: "2027-02-21" };`,
     "src/data/cases/maze.ts": `export const y = { "reviewedAt": "2026-10-01", "nextReviewAt": "2027-01-10" };`,
     "src/data/cases/index.ts": `export const ignored = { reviewedAt: "2030-01-01" };`,
-    "src/lib/proof/anchors.ts": `export const hiringRoleIds = [\n  "ux-product",\n  "ai-ux",\n] as const;`,
-    "src/lib/proof/role-packets.ts":
-      `proofClaims: [ { id: "c1" }, { id: "c2" } ], interviewQuestions: []\n` +
-      `proofClaims: [ { id: "c2" }, { id: "c3" } ], interviewQuestions: []`,
     "content/blog/a.mdx": "---\npublished: true\n---\n",
     "content/blog/b.mdx": "---\npublished: false\n---\n",
     "src/styles/a.css": ".a{}",
@@ -186,7 +182,7 @@ describe("build-telemetry-manifest", () => {
   };
 
   it("measures a real build and fills maintenance and integrity from the sources", () => {
-    const root = makeRoot({ ...proofFiles, ".next/static/chunks/app/page.js": "console.log(1)" });
+    const root = makeRoot({ ...sourceFiles, ".next/static/chunks/app/page.js": "console.log(1)" });
     const m = buildManifest({ root, today: "2026-11-29" });
     expect(m.schemaVersion).toBe("v5.9");
     expect(m.generatedAt).toBe("2026-11-29");
@@ -197,7 +193,7 @@ describe("build-telemetry-manifest", () => {
     expect(m.maintenance).toEqual({
       reviewedAt: "2026-11-21",
       nextReviewAt: "2027-01-10",
-      trackedEntries: 3 + 2 * 21,
+      trackedEntries: 2,
       missingReviewMetadata: 0,
     });
     expect(m.integrity.publishedEssaysPerLocale).toBe(1);
@@ -206,7 +202,7 @@ describe("build-telemetry-manifest", () => {
   });
 
   it("rounds measured sizes to one decimal", () => {
-    const root = makeRoot({ ...proofFiles, ".next/static/chunks/a.js": incompressible(3) });
+    const root = makeRoot({ ...sourceFiles, ".next/static/chunks/a.js": incompressible(3) });
     const { budgets } = buildManifest({ root, today: "2026-11-29" });
     expect(budgets.largestStandardJsGzKb).toBe(Number(budgets.largestStandardJsGzKb.toFixed(1)));
     expect(budgets.appCssGzKb).toBe(0);
@@ -215,7 +211,7 @@ describe("build-telemetry-manifest", () => {
   it("keeps the previous measurement when no build exists, and counts an anchored container query", () => {
     const previous = { budgets: { source: "next-build-static", jsChunksCount: 89, appCssGzKb: 39.6 } };
     const root = makeRoot({
-      ...proofFiles,
+      ...sourceFiles,
       "src/styles/bad.css": "@container anchored(top) { .a{} }",
       "src/data/telemetry/bundle-manifest.generated.json": JSON.stringify(previous),
     });
@@ -226,7 +222,7 @@ describe("build-telemetry-manifest", () => {
   });
 
   it("writes the manifest file and reports where", () => {
-    const root = makeRoot({ ...proofFiles });
+    const root = makeRoot({ ...sourceFiles });
     const out = sink();
     telemetryMain({ root, today: "2026-11-29", log: out.log });
     const written = JSON.parse(readFileSync(join(root, "src/data/telemetry/bundle-manifest.generated.json"), "utf8"));

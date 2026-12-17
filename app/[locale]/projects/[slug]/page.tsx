@@ -265,7 +265,7 @@ export default async function CasePage({ params }: Props) {
   );
 
   // v6.6 story cases carry rewritten copy. v6.7: every other case takes the
-  // same layout with its copy untouched (Lewis, 2026-11-26: 「只換版面」).
+  // same layout with its copy untouched.
   const story = getCaseStory(k)?.[proofLocale];
   // A project with a clip and no demo shows the clip where the demo would be.
   const leadVideo = story && !interactiveDemo ? record.media?.video : undefined;

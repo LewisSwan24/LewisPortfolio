@@ -58,9 +58,7 @@ export const siteConfig = {
     location: "Brisbane, Australia",
   },
   social: {
-    // Leave a link empty to hide it. LinkedIn is empty on purpose: the
-    // canonical facts file records it as not public, and it only goes back with
-    // Lewis's say-so. Dribbble is empty because dribbble.com/lewisdong is a 404.
+    // Leave a link empty to hide it.
     linkedin: "",
     github: "https://github.com/LewisSwan24",
     dribbble: "",

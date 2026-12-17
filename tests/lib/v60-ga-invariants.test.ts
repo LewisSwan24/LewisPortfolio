@@ -5,7 +5,7 @@ import enMessages from "@/messages/en.json";
 import zhMessages from "@/messages/zh.json";
 import { BLOG_CLUSTERS } from "@/lib/blog-clusters";
 import { getAllBlogPosts } from "@/lib/blog";
-import { auditTranslationese } from "@/lib/i18n/editorial-voice";
+import { auditTranslationese } from "../helpers/editorial-voice";
 import { buildLlmsFullTxt, buildLlmsTxt } from "@/lib/llms";
 import { buildMcpManifest } from "@/lib/mcp/server";
 import { UNLISTED_PROJECT_SLUGS } from "@/lib/project-routes";

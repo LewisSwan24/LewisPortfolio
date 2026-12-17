@@ -1,11 +1,10 @@
 import { expect, test, type Browser } from "@playwright/test";
 
 /**
- * v6.9 phase A (second full-site review, findings R02, R04, R18, R19, R22).
- * Facts and stability only: no copy changes.
+ * v6.9: right counts and a layout that does not shift.
  */
 
-test.describe("R02 lineage graph column counts", () => {
+test.describe("lineage graph column counts", () => {
   for (const path of ["/vault#lineage-graph", "/zh/vault#lineage-graph"]) {
     test(`each column header counts the nodes it heads: ${path}`, async ({ page }) => {
       await page.goto(path);
@@ -29,7 +28,7 @@ test.describe("R02 lineage graph column counts", () => {
   }
 });
 
-test.describe("R22 hardware twin toggle", () => {
+test.describe("hardware twin toggle", () => {
   test("no 'Restore 3D' button when 3D cannot run (reduced motion)", async ({ browser }) => {
     const ctx = await browser.newContext({ reducedMotion: "reduce" });
     const page = await ctx.newPage();
@@ -42,7 +41,7 @@ test.describe("R22 hardware twin toggle", () => {
   });
 });
 
-test.describe("R19 hiring pages share the site's left edge", () => {
+test.describe("hiring pages share the site's left edge", () => {
   for (const path of ["/en/hire", "/zh/hire", "/en/interview", "/zh/interview"]) {
     test(`every .container in main lines up with the header: ${path}`, async ({ browser }) => {
       const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
@@ -83,7 +82,7 @@ async function metaHeight(browser: Browser, path: string, width: number, blockFo
   return h;
 }
 
-test.describe("R04 case meta row does not change height when the web font arrives", () => {
+test.describe("case meta row does not change height when the web font arrives", () => {
   for (const path of ["/en/projects/walkie", "/zh/projects/connect", "/zh/projects/gapmapper", "/zh/projects/hoop"]) {
     test(path, async ({ browser }) => {
       test.setTimeout(90_000);
@@ -96,7 +95,7 @@ test.describe("R04 case meta row does not change height when the web font arrive
   }
 });
 
-test.describe("R18 back-to-top on phones", () => {
+test.describe("back-to-top on phones", () => {
   test("hidden while reading down, shown on scroll up, never focusable while hidden", async ({ browser }) => {
     const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
     const page = await ctx.newPage();

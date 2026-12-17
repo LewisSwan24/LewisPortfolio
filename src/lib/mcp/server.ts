@@ -120,7 +120,7 @@ const TOOL_DEFINITIONS: McpToolDefinition[] = [
   {
     name: "compose_tailored_brief",
     description:
-      "Assembles a role-specific summary paired with APAC AI Closed-Loop or ANZ Engineering Critique market emphasis from verified composer presets.",
+      "Assembles a role-specific summary paired with APAC AI Closed-Loop or ANZ Engineering Critique market emphasis from verified presets.",
     inputSchema: {
       type: "object",
       additionalProperties: false,

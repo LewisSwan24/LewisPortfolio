@@ -1,5 +1,5 @@
 // @vitest-environment node
-// v7.1 block 9: the committed Lighthouse baseline. Metrics come from the
+// v7.1: the committed Lighthouse baseline. Metrics come from the
 // newest CI run; each tolerance is twice the spread seen across runs, never
 // below a floor, and never below what the previous baseline allowed.
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";

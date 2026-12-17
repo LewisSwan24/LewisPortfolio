@@ -37,6 +37,17 @@ async function loadRedirects(): Promise<Redirect[]> {
   return config.redirects();
 }
 
+describe("resume composer redirect", () => {
+  it("sends the old address to the resume in the same language", async () => {
+    const hits = (await loadRedirects()).filter((r) => r.source.endsWith("/resume/compose"));
+    expect(hits).toEqual([
+      { source: "/resume/compose", destination: "/resume", permanent: true },
+      { source: "/en/resume/compose", destination: "/resume", permanent: true },
+      { source: "/zh/resume/compose", destination: "/zh/resume", permanent: true },
+    ]);
+  });
+});
+
 describe("retired essay redirects", () => {
   it("sends every unpublished essay to the essay that absorbed it, or to the blog index", async () => {
     const all = essays();

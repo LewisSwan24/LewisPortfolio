@@ -1,21 +1,7 @@
 import { expect, test } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
-test.describe("v5.1 Raw Research Vault, UQ/Swansea Education & Archive Vault", () => {
-  test("verifies UQ & Swansea education in Resume Composer without stale Melbourne text", async ({
-    page,
-  }) => {
-    await page.goto("/en/resume/compose", { waitUntil: "networkidle" });
-    const sheet = page.getByTestId("resume-a4-sheet");
-    await expect(sheet).toBeVisible();
-    await expect(sheet).toContainText("The University of Queensland");
-    await expect(sheet).toContainText("2025.02 – 2026.11");
-    await expect(sheet).toContainText("Swansea University");
-    await expect(sheet).toContainText("2020.09 – 2024.07");
-    await expect(sheet).not.toContainText("University of Melbourne");
-    await expect(sheet).not.toContainText("Melbourne");
-  });
-
+test.describe("v5.1 Raw Research Vault & Archive Vault", () => {
   test("interacts with tabbed Raw Research Vault on flagship cases and passes Axe AA", async ({
     page,
   }) => {

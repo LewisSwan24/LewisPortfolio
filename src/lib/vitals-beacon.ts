@@ -12,7 +12,7 @@ export function sendVitalBeacon(payload: {
   attribution?: VitalAttribution;
 }) {
   if (typeof navigator === "undefined" || typeof window === "undefined") return;
-  // v7.1 block 2: browsers driven by automation (Playwright, Lighthouse,
+  // v7.1: browsers driven by automation (Playwright, Lighthouse,
   // WebDriver) set navigator.webdriver; their numbers are not field data.
   if (navigator.webdriver) return;
   const json = JSON.stringify(payload);

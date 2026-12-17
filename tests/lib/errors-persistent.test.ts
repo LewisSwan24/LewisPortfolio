@@ -1,4 +1,4 @@
-// v7.1 block 7: the server half of client error reporting. /api/errors keeps
+// v7.1: the server half of client error reporting. /api/errors keeps
 // scrubbed reports for 30 days in Upstash (memory when it is not configured),
 // under a daily cap, and summarises them for the /lab panel.
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";

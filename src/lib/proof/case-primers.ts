@@ -1,6 +1,6 @@
 /**
- * Primers, added 2026-12-15 from the project's repository and working notes
- * (sources are listed in src/data/cases/story/primers.ts).
+ * Primers, added 2026-12-15 (sources are listed in
+ * src/data/cases/story/primers.ts).
  */
 import type {
   CaseDepth,

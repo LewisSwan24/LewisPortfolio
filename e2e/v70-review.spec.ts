@@ -2,15 +2,15 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 
 /**
- * v7.0 block 4: fixes from the third full-site review (Lewis 28 Nov 2026, picked
- * F1–F8, F10, F11, P2, P3, T1). Findings: side-session-notes v7-0-review-findings.md.
+ * v7.0: iOS input size, names for screen readers, the heading outline, titles,
+ * preloads and the INP beacon.
  */
 
 const PHONE = { width: 390, height: 844 };
 const IPHONE_UA =
   "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1";
 
-test("F1 /ai inputs are at least 16px on a phone, so iOS Safari does not zoom", async ({ page }) => {
+test("/ai inputs are at least 16px on a phone, so iOS Safari does not zoom", async ({ page }) => {
   await page.setViewportSize(PHONE);
   for (const path of ["/ai", "/zh/ai"]) {
     await page.goto(path, { waitUntil: "load" });
@@ -26,7 +26,7 @@ async function labelInName(page: Page, include: string) {
   return r.violations.flatMap((v) => v.nodes.map((n) => n.html.slice(0, 160)));
 }
 
-test("F2 the phone chapter pill's name contains its visible text", async ({ page }) => {
+test("the phone chapter pill's name contains its visible text", async ({ page }) => {
   await page.setViewportSize(PHONE);
   for (const path of ["/projects/walkie", "/zh/projects/walkie"]) {
     await page.goto(path, { waitUntil: "load" });
@@ -45,7 +45,7 @@ test("F2 the phone chapter pill's name contains its visible text", async ({ page
   }
 });
 
-test("F3 the zh diagram zoom button's name contains its visible text", async ({ page }) => {
+test("the zh diagram zoom button's name contains its visible text", async ({ page }) => {
   await page.goto("/zh/projects/walkie", { waitUntil: "load" });
   expect(await labelInName(page, "[data-diagram-zoom-trigger]")).toEqual([]);
 });
@@ -65,7 +65,7 @@ async function headingSkips(page: Page) {
   });
 }
 
-test("F4/F5 no heading level is skipped on the main pages, en and zh", async ({ page }) => {
+test("no heading level is skipped on the main pages, en and zh", async ({ page }) => {
   test.setTimeout(120_000);
   const pages = ["/", "/projects", "/vault", "/lab", "/ai", "/blog", "/about", "/hire", "/interview", "/resume", "/no-such-page-v70"];
   const bad: string[] = [];
@@ -79,7 +79,7 @@ test("F4/F5 no heading level is skipped on the main pages, en and zh", async ({ 
   expect(bad).toEqual([]);
 });
 
-test("F6 every nav on a blog post has a name", async ({ page }) => {
+test("every nav on a blog post has a name", async ({ page }) => {
   for (const path of ["/blog/ux-research-methods-guide", "/zh/blog/ux-research-methods-guide"]) {
     for (const size of [PHONE, { width: 1440, height: 900 }]) {
       await page.setViewportSize(size);
@@ -94,7 +94,7 @@ test("F6 every nav on a blog post has a name", async ({ page }) => {
   }
 });
 
-test("F7 heading anchors are named in the page's language and at least 24px wide", async ({ page }) => {
+test("heading anchors are named in the page's language and at least 24px wide", async ({ page }) => {
   await page.goto("/zh/blog/ux-research-methods-guide", { waitUntil: "load" });
   const anchors = page.locator("article h2 a[href^='#'], article h3 a[href^='#'], main h2 > a[href^='#'], main h3 > a[href^='#']");
   expect(await anchors.count()).toBeGreaterThan(0);
@@ -107,7 +107,7 @@ test("F7 heading anchors are named in the page's language and at least 24px wide
   }
 });
 
-test("F8 the blog post's back link is at least 24px tall", async ({ page }) => {
+test("the blog post's back link is at least 24px tall", async ({ page }) => {
   await page.setViewportSize(PHONE);
   for (const path of ["/blog/ux-research-methods-guide", "/zh/blog/ux-research-methods-guide"]) {
     await page.goto(path, { waitUntil: "load" });
@@ -116,7 +116,7 @@ test("F8 the blog post's back link is at least 24px tall", async ({ page }) => {
   }
 });
 
-test("F10 the home title names Lewis once", async ({ page }) => {
+test("the home title names Lewis once", async ({ page }) => {
   for (const path of ["/", "/zh"]) {
     await page.goto(path, { waitUntil: "load" });
     const title = await page.title();
@@ -124,7 +124,7 @@ test("F10 the home title names Lewis once", async ({ page }) => {
   }
 });
 
-test("F11 title and description are in <head> for an ordinary browser", async ({ request }) => {
+test("title and description are in <head> for an ordinary browser", async ({ request }) => {
   for (const path of ["/", "/zh", "/projects/walkie", "/blog"]) {
     const html = await (await request.get(path, { headers: { "user-agent": IPHONE_UA } })).text();
     const headEnd = html.indexOf("</head>");
@@ -135,7 +135,7 @@ test("F11 title and description are in <head> for an ordinary browser", async ({
   }
 });
 
-test("P2 a case page preloads only its own cover, not the related-case images below", async ({ request }) => {
+test("a case page preloads only its own cover, not the related-case images below", async ({ request }) => {
   for (const [path, own] of [
     ["/projects/walkie", "walkie"],
     ["/projects/autofill", "autofill"],
@@ -147,7 +147,7 @@ test("P2 a case page preloads only its own cover, not the related-case images be
   }
 });
 
-test("P3 an interaction sends an INP beacon when the page is hidden", async ({ page, browserName }) => {
+test("an interaction sends an INP beacon when the page is hidden", async ({ page, browserName }) => {
   // Playwright's WebKit sees the beacon request but gets an empty body, so the
   // metric cannot be read there; Firefox was not checked.
   test.skip(browserName !== "chromium", "beacon bodies are readable in Chromium only");

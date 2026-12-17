@@ -44,20 +44,6 @@ export interface ProofUiLabels {
   preCallEvidence: string;
   meetingAgenda: string;
   decisionQuestions: string;
-  proofMaintenance: string;
-  maintenanceReviewQueue: string;
-  maintenanceCoverage: string;
-  maintenanceMissing: string;
-  maintenanceFresh: string;
-  maintenanceWatch: string;
-  maintenanceStale: string;
-  maintenanceGenerated: string;
-  maintenanceClaim: string;
-  maintenanceRole: string;
-  maintenanceSurface: string;
-  maintenanceReviewed: string;
-  maintenanceNextReview: string;
-  maintenanceStatus: string;
   groupLabels: Record<InterviewQuestionBankItem["group"], string>;
 }
 
@@ -109,20 +95,6 @@ const labels: Record<ProofLocale, ProofUiLabels> = {
     preCallEvidence: "Pre-call evidence",
     meetingAgenda: "Interview agenda",
     decisionQuestions: "Decision questions",
-    proofMaintenance: "Proof maintenance",
-    maintenanceReviewQueue: "Review queue",
-    maintenanceCoverage: "Coverage",
-    maintenanceMissing: "Missing review metadata",
-    maintenanceFresh: "Fresh",
-    maintenanceWatch: "Watch",
-    maintenanceStale: "Stale",
-    maintenanceGenerated: "Generated",
-    maintenanceClaim: "Claim",
-    maintenanceRole: "Role",
-    maintenanceSurface: "Surface",
-    maintenanceReviewed: "Reviewed",
-    maintenanceNextReview: "Next review",
-    maintenanceStatus: "Status",
     groupLabels: {
       product: "Product judgment",
       research: "Research rigor",
@@ -177,20 +149,6 @@ const labels: Record<ProofLocale, ProofUiLabels> = {
     preCallEvidence: "面试前证据",
     meetingAgenda: "面试议程",
     decisionQuestions: "决策问题",
-    proofMaintenance: "证明维护",
-    maintenanceReviewQueue: "复查队列",
-    maintenanceCoverage: "覆盖范围",
-    maintenanceMissing: "缺少复查元数据",
-    maintenanceFresh: "最新",
-    maintenanceWatch: "观察",
-    maintenanceStale: "过期",
-    maintenanceGenerated: "生成时间",
-    maintenanceClaim: "主张",
-    maintenanceRole: "岗位",
-    maintenanceSurface: "页面",
-    maintenanceReviewed: "已复查",
-    maintenanceNextReview: "下次复查",
-    maintenanceStatus: "状态",
     groupLabels: {
       product: "产品判断",
       research: "研究严谨度",

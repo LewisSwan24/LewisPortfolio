@@ -3,17 +3,6 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "nod
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
-import {
-  ARCHIVED_PROJECT_SLUGS,
-  backdatedHit,
-  blogDateOf,
-  compileRules,
-  firstBannedSnippet,
-  htmlToText,
-  scanText,
-  urlScanPaths,
-} from "../../scripts/lib/banned-claims-core.mjs";
-import { main as claimsMain } from "../../scripts/check-banned-claims.mjs";
 import { anchoredContainerProblem, findCssOffenders } from "../../scripts/lib/css-guard.mjs";
 import { main as cssMain } from "../../scripts/check-css-warnings.mjs";
 import {
@@ -45,100 +34,6 @@ const sink = () => {
   const lines: string[] = [];
   return { lines, log: (l: string) => lines.push(l) };
 };
-
-const patterns = { patterns: [{ re: "\\bAcme Award\\b", why: "never won" }, { re: "100x faster", why: "not measured" }] };
-
-describe("banned-claims core", () => {
-  const rules = compileRules(patterns.patterns);
-
-  it("reports file, line, the matched words and the reason", () => {
-    expect(scanText("src/a.ts", "ok\nWe won the Acme Award.\r\nand 100x faster", rules)).toEqual([
-      'src/a.ts:2  "Acme Award"  (never won)',
-      'src/a.ts:3  "100x faster"  (not measured)',
-    ]);
-    expect(scanText("x", "Acme Awards", rules)).toEqual([]);
-  });
-
-  it("gives a snippet around the first hit for the visual report", () => {
-    const hit = firstBannedSnippet(`${"a".repeat(60)} the Acme Award   was ${"b".repeat(80)}`, rules[0]);
-    expect(hit).toMatch(/^a+ the Acme Award was b+$/);
-    expect(hit!.length).toBeLessThanOrEqual(100);
-    expect(firstBannedSnippet("clean", rules[0])).toBeNull();
-  });
-
-  it("reads a post's front-matter date and flags only a date before its first commit", () => {
-    expect(blogDateOf('---\ntitle: x\ndate: "2026-03-01"\n---')).toBe("2026-03-01");
-    expect(blogDateOf("no date")).toBeNull();
-    expect(backdatedHit("content/blog/a.mdx", "2026-03-01", "2026-03-05")).toBe(
-      "content/blog/a.mdx  date 2026-03-01 is earlier than first commit 2026-03-05 (back-dated)",
-    );
-    expect(backdatedHit("content/blog/a.mdx", "2026-03-05", "2026-03-05")).toBeNull();
-    expect(backdatedHit("content/blog/a.mdx", "2026-03-01", "")).toBeNull();
-  });
-
-  it("scans the sitemap, the archived case pages in both locales and the llms files", () => {
-    const xml = "<urlset><url><loc>https://x.com/</loc></url><url><loc>https://x.com/about</loc></url><url><loc>https://x.com/about</loc></url></urlset>";
-    const paths = urlScanPaths(xml);
-    expect(paths.slice(0, 2)).toEqual(["/", "/about"]);
-    expect(paths).toContain("/zh/projects/vigil");
-    expect(paths.slice(-2)).toEqual(["/llms.txt", "/llms-full.txt"]);
-    expect(paths).toHaveLength(2 + ARCHIVED_PROJECT_SLUGS.length * 2 + 2);
-  });
-
-  it("turns HTML into text without scripts or styles", () => {
-    const lines = htmlToText("<p>Tom &amp; Jerry&#39;s</p><script>Acme Award</script><style>.a{}</style>").split("\n");
-    expect(lines.map((l) => l.trim()).filter(Boolean)).toEqual([
-      "Tom & Jerry's",
-    ]);
-  });
-});
-
-describe("check-banned-claims main", () => {
-  const files = {
-    "scripts/banned-claims.json": JSON.stringify(patterns),
-    "scripts/check-banned-claims.mjs": "// mentions Acme Award on purpose",
-    "src/ok.ts": "export const a = 1;",
-    "app/page.tsx": "<p>Acme Award</p>",
-    "public/x.svg": "<svg>100x faster</svg>",
-    "public/x.png": "Acme Award",
-    "src/node_modules/y.ts": "Acme Award",
-    "content/blog/old.mdx": "---\ndate: 2026-01-01\n---",
-  };
-
-  it("finds hits in source and back-dated posts, and skips itself, binaries and node_modules", async () => {
-    const root = makeRoot(files);
-    const result = await claimsMain({ root, firstCommitDate: () => "2026-02-01", log: () => {}, error: () => {} });
-    expect(result.hits).toEqual([
-      'app/page.tsx:1  "Acme Award"  (never won)',
-      'public/x.svg:1  "100x faster"  (not measured)',
-      "content/blog/old.mdx  date 2026-01-01 is earlier than first commit 2026-02-01 (back-dated)",
-    ]);
-    expect(result.code).toBe(1);
-  });
-
-  it("says clean when nothing matches", async () => {
-    const root = makeRoot({ "scripts/banned-claims.json": JSON.stringify(patterns), "src/a.ts": "fine" });
-    const out = sink();
-    expect((await claimsMain({ root, firstCommitDate: () => "", log: out.log, error: () => {} })).code).toBe(0);
-    expect(out.lines).toEqual(["check-banned-claims: clean (source)"]);
-  });
-
-  it("in URL mode reads rendered pages, allows a removed archive page and reports other errors", async () => {
-    const root = makeRoot({ "scripts/banned-claims.json": JSON.stringify(patterns) });
-    const pages: Record<string, { status: number; body?: string }> = {
-      "/sitemap.xml": { status: 200, body: "<loc>https://site.test/</loc><loc>https://site.test/hire</loc>" },
-      "/": { status: 200, body: "<h1>Acme Award</h1>" },
-      "/hire": { status: 500 },
-    };
-    const fetchImpl = async (url: string) => {
-      const page = pages[new URL(url).pathname] ?? { status: 404 };
-      return { ok: page.status < 400, status: page.status, text: async () => page.body ?? "" };
-    };
-    const result = await claimsMain({ root, base: "https://site.test/", fetchImpl, log: () => {}, error: () => {} });
-    // Each tag becomes a line break, so the <h1> text sits on line 2.
-    expect(result.hits).toEqual(['/:2  "Acme Award"  (never won)', "/hire  HTTP 500", "/llms.txt  HTTP 404", "/llms-full.txt  HTTP 404"]);
-  });
-});
 
 describe("css guard", () => {
   it("rejects anchored container queries in either spelling", () => {

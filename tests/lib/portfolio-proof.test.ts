@@ -453,13 +453,7 @@ describe("AI and trust thread", () => {
   });
 });
 
-// Three claims the live site made that their sources do not back (2026-09-28).
-// UQ Connect's 71 files are research and testing records, not transcripts
-// (canonical facts, UQ Connect research row). PriceWise's history was counted
-// again on its working branch, so the count carries its date. Hoop Dream's
-// production log prints its own style verdict: the generator script writes
-// that line, and the only automated check reads the manifest and PNG
-// headers. So no Hoop copy may present a style gate, and the review is manual.
+// Case copy agrees with the project records it describes.
 describe("claims checked against their sources", () => {
   it("calls UQ Connect's 71 items records, not transcripts", () => {
     expect(getCaseNarrative("connect", "en").re.title).toBe("Three rounds, three fidelities, 71 research and testing records.");
@@ -522,12 +516,7 @@ const pricewiseCopy = (locale: "en" | "zh") => {
   ]);
 };
 
-// PriceWise's scope story, checked against its git history on 2026-09-28. The
-// 5,884-line commit (78b36d1, 1 March 2026) was about a quarter social code,
-// and nothing was cut afterwards: on 8 August the v1 routes moved to
-// unversioned paths (d214c6e), and the social routes and models are still in
-// use. "Looking back" is a judgement Lewis reached later, not his reason for
-// stopping in March, and the repository records no reason.
+// PriceWise's scope story agrees with its git history.
 describe("PriceWise scope story", () => {
   it("never says the scope was cut, or that the 5,884 lines were all social", () => {
     expect(pricewiseCopy("en")).not.toMatch(
@@ -561,13 +550,7 @@ describe("PriceWise scope story", () => {
   });
 });
 
-// PriceWise rows 14 to 16 of the canonical facts file (2026-09-28). Its current
-// Vitest count is 311; 307 was the count before four receipt-format regression
-// tests, so it may appear only as history ("passed build, type-check and 307
-// tests"). The end-to-end count is not verified while its Playwright runner has
-// a version conflict. It is a deployed prototype on demo data with zero
-// registered users, never "publicly usable". Its defects are four classes.
-describe("PriceWise canonical facts (rows 14, 15 and 16)", () => {
+describe("PriceWise status and counts", () => {
   it("never calls PriceWise publicly usable or gives an end-to-end count", () => {
     expect(pricewiseCopy("en")).not.toMatch(/publicly usable|14 end-to-end/i);
     expect(pricewiseCopy("zh")).not.toMatch(/公开可用|线上可用|14 个端到端/);
@@ -617,11 +600,8 @@ describe("PriceWise canonical facts (rows 14, 15 and 16)", () => {
 
 describe("unlisted cases", () => {
   it("recognises a link into an unlisted case in either locale", () => {
-    // The abandoned email-review case was removed outright on 2026-11-25.
     expect(UNLISTED_PROJECT_SLUGS).not.toContain("vigil");
     expect(LISTED_PROJECT_SLUGS).not.toContain("vigil");
-    // 2026-11-20: Lewis took down the three cases with no recent work and put
-    // up his newest builds in their place.
     for (const slug of ["spectra", "rules", "gapmapper", "fencepost", "connect", "hoop", "pricewise"]) {
       expect(UNLISTED_PROJECT_SLUGS).toContain(slug);
       expect(LISTED_PROJECT_SLUGS).not.toContain(slug);

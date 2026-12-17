@@ -1,9 +1,8 @@
 import { expect, test, type Browser, type Page } from "@playwright/test";
 
 /**
- * v6.9 phase B (second full-site review): readable on a phone.
- * R01 diagrams open large, R03/R06 /blog topics fold, R07 /projects order,
- * R20 /about diagram, R21 /lab states + replay ticks, R23 /lab audit list.
+ * v6.9: readable on a phone. Diagrams open large, /blog topics fold, and the
+ * /projects order, /about diagram, /lab states, replay ticks and audit list.
  */
 
 const PHONE = { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true } as const;
@@ -35,7 +34,7 @@ function minLabelPx(page: Page, rootSelector: string) {
   }, rootSelector);
 }
 
-test.describe("R01 case diagrams open at a readable size", () => {
+test.describe("case diagrams open at a readable size", () => {
   const CASES = ["/en/projects/gapmapper", "/zh/projects/rules", "/en/projects/spectra", "/en/projects/connect", "/zh/projects/walkie", "/en/projects/autofill"];
 
   for (const path of CASES) {
@@ -108,7 +107,7 @@ test.describe("R01 case diagrams open at a readable size", () => {
   });
 });
 
-test.describe("R03/R06 /blog topics", () => {
+test.describe("/blog topics", () => {
   test("posts are above the fold and topic chips fold behind one button", async ({ browser }) => {
     for (const [path, label] of [["/en/blog", /^All topics \((\d+)\)$/], ["/zh/blog", /^全部主题 \((\d+)\)$/]] as const) {
       const { ctx, page } = await open(browser, path, DESKTOP);
@@ -161,7 +160,7 @@ test.describe("R03/R06 /blog topics", () => {
   });
 });
 
-test.describe("R07 /projects on a phone", () => {
+test.describe("/projects on a phone", () => {
   for (const path of ["/en/projects", "/zh/projects"]) {
     test(`first case title is on the first screen: ${path}`, async ({ browser }) => {
       const { ctx, page } = await open(browser, path);
@@ -178,7 +177,7 @@ test.describe("R07 /projects on a phone", () => {
   }
 });
 
-test.describe("R20 /about training diagram", () => {
+test.describe("/about training diagram", () => {
   test("hidden on a phone, shown on desktop", async ({ browser }) => {
     const phone = await open(browser, "/en/about");
     // The drawing goes; its caption (the same facts in words) stays.
@@ -191,7 +190,7 @@ test.describe("R20 /about training diagram", () => {
   });
 });
 
-test.describe("R21 /lab states and replay ticks", () => {
+test.describe("/lab states and replay ticks", () => {
   test("phone: each state of the graph has a button that selects it", async ({ browser }) => {
     const { ctx, page } = await open(browser, "/en/lab");
     const buttons = page.locator("[data-testid^=fsm-state-btn-]");
@@ -244,7 +243,7 @@ test.describe("R21 /lab states and replay ticks", () => {
   });
 });
 
-test.describe("R23 /lab audit list on a phone", () => {
+test.describe("/lab audit list on a phone", () => {
   test("shows 6 cards, then all after 'Show all'", async ({ browser }) => {
     for (const [path, name] of [["/en/lab", /^Show all \d+$/], ["/zh/lab", /^显示全部 \d+ 条$/]] as const) {
       const { ctx, page } = await open(browser, path);

@@ -187,7 +187,7 @@ test.describe("Projects Page", () => {
         await expect(firstDetails).not.toHaveAttribute("open", "");
         await firstDetails.locator("summary").click();
         await expect(firstDetails).toHaveAttribute("open", "");
-        // v6.5: the link names its section and jumps within the page (review row 20).
+        // v6.5: the link names its section and jumps within the page.
         await expect(firstDetails.getByRole("link", { name: /^Jump to / })).toHaveAttribute(
             "href",
             /^#(decision-timeline|evidence-board|iteration-gallery|outcome-limits|interview-takeaway)$/,
@@ -213,8 +213,7 @@ test.describe("Projects Page", () => {
         }
     });
 
-    // The abandoned email-review case was removed outright on 2026-11-25
-    // (Lewis's decision): its page and its prototype must no longer render.
+    // The email-review case was removed: its page and prototype must not render.
     test("the removed case and its prototype should 404", async ({ page }) => {
         for (const path of ["/projects/vigil", "/zh/projects/vigil", "/projects/vigil/prototype.html"]) {
             const res = await page.goto(path);
@@ -307,7 +306,6 @@ test.describe("Projects Page", () => {
         await expect(page.locator(".case-limits").getByText(/Outcome limits/i)).toBeVisible();
         await expect(page.locator("#long-form").getByText(/mock data/i).first()).toBeVisible();
         await expect(page.locator("#long-form").getByText(/think-aloud/i).first()).toBeVisible();
-        // Canonical facts: the 71 items are research and testing records, not transcripts.
         await expect(page.locator("#long-form")).toContainText("71 research and testing records");
     });
 
@@ -468,6 +466,13 @@ test.describe("Hire Page", () => {
         }
     });
 
+    test("the old resume composer address lands on the resume", async ({ page }) => {
+        await page.goto("/resume/compose");
+        await expect(page).toHaveURL(/\/resume$/);
+        await page.goto("/zh/resume/compose?market=anz-critique");
+        await expect(page).toHaveURL(/\/zh\/resume(\?.*)?$/);
+    });
+
     test("hire proof links should point to case anchors", async ({ page }) => {
         await expectAnchoredCaseProofLink(page.locator(".hiring-role-fit a[href*='#']").first());
     });
@@ -499,17 +504,6 @@ test.describe("Hire Page", () => {
         await expect(thread.locator(".ai-trust-thread-limit")).toContainText(/模拟数据|生产流量/);
         await expect(thread.locator("a[href='/zh/projects/walkie#decision-timeline']")).toBeVisible();
         await expect(thread.locator("a[href*='vigil']")).toHaveCount(0);
-    });
-});
-
-test.describe("Proof Maintenance", () => {
-    test("maintenance route should stay out of public navigation by default", async ({ page }) => {
-        await page.goto("/");
-        await expect(page.locator("a[href*='maintenance/proof']")).toHaveCount(0);
-
-        await gotoStable(page, "/maintenance/proof");
-        await expect(page.locator("main[data-screen-label='17 Proof Maintenance']")).toHaveCount(0);
-        await expect(page.getByText(/not found|404/i).first()).toBeVisible();
     });
 });
 
@@ -582,7 +576,7 @@ test.describe("Resume Page", () => {
     test("should offer deterministic PDF download, print, and contact actions", async ({ page }) => {
         await page.goto("/resume");
         await expect(page.locator(".res-actions a[href='/resume/lewis-dong-resume-en.pdf']")).toBeVisible();
-        // v6.9 (review C17): Print is hidden on phones (<=640px).
+        // v6.9: Print is hidden on phones (<=640px).
         const narrow = (page.viewportSize()?.width ?? 1280) <= 640;
         await expect(page.locator(".res-actions button")).toBeVisible({ visible: !narrow });
         await expect(page.locator(".res-actions a[href='/contact']")).toBeVisible();
@@ -704,9 +698,8 @@ test.describe("Responsive Design", () => {
     });
 });
 
-// Vigil was unlisted on 2026-09-27 and removed outright on 2026-11-25. The
-// other unlisted cases still answer at their URLs, but nothing on the site may
-// link to them, and the sitemap and feeds leave them out.
+// Unlisted cases still answer at their URLs, but nothing on the site may link
+// to them, and the sitemap and feeds leave them out.
 test.describe("Unlisted cases", () => {
     test("no page links to an unlisted case", async ({ page }) => {
         // The Vigil blog post used to be on this list. It is a draft now and
@@ -730,8 +723,7 @@ test.describe("Unlisted cases", () => {
         }
     });
 
-    // Lewis's call on 2026-09-28: the resume names Vigil nowhere, in either
-    // locale, not only in its links.
+    // Neither the text nor the links of /resume name it, in either locale.
     test("the resume does not name an unlisted case", async ({ page }) => {
         for (const url of ["/resume", "/zh/resume"]) {
             await gotoStable(page, url);

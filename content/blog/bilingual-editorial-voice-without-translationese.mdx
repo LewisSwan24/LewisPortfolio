@@ -21,7 +21,7 @@ Machine-translated English drifts into padded calques (`"carry out a research"`,
 
 ## Enforcing native register at build time
 
-Rather than trusting manual proofreading alone, this portfolio treats linguistic quality as an automated test gate inside `src/lib/i18n/editorial-voice.ts`:
+Rather than trusting manual proofreading alone, this portfolio treats linguistic quality as an automated test gate inside `tests/helpers/editorial-voice.ts`:
 
 1. **Independent transcreation over parallel syntax**: the aim is that every `RawResearchVault`, `RedTeamDeck`, `ReplayTrace` and essay pair shares the same facts and dates while each language phrases the argument its own way. Tests check slugs and dates; matching the facts in the body still depends on review.
 2. **Automated anti-translationese linting**: Vitest invariants reject stiff passive ZH patterns and EN Chinglish calques across new research dossiers, red-team defenses, and monograph titles.

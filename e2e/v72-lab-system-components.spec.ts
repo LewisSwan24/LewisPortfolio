@@ -2,7 +2,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 import manifest from "../src/data/design-system/component-props.generated.json";
 
-// v7.2 block 6b: the component gallery. Each component is the real one, so the
+// v7.2: the component gallery. Each component is the real one, so the
 // page must load in both languages, open its interactive states, and stay clean
 // under axe in light and dark. The per-page checks (overflow, targets, headings)
 // come from v72-page-checks.spec.ts through the sitemap.

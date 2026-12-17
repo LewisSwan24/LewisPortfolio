@@ -1,9 +1,7 @@
 import type { CaseStory } from "./types";
 
 /**
- * Sources: the Primers repository at 4c927b6 and its working notes
- * (DIRECTIONS.md and PLAN.md of 2026-11-30, the stopping and high-rise-fire
- * playtest notes of 2026-12-04 and 2026-12-06), counted again on 2026-12-15.
+ * Sources: the Primers project and its playtests of 2026-12-04 and 2026-12-06.
  */
 export const primersStory: CaseStory = {
   en: {

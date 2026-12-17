@@ -100,7 +100,7 @@ export function HardwareTwinCanvas({
                     ? "2D 原理图降级"
                     : "2D Schematic Fallback"}
           </div>
-          {/* v6.9 (review R22): only offer the switch when it can do something. With
+          {/* v6.9: only offer the switch when it can do something. With
               reduced motion on, or no WebGL, "Restore 3D" toggled state that changed
               nothing; the HUD badge already says why the view is 2D. */}
           {(showWebGL || forceSchematic || webglLost) && (

@@ -7,7 +7,7 @@ import { TOKEN_GROUPS } from "@/lib/design-system/tokens-core";
 import { loadDesignTokens } from "@/lib/design-system/tokens-load";
 import { buildAlternates, buildOpenGraph, buildTwitter } from "@/lib/metadata";
 
-// v7.2 block 6a: the living design system, tokens half. Rendered at build
+// v7.2: the living design system, tokens half. Rendered at build
 // time so the stylesheet is read once, from the repository, by the build.
 export const dynamic = "force-static";
 

@@ -1069,12 +1069,9 @@ const caseInterviewPacks: Record<ProofLocale, Record<ProjectEvidenceSlug, CaseIn
 
 
 // Links into an unlisted case are dropped. A role left with no proof link, or
-// a capability left with no evidence in any listed case, is dropped with them
-// rather than shown as a claim with nothing behind it. When the abandoned case
-// was unlisted that took out the AI UX role and the AI UX and trust row: it was the only
-// evidence either had. Both came back on 2026-09-28 as a thread through
-// PriceWise, Perception Gap Mapper, UQ Connect and Hoop Dream, every cell
-// supporting rather than primary (see ai-trust-thread.ts).
+// a capability left with no evidence in any listed case, is dropped with them.
+// AI UX is carried by several cases, every cell supporting rather than
+// primary (see ai-trust-thread.ts).
 export function getHiringRoleFits(locale: ProofLocale): HiringRoleFit[] {
   return hiringRoleFits[locale]
     .map((role) => ({

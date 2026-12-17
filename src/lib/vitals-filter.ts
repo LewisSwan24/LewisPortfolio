@@ -1,4 +1,4 @@
-// v7.1 block 2: field data should describe people, not crawlers, CI or lab
+// v7.1: field data should describe people, not crawlers, CI or lab
 // runs. Browsers always send a user agent with a beacon, so an empty one is
 // treated as a script too. The client also skips sending when
 // navigator.webdriver is set (src/lib/web-vitals.ts); this is the server-side

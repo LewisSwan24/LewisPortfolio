@@ -10,7 +10,6 @@ import { getAllBlogPosts } from "@/lib/blog";
 import { getCaseCard } from "@/lib/cases/registry";
 import { CURRENT_PROJECT_SLUGS } from "@/lib/project-routes";
 import { getInterviewDecisionRoom } from "@/lib/proof/interview-room";
-import { getProofUiLabels } from "@/lib/proof/locale";
 import zh from "@/messages/zh.json";
 
 const root = process.cwd();
@@ -72,7 +71,7 @@ describe("self-hosted fonts", () => {
     }
     titles.push(...(await getAllBlogPosts("zh")).map((p) => p.title));
     titles.push(...CURRENT_PROJECT_SLUGS.map((slug) => getCaseCard(slug, "zh").title));
-    titles.push(getInterviewDecisionRoom("zh").brief.headline, getProofUiLabels("zh").proofMaintenance);
+    titles.push(getInterviewDecisionRoom("zh").brief.headline);
     titles.push(zh.hero.headline.a, zh.hero.headline.b, zh.hero.headline.c, zh.notFound.title, zh.resume.headline, zh.labSystem.title, zh.labSystemComponents.title);
     // The example page inside the Pencil & Rule demo.
     titles.push("这一周");

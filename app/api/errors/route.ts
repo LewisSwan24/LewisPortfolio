@@ -10,7 +10,7 @@ import {
 import { kvReadClientErrors, kvRecordClientError } from "@/lib/server/errors-kv";
 import { isAutomatedUserAgent } from "@/lib/vitals-filter";
 
-// v7.1 block 7: client error reports. The browser already scrubs; the server
+// v7.1: client error reports. The browser already scrubs; the server
 // scrubs again and computes the fingerprint itself, because a client can send
 // anything. Messages are shown on the public /lab page.
 

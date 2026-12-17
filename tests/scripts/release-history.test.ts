@@ -21,6 +21,7 @@ describe.runIf(recordsRequired)(`release records for ${V}`, () => {
     expect(loc.knip).toBe(true);
     expect(loc.totals.effective).toBeGreaterThan(0);
     expect(loc.unitLineCoverage.covered).toBeGreaterThan(0);
+    expect(loc.files, "save the totals only; delete the per-file list").toBeUndefined();
   });
 
   it("saves the effective-line table beside it", () => {

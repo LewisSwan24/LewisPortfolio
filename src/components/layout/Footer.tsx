@@ -17,7 +17,7 @@ export function Footer() {
             {t("foot.signature.text")} <em>{t("foot.signature.em")}</em>
           </div>
 
-          {/* v7.0 S1: three short groups instead of one 11-link column, which
+          {/* v7.0: three short groups instead of one 11-link column, which
               ran to 1.5 screens on a phone with "Writing" alone beside it. */}
           <div>
             <h2>{t("foot.groupWork")}</h2>

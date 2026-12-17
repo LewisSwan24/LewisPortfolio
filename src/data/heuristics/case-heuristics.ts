@@ -13,7 +13,7 @@ export type HeuristicCode =
   | "H9 · Recover from errors cleanly"
   | "H10 · Help and documentation";
 
-/** v6.9 (R12): Chinese names for the ten Nielsen heuristics. */
+/** v6.9: Chinese names for the ten Nielsen heuristics. */
 export const HEURISTIC_ZH: Record<HeuristicCode, string> = {
   "H1 · Visibility of system status": "H1 · 系统状态可见",
   "H2 · Match between system and real world": "H2 · 系统与真实世界一致",

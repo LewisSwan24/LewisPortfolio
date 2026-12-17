@@ -61,7 +61,7 @@ test.describe("v5.9 Defense Arena, Code Diff Inspector & Lab 08 Telemetry Observ
     await page.addInitScript(() => localStorage.setItem("portfolio-theme", "dark"));
     await page.goto("/zh/projects/walkie", { waitUntil: "networkidle" });
 
-    // The code-diff viewer was removed on 2026-11-25 (its files did not exist in any repo).
+    // The page has no code-diff viewer.
     await expect(page.getByTestId("case-code-diff-viewer")).toHaveCount(0);
 
     const overflow = await page.evaluate(

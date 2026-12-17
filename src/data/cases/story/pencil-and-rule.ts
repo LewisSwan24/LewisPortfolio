@@ -1,10 +1,8 @@
 import type { CaseStory } from "./types";
 
 /**
- * Sources: the lively-icons repository as of 2026-12-14 (README, DESIGN.md,
- * changelog, component READMEs, wiki pages The-idea, Colour, For-everyone and
- * How-it's-made, morning-review.md for Pinwall) and Lewis's own words for the
- * origin of the project.
+ * Sources: the project's README, DESIGN.md, changelog, component READMEs and
+ * wiki as of 2026-12-14.
  */
 export const pencilAndRuleStory: CaseStory = {
   en: {

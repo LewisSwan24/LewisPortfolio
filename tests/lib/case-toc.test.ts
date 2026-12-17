@@ -7,7 +7,7 @@ import { autofillModules } from "@/data/cases/modules/autofill-modules";
 import { onthebeatModules } from "@/data/cases/modules/onthebeat-modules";
 import { grasslandModules } from "@/data/cases/modules/grassland-modules";
 
-describe("case TOC (review row 08)", () => {
+describe("case TOC", () => {
   it("keeps render order, drops absent sections and merges duplicate labels", () => {
     const toc = buildCaseToc([
       { id: "artifact", label: "Artifact" },
@@ -20,7 +20,7 @@ describe("case TOC (review row 08)", () => {
   });
 });
 
-describe("case evidence links (review row 20)", () => {
+describe("case evidence links", () => {
   const sectionLabels = { "decision-timeline": "Technical decisions" };
 
   it("turns a link to the same case into an in-page anchor named after the section", () => {
@@ -44,7 +44,7 @@ describe("case evidence links (review row 20)", () => {
   });
 });
 
-describe("journey short labels (review row 16)", () => {
+describe("journey short labels", () => {
   const all = [
     mazeModules,
     walkieModules,

@@ -4,7 +4,7 @@ import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
 import type { TelemetrySummary } from "./LabFieldDashboard";
 
-// v7.1 block 3: the dashboard's code loads only after /api/vitals returns
+// v7.1: the dashboard's code loads only after /api/vitals returns
 // samples, so a visit with no field data downloads none of it (and the /lab
 // route chunk stays inside its budget).
 const LabFieldDashboard = dynamic(() => import("./LabFieldDashboard").then((m) => m.LabFieldDashboard), {

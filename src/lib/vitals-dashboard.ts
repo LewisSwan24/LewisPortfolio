@@ -1,4 +1,4 @@
-// v7.1 block 3: pure helpers behind the /lab field-data dashboard.
+// v7.1: pure helpers behind the /lab field-data dashboard.
 
 export const DASHBOARD_METRICS = ["LCP", "INP", "CLS", "TTFB"] as const;
 export type DashboardMetric = (typeof DASHBOARD_METRICS)[number];

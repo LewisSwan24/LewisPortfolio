@@ -1,4 +1,4 @@
-// v7.1 block 6: each LCP, INP and CLS beacon carries the reason behind the
+// v7.1: each LCP, INP and CLS beacon carries the reason behind the
 // number (web-vitals/attribution): the element, the phases, the longest
 // script. Selectors and script sources are scrubbed and capped first.
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";

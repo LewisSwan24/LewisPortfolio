@@ -9,9 +9,9 @@ import { getAllInteractionPatterns } from "@/data/patterns/patterns-data";
 import { EVIDENCE_CORPUS_ITEMS } from "@/lib/ai/evidence-corpus";
 import { buildLlmsTxt } from "@/lib/llms";
 import { getAllBlogPosts, BLOG_CLUSTERS } from "@/lib/blog";
-import { auditTranslationese } from "@/lib/i18n/editorial-voice";
+import { auditTranslationese } from "../helpers/editorial-voice";
 import { getApplicationPackets, getRolePackets } from "@/lib/proof";
-import { RESUME_COMPOSER_CASES, RESUME_COMPOSER_PRESETS } from "@/lib/resume/composer-data";
+import { RESUME_COMPOSER_PRESETS } from "@/lib/resume/composer-data";
 
 const ALLOWED_ROUTE_PREFIXES = [
   "/projects/",
@@ -58,26 +58,24 @@ describe("v5.4 Cross-Portfolio Integrity & Monograph Symmetry Invariants", () =>
     expect(writingChunks.length).toBe(6);
   });
 
-  it("zero unlisted case leakage across FSMs, heuristics, patterns, AI corpus, packets, llms.txt & composer", async () => {
+  it("zero unlisted case leakage across FSMs, heuristics, patterns, AI corpus, packets & llms.txt", async () => {
     const llms = await buildLlmsTxt();
     const corpusSlugs = new Set(EVIDENCE_CORPUS_ITEMS.map((c) => c.slug));
-    const composerSlugs = new Set(RESUME_COMPOSER_CASES.map((c) => c.slug));
 
     for (const unlisted of UNLISTED_PROJECT_SLUGS) {
       expect(CASE_FSM_SPECS.some((s) => s.slug === unlisted)).toBe(false);
       expect(CASE_HEURISTIC_AUDITS.some((a) => a.slug === unlisted)).toBe(false);
       expect(getAllInteractionPatterns().some((p) => p.sourceCaseSlug === unlisted)).toBe(false);
       expect(corpusSlugs.has(unlisted)).toBe(false);
-      expect(composerSlugs.has(unlisted as never)).toBe(false);
       expect(llms.toLowerCase()).not.toContain(`/projects/${unlisted}`);
     }
 
-    for (const listed of LISTED_PROJECT_SLUGS) {
-      expect(composerSlugs.has(listed)).toBe(true);
+    for (const preset of RESUME_COMPOSER_PRESETS) {
+      for (const slug of preset.defaultCaseSlugs) expect(LISTED_PROJECT_SLUGS).toContain(slug);
     }
   });
 
-  it("enforces complete resume composer tracks and valid internal links across packets & heuristics", () => {
+  it("enforces complete brief presets and valid internal links across packets & heuristics", () => {
     expect(RESUME_COMPOSER_PRESETS.map((p) => p.id)).toEqual(["ixd-ai", "design-tech", "product-ux"]);
     for (const preset of RESUME_COMPOSER_PRESETS) {
       expect(preset.label.en.length).toBeGreaterThan(3);

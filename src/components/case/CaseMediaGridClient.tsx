@@ -22,7 +22,7 @@ export function CaseMediaGridClient({
   isZh: boolean;
 }) {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
-  // v7.0 L3: two photos first, the rest on request. They stay in the DOM
+  // v7.0: two photos first, the rest on request. They stay in the DOM
   // (hidden), and the lightbox still steps through every one.
   const [showAll, setShowAll] = useState(false);
   const gridRef = useRef<HTMLDivElement>(null);

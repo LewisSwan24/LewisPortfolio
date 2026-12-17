@@ -212,7 +212,7 @@
     flex: 1 1 140px;
     justify-content: center;
   }
-  /* v6.9 (review C17): Print hidden on phones (Lewis's pick, 2026-11-27). */
+  /* v6.9: Print hidden on phones. */
   .res-actions .res-print { display: none; }
 }
 
@@ -332,7 +332,7 @@
   text-decoration: none;
   border-bottom: 1px solid color-mix(in srgb, var(--accent) 38%, transparent);
   width: fit-content;
-  /* v6.5 (review C18): stand-alone links get a 24px target. */
+  /* v6.5: stand-alone links get a 24px target. */
   min-height: 24px;
   display: inline-flex;
   align-items: center;
@@ -471,7 +471,7 @@
   color: var(--accent);
   text-decoration: none;
   border-bottom: 1px solid color-mix(in srgb, var(--accent) 42%, transparent);
-  /* v6.5 (review C18): this hint reads as a button, so it gets a 24px target. */
+  /* v6.5: this hint reads as a button, so it gets a 24px target. */
   display: inline-block;
   padding-block: 4px;
 }
@@ -723,7 +723,7 @@
 .cs-links a {
   display: inline-flex;
   align-items: center;
-  /* v6.9 (review D04): a 25px tap target (WCAG 2.2 2.5.8) without changing the
+  /* v6.9: a 25px tap target (WCAG 2.2 2.5.8) without changing the
      line: the padding is taken back by the margin, so the meta row R04 sizes
      to two lines keeps its height. */
   padding-block: 4px;
@@ -936,7 +936,7 @@
   color: var(--accent);
 }
 
-/* v6.9 (review R01): tap-to-enlarge for drawings whose labels are too small. */
+/* v6.9: tap-to-enlarge for drawings whose labels are too small. */
 .diagram-zoom { position: relative; }
 .cs-cover > .diagram-zoom { position: absolute; inset: 0; }
 /* Top corner, so it never sits on a cover's figcaption. */
@@ -1519,7 +1519,7 @@
   width: 100%;
   height: auto;
 }
-/* v6.9 (review R20): on a phone the /about training-arc drawing renders its
+/* v6.9: on a phone the /about training-arc drawing renders its
    labels at 4–7px; the caption under it says the same, so only the caption shows. */
 @media (max-width: 767px) {
   .editorial-svg-figure--arc svg { display: none; }

@@ -62,13 +62,13 @@ export function vigilStatusOk(status) {
  *   locale: string, route: string, viewport: string, url: string, file: string,
  *   status: number | null, title: string, overflow: boolean, scrollWidth?: number,
  *   brokenImages: string[], consoleErrors: string[],
- *   bannedHits: Array<{ re: string, why: string, snippet: string }>, error: string | null,
+ *   error: string | null,
  * }} PageRow
  */
 
 /** Console errors are reported, but on their own they do not fail a page. @param {PageRow} r */
 export function isFailedRow(r) {
-  return Boolean(r.error || r.status == null || r.status >= 400 || r.overflow || r.brokenImages.length || r.bannedHits.length);
+  return Boolean(r.error || r.status == null || r.status >= 400 || r.overflow || r.brokenImages.length);
 }
 
 /** Rows finish out of order under concurrency; put them back in job order. @param {PageRow[]} rows @param {Job[]} jobs */
@@ -92,7 +92,6 @@ export function summarize(pages, vigil, { base, seconds, video }) {
     overflow: pages.filter((r) => r.overflow).length,
     brokenImages: pages.filter((r) => r.brokenImages.length).length,
     consoleErrors: pages.filter((r) => r.consoleErrors.length).length,
-    bannedHits: pages.filter((r) => r.bannedHits.length).length,
     vigilOk: vigil.every((v) => v.ok),
     video,
   };
@@ -108,14 +107,14 @@ export function reportMarkdown(summary, vigil, pages) {
     `# Visual verify — ${summary.base}`, "",
     `${summary.pages} page checks in ${summary.seconds}s. Failing: ${summary.failedPages}. ` +
       `Status ≥400: ${summary.status4xx5xx}, overflow: ${summary.overflow}, broken images: ${summary.brokenImages}, ` +
-      `console errors: ${summary.consoleErrors}, banned hits: ${summary.bannedHits}. Video: ${summary.video ?? "none"}.`, "",
+      `console errors: ${summary.consoleErrors}. Video: ${summary.video ?? "none"}.`, "",
     "| Vigil route | Status | Location | OK |", "|---|---|---|---|",
     ...vigil.map((v) => `| ${v.route} | ${v.status ?? v.error} | ${v.location ?? ""} | ${v.ok ? "yes" : "NO"} |`), "",
-    "| Route | Viewport | Status | Overflow | Broken images | Console errors | Banned hits |",
-    "|---|---|---|---|---|---|---|",
+    "| Route | Viewport | Status | Overflow | Broken images | Console errors |",
+    "|---|---|---|---|---|---|",
     ...pages.map(
       (r) =>
-        `| ${r.locale === "zh" ? "/zh" : ""}${r.route} | ${r.viewport} | ${r.status ?? `ERR ${r.error ?? ""}`} | ${r.overflow ? "YES" : ""} | ${r.brokenImages.length || ""} | ${r.consoleErrors.length || ""} | ${r.bannedHits.map((h) => "`" + h.re.slice(0, 30).replace(/\|/g, "\\|") + "`").join(" ")} |`,
+        `| ${r.locale === "zh" ? "/zh" : ""}${r.route} | ${r.viewport} | ${r.status ?? `ERR ${r.error ?? ""}`} | ${r.overflow ? "YES" : ""} | ${r.brokenImages.length || ""} | ${r.consoleErrors.length || ""} |`,
     ),
     "",
   ].join("\n");

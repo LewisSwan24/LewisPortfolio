@@ -1,4 +1,4 @@
-// v7.1 block 7: client error messages are shown on the public /lab page, so
+// v7.1: client error messages are shown on the public /lab page, so
 // everything that could identify a person or unlock something is removed
 // first: query strings and fragments, email addresses, JWTs, bearer tokens and
 // long hex or base64 runs. The browser scrubs before sending and the server
@@ -87,7 +87,7 @@ export function errorFingerprint(kind: string, message: string, frame: string | 
   return (hash >>> 0).toString(16).padStart(8, "0");
 }
 
-// v7.1 block 6: attribution selectors, invokers and script sources reach the
+// v7.1: attribution selectors, invokers and script sources reach the
 // public /lab page. Anyone can POST a beacon, so beyond scrubbing, each must
 // have the shape web-vitals itself produces; free text never gets through.
 export const MAX_SELECTOR_LENGTH = 100;

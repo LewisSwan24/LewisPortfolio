@@ -1,7 +1,7 @@
 import { describe, expect, it, beforeEach } from "vitest";
 import { LISTED_PROJECT_SLUGS, UNLISTED_PROJECT_SLUGS } from "@/lib/project-routes";
 import { EVIDENCE_CORPUS_ITEMS } from "@/lib/ai/evidence-corpus";
-import { auditTranslationese } from "@/lib/i18n/editorial-voice";
+import { auditTranslationese } from "../helpers/editorial-voice";
 import { hybridRetrieve } from "@/lib/ai/hybrid-retrieval";
 import {
   getAllRedTeamDecks,

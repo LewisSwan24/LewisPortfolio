@@ -1,12 +1,12 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type APIRequestContext, type Page } from "@playwright/test";
 
-// v7.1 block 3: the /lab field-data dashboard. The e2e server has no Upstash,
+// v7.1: the /lab field-data dashboard. The e2e server has no Upstash,
 // so beacons land in the server's memory; Playwright's request context sends
 // the "Desktop Chrome" user agent, so they are counted.
 
 const SECTION = 'section[aria-labelledby="lab-rum-heading"]';
-// v7.1 block 6 added attribution tables to the section; these tests read the p75 table.
+// v7.1 added attribution tables to the section; these tests read the p75 table.
 const P75_TABLE = /p75 by route group and metric|各页面组各指标的 p75/;
 
 async function seed(request: APIRequestContext) {

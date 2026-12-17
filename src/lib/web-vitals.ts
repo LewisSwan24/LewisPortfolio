@@ -27,7 +27,7 @@ type AttributedMetric =
 const ms = (n: unknown) => Math.max(0, Math.round(Number(n) || 0));
 
 /**
- * v7.1 block 6: the reason behind an LCP, INP or CLS value, from
+ * v7.1: the reason behind an LCP, INP or CLS value, from
  * web-vitals/attribution. Selectors and script sources are scrubbed and capped;
  * a selector is built from tag, id and class names, never page text.
  */

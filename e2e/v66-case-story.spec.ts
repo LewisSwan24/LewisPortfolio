@@ -2,10 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { getCaseStory } from "../src/data/cases/story";
 import { STORY_BUDGET, STORY_MAX_H2, STORY_SLUGS } from "../src/data/cases/story/types";
 
-/**
- * v6.6 story-first case pages: review rows 01, 02, 03, 04 and 09
- * (docs/reviews/2026-11-ux-review.md, 「案例頁可以改成的樣子」).
- */
+/** v6.6 story-first case pages. */
 
 async function open(page: Page, path: string, width = 1440, height = 900) {
   await page.setViewportSize({ width, height });

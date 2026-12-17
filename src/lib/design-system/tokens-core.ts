@@ -1,4 +1,4 @@
-// v7.2 block 6a: read design tokens out of a stylesheet. Pure: no fs, no DOM.
+// v7.2: read design tokens out of a stylesheet. Pure: no fs, no DOM.
 // /lab/system renders whatever this returns for src/styles/v4/tokens.css, so a
 // token edited in the CSS changes the page on the next build with no page edit.
 //

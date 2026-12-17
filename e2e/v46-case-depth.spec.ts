@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { LAB_CASE_SLUGS } from "../tests/helpers/lab-cases";
 
-// v6.5 removed the Review Lens switcher (review row 05); its test went with it.
+// v6.5 removed the Review Lens switcher; its test went with it.
 // v6.6: journey and rejection archive moved into the collapsed "For
 // interviewers" appendix; the state matrix became a five-row table under
 // "Built and tested" with capitalised state names.

@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type APIRequestContext, type Page } from "@playwright/test";
 
-// v7.1 block 7: client error reporting end to end. The e2e server has no
+// v7.1: client error reporting end to end. The e2e server has no
 // Upstash, so reports land in the server's memory. Automated browsers set
 // navigator.webdriver and send nothing, so the reporting tests make the page
 // look like a real visitor first, as v70-review does for INP.

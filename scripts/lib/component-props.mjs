@@ -1,5 +1,5 @@
 /**
- * Props tables for the component gallery (v7.2 block 6b), read from the
+ * Props tables for the component gallery, read from the
  * TypeScript source of each component.
  *
  * Pure: it takes source text and returns data. It uses only the TypeScript

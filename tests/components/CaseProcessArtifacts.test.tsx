@@ -20,7 +20,7 @@ describe("Design Process Artifacts", () => {
   });
 
   it("BeforeAfterScrubber supports keyboard slider steps (5% arrows, Home/End) and presets", () => {
-    // v6.5: the slider only runs for a photo-on-photo pair (review row 07).
+    // v6.5: the slider only runs for a photo-on-photo pair.
     const base = connectCase.processArtifacts!.scrubber!;
     const scrubber = {
       ...base,
@@ -49,7 +49,7 @@ describe("Design Process Artifacts", () => {
   });
 
   it("ResearchQuoteDeck shows every card and updates the decision callout on card selection", () => {
-    // v6.5 removed the category filter (review row 15); all cards stay visible.
+    // v6.5 removed the category filter; all cards stay visible.
     const quotes = connectCase.processArtifacts!.quotes!;
     render(<ResearchQuoteDeck data={quotes} locale="zh" />);
 

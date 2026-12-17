@@ -1,21 +1,7 @@
 /**
- * Lamplight Nook, added 2026-11-20.
- *
- * Sources: the public repositories `lamplight-nook` (README, CHANGELOG, commit
- * subjects to 32c5a61) and `lamplight-nook-site` (feature copy, screenshots),
- * plus two rounds of Lewis's answers on 2026-11-20. Those answers were picked
- * options, not his own sentences, so the copy states them as his decisions
- * without putting reasons in his mouth:
- * - why: both, to read the state of a long task and to make waiting on it
- *   feel better;
- * - his decisions: the café crew as the metaphor for the main agent and its
- *   subagents, decision cards for what needs him, and bought pixel art rather
- *   than generated images;
- * - code: mainly Claude Code;
- * - use: he runs it himself day to day. No one else is on record.
- *
- * Must not claim: user testing, downloads, a live Store listing, that he drew
- * the art or wrote the music, or a documented event-to-behaviour table.
+ * Lamplight Nook, added 2026-11-20 from the public repositories
+ * `lamplight-nook` (README, CHANGELOG) and `lamplight-nook-site` (feature
+ * copy, screenshots).
  */
 import type {
   CaseDepth,

@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type APIRequestContext, type Page } from "@playwright/test";
 
-// v7.1 block 6: web-vitals attribution end to end. The e2e server has no
+// v7.1: web-vitals attribution end to end. The e2e server has no
 // Upstash, so beacons land in its memory. Playwright exposes no body for a
 // sendBeacon Blob, so what a page sent is read back from GET /api/vitals.
 

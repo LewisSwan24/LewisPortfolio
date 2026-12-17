@@ -1,4 +1,4 @@
-// Pure logic behind `pnpm lighthouse:ci` (v7.1 block 4): read Lighthouse
+// Pure logic behind `pnpm lighthouse:ci`: read Lighthouse
 // results, take medians, compare with a committed baseline. The runner that
 // launches Lighthouse is scripts/lighthouse-ci.mjs.
 

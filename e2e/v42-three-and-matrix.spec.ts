@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 import { isWebKitCutOffFetch } from "./webkit-noise";
 
 test.describe("Shared Three.js Specimen Kernel, DecisionComparator & Essay #1", () => {
-  // v6.5: the specimen axes left the home page (review C13) and stay on /lab.
+  // v6.5: the specimen axes left the home page and stay on /lab.
   test("/lab displays 0ms SVG specimen axes with 6 keyboard-navigable design thesis nodes", async ({
     page,
   }) => {
@@ -118,7 +118,7 @@ test.describe("Shared Three.js Specimen Kernel, DecisionComparator & Essay #1", 
 
     await page.goto("/en/lab", { waitUntil: "networkidle" });
     await expect(page.getByTestId("specimen-svg-baseline")).toBeVisible();
-    // v6.9 (review C13): the mode label is plain "2D view" now.
+    // v6.9: the mode label is plain "2D view" now.
     await expect(page.getByText("2D view", { exact: true })).toBeVisible();
 
     await page.goto("/en/projects/walkie#for-interviewers", { waitUntil: "networkidle" });

@@ -1,5 +1,5 @@
 // pnpm bundle:compare --base <json> --head <json> — prints, as Markdown, how
-// this build's per-route bundle sizes differ from master's (v7.1 block 9).
+// this build's per-route bundle sizes differ from master's.
 // Both files come from `pnpm budget:check --json <file>`. Always exits 0 when
 // this build's file exists: the ceilings in budget:check are the gate.
 import { existsSync, readFileSync } from "node:fs";

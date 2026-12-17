@@ -137,7 +137,7 @@ test.describe("v4.8 Manuscript Choreography, Dark SVG Calibration & CWV", () => 
     await page.setViewportSize({ width: 375, height: 812 });
 
     await page.goto("/en/projects/walkie", { waitUntil: "networkidle" });
-    // v7.0 P1-a: the case rail reveals with CSS; under reduce nothing animates.
+    // v7.0: the case rail reveals with CSS; under reduce nothing animates.
     const rail = page.locator("#journey-map [data-css-reveal]").first();
     await expect(rail).toHaveCount(1);
     expect(

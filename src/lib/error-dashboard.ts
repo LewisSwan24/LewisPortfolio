@@ -1,4 +1,4 @@
-// v7.1 block 7: the shape /api/errors returns, and the pure helpers the /lab
+// v7.1: the shape /api/errors returns, and the pure helpers the /lab
 // errors panel draws with. Client-safe: no zod, no server imports.
 import type { RouteGroup } from "./route-group";
 

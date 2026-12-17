@@ -1,8 +1,8 @@
 import { StoryAppendixGroup } from "@/components/case/story/CaseStoryBody";
 
 /**
- * v6.7: the unlisted cases take the v6.6 layout with their copy untouched
- * (Lewis, 2026-11-26: 「只換版面」). Every string here comes from the case
+ * v6.7: the unlisted cases take the v6.6 layout with their copy untouched.
+ * Every string here comes from the case
  * summary and depth data the old layout already rendered; only the
  * arrangement changes.
  */

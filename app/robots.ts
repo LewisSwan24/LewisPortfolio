@@ -8,11 +8,6 @@ const hiddenPaths = [
   "/brief",
   "/en/brief",
   "/zh/brief",
-  // Internal proof-maintenance dashboard: reachable, never linked, and absent
-  // from the sitemap. Keep it out of the index rather than let it rank.
-  "/maintenance",
-  "/en/maintenance",
-  "/zh/maintenance",
   "/test-route",
   "/en/test-route",
   "/zh/test-route",

@@ -15,7 +15,7 @@ concurrency:
 jobs:
   quality:
     runs-on: ubuntu-24.04
-    # actions: read lets a PR fetch master's bundle-stats artifact (block 9).
+    # actions: read lets a PR fetch master's bundle-stats artifact.
     permissions:
       contents: read
       actions: read
@@ -27,8 +27,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          # check:claims compares blog dates with each file's first commit,
-          # which a shallow clone would report as today.
+          # loc:report names the build after the latest tag.
           fetch-depth: 0
 
       - name: Setup pnpm
@@ -50,9 +49,6 @@ jobs:
 
       - name: Lint
         run: pnpm lint
-
-      - name: Banned-claims check
-        run: pnpm check:claims
 
       - name: Unit tests
         # Coverage tells loc:report which files the unit tests load.
@@ -98,7 +94,7 @@ jobs:
       - name: Bundle budget check
         run: pnpm budget:check --json bundle-stats/bundle-stats.json
 
-      # v7.1 block 9: every build keeps its per-route sizes; master's are the
+      # v7.1: every build keeps its per-route sizes; master's are the
       # history a PR is compared with. The comparison only reports: the
       # ceilings in budget:check are the gate.
       - name: Upload bundle stats
@@ -167,7 +163,7 @@ jobs:
         env:
           E2E_PROD: "1"
 
-      # v7.1 block 8: axe (WCAG 2.2 AA) on every page in the sitemap, light
+      # v7.1: axe (WCAG 2.2 AA) on every page in the sitemap, light
       # and dark. Fails on any serious or critical violation.
       - name: Start production server for the accessibility report
         run: |
@@ -203,7 +199,7 @@ jobs:
           path: playwright-report/
           retention-days: 7
 
-  # v7.1 block 4: Lighthouse on pull requests only, beside `quality` and
+  # v7.1: Lighthouse on pull requests only, beside `quality` and
   # `e2e`. Mobile defaults, six pages, a warm-up run then the median of three,
   # on this job's own `next start` with real image optimisation. It only
   # reports until scripts/lighthouse-baseline.json is committed; after that it

@@ -2,7 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 
 /**
  * v6.7: the seven unlisted cases take the v6.6 page layout with their copy
- * untouched (Lewis picked 「只換版面」 on 2026-11-26). First screen = problem,
+ * untouched. First screen = problem,
  * result and role as one lede beside the cover; the long-form story and its
  * limits stay in the page; methods, evidence, process artifacts and the
  * interview pack move into one collapsed appendix.

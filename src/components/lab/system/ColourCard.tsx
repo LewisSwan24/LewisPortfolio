@@ -1,4 +1,4 @@
-// v7.2 block 6a: one colour token, its value in each theme, and its contrast
+// v7.2: one colour token, its value in each theme, and its contrast
 // against each surface it is drawn on. Swatches carry no text, so a pair that
 // fails is shown as shapes and numbers, never as failing text.
 import { THEMES, type ColorPair, type ColorRow, type WcagLevel } from "@/lib/design-system/tokens-core";

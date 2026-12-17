@@ -119,7 +119,7 @@ export function ReplayWaveformSvg({
           );
         })}
       </svg>
-      {/* v6.9 (review R21): the time labels used to be SVG text, which shrank with
+      {/* v6.9: the time labels used to be SVG text, which shrank with
           the drawing to ~4px on a phone. As HTML they stay 11px at any width. */}
       <div className={styles.waveformTicks} aria-hidden="true">
         {coords.map(({ x, frame }) => (

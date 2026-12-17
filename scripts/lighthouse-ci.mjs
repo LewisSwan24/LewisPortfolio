@@ -1,5 +1,5 @@
-// pnpm lighthouse:ci — Lighthouse on the agreed pages of a running server
-// (v7.1 block 4). Mobile defaults, N runs per page, median kept.
+// pnpm lighthouse:ci — Lighthouse on the agreed pages of a running server.
+// Mobile defaults, N runs per page, median kept.
 //
 //   --base <url>       server to measure (default http://127.0.0.1:3100)
 //   --runs <n>         measured runs per page (default 3), after one warm-up run

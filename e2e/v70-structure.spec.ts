@@ -1,9 +1,9 @@
 import { expect, test, type Page } from "@playwright/test";
 
 /**
- * v7.0 block 2: site structure (Lewis 28 Nov 2026, 「七項照建議全做」).
- * S1 footer in three groups, S2 /studio/graph folded into /vault, S3 no
- * duplicate arena on /interview, L1–L4 long pages fold without losing content.
+ * v7.0: site structure. The footer has three groups, /studio/graph is folded
+ * into /vault, /interview has no second arena, and long pages fold without
+ * losing content.
  */
 
 const PHONE = { width: 393, height: 727 };
@@ -12,7 +12,7 @@ async function screens(page: Page) {
   return page.evaluate(() => document.documentElement.scrollHeight / innerHeight);
 }
 
-test.describe("S1 footer groups", () => {
+test.describe("footer groups", () => {
   for (const [path, heads] of [
     ["/", ["Work", "Labs", "About"]],
     ["/zh", ["作品", "实验室", "关于我"]],
@@ -32,7 +32,7 @@ test.describe("S1 footer groups", () => {
   }
 });
 
-test.describe("S2 lineage graph lives on /vault", () => {
+test.describe("lineage graph lives on /vault", () => {
   for (const [from, to] of [
     ["/studio/graph", "/vault#lineage-graph"],
     ["/en/studio/graph", "/vault#lineage-graph"],
@@ -68,7 +68,7 @@ test.describe("S2 lineage graph lives on /vault", () => {
   });
 });
 
-test.describe("S3 /interview links to the arena on /ai", () => {
+test.describe("/interview links to the arena on /ai", () => {
   test("/interview has no copy of the arena and links to /ai", async ({ page }) => {
     await page.goto("/interview");
     await expect(page.getByTestId("interview-defense-arena")).toHaveCount(0);
@@ -87,9 +87,9 @@ test.describe("S3 /interview links to the arena on /ai", () => {
   });
 });
 
-// L1 folded the list past ten posts. Since 2026-12-07 there are six, so the
+// The list folds past ten posts. There are six now, so the
 // fold never shows; tests/components/BlogIndex.test.tsx covers that case.
-test.describe("L1 /blog lists every post when there are ten or fewer", () => {
+test.describe("/blog lists every post when there are ten or fewer", () => {
   for (const [path, more] of [
     ["/blog", /^Show all (\d+) posts$/],
     ["/zh/blog", /^显示全部 (\d+) 篇$/],
@@ -113,7 +113,7 @@ test.describe("L1 /blog lists every post when there are ten or fewer", () => {
   });
 });
 
-test.describe("L2 /lab folds the token and state-graph modules", () => {
+test.describe("/lab folds the token and state-graph modules", () => {
   for (const id of ["lab-fold-tokens", "lab-fold-fsm"]) {
     test(`${id} shows one screen, then everything`, async ({ page }) => {
       await page.setViewportSize(PHONE);
@@ -160,13 +160,12 @@ test.describe("L2 /lab folds the token and state-graph modules", () => {
   test("/lab on a phone is at least 5 screens shorter", async ({ page }) => {
     await page.setViewportSize(PHONE);
     await page.goto("/lab");
-    // 19.7 screens before the folds and 13.8 after (28 Nov 2026). The proposal
-    // estimated about 9 saved; the two folded modules were ~3.5 screens each.
+    // 19.7 screens before the folds and 13.8 after.
     expect(await screens(page)).toBeLessThan(14.7);
   });
 });
 
-test.describe("L3 case photos show two, then all", () => {
+test.describe("case photos show two, then all", () => {
   test("/projects/grassland shows 2 of its photos until asked", async ({ page }) => {
     await page.goto("/projects/grassland");
     const grid = page.locator("#built .case-build-grid");
@@ -202,7 +201,7 @@ test.describe("L3 case photos show two, then all", () => {
   });
 });
 
-test.describe("L4 vault cards fold", () => {
+test.describe("vault cards fold", () => {
   test("each card shows title and reason; the rest opens on request", async ({ page }) => {
     await page.goto("/vault");
     const cards = page.locator('[data-testid^="vault-card-"]');

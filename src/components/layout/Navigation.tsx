@@ -29,7 +29,7 @@ export function Navigation() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
 
-  // v6.9 (review D03): while the phone menu is open the page behind it is
+  // v6.9: while the phone menu is open the page behind it is
   // locked and dimmed, and Escape closes it and hands focus back to the toggle.
   useEffect(() => {
     if (!mobileOpen) return;

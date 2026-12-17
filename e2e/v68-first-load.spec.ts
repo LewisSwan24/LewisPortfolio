@@ -1,7 +1,7 @@
 import { expect, test, type Browser } from "@playwright/test";
 
 /**
- * v6.8 phase A: the first visit must not jump when the web fonts arrive.
+ * v6.8: the first visit must not jump when the web fonts arrive.
  *
  * The hero h1 was capped at 15ch (20ch on posts). `ch` is the width of "0" in
  * whichever font is rendering, and the fallback's "0" is narrower than the
@@ -40,9 +40,9 @@ for (const path of PAGES) {
 }
 
 test("/en/patterns headline keeps its line count when the font loads", async ({ browser, browserName }) => {
-  // v7.0 review F9, not picked for fixing: WebKit sets the bold fallback in Arial
+  // Known gap: WebKit sets the bold fallback in Arial
   // Bold, wider than Chromium's synthetic bold, so the line count differs there.
-  test.fixme(browserName === "webkit", "review finding F9, left open");
+  test.fixme(browserName === "webkit", "WebKit's bold fallback is wider");
   test.setTimeout(120_000); // eight full page loads
   for (const width of [768, 1024, 1280, 1440]) {
     const web = await heroBox(browser, "/en/patterns", width, false);

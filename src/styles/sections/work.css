@@ -31,7 +31,7 @@
   gap: 6px;
   flex-wrap: wrap;
 }
-/* v6.9 (R06): the /blog topic row folds behind a button. */
+/* v6.9: the /blog topic row folds behind a button. */
 .idx-filters[hidden] { display: none; }
 .idx-filter {
   font-family: var(--font-ui);
@@ -277,7 +277,7 @@
   .comparator-mobile-list { display: grid; }
 }
 
-/* v6.9 (review R07): one Pattern Atlas card per viewport. On a phone it sits
+/* v6.9: one Pattern Atlas card per viewport. On a phone it sits
    after the case list so the first case is on the first screen. */
 @media (max-width: 767px) {
   .idx-atlas-wide { display: none; }
@@ -288,5 +288,5 @@
 }
 
 
-/* v6.9 (review D04): at least a 24px tap target (WCAG 2.2 2.5.8). */
+/* v6.9: at least a 24px tap target (WCAG 2.2 2.5.8). */
 .idx-meta a { display: inline-flex; align-items: center; min-height: 24px; }

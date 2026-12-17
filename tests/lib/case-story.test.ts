@@ -3,7 +3,7 @@ import { getCaseStory } from "@/data/cases/story";
 import { STORY_SLUGS, countStoryUnits, STORY_BUDGET, type CaseStoryCopy } from "@/data/cases/story/types";
 
 /**
- * v6.6 story-first case pages (review rows 01, 02, 03, 04, 09).
+ * v6.6 story-first case pages.
  * The rendered-page checks live in e2e/v66-case-story.spec.ts.
  */
 

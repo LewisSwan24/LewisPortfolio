@@ -3,7 +3,7 @@ import { z } from "zod";
 import { utcDay, type ErrorKind, type ErrorSummary, type ErrorTopRow } from "./error-dashboard";
 import { ROUTE_GROUPS, type RouteGroup } from "./route-group";
 
-// v7.1 block 7: what /api/errors accepts, the in-memory fallback used when
+// v7.1: what /api/errors accepts, the in-memory fallback used when
 // Upstash is not configured, and the 30-day summary the /lab panel shows.
 // Nothing here is tied to a person: no IP, user agent, URL or id is kept.
 

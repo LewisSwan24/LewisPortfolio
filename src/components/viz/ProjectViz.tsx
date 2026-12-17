@@ -116,8 +116,7 @@ export function VizSpectra({ locale = "en" }: VizProps) {
   const zh = locale === "zh";
   // The extension rewrites type and spacing on a page the reader does not
   // control, so the picture is one paragraph twice: as the author set it, and
-  // after the reader turns on the dyslexia mode. Bars stand in for text on
-  // purpose; no invented sentence, no numbers.
+  // after the reader turns on the dyslexia mode. Bars stand in for text.
   const rawBars = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
   const rawWidth = [190, 200, 176, 198, 192, 150, 200, 164, 196, 182, 200, 172, 120];
   const setBars = [0, 1, 2, 3, 4, 5];
@@ -150,7 +149,7 @@ export function VizSpectra({ locale = "en" }: VizProps) {
 
         {controls.map((label, i) => (
           <g key={label}>
-            {/* v7.0 R29: plain labels; pill outlines read as buttons in a picture. */}
+            {/* v7.0: plain labels; pill outlines read as buttons in a picture. */}
             <line x1={30 + i * 118 + 22} y1="348" x2={30 + i * 118 + 82} y2="348" stroke="var(--viz-paper)" strokeWidth="1" />
             <text
               x={30 + i * 118 + 52}
@@ -349,8 +348,7 @@ export function VizHoop({ locale = "en" }: VizProps) {
         <text x="396" y="132" fontFamily="var(--font-display)" fontSize="40" fill="var(--viz-ink)">
           299
         </text>
-        {/* Registry records, not finished art: the image files behind the 299
-            were never verified (canonical facts, Hoop Dream 299). */}
+        {/* Registry records, not finished art. */}
         <text x="396" y="152" fontFamily="var(--font-mono)" fontSize="8.5" fill="var(--viz-muted)">
           {zh ? "条登记规格" : "REGISTERED SPECS"}
         </text>

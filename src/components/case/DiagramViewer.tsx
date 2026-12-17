@@ -6,7 +6,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNo
 const TARGET_LABEL_PX = 12;
 
 /**
- * v6.9 (review R01): a drawing whose labels shrink below reading size on a
+ * v6.9: a drawing whose labels shrink below reading size on a
  * phone gets a tap-to-enlarge button. The viewer draws the same diagram wide
  * enough that its smallest label is ~12px, and the reader pans sideways.
  * Uses the existing gallery badge and lightbox styles.

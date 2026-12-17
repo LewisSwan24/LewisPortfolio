@@ -15,7 +15,7 @@
 }
 .hero-text .h-display {
   margin-bottom: 16px;
-  /* v6.5: was up to 86px over six lines, which pushed the CTAs and PDF CV below the fold (review C05).
+  /* v6.5: was up to 86px over six lines, which pushed the CTAs and PDF CV below the fold.
      54px, not 60: at 60 "working software." filled 524 of 526px and wrapped on CI fonts. */
 }
 /* v6.4: words in the zh headline that must not split (「软硬/件」 at 375px). */
@@ -37,7 +37,7 @@
   margin-bottom: 24px;
 }
 .hero-ctas { display: flex; gap: 8px; flex-wrap: wrap; }
-/* The four facts a recruiter looks for, in one framed row. */
+/* Four key facts in one framed row. */
 .hero-focus-strip {
   display: flex;
   flex-wrap: wrap;
@@ -77,7 +77,7 @@
   width: 40px;
   font-family: var(--font-ui);
   color: var(--text-4);
-  font-size: 12px; /* was 9px (review C19); "100" still fits the 40px ruler */
+  font-size: 12px; /* was 9px; "100" still fits the 40px ruler */
   user-select: none;
 }
 .ruler-ticks {
@@ -198,7 +198,7 @@
   padding-left: 0;
 }
 .dc-body li:first-child::before { display: none; }
-/* v7.0 R30: the outcome line brings its own arrow. */
+/* v7.0: the outcome line brings its own arrow. */
 .dc-body li.dc-outcome { padding-left: 0; }
 .dc-body li.dc-outcome::before { display: none; }
 .dc-foot {
@@ -210,8 +210,8 @@
 .dc-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--text-3); }
 .deck-counter {
   position: absolute;
-  /* -62px, was -47px: the rotated back card's bottom edge ran through "01 / 06"
-     (review C14). Measured clear at 1024, 1280 and 1440. */
+  /* -62px, was -47px: the rotated back card's bottom edge ran through "01 / 06".
+     Measured clear at 1024, 1280 and 1440. */
   bottom: -62px; right: 0;
   font-family: var(--font-ui);
   font-size: 12px;
@@ -222,7 +222,7 @@
 }
 .deck-counter .sep { color: var(--text-4); }
 
-/* v6.5 (review C03): at 375px the fanned stack was 233px wide and its text spilled over the
+/* v6.5: at 375px the fanned stack was 233px wide and its text spilled over the
    counter and hint. On a phone show the top card as one static card instead. */
 @media (max-width: 640px) {
   .hero-deck-wrap { padding: 0; }
@@ -403,7 +403,7 @@
 .specimen-svg-baseline { width: 100%; height: 100%; display: block; color: var(--text); }
 .specimen-webgl-overlay, .specimen-webgl-host { position: absolute; inset: 0; }
 .specimen-node-pills { display: flex; flex-wrap: wrap; gap: 8px; }
-/* v6.9 (review C13): on phones the 640-unit SVG renders at about half size, so
+/* v6.9: on phones the 640-unit SVG renders at about half size, so
    its labels fell to 6-7px. Hide them there; the axis names move to this list
    and the pills below name every case. */
 .specimen-axis-captions { display: none; }

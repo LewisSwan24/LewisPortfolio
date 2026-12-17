@@ -1,4 +1,4 @@
-// v7.1 block 7: the browser half of client error reporting. Uncaught errors,
+// v7.1: the browser half of client error reporting. Uncaught errors,
 // unhandled promise rejections and React error-boundary catches each become
 // one small beacon to /api/errors. What leaves the browser is a scrubbed
 // message, the top stack frame as `path:line:column` and a route group: no

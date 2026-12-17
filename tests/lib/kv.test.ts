@@ -1,5 +1,5 @@
 // @vitest-environment node
-// v7.2 block 3: unit tests for the Upstash REST client in src/lib/server/kv.ts.
+// v7.2: unit tests for the Upstash REST client in src/lib/server/kv.ts.
 // With Upstash configured, `fetch` is mocked and every request is checked;
 // without it, every call must return null without touching the network, and
 // the callers (the rate limiter here) must fall back to memory.

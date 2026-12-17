@@ -31,7 +31,7 @@ export const VaultAutopsyRecordSchema = z.object({
   }),
   title: LocalizedStringSchema,
   year: z.string().min(4),
-  // v6.9 (R12): Chinese pages showed "Sem 1", "Sep–Nov", "DEMO".
+  // v6.9: Chinese pages showed "Sem 1", "Sep–Nov", "DEMO".
   yearZh: z.string().min(4).optional(),
   archiveCategory: VaultArchiveCategorySchema,
   statusLabel: LocalizedStringSchema,

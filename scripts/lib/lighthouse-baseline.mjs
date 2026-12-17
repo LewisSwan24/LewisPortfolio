@@ -1,4 +1,4 @@
-// v7.1 block 9: builds scripts/lighthouse-baseline.json from the summary.json
+// v7.1: builds scripts/lighthouse-baseline.json from the summary.json
 // files the CI `lighthouse` job uploads. Metrics come from the newest run;
 // each tolerance is twice the range of a page's medians across runs, never
 // below a floor, and never below what the previous baseline allowed, so

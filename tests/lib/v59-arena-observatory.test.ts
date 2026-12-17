@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { auditTranslationese } from "@/lib/i18n/editorial-voice";
+import { auditTranslationese } from "../helpers/editorial-voice";
 import { UNLISTED_PROJECT_SLUGS } from "@/lib/project-routes";
 import { DEFENSE_DRILLS } from "@/data/critique/defense-drills";
 import telemetryManifest from "@/data/telemetry/bundle-manifest.generated.json";

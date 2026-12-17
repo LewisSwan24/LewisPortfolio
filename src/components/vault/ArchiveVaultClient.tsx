@@ -178,7 +178,7 @@ export function ArchiveVaultClient({
               <VerifiedStatusBadge status={item.verifiedStatus} locale={locale} />
             </header>
 
-            {/* v7.0 L4: title and reason up front; the full autopsy folds. */}
+            {/* v7.0: title and reason up front; the full autopsy folds. */}
             <p className={styles.cardReason} data-testid="vault-reason">
               {item.autopsyReason[locale]}
             </p>

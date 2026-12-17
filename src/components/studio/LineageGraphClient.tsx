@@ -18,7 +18,7 @@ const COLUMN_HEADERS: ReadonlyArray<{
   en: string;
   zh: string;
 }> = [
-  // v6.9 (review R02): the counts come from the graph's nodes, not the label.
+  // v6.9: the counts come from the graph's nodes, not the label.
   // They were typed in, and the vault one said 8 after the vault went to 7.
   { layer: "vault", number: "01", en: "Archive Vault", zh: "演进档案馆" },
   { layer: "flagship", number: "02", en: "Flagship Builds", zh: "公开旗舰" },
@@ -56,7 +56,7 @@ export function LineageGraphClient({
   locale: "en" | "zh";
 }) {
   const isZh = locale === "zh";
-  // v6.9 (R12): node tags were raw ids ("flagship", "bench-tested") on zh pages.
+  // v6.9: node tags were raw ids ("flagship", "bench-tested") on zh pages.
   const layerText = (layer: string) => (isZh ? LAYER_ZH[layer] ?? layer : layer);
   const statusText = (s: CaseVerifiedStatus) => (isZh ? VERIFIED_LABELS[s].zh : s);
   const [selectedId, setSelectedId] = useState<string>(graph.nodes[0]?.id ?? "");
