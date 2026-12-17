@@ -117,4 +117,4 @@ The [changelog](CHANGELOG.md) has every version. The [wiki](https://github.com/L
 
 ## License
 
-The code is under the [MIT license](LICENSE). The case studies, essays, pictures, video and resume are not: all rights reserved. The fonts in `app/fonts` keep their own license, [OFL](app/fonts/OFL.txt).
+The code written for this site is under the [MIT license](LICENSE). The case studies, essays, pictures, video and resume are not: all rights reserved. Work by other people keeps its own license, such as the fonts in `app/fonts` ([OFL](app/fonts/OFL.txt)) and the copy of GSAP in `public/demos/stopping` ([GSAP's standard license](https://gsap.com/standard-license)).
