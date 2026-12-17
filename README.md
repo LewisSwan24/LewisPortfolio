@@ -93,7 +93,7 @@ Measured on master on 16 December 2026, after v7.2.0.
 | Pages made by the build | 99 |
 | Unit and component tests | 1,223 in 114 files, covering 63.7% of the lines that count |
 | Browser tests, in Chromium | 600 in 53 files |
-| Accessibility | 64 addresses checked three ways, 0 serious or critical problems |
+| Accessibility | 62 pages checked three ways, 0 serious or critical problems |
 | Largest route chunk | 19.1 kB gzipped (`/lab`), limit 22 kB |
 | Project pictures and video | 10.76 MB, limit 12 MB |
 | Lines of code that do something | 75,799. It was 72,197 at v7.2.0. [How it's counted](scripts/loc-history/README.md) |
