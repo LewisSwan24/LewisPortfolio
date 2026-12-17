@@ -56,3 +56,7 @@ output/
 /a11y-report/
 /bundle-stats/
 /bundle-base/
+
+# Local notes for coding agents
+/CLAUDE.md
+/CLAUDE.local.md
