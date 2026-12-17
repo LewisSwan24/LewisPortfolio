@@ -74,7 +74,7 @@ These run in [`ci.yml`](.github/workflows/ci.yml) on every pull request.
 | Content, pictures and CSS | `pnpm automation:check`, `pnpm media:check`, `pnpm css:check`, `pnpm agent:check` | Stops it |
 | Page weight | `pnpm budget:check`: at most 22 kB for a route and 68 kB for the app's CSS, gzipped | Stops it |
 | The built site, in Chromium | `pnpm exec playwright test --project=chromium` | Stops it |
-| Accessibility, WCAG 2.2 AA, on every page in the sitemap, light and dark, desktop and phone | `pnpm a11y:report` | A serious or critical problem stops it |
+| Accessibility, WCAG 2.2 AA, on every page in the sitemap: light and dark on a desktop, light on a phone | `pnpm a11y:report` | A serious or critical problem stops it |
 | Lighthouse on six pages, as a phone | `pnpm lighthouse:ci` | Stops a page that got slower than the saved baseline allows |
 | Size of each route against master | `pnpm bundle:compare` | Only reports |
 | Lines of code that do something | `pnpm loc:report` | Only reports |

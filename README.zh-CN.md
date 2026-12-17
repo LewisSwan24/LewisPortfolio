@@ -74,7 +74,7 @@ pnpm dev            # http://localhost:3000
 | 内容、图片和 CSS | `pnpm automation:check`、`pnpm media:check`、`pnpm css:check`、`pnpm agent:check` | 拦下 |
 | 页面重量 | `pnpm budget:check`，gzip 后每条路由最多 22 kB，应用 CSS 最多 68 kB | 拦下 |
 | 用 Chromium 走一遍构建好的网站 | `pnpm exec playwright test --project=chromium` | 拦下 |
-| 无障碍，按 WCAG 2.2 AA 检查网站地图里的每一页，浅色、深色和手机 | `pnpm a11y:report` | 有严重问题时拦下 |
+| 无障碍，按 WCAG 2.2 AA 检查网站地图里的每一页，电脑上查浅色和深色，手机上查浅色 | `pnpm a11y:report` | 有严重问题时拦下 |
 | 用手机设置给六个页面跑 Lighthouse | `pnpm lighthouse:ci` | 比存好的基线慢太多时拦下 |
 | 每条路由的大小与 master 对比 | `pnpm bundle:compare` | 只报告 |
 | 有效代码行数 | `pnpm loc:report` | 只报告 |
