@@ -117,4 +117,4 @@ The [changelog](CHANGELOG.md) has every version. The [wiki](https://github.com/L
 
 ## License
 
-MIT
+The code is under the [MIT license](LICENSE). The case studies, essays, pictures, video and resume are not: all rights reserved. The fonts in `app/fonts` keep their own license, [OFL](app/fonts/OFL.txt).

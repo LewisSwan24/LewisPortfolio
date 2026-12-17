@@ -117,4 +117,4 @@ e2e/                 浏览器测试
 
 ## 许可证
 
-MIT
+代码按 [MIT 许可证](LICENSE)开放。案例、文章、图片、视频和简历不在其中，保留所有权利。`app/fonts` 里的字体沿用自己的 [OFL 许可证](app/fonts/OFL.txt)。
