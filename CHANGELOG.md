@@ -1,6 +1,121 @@
 # Changelog
 
-All notable changes to this project will be documented in this file.
+What changed in each version of lewisdong.com, newest first. The notes for 4.6.0 to 7.2.0 were written on 17 December 2026 from the commits. Pull request numbers are in brackets.
+
+## Since 7.2.0
+
+On the live site, waiting for a version number.
+
+- The whole site is drawn in Pencil & Rule, with new home and about pages (#73). The resume and deck PDFs match it (#76).
+- Three new cases: Pencil & Rule, with a page where you can undo its decisions (#77), Going Straight, with a clip to watch (#78), and Primers, with a lesson to try (#79). Nine cases are listed now.
+- The replay studio's hardware is drawn from the real devices, and the lineage graph on `/vault` fits in one view (#79).
+- The On The Beat case says how it was tested, what that found and what changed (#76). The Lamplight Nook case is up to 1.9.0 (#72).
+- The UQ master's is written as finished (#71).
+- Tables in essays show as tables (#74), and the chapter dots at the edge of an article are gone (#75).
+- A test fails when `/resume` and the resume PDFs say different things (#80), and the links to the resume composer are gone (#81).
+- The last two Mobile Safari tests that passed only on retry are fixed (#70).
+
+## [7.2.0] - 2026-12-11
+
+- Every design token is listed at `/lab/system`, read from the stylesheet (#66), and every shared component at `/lab/system/components` (#65).
+- Twelve pages are compared with saved screenshots, light and dark, at phone and desktop width (#64).
+- Every page in the sitemap is opened at phone and desktop width, and axe also runs at phone width (#63).
+- One table of tests covers every route under `app/api` (#67).
+- The nightly WebKit run passes without retries in the tests fixed here (#61, #62, #68). Errors thrown while a page wakes up are reported now (#68).
+
+## [7.1.0] - 2026-12-10
+
+- `/lab` shows how fast the site was for real visitors over 30 days (#48, #49), what made it slow (#55), and which errors they hit (#53).
+- Lighthouse runs on every pull request and compares six pages with a saved baseline (#50, #57). Each route's size is compared with master (#57).
+- axe checks every page in the sitemap, light and dark (#56).
+- Twenty script files got their first tests (#51). Unused code is reported, and lines that do something are counted (#47).
+- Fonts are served by the site itself (#52).
+- The blog went from 30 essays to six, and the old addresses redirect (#59).
+- The README was rewritten, with a Chinese version (#58).
+
+## [7.0.0] - 2026-11-28
+
+- Fewer ways in, and shorter long pages (#42).
+- Fixes from the third review of the whole site: typing on iOS, names for screen readers, the heading outline, and speed recorded per route (#44). A nightly WebKit run was added (#44).
+- Case pages show their sections with CSS, without GSAP (#45).
+- Browser tests run on the built site, four files at a time (#41).
+- The Chinese text was rewritten across the site.
+
+## [6.9.0] - 2026-11-27
+
+Fixes from the second review of the whole site.
+
+- Facts and stability (#36), and reading on a phone (#37).
+- One name for each thing, and Chinese pages fully in Chinese (#38).
+- On phones, the reading progress stays in place, case pages have a chapter list, and targets are at least 24px (#39).
+
+## [6.8.0] - 2026-11-27
+
+- `/patterns` sends its demos ready to use, so the page no longer jumps while loading.
+- The skip link shows above the menu when it has focus.
+- Page titles keep their line breaks when the font arrives (#35).
+
+## [6.7.0] - 2026-11-27
+
+- The seven unlisted cases use the new case layout, with their text untouched.
+- Zod no longer sets off the content security policy (#32).
+
+## [6.6.0] - 2026-11-26
+
+- The six listed cases were rewritten into one short structure: the problem, three decisions, a demo, what was tested, and the limits. Each went from more than 4,000 English words to under 1,500.
+- Interview material moved into a section at the end that opens on request (#31).
+
+## [6.5.0] - 2026-11-25
+
+- Pages no longer fade in, and the home headline and main buttons fit in the first screen.
+- `/hire` went from about 18 phone screens to 5. The interview material moved to `/interview`.
+- The AI feature has one name, AI Lab.
+
+## [6.4.0] - 2026-11-25
+
+- The site leads with interaction and product design, with engineering second.
+- The home page shows all the cases at once, in place of a carousel.
+- The floating assistant button, which covered text on phones, is gone.
+
+## [6.3.0] - 2026-11-25
+
+- Claims that the records don't support were removed or corrected, and the rules that catch them were tightened.
+- The speed panel on `/lab` stays hidden until there is real data.
+- `/patterns` and `/studio/replay` send a readable list first.
+
+## [6.2.0] - 2026-11-25
+
+- The version number comes from one place, and a test fails when any page disagrees.
+- The check for claims the records rule out runs on every change.
+
+## [6.1.0] - 2026-11-24
+
+- A short path through `/hire`, resume PDFs in two languages that application systems can read, plainer wording, and diagrams drawn in the page.
+
+## [6.0.0] - 2026-11-24
+
+- Thirty essays, pages that open offline, and a reading progress bar (#30).
+- 6.0.1 to 6.0.3 fixed counts on `/lab`, page landmarks, target sizes and a contrast problem.
+
+## [5.0.0 to 5.9.0] - 2026-11-24
+
+- 5.0: a resume composer (#20).
+- 5.1: raw research notes, and `/vault` for stopped projects (#21).
+- 5.2: search by meaning as well as by word, and critiques from four points of view (#22).
+- 5.3: `/studio/replay`, for stepping through hardware protocols (#23).
+- 5.4: 24 essays in two languages (#24).
+- 5.5: WCAG 2.2 AA, and hiring presets for two markets (#25).
+- 5.6: a read-only MCP server and `llms-full.txt` (#26).
+- 5.7: a graph of how the projects led to each other (#27).
+- 5.8: a 3D model linked to the protocol replay (#28).
+- 5.9: interview practice, and a build with no CSS warnings (#29).
+
+## [4.6.0 to 4.9.0] - 2026-11-23 to 2026-11-24
+
+- 4.6: deeper interactive parts in the six listed cases (#16).
+- 4.7: `/patterns`, with six essays (#17).
+- 4.8: progress markers on long pages, and diagrams that follow dark mode (#18).
+- 4.9: a state machine explorer, a delay simulator and a heuristics checker on `/lab` (#19).
 
 ## [4.5.0] - 2026-11-22
 

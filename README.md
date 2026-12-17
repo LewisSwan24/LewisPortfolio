@@ -1,35 +1,47 @@
-# Lewis Dong — Portfolio (`v7.2.0`)
+<picture><source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset=".github/images/hero-phone-dark.webp"><source media="(max-width: 767px)" srcset=".github/images/hero-phone-light.webp"><source media="(prefers-color-scheme: dark)" srcset=".github/images/hero-dark.webp"><img src=".github/images/hero-light.webp" width="880" alt="Lewis Dong, interaction designer who builds the thing, too. The source of lewisdong.com, v7.2.0, with nine projects in English and Chinese. Beside the name is a wall of nine pictures, one from each project."></picture>
 
 **English** · [简体中文](README.zh-CN.md)
 
-The source of [lewisdong.com](https://lewisdong.com), the interaction-design portfolio of Lewis Dong. The site is bilingual: English at `/`, Simplified Chinese at `/zh`. It is a Next.js 15 app, statically generated where possible, and every change goes through the checks listed below before it reaches production.
+<a href="https://lewisdong.com"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/images/btn-site-dark.webp"><img src=".github/images/btn-site-light.webp" height="44" alt="Open the site"></picture></a> <a href="https://github.com/LewisSwan24/LewisPortfolio/wiki"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/images/btn-wiki-dark.webp"><img src=".github/images/btn-wiki-light.webp" height="44" alt="Read the wiki"></picture></a>
 
-## What the site contains
+<a href="https://lewisdong.com/projects/onthebeat"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/images/case-onthebeat-dark.webp"><img src=".github/images/case-onthebeat-light.webp" width="270" alt="On The Beat. Two wristbands and a phone app that help strangers at a gig start talking."></picture></a>
+<a href="https://lewisdong.com/projects/lamplight"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/images/case-lamplight-dark.webp"><img src=".github/images/case-lamplight-light.webp" width="270" alt="Lamplight Nook. A café crew that plays out a running Claude task."></picture></a>
+<a href="https://lewisdong.com/projects/autofill"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/images/case-autofill-dark.webp"><img src=".github/images/case-autofill-light.webp" width="270" alt="Resume Autofill. Fills a job application from your own resume."></picture></a>
+<a href="https://lewisdong.com/projects/primers"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/images/case-primers-dark.webp"><img src=".github/images/case-primers-light.webp" width="270" alt="Primers. Short 3D lessons on things you can&#x27;t see or can&#x27;t practise."></picture></a>
+<a href="https://lewisdong.com/projects/pencil-and-rule"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/images/case-pencil-and-rule-dark.webp"><img src=".github/images/case-pencil-and-rule-light.webp" width="270" alt="Pencil &amp; Rule. The design system behind this page and the site."></picture></a>
+<a href="https://lewisdong.com/projects/maze"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/images/case-maze-dark.webp"><img src=".github/images/case-maze-light.webp" width="270" alt="MazeRunners. A real maze. The ball sets off the lights, sound and score."></picture></a>
+<a href="https://lewisdong.com/projects/grassland"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/images/case-grassland-dark.webp"><img src=".github/images/case-grassland-light.webp" width="270" alt="Grassland Iron Tide. A strategy game for the browser. Chapter one has five missions."></picture></a>
+<a href="https://lewisdong.com/projects/going-straight"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/images/case-going-straight-dark.webp"><img src=".github/images/case-going-straight-light.webp" width="270" alt="Going Straight. A pixel game in 70 parts, in Chinese and English."></picture></a>
+<a href="https://lewisdong.com/projects/walkie"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/images/case-walkie-dark.webp"><img src=".github/images/case-walkie-light.webp" width="270" alt="Walkie. A wrist remote for approving what Claude Code does."></picture></a>
 
-| Route | Content |
+## What's on the site
+
+| Page | What's there |
 |---|---|
-| `/projects` | Case studies, from problem framing to a working build. Each records its design decisions with the alternatives that were rejected and the cost that remains. |
-| `/blog` | Six essays, each in English and Chinese. |
-| `/lab` | Interactive demos of the design tokens, motion and state machines, and the site's own field data: Core Web Vitals at p75, what caused slow LCP, INP and CLS, and client errors. |
-| `/ai` | Search over the case-study evidence: BM25F with a small precomputed semantic index. Every answer quotes stored evidence. |
-| `/hire`, `/resume`, `/interview` | Material for hiring: a role-specific evidence view, a printable resume, interview preparation and A4 PDFs. |
-| `/patterns`, `/vault`, `/studio/replay` | Six interaction patterns drawn from the case studies, retired and coursework projects, and step-by-step replays of three hardware protocols. |
+| [`/projects`](https://lewisdong.com/projects) | Nine case studies. Each one says what was decided, what was turned down, and what that cost. |
+| [`/blog`](https://lewisdong.com/blog) | Six essays, in English and Chinese. |
+| [`/lab`](https://lewisdong.com/lab) | Demos you can play with, and the site's own health: how fast it was for real visitors, what slowed it down, and what broke. The colours, type and components are at [`/lab/system`](https://lewisdong.com/lab/system). |
+| [`/ai`](https://lewisdong.com/ai) | Ask about the work. The answers quote stored evidence. |
+| [`/hire`](https://lewisdong.com/hire), [`/resume`](https://lewisdong.com/resume), [`/interview`](https://lewisdong.com/interview) | For hiring: evidence by role, a resume to print, and interview material. |
+| [`/patterns`](https://lewisdong.com/patterns), [`/vault`](https://lewisdong.com/vault), [`/studio/replay`](https://lewisdong.com/studio/replay) | Six interaction patterns from the projects, seven earlier projects, and three hardware protocols to step through. |
 
-## How it is built
+English is at `/` and Simplified Chinese at `/zh`. The site is drawn in [Pencil & Rule](https://lewisdong.com/projects/pencil-and-rule), the same design system as the pictures on this page.
 
-| Layer | Technology |
+## How it's built
+
+| Part | Made with |
 |---|---|
-| Framework | Next.js 15.5 (App Router), React 19 |
-| Language and validation | TypeScript 5.7 (strict), Zod 4 |
-| Styling | Tailwind CSS 4 and CSS custom properties (`src/styles/`) |
-| Motion and 3D | GSAP 3, Three.js 0.187 (loaded only where a page needs it) |
-| Content and i18n | Typed case-study records (`src/data/cases/`), MDX essays (`content/blog/`), next-intl |
-| Field data | web-vitals 5 (attribution build), stored in Upstash Redis for 30 days |
-| Testing | Vitest 4, Playwright, axe-core, Lighthouse 12 |
+| Pages | Next.js 15.5 (App Router), React 19 |
+| Language | TypeScript 5.7 in strict mode, Zod 4 to check data |
+| Look | Tailwind CSS 4 and CSS custom properties in `src/styles/` |
+| Motion and 3D | GSAP 3 and Three.js 0.187, loaded only where a page needs them |
+| Words | Case studies as typed records in `src/data/cases/`, essays as MDX in `content/blog/`, next-intl for the two languages |
+| Visitor data | web-vitals 5, kept in Upstash Redis. The dashboards show the last 30 days |
+| Tests | Vitest 4, Playwright, axe-core, Lighthouse 12 |
 
-## Run it locally
+## Run it
 
-Requires Node 22 and pnpm 9.
+You need Node 22 and pnpm 9.
 
 ```bash
 git clone https://github.com/LewisSwan24/LewisPortfolio.git
@@ -38,71 +50,71 @@ pnpm install
 pnpm dev            # http://localhost:3000
 ```
 
-Every environment variable is optional. Most are listed in [`.env.example`](.env.example); the AI routes also read `OPENAI_API_KEY` or `GEMINI_API_KEY`. Without them, the site still builds and runs:
+It runs without any environment variables. [`.env.example`](.env.example) lists most of them, and the AI pages also read `OPENAI_API_KEY` or `GEMINI_API_KEY`. Without them:
 
-- field data and client errors are kept in memory instead of Upstash, and rate limits are counted per server instance;
-- the contact form opens a prepared email instead of posting to a webhook;
-- AI search and critiques use the local index only, with no model reranking.
+- visitor data and errors stay in memory, and rate limits count per server;
+- the contact form opens an email for you to send;
+- AI search uses the local index, with no model to reorder the results.
 
-## How changes are checked
+## How a change gets in
 
-Every push and pull request runs [`ci.yml`](.github/workflows/ci.yml). A job marked "blocks" fails the pull request; "reports" only writes to the run summary.
+<picture><source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset=".github/images/checks-phone-dark.webp"><source media="(max-width: 767px)" srcset=".github/images/checks-phone-light.webp"><source media="(prefers-color-scheme: dark)" srcset=".github/images/checks-dark.webp"><img src=".github/images/checks-light.webp" width="880" alt="How a change gets in. Read: types, lint, unused code, and a list of claims the records rule out. Test: unit tests, then the whole site in a real browser. Measure: accessibility on every page, speed on six, and the size of each route. Publish: merged to master and live on lewisdong.com. One failure stops it."></picture>
 
-| Check | Command | Effect |
+<details>
+<summary><b>Every check, and what it stops</b></summary>
+<br>
+
+These run in [`ci.yml`](.github/workflows/ci.yml) on every pull request.
+
+| Check | Command | If it fails |
 |---|---|---|
-| Types, lint, dead code | `pnpm typecheck`, `pnpm lint`, `pnpm knip` | blocks |
-| Claims the records rule out | `pnpm check:claims` (rules in `scripts/banned-claims.json`) | blocks |
-| Unit and component tests, with coverage | `pnpm test:ci --coverage` | blocks |
-| Content, media and CSS checks | `pnpm automation:check`, `pnpm media:check`, `pnpm css:check`, `pnpm agent:check` | blocks |
-| Bundle ceilings | `pnpm budget:check` (largest route chunk ≤ 22 kB gzip, app CSS ≤ 68 kB) | blocks |
-| End-to-end tests on the production build | `pnpm exec playwright test --project=chromium` | blocks |
-| Accessibility: axe, WCAG 2.2 AA, every sitemap page in light and dark | `pnpm a11y:report` | blocks on a serious or critical violation |
-| Lighthouse, mobile, six pages, median of three runs (pull requests only) | `pnpm lighthouse:ci` | blocks a regression beyond the committed baseline |
-| Bundle size per route against master (pull requests only) | `pnpm bundle:compare` | reports |
-| Effective lines of code | `pnpm loc:report` | reports |
+| Types, lint, unused code | `pnpm typecheck`, `pnpm lint`, `pnpm knip` | Stops the pull request |
+| Claims the records rule out | `pnpm check:claims`, with the rules in `scripts/banned-claims.json` | Stops it |
+| Unit and component tests | `pnpm test:ci --coverage` | Stops it |
+| Content, pictures and CSS | `pnpm automation:check`, `pnpm media:check`, `pnpm css:check`, `pnpm agent:check` | Stops it |
+| Page weight | `pnpm budget:check`: at most 22 kB for a route and 68 kB for the app's CSS, gzipped | Stops it |
+| The built site, in Chromium | `pnpm exec playwright test --project=chromium` | Stops it |
+| Accessibility, WCAG 2.2 AA, on every page in the sitemap, light and dark, desktop and phone | `pnpm a11y:report` | A serious or critical problem stops it |
+| Lighthouse on six pages, as a phone | `pnpm lighthouse:ci` | Stops a page that got slower than the saved baseline allows |
+| Size of each route against master | `pnpm bundle:compare` | Only reports |
+| Lines of code that do something | `pnpm loc:report` | Only reports |
 
-A separate workflow, [`webkit.yml`](.github/workflows/webkit.yml), runs the end-to-end tests in WebKit every night.
+[`visual.yml`](.github/workflows/visual.yml) compares twelve pages with saved screenshots, in light and dark, on a phone and a desktop. [`webkit.yml`](.github/workflows/webkit.yml) runs the browser tests in WebKit every night.
 
-When a pull request makes a page slower on purpose, it updates the Lighthouse baseline in the same pull request. The [Measurement](https://github.com/LewisSwan24/LewisPortfolio/wiki/Measurement) wiki page explains how.
+When a page gets slower on purpose, the same pull request updates the Lighthouse baseline. The wiki explains [how](https://github.com/LewisSwan24/LewisPortfolio/wiki/Measurement).
 
-## Numbers at the last measurement
+</details>
 
-Measured on master on 29 Nov 2026. CI re-measures most of these on every run; these figures are updated at each release.
+## Numbers
 
-| Measure | Value |
+Measured on master on 16 December 2026, after v7.2.0.
+
+| | |
 |---|---|
-| Statically generated pages | 137 |
-| Unit and component tests | 737 in 93 files; line coverage of counted code 55.7% |
-| End-to-end tests (Chromium) | 533 in 48 spec files |
-| Accessibility report | 204 checks (102 sitemap URLs × 2 themes, feeds skipped), 0 serious or critical |
-| Largest route chunk | 19.5 kB gzip (`/lab`), ceiling 22 kB |
-| Project media | 7.45 MB, ceiling 12 MB |
-| Effective lines of code | 66,631 (v7.0.0: 57,858); method in [`scripts/loc-history/`](scripts/loc-history/README.md) |
+| Pages made by the build | 99 |
+| Unit and component tests | 1,223 in 114 files, covering 63.7% of the lines that count |
+| Browser tests, in Chromium | 600 in 53 files |
+| Accessibility | 64 addresses checked three ways, 0 serious or critical problems |
+| Heaviest route | 19.1 kB gzipped (`/lab`), limit 22 kB |
+| Project pictures and video | 10.76 MB, limit 12 MB |
+| Lines of code that do something | 75,799. It was 72,197 at v7.2.0. [How it's counted](scripts/loc-history/README.md) |
 
-## Project layout
+## Where things are
 
 ```text
-app/[locale]/        pages, one folder per route (en at /, zh at /zh)
-app/api/             vitals, errors, contact, AI search and MCP endpoints
-content/blog/        MDX essays (English, and Chinese under zh/)
-src/data/cases/      case-study records, validated with Zod at build
+app/[locale]/        pages, one folder per route
+app/api/             visitor data, errors, contact, AI search and MCP
+content/blog/        essays in English, with Chinese under zh/
+src/data/cases/      case studies, checked with Zod when the site builds
 src/components/      React components, grouped by area
-src/lib/             shared logic: search, telemetry, scrubbing, design tokens
-src/messages/        interface strings (en.json, zh.json)
-scripts/             checks, reports and generators run by pnpm and CI
-tests/               Vitest unit and component tests
-e2e/                 Playwright specs
+src/lib/             shared logic, such as search and design tokens
+src/messages/        interface words (en.json, zh.json)
+scripts/             checks, reports and generators
+tests/               unit and component tests
+e2e/                 browser tests
 ```
 
-## Further reading
-
-The [wiki](https://github.com/LewisSwan24/LewisPortfolio/wiki) describes the project in more depth, in English and Chinese:
-
-- [Architecture and Performance](https://github.com/LewisSwan24/LewisPortfolio/wiki/Architecture-and-Performance)
-- [Case Registry and Evidence Model](https://github.com/LewisSwan24/LewisPortfolio/wiki/Case-Registry-and-Evidence-Model)
-- [Design System and Accessibility](https://github.com/LewisSwan24/LewisPortfolio/wiki/Design-System-and-Accessibility)
-- [Security, Privacy and Testing](https://github.com/LewisSwan24/LewisPortfolio/wiki/Security-Privacy-and-Testing)
-- [Measurement](https://github.com/LewisSwan24/LewisPortfolio/wiki/Measurement)
+The [changelog](CHANGELOG.md) has every version. The [wiki](https://github.com/LewisSwan24/LewisPortfolio/wiki) goes deeper on [architecture](https://github.com/LewisSwan24/LewisPortfolio/wiki/Architecture-and-Performance), [case records](https://github.com/LewisSwan24/LewisPortfolio/wiki/Case-Registry-and-Evidence-Model), [design and accessibility](https://github.com/LewisSwan24/LewisPortfolio/wiki/Design-System-and-Accessibility), [security and testing](https://github.com/LewisSwan24/LewisPortfolio/wiki/Security-Privacy-and-Testing) and [measurement](https://github.com/LewisSwan24/LewisPortfolio/wiki/Measurement).
 
 ## License
 
