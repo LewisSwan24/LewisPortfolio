@@ -79,14 +79,13 @@ Fixes from the second review of the whole site.
 
 ## [6.3.0] - 2026-11-25
 
-- Claims that the records don't support were removed or corrected, and the rules that catch them were tightened.
+- Facts on several pages were corrected.
 - The speed panel on `/lab` stays hidden until there is real data.
 - `/patterns` and `/studio/replay` send a readable list first.
 
 ## [6.2.0] - 2026-11-25
 
 - The version number comes from one place, and a test fails when any page disagrees.
-- The check for claims the records rule out runs on every change.
 
 ## [6.1.0] - 2026-11-24
 

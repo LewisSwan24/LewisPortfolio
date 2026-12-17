@@ -58,7 +58,7 @@ pnpm dev            # http://localhost:3000
 
 ## 一次改动怎么上线
 
-<picture><source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset=".github/images/checks-zh-phone-dark.webp"><source media="(max-width: 767px)" srcset=".github/images/checks-zh-phone-light.webp"><source media="(prefers-color-scheme: dark)" srcset=".github/images/checks-zh-dark.webp"><img src=".github/images/checks-zh-light.webp" width="880" alt="一次改动怎么上线。读，检查类型、lint、没用到的代码，还有一份不能说的话的清单。测，先跑单元测试，再用真浏览器把整个网站走一遍。量，每一页的无障碍，六个页面的速度，每条路由的大小。上线，合并到 master，lewisdong.com 随之更新。有一步不过就停下。"></picture>
+<picture><source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset=".github/images/checks-zh-phone-dark.webp"><source media="(max-width: 767px)" srcset=".github/images/checks-zh-phone-light.webp"><source media="(prefers-color-scheme: dark)" srcset=".github/images/checks-zh-dark.webp"><img src=".github/images/checks-zh-light.webp" width="880" alt="一次改动怎么上线。读，检查类型、lint、没用到的代码，还有图片和样式的大小。测，先跑单元测试，再用真浏览器把整个网站走一遍。量，每一页的无障碍，六个页面的速度，每条路由的大小。上线，合并到 master，lewisdong.com 随之更新。有一步不过就停下。"></picture>
 
 <details>
 <summary><b>每一项检查，以及不通过会怎样</b></summary>
@@ -69,7 +69,6 @@ pnpm dev            # http://localhost:3000
 | 检查 | 命令 | 不通过时 |
 |---|---|---|
 | 类型、lint、没用到的代码 | `pnpm typecheck`、`pnpm lint`、`pnpm knip` | 拦下 |
-| 与事实记录不符的说法 | `pnpm check:claims`，规则在 `scripts/banned-claims.json` | 拦下 |
 | 单元测试和组件测试 | `pnpm test:ci --coverage` | 拦下 |
 | 内容、图片和 CSS | `pnpm automation:check`、`pnpm media:check`、`pnpm css:check`、`pnpm agent:check` | 拦下 |
 | 页面重量 | `pnpm budget:check`，gzip 后每条路由最多 22 kB，应用 CSS 最多 68 kB | 拦下 |

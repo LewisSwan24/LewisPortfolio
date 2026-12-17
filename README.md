@@ -58,7 +58,7 @@ It runs without any environment variables. [`.env.example`](.env.example) lists 
 
 ## How a change gets in
 
-<picture><source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset=".github/images/checks-phone-dark.webp"><source media="(max-width: 767px)" srcset=".github/images/checks-phone-light.webp"><source media="(prefers-color-scheme: dark)" srcset=".github/images/checks-dark.webp"><img src=".github/images/checks-light.webp" width="880" alt="How a change gets in. Read: types, lint, unused code, and a list of claims the records rule out. Test: unit tests, then the whole site in a real browser. Measure: accessibility on every page, speed on six, and the size of each route. Publish: merged to master and live on lewisdong.com. One failure stops it."></picture>
+<picture><source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset=".github/images/checks-phone-dark.webp"><source media="(max-width: 767px)" srcset=".github/images/checks-phone-light.webp"><source media="(prefers-color-scheme: dark)" srcset=".github/images/checks-dark.webp"><img src=".github/images/checks-light.webp" width="880" alt="How a change gets in. Read: types, lint and unused code, plus the size of every picture and style sheet. Test: unit tests, then the whole site in a real browser. Measure: accessibility on every page, speed on six, and the size of each route. Publish: merged to master and live on lewisdong.com. One failure stops it."></picture>
 
 <details>
 <summary><b>Every check, and what it stops</b></summary>
@@ -69,7 +69,6 @@ These run in [`ci.yml`](.github/workflows/ci.yml) on every pull request.
 | Check | Command | If it fails |
 |---|---|---|
 | Types, lint, unused code | `pnpm typecheck`, `pnpm lint`, `pnpm knip` | Stops the pull request |
-| Claims the records rule out | `pnpm check:claims`, with the rules in `scripts/banned-claims.json` | Stops it |
 | Unit and component tests | `pnpm test:ci --coverage` | Stops it |
 | Content, pictures and CSS | `pnpm automation:check`, `pnpm media:check`, `pnpm css:check`, `pnpm agent:check` | Stops it |
 | Page weight | `pnpm budget:check`: at most 22 kB for a route and 68 kB for the app's CSS, gzipped | Stops it |
