@@ -71,7 +71,7 @@ pnpm dev            # http://localhost:3000
 | 类型、lint、没用到的代码 | `pnpm typecheck`、`pnpm lint`、`pnpm knip` | 拦下 |
 | 单元测试和组件测试 | `pnpm test:ci --coverage` | 拦下 |
 | 内容、图片和 CSS | `pnpm automation:check`、`pnpm media:check`、`pnpm css:check`、`pnpm agent:check` | 拦下 |
-| 页面重量 | `pnpm budget:check`，gzip 后每条路由最多 22 kB，应用 CSS 最多 68 kB | 拦下 |
+| 页面重量 | `pnpm budget:check`，gzip 后最大的路由 chunk 不超过 22 kB，应用 CSS 不超过 68 kB | 拦下 |
 | 用 Chromium 走一遍构建好的网站 | `pnpm exec playwright test --project=chromium` | 拦下 |
 | 无障碍，按 WCAG 2.2 AA 检查网站地图里的每一页，电脑上查浅色和深色，手机上查浅色 | `pnpm a11y:report` | 有严重问题时拦下 |
 | 用手机设置给六个页面跑 Lighthouse | `pnpm lighthouse:ci` | 比存好的基线慢太多时拦下 |
@@ -94,7 +94,7 @@ pnpm dev            # http://localhost:3000
 | 单元测试和组件测试 | 114 个文件，1,223 个，覆盖计入代码行数的 63.7% |
 | Chromium 里的浏览器测试 | 53 个文件，600 个 |
 | 无障碍 | 64 个地址各查三遍，严重问题 0 个 |
-| 最重的路由 | gzip 后 19.1 kB（`/lab`），上限 22 kB |
+| 最大的路由 chunk | gzip 后 19.1 kB（`/lab`），上限 22 kB |
 | 项目图片和视频 | 10.76 MB，上限 12 MB |
 | 有效代码行数 | 75,799，v7.2.0 时是 72,197。[怎么数的](scripts/loc-history/README.md) |
 

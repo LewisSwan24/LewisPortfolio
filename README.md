@@ -71,7 +71,7 @@ These run in [`ci.yml`](.github/workflows/ci.yml) on every pull request.
 | Types, lint, unused code | `pnpm typecheck`, `pnpm lint`, `pnpm knip` | Stops the pull request |
 | Unit and component tests | `pnpm test:ci --coverage` | Stops it |
 | Content, pictures and CSS | `pnpm automation:check`, `pnpm media:check`, `pnpm css:check`, `pnpm agent:check` | Stops it |
-| Page weight | `pnpm budget:check`: at most 22 kB for a route and 68 kB for the app's CSS, gzipped | Stops it |
+| Page weight | `pnpm budget:check`: at most 22 kB for the largest route chunk and 68 kB for the app's CSS, gzipped | Stops it |
 | The built site, in Chromium | `pnpm exec playwright test --project=chromium` | Stops it |
 | Accessibility, WCAG 2.2 AA, on every page in the sitemap: light and dark on a desktop, light on a phone | `pnpm a11y:report` | A serious or critical problem stops it |
 | Lighthouse on six pages, as a phone | `pnpm lighthouse:ci` | Stops a page that got slower than the saved baseline allows |
@@ -94,7 +94,7 @@ Measured on master on 16 December 2026, after v7.2.0.
 | Unit and component tests | 1,223 in 114 files, covering 63.7% of the lines that count |
 | Browser tests, in Chromium | 600 in 53 files |
 | Accessibility | 64 addresses checked three ways, 0 serious or critical problems |
-| Heaviest route | 19.1 kB gzipped (`/lab`), limit 22 kB |
+| Largest route chunk | 19.1 kB gzipped (`/lab`), limit 22 kB |
 | Project pictures and video | 10.76 MB, limit 12 MB |
 | Lines of code that do something | 75,799. It was 72,197 at v7.2.0. [How it's counted](scripts/loc-history/README.md) |
 
