@@ -117,4 +117,4 @@ e2e/                 浏览器测试
 
 ## 许可证
 
-MIT
+为这个网站写的代码按 [MIT 许可证](LICENSE)开放。案例、文章、图片、视频和简历不在其中，保留所有权利。别人的作品沿用各自的许可证，比如 `app/fonts` 里的字体（[OFL](app/fonts/OFL.txt)）和 `public/demos/stopping` 里打包的 GSAP（[GSAP 标准许可证](https://gsap.com/standard-license)）。
