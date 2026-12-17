@@ -1,4 +1,4 @@
-// v7.1 block 6: the reason behind an LCP, INP or CLS value, as one beacon
+// v7.1: the reason behind an LCP, INP or CLS value, as one beacon
 // carries it and as the /lab dashboard reads it back. Client-safe: no zod.
 import type { RouteGroup } from "./route-group";
 

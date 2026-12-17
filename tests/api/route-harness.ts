@@ -1,4 +1,4 @@
-// v7.2 block 3: shared helpers for the API contract tests. Route handlers are
+// v7.2: shared helpers for the API contract tests. Route handlers are
 // called directly with `new Request(...)`, so these helpers build requests,
 // keep the environment hermetic and stand in for Upstash when a test needs it.
 import { vi } from "vitest";

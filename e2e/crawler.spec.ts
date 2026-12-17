@@ -54,9 +54,7 @@ const UNLISTED_SLUGS = [
   "pricewise",
 ];
 
-// /resume carries the resume Lewis sends word for word, and that resume links the UQ
-// Connect case. Lewis chose on 2026-11-25 to keep that link on /resume only; every other
-// public page still must not link an unlisted case.
+// Only /resume may link the UQ Connect case; no other public page links an unlisted one.
 const ALLOWED_UNLISTED_BY_ROUTE: Record<string, readonly string[]> = {
   "/en/resume": ["connect"],
   "/zh/resume": ["connect"],

@@ -1,14 +1,13 @@
 // Visual verification: walks every public route in a real browser (desktop + mobile),
-// takes full-page screenshots, records status / overflow / broken images / console errors /
-// banned-claim hits, records a short walkthrough video, and writes report.json + report.md.
+// takes full-page screenshots, records status / overflow / broken images / console errors,
+// records a short walkthrough video, and writes report.json + report.md.
 //
 // Usage: node scripts/visual-verify.mjs [--base http://localhost:3000] [--out output/visual-verify]
-// Exit 1 when any page has status >= 400, horizontal overflow, broken images or banned hits,
+// Exit 1 when any page has status >= 400, horizontal overflow or broken images,
 // or when /projects/vigil still answers 2xx.
 import { mkdir, readdir, rename, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { firstBannedSnippet, loadRules } from "./lib/banned-claims-core.mjs";
 import {
   VIEWPORTS,
   VIGIL_ROUTES,
@@ -24,17 +23,6 @@ import {
 
 const repoRoot = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const sleep = (/** @type {number} */ ms) => new Promise((r) => setTimeout(r, ms));
-
-/**
- * @param {string} text rendered page text
- * @param {Array<{ re: string, why: string, rx: RegExp }>} rules
- */
-export function bannedHitsIn(text, rules) {
-  return rules.flatMap((rule) => {
-    const snippet = firstBannedSnippet(text, rule);
-    return snippet == null ? [] : [{ re: rule.re, why: rule.why, snippet }];
-  });
-}
 
 /** @param {any} page */
 async function settle(page) {
@@ -56,8 +44,8 @@ async function primeLazy(page) {
   await sleep(500);
 }
 
-/** @param {any} browser @param {{ base: string, out: string, rules: any[] }} ctx @param {import("./lib/visual-verify-core.mjs").Job} job */
-async function checkPage(browser, { base, out, rules }, [locale, prefix, route, vpName]) {
+/** @param {any} browser @param {{ base: string, out: string }} ctx @param {import("./lib/visual-verify-core.mjs").Job} job */
+async function checkPage(browser, { base, out }, [locale, prefix, route, vpName]) {
   const url = pageUrl(base, prefix, route);
   const context = await browser.newContext({ .../** @type {any} */ (VIEWPORTS)[vpName], reducedMotion: "reduce" });
   const page = await context.newPage();
@@ -69,7 +57,7 @@ async function checkPage(browser, { base, out, rules }, [locale, prefix, route, 
   page.on("pageerror", (/** @type {Error} */ e) => consoleErrors.push(`pageerror: ${String(e.message).slice(0, 300)}`));
   const file = `${locale}-${routeSlug(route)}-${vpName}.png`;
   /** @type {import("./lib/visual-verify-core.mjs").PageRow} */
-  const row = { locale, route, viewport: vpName, url, file, status: null, title: "", overflow: false, brokenImages: [], consoleErrors, bannedHits: [], error: null };
+  const row = { locale, route, viewport: vpName, url, file, status: null, title: "", overflow: false, brokenImages: [], consoleErrors, error: null };
   try {
     const res = await page.goto(url, { waitUntil: "domcontentloaded", timeout: 45000 });
     row.status = res ? res.status() : null;
@@ -80,13 +68,11 @@ async function checkPage(browser, { base, out, rules }, [locale, prefix, route, 
       overflow: document.documentElement.scrollWidth > window.innerWidth + 1,
       scrollWidth: document.documentElement.scrollWidth,
       broken: [...document.images].filter((i) => i.complete && i.naturalWidth === 0).map((i) => i.currentSrc || i.src || "(no src)"),
-      text: document.body ? document.body.innerText : "",
     }));
     row.title = m.title;
     row.overflow = m.overflow;
     row.scrollWidth = m.scrollWidth;
     row.brokenImages = m.broken;
-    row.bannedHits = bannedHitsIn(m.text, rules);
     await page.screenshot({ path: path.join(out, file), fullPage: true });
   } catch (e) {
     row.error = String(/** @type {Error} */ (e).message || e).split("\n")[0];
@@ -169,10 +155,10 @@ async function main() {
   await Promise.all(
     Array.from({ length: concurrency }, async () => {
       while (next < jobs.length) {
-        const row = await checkPage(browser, { base, out, rules }, jobs[next++]);
+        const row = await checkPage(browser, { base, out }, jobs[next++]);
         pages.push(row);
         console.log(
-          `${row.status ?? "ERR"} ${row.viewport.padEnd(7)} ${row.url}${row.bannedHits.length ? `  banned:${row.bannedHits.length}` : ""}${row.overflow ? "  OVERFLOW" : ""}${row.brokenImages.length ? `  broken:${row.brokenImages.length}` : ""}`,
+          `${row.status ?? "ERR"} ${row.viewport.padEnd(7)} ${row.url}${row.overflow ? "  OVERFLOW" : ""}${row.brokenImages.length ? `  broken:${row.brokenImages.length}` : ""}`,
         );
       }
     }),

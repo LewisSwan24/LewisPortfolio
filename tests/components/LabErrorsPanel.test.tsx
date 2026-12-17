@@ -1,4 +1,4 @@
-// v7.1 block 7: the /lab client-errors panel, and the error boundary that
+// v7.1: the /lab client-errors panel, and the error boundary that
 // feeds it. Messages shown here are the scrubbed ones /api/errors keeps.
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { render, screen, within } from "@testing-library/react";

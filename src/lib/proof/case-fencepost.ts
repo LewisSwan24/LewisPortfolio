@@ -1,7 +1,6 @@
 /**
- * Fencepost, added 2026-11-21 from public repository LewisSwan24/fencepost.
- * All claims verified against README.md, tests/, api/index.py, and live fencepost-app.vercel.app.
- * Must not claim: public neighbourhood adoption metrics or disabled open-signup in the course build.
+ * Fencepost, added 2026-11-21 from public repository LewisSwan24/fencepost
+ * (README.md, tests/, api/index.py and fencepost-app.vercel.app).
  */
 import type {
   CaseDepth,

@@ -15,14 +15,14 @@ import {
   type ProofLocale,
 } from "@/lib/portfolio-proof";
 
-// v6.5 (review C10): /hire was the longest page on the site (18 phone screens) while it is
+// v6.5: /hire was the longest page on the site (18 phone screens) while it is
 // meant to be read in a minute. It now keeps role fit, cases, resume and contact; the
 // material an interviewer prepares with lives here. Not under /hire/*, which still
 // redirects to /hire for the retired leaf routes.
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = (await getLocale()) as "en" | "zh";
-  // v7.0 R31: the root template already appends "| Lewis Dong".
+  // v7.0: the root template already appends "| Lewis Dong".
   const title = locale === "zh" ? "面试准备资料" : "Interview pack";
   const description =
     locale === "zh"
@@ -69,7 +69,7 @@ export default async function InterviewPackPage() {
         <AiTrustThread thread={aiTrustThread} />
       </section>
 
-      {/* v7.0 S3: the pushback arena lives on /ai; this page used to render a
+      {/* v7.0: the pushback arena lives on /ai; this page used to render a
           second copy of it. */}
       <section className="section container" aria-labelledby="interview-arena-link">
         <h2 id="interview-arena-link" className="h-display h3" style={{ margin: 0 }}>

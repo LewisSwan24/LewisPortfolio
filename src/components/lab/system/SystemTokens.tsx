@@ -1,4 +1,4 @@
-// v7.2 block 6a: every section of /lab/system, drawn from the token model.
+// v7.2: every section of /lab/system, drawn from the token model.
 // Nothing here names a token value; values come from the extractor, and the
 // type, spacing and radius specimens use the live custom property itself.
 import {

@@ -77,7 +77,7 @@ export default async function ArchiveVaultPage() {
         <ArchiveVaultClient autopsies={autopsies} locale={locale} />
       </section>
 
-      {/* v7.0 S2: the lineage graph used to be its own page (/studio/graph,
+      {/* v7.0: the lineage graph used to be its own page (/studio/graph,
           now a redirect here). It stays whole, folded; #lineage-graph opens it. */}
       <section className="container section" style={{ paddingTop: 0 }}>
         <CaseAppendixHashOpener aliases={NO_ALIASES} />

@@ -1,5 +1,5 @@
 // pnpm a11y:report — axe on every public page of a running server, in light
-// and dark (v7.1 block 8). Pages come from the server's own /sitemap.xml, so
+// and dark. Pages come from the server's own /sitemap.xml, so
 // a new page is checked without editing a list.
 //
 //   --base <url>         server to check (default http://127.0.0.1:3000)

@@ -26,12 +26,12 @@ export async function POST(req: Request) {
     );
   }
 
-  // v7.1 block 2: crawlers, CI and lab runs are acknowledged but not counted.
+  // v7.1: crawlers, CI and lab runs are acknowledged but not counted.
   if (isAutomatedUserAgent(req.headers.get("user-agent"))) {
     return NextResponse.json({ ok: true, stored: false });
   }
 
-  // v7.1 block 6: attribution is shown on the public /lab page, so it is scrubbed again here.
+  // v7.1: attribution is shown on the public /lab page, so it is scrubbed again here.
   const entry = parsed.data.attribution
     ? { ...parsed.data, attribution: scrubAttribution(parsed.data.attribution) }
     : parsed.data;

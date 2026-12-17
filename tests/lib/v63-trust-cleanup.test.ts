@@ -21,7 +21,6 @@ describe("v6.3 trust cleanup", () => {
       read("app", "[locale]", "resume", "page.tsx"),
       read("src", "lib", "resume", "resume-copy.ts"),
       read("app", "[locale]", "resume", "ResumeActions.tsx"),
-      read("src", "components", "resume", "ResumeComposerClient.tsx"),
     ].join("\n");
     expect(sources).not.toMatch(/1-Page|1-page|one-page|单页|一页/);
   });

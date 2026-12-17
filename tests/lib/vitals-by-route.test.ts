@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it } from "vitest";
 import { getTelemetrySummary, recordTelemetrySample, resetTelemetryForTests } from "@/lib/vitals-store";
 
 /**
- * v7.0 block 4 (P3): the field LCP p75 of 6.9 s could not be acted on because it
+ * v7.0: the field LCP p75 of 6.9 s could not be acted on because it
  * mixed every route. The summary now also gives LCP and INP p75 per route group.
  */
 describe("vitals summary by route group", () => {

@@ -15,7 +15,7 @@ export function BackToTop({ threshold = 400, className }: BackToTopProps) {
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
-    // v6.9 (review R18): on phones the fixed 48px button sat over the last words of
+    // v6.9: on phones the fixed 48px button sat over the last words of
     // each line while reading. There it only shows when the reader scrolls back up,
     // which is when they are looking for a way back.
     const narrow = window.matchMedia(NARROW_QUERY);
@@ -37,7 +37,7 @@ export function BackToTop({ threshold = 400, className }: BackToTopProps) {
     };
 
     window.addEventListener("scroll", toggleVisibility, { passive: true });
-    // v7.2 block 1: the page may already be scrolled when this mounts (scrolled
+    // v7.2: the page may already be scrolled when this mounts (scrolled
     // before hydration, or a restored position); without this check the button
     // stayed hidden on desktop until the next scroll. On phones delta is 0 here,
     // so it stays hidden until the reader scrolls up.

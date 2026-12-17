@@ -1,9 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 
-/**
- * v6.5 case-page review fixes (docs/reviews/2026-11-ux-review.md,
- * table 「待你勾選：6 個案例頁」, rows 05, 07, 08, 10 to 22).
- */
+/** v6.5 case-page fixes. */
 
 const SLUGS = ["maze", "walkie", "lamplight", "autofill", "onthebeat", "grassland"] as const;
 
@@ -126,7 +123,7 @@ test.describe("v6.5 case review fixes", () => {
     await expect(page.locator(".cs-cover .viz")).toBeHidden();
     await expect(page.locator(".cs-cover img")).toBeVisible();
 
-    // v6.6 (review row 09): the desktop first screen also shows the real photo.
+    // v6.6: the desktop first screen also shows the real photo.
     await open(page, "/en/projects/maze");
     await expect(page.locator(".cs-cover img")).toBeVisible();
   });

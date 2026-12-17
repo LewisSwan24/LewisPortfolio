@@ -10,7 +10,7 @@ import {
 } from "./vitals-attribution";
 import { MIN_RATED_SAMPLES } from "./vitals-dashboard";
 
-// v7.1 block 6: the optional reason behind an LCP, INP or CLS value.
+// v7.1: the optional reason behind an LCP, INP or CLS value.
 const Ms = z.number().min(0).max(60000);
 const Selector = z.string().trim().min(1).max(100);
 const LcpAttributionSchema = z
@@ -89,7 +89,7 @@ export interface AttributionRecord {
 export interface VitalsSnapshot {
   samples: { day: string; metric: string; routeGroup: string; value: number }[];
   interactions: { day: string; routeGroup: string; target: string; count: number }[];
-  /** v7.1 block 6: values that arrived with their attribution. */
+  /** v7.1: values that arrived with their attribution. */
   attributions?: AttributionRecord[];
 }
 
@@ -157,13 +157,13 @@ export interface VitalsSummary {
   windowDays: number;
   sampleCount: number;
   metricsP75: Record<SummaryMetric, number | null>;
-  /** v7.0 block 4 (P3) shape, kept for existing readers. */
+  /** v7.0 shape, kept for existing readers. */
   p75ByRouteGroup: Record<string, { LCP: number | null; INP: number | null }>;
   byRouteGroup: Record<string, Partial<Record<SummaryMetric, Cell>>>;
   daily: Array<{ day: string; routeGroup: string; metric: string; p75: number | null; count: number }>;
   totalsByRouteGroup: Record<string, number>;
   interactionsByTarget: Record<string, number>;
-  /** v7.1 block 6: LCP phases per route group, the slowest targets, the longest scripts. */
+  /** v7.1: LCP phases per route group, the slowest targets, the longest scripts. */
   attribution: AttributionSummary;
 }
 

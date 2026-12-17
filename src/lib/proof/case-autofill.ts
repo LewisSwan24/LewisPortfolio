@@ -1,22 +1,7 @@
 /**
- * Resume Autofill, added 2026-11-20.
- *
- * Sources: the public repository `resume-autofill` (README, commit subjects to
- * 95f0583), screenshots from its own `pnpm visual` run on 2026-11-20 (6/6, the
- * extension's synthetic sample resume, 林知远), and two rounds of Lewis's
- * answers on 2026-11-20. Those were picked options, not his sentences:
- * - why: both, his own pain re-filling one resume in system after system, and
- *   privacy as the main design constraint while building it;
- * - his decisions: leave a field empty and outline it yellow when unsure, stop
- *   before the final submit, keep the data on the device;
- * - code: mainly Claude Code;
- * - use: he has used it on real applications;
- * - where README and commits disagree, the commits are current (preview before
- *   fill, resume variants and the rest landed 17-19 November).
- *
- * Must not claim: other users, store listings, accuracy on real sites (the
- * README's 100% is on synthetic test forms), the 90% phone threshold as a
- * result, or an iOS app.
+ * Resume Autofill, added 2026-11-20 from the public repository
+ * `resume-autofill`. Screenshots come from its own `pnpm visual` run and show
+ * the extension's synthetic sample resume.
  */
 import type {
   CaseDepth,

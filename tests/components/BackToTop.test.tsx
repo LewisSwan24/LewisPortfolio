@@ -1,4 +1,4 @@
-// v7.2 block 1: the button reflects where the page already is when it mounts.
+// v7.2: the button reflects where the page already is when it mounts.
 // A reader who scrolled before hydration (or whose browser restored the scroll
 // position) saw no button on desktop until they scrolled again; WebKit on CI
 // hit the same race in v69-phase-a.

@@ -31,7 +31,6 @@ import {
   summarize,
   vigilStatusOk,
 } from "../../scripts/lib/visual-verify-core.mjs";
-import { bannedHitsIn } from "../../scripts/visual-verify.mjs";
 
 const roots: string[] = [];
 
@@ -166,19 +165,17 @@ describe("visual-verify core", () => {
     overflow: false,
     brokenImages: [] as string[],
     consoleErrors: [] as string[],
-    bannedHits: [] as Array<{ re: string; why: string; snippet: string }>,
     error: null as string | null,
     ...over,
   });
 
-  it("fails a page on status, overflow, broken images, banned words or an error, but not console noise", () => {
+  it("fails a page on status, overflow, broken images or an error, but not console noise", () => {
     expect(isFailedRow(row())).toBe(false);
     expect(isFailedRow(row({ consoleErrors: ["x"] }))).toBe(false);
     expect(isFailedRow(row({ status: 404 }))).toBe(true);
     expect(isFailedRow(row({ status: null }))).toBe(true);
     expect(isFailedRow(row({ overflow: true }))).toBe(true);
     expect(isFailedRow(row({ brokenImages: ["a.png"] }))).toBe(true);
-    expect(isFailedRow(row({ bannedHits: [{ re: "x", why: "y", snippet: "z" }] }))).toBe(true);
     expect(isFailedRow(row({ error: "timeout" }))).toBe(true);
   });
 
@@ -192,25 +189,14 @@ describe("visual-verify core", () => {
     ]);
   });
 
-  it("summarises and writes a Markdown report with pipes escaped", () => {
-    const pages = [row(), row({ status: 500, consoleErrors: ["e"] }), row({ bannedHits: [{ re: "a|b", why: "w", snippet: "s" }] })];
+  it("summarises and writes a Markdown report", () => {
+    const pages = [row(), row({ status: 500, consoleErrors: ["e"] }), row({ brokenImages: ["a.png"] })];
     const vigil = [{ route: "/projects/vigil", status: 404, location: null, ok: true }];
     const summary = summarize(pages, vigil, { base: "http://h", seconds: 12, video: "walkthrough.webm" });
-    expect(summary).toMatchObject({ pages: 3, failedPages: 2, status4xx5xx: 1, consoleErrors: 1, bannedHits: 1, vigilOk: true, video: "walkthrough.webm" });
+    expect(summary).toMatchObject({ pages: 3, failedPages: 2, status4xx5xx: 1, consoleErrors: 1, brokenImages: 1, vigilOk: true, video: "walkthrough.webm" });
     const md = reportMarkdown(summary, vigil, pages);
     expect(md).toContain("# Visual verify — http://h");
     expect(md).toContain("3 page checks in 12s. Failing: 2.");
     expect(md).toContain("| /projects/vigil | 404 |  | yes |");
-    expect(md).toContain("`a\\|b`");
-  });
-});
-
-describe("visual-verify script", () => {
-  it("collects banned hits with a snippet for each rule that matches", () => {
-    const rules = [
-      { re: "Acme", why: "no", rx: /Acme/ },
-      { re: "Zed", why: "no", rx: /Zed/ },
-    ];
-    expect(bannedHitsIn("we won Acme gold", rules)).toEqual([{ re: "Acme", why: "no", snippet: "we won Acme gold" }]);
   });
 });

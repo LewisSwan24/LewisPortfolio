@@ -9,7 +9,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { BUNDLE_BUDGETS, measureStaticDir } from "./lib/bundle-stats.mjs";
 import { findCssOffenders } from "./lib/css-guard.mjs";
-import { countMaintenance, readProofInputs } from "./lib/proof-sources.mjs";
+import { readCaseReviewCoverage } from "./lib/case-review.mjs";
 
 const MANIFEST_REL = path.join("src", "data", "telemetry", "bundle-manifest.generated.json");
 
@@ -76,8 +76,6 @@ function countPublishedPosts(root) {
 
 export function buildManifest({ root = process.cwd(), today = new Date().toISOString().slice(0, 10) } = {}) {
   const budgets = measuredBudgets(root) ?? readJson(root, MANIFEST_REL)?.budgets ?? V58_BASELINE;
-  const proof = readProofInputs(root);
-  const counts = countMaintenance({ ...proof, generatedAt: today });
   return {
     schemaVersion: "v5.9",
     generatedAt: today,
@@ -91,12 +89,7 @@ export function buildManifest({ root = process.cwd(), today = new Date().toISOSt
         totalCssGzKb: BUNDLE_BUDGETS.totalCssGzKb,
       },
     },
-    maintenance: {
-      reviewedAt: proof.reviewWindow.reviewedAt,
-      nextReviewAt: proof.reviewWindow.nextReviewAt,
-      trackedEntries: counts.tracked,
-      missingReviewMetadata: counts.missing,
-    },
+    maintenance: readCaseReviewCoverage(root),
     integrity: {
       listedFlagships: 6,
       archivalVaultCases: 8,

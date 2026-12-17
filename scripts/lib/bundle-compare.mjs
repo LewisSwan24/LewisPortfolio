@@ -1,4 +1,4 @@
-// v7.1 block 9: a PR's bundle sizes against master's, per route, for the CI
+// v7.1: a PR's bundle sizes against master's, per route, for the CI
 // step summary. Reports only; the ceilings in bundle-stats.mjs are the gate.
 
 /** Changes smaller than this (kB gz) are noise from hashing and minifier order. */

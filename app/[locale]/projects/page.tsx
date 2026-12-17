@@ -89,7 +89,7 @@ export default async function ProjectsPage() {
   const evidenceMatrix = getEvidenceMatrix(locale);
   const comparatorRows = getDecisionComparatorRows(locale);
 
-  // v6.9 (review R07): on a phone this card pushed the first case below the
+  // v6.9: on a phone this card pushed the first case below the
   // fold, so there it renders after the list instead (CSS picks one).
   const atlasCard = (
         <div className={patternStyles.bannerCard} style={{ marginTop: "var(--s-5)" }}>

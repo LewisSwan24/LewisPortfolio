@@ -1,4 +1,4 @@
-// v7.2 block 1: errors thrown while the page is still hydrating are reported.
+// v7.2: errors thrown while the page is still hydrating are reported.
 // The listener used to be attached in a useEffect of the last component in the
 // layout, which runs only after the whole page has hydrated; anything thrown
 // before then (seen in WebKit on CI, where hydrating a case page is slow) was

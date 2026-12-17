@@ -7,7 +7,7 @@ import { createPortal } from "react-dom";
 import type { CaseTocEntry } from "@/lib/cases/case-toc";
 
 /**
- * v6.9 (review D02, Lewis 2026-11-27): on a phone a case page runs 13–16
+ * v6.9: on a phone a case page runs 13–16
  * screens, and its only chapter list sits near the top. Once the reader is
  * past that list, a pill in the corner names the chapter they are in; tapping
  * it opens a sheet with every chapter, back to top and the next project.

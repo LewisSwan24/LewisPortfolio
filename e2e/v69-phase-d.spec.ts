@@ -1,8 +1,8 @@
 import { expect, test, type Page } from "@playwright/test";
 
 /**
- * v6.9 phase D: the phone review on a real Android Chrome (2026-11-27).
- * Lewis's picks: D01–D04, and for D02 the chapter pill with a bottom sheet.
+ * v6.9: fixes found on a real Android Chrome: fixed bars, the chapter pill
+ * with its bottom sheet, the phone menu and tap targets.
  */
 
 const PHONE = { width: 390, height: 844 };
@@ -62,7 +62,7 @@ async function pageInFinished(page: Page, selector: string) {
   }, selector);
 }
 
-test.describe("D01 fixed bars stay fixed while scrolling", () => {
+test.describe("fixed bars stay fixed while scrolling", () => {
   for (const viewport of [PHONE, { width: 1440, height: 900 }]) {
     test(`case progress bar at ${viewport.width}px`, async ({ page }) => {
       await page.setViewportSize(viewport);
@@ -86,7 +86,7 @@ test.describe("D01 fixed bars stay fixed while scrolling", () => {
   }
 });
 
-test.describe("D02 chapter pill and sheet on case pages", () => {
+test.describe("chapter pill and sheet on case pages", () => {
   test.beforeEach(async ({ page }) => {
     await page.setViewportSize(PHONE);
   });
@@ -185,7 +185,7 @@ test.describe("D02 chapter pill and sheet on case pages", () => {
   });
 });
 
-test.describe("D03 phone menu", () => {
+test.describe("phone menu", () => {
   test("open shows a close icon and backdrop, locks the page, and closes on Escape or backdrop", async ({ page }) => {
     await page.setViewportSize(PHONE);
     await page.goto("/zh/projects", { waitUntil: "load" });
@@ -210,7 +210,7 @@ test.describe("D03 phone menu", () => {
   });
 });
 
-test.describe("D04 tap targets are at least 24px", () => {
+test.describe("tap targets are at least 24px", () => {
   const cases: Array<[string, string]> = [
     ["/zh/projects/walkie", ".cs-links a"],
     ["/zh/lab", "input[type=range]"],
@@ -238,23 +238,4 @@ test.describe("D04 tap targets are at least 24px", () => {
       }
     });
   }
-
-  test("/zh/resume/compose checkboxes sit in a label row at least 24px tall", async ({ page }) => {
-    await page.setViewportSize(PHONE);
-    await page.goto("/zh/resume/compose", { waitUntil: "load" });
-    const rows = await page.locator("input[type=checkbox]").evaluateAll((els) =>
-      els
-        .filter((el) => el.getBoundingClientRect().width > 0)
-        .map((el) => {
-          const label = el.closest("label")!;
-          return { box: el.getBoundingClientRect().height, row: label.getBoundingClientRect().height };
-        }),
-    );
-    expect(rows.length).toBeGreaterThan(0);
-    for (const r of rows) {
-      // 17.5: the same sub-pixel rounding as above (e.g. 17.9999).
-      expect(r.box, JSON.stringify(r)).toBeGreaterThanOrEqual(17.5);
-      expect(r.row, JSON.stringify(r)).toBeGreaterThanOrEqual(24);
-    }
-  });
 });

@@ -1,4 +1,4 @@
-// v7.2 block 6a: the real stylesheet through the extractor. These tests pin
+// v7.2: the real stylesheet through the extractor. These tests pin
 // facts of tokens.css itself, so a token added without a home on /lab/system,
 // or a theme block that stops parsing, fails here before it reaches the page.
 import fs from "node:fs";

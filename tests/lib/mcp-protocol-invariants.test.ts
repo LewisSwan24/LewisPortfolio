@@ -8,7 +8,7 @@ import {
 } from "@/lib/mcp/server";
 import { buildLlmsFullTxt, buildLlmsTxt } from "@/lib/llms";
 import { redactPii } from "@/lib/ai/redact-jd";
-import { auditTranslationese } from "@/lib/i18n/editorial-voice";
+import { auditTranslationese } from "../helpers/editorial-voice";
 import { LISTED_PROJECT_SLUGS, UNLISTED_PROJECT_SLUGS } from "@/lib/project-routes";
 
 describe("v5.6 MCP Agent Protocol, llms-full.txt & Security Invariants", () => {

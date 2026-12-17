@@ -111,10 +111,9 @@ export interface CaseLimit {
  * anchors alive as empty `case-anchor` divs so existing proof links still land,
  * and renders nothing from `decisions`, `evidence`, `iterations` or `takeaway`.
  *
- * They are kept because they are the interview-prep version of each case and
- * tests/lib/portfolio-proof.test.ts holds them to a standard. But writing case
- * copy here does not publish it — put anything a reader should see in
- * messages.json, and verify against the served HTML rather than the source.
+ * tests/lib/portfolio-proof.test.ts still covers them. Writing case copy here
+ * does not publish it: put anything a reader should see in messages.json, and
+ * verify against the served HTML rather than the source.
  */
 export interface CaseDepth {
   decisions: CaseDecision[];
@@ -374,13 +373,12 @@ export type ApplicationPacketActionHref =
   | `/contact?role=${HiringRoleId}&intent=interview`
   | `/contact?role=${HiringRoleId}`
   | "/resume"
-  | "/resume/compose"
   | "/patterns"
   | "/lab#fsm-explorer"
   | "/brief/print";
 
 export interface ApplicationPacketAction {
-  kind: "role-room" | "contact" | "next" | "resume" | "compose" | "patterns" | "lab" | "critique";
+  kind: "role-room" | "contact" | "next" | "resume" | "patterns" | "lab" | "critique";
   label: string;
   href: ApplicationPacketActionHref;
 }
@@ -443,96 +441,6 @@ export interface FollowThroughBrief {
   actions: FollowThroughAction[];
 }
 
-export type ProofFreshnessStatus = "fresh" | "watch" | "stale";
-
-export type ProofMaintenanceSurface =
-  | "role-room"
-  | "application-packet"
-  | "follow-through"
-  | "role-comparison"
-  | "interview-agenda"
-  | "hiring-scorecard"
-  | "hiring-shortlist"
-  | "hiring-debrief"
-  | "hiring-decision"
-  | "hiring-offer"
-  | "hiring-onboarding"
-  | "hiring-kickoff"
-  | "hiring-impact"
-  | "hiring-growth"
-  | "hiring-retention"
-  | "hiring-partnership"
-  | "hiring-command"
-  | "hiring-briefing"
-  | "hiring-readiness"
-  | "hiring-action"
-  | "hiring-tracker"
-  | "review-room"
-  | "contact";
-
-export type ConsolidatedHiringView =
-  | "compare"
-  | "interview"
-  | "scorecard"
-  | "shortlist"
-  | "debrief"
-  | "decision"
-  | "offer"
-  | "onboarding"
-  | "kickoff"
-  | "impact"
-  | "growth"
-  | "retention"
-  | "partnership"
-  | "command"
-  | "briefing"
-  | "readiness"
-  | "action"
-  | "tracker"
-  | "review";
-
-export interface ProofMaintenanceEntry {
-  id: string;
-  roleId: HiringRoleId;
-  claimId: string;
-  surface: ProofMaintenanceSurface;
-  href:
-    | CaseReaderHref
-    | `/hire?role=${HiringRoleId}`
-    | ApplicationPacketRoute
-    | FollowThroughRoute
-    | `/hire?view=${ConsolidatedHiringView}`
-    | `/contact?role=${HiringRoleId}`
-    | `/contact?role=${HiringRoleId}&intent=scorecard`
-    | `/contact?role=${HiringRoleId}&intent=debrief`
-    | `/contact?role=${HiringRoleId}&intent=decision`
-    | `/contact?role=${HiringRoleId}&intent=offer`
-    | `/contact?role=${HiringRoleId}&intent=onboarding`
-    | `/contact?role=${HiringRoleId}&intent=kickoff`
-    | `/contact?role=${HiringRoleId}&intent=impact`
-    | `/contact?role=${HiringRoleId}&intent=growth`
-    | `/contact?role=${HiringRoleId}&intent=retention`
-    | `/contact?role=${HiringRoleId}&intent=partnership`
-    | `/contact?role=${HiringRoleId}&intent=command`
-    | `/contact?role=${HiringRoleId}&intent=briefing`
-    | `/contact?role=${HiringRoleId}&intent=readiness`
-    | `/contact?role=${HiringRoleId}&intent=action`
-    | `/contact?role=${HiringRoleId}&intent=tracker`;
-  reviewedAt: string;
-  nextReviewAt: string;
-  status: ProofFreshnessStatus;
-  ownerNote: string;
-}
-
-export interface ProofMaintenanceReport {
-  generatedAt: string;
-  entries: ProofMaintenanceEntry[];
-  fresh: ProofMaintenanceEntry[];
-  watch: ProofMaintenanceEntry[];
-  stale: ProofMaintenanceEntry[];
-  missingReview: string[];
-}
-
 export type ProofValidationSeverity = "error" | "warning";
 
 export interface ProofValidationIssue {
@@ -551,239 +459,7 @@ export interface ProofValidationReport {
   checkedRoutes: string[];
   checkedAnchors: number;
   checkedLocales: ProofLocale[];
-  maintenanceEntries: number;
   issues: ProofValidationIssue[];
   errors: ProofValidationIssue[];
   warnings: ProofValidationIssue[];
 }
-
-export type ProofHandoffStatus = "ready" | "blocked";
-
-export interface ProofHandoffRole {
-  id: HiringRoleId;
-  label: string;
-  roleRoute: `/hire?role=${HiringRoleId}`;
-  packetRoute: ApplicationPacketRoute;
-  followThroughRoute: FollowThroughRoute;
-  claimCount: number;
-  strongestCases: ProjectEvidenceSlug[];
-  proofAnchors: CaseReaderHref[];
-}
-
-export interface ProofHandoffValidationSummary {
-  ok: boolean;
-  checkedRoutes: number;
-  checkedAnchors: number;
-  errors: number;
-  warnings: number;
-}
-
-export interface ProofHandoffMaintenanceSummary {
-  total: number;
-  fresh: number;
-  watch: number;
-  stale: number;
-  missingReview: number;
-}
-
-export interface ProofHandoffManifest {
-  generatedAt: string;
-  status: ProofHandoffStatus;
-  roles: ProofHandoffRole[];
-  validation: ProofHandoffValidationSummary;
-  maintenance: ProofHandoffMaintenanceSummary;
-  commands: string[];
-}
-
-export type ProofHandoffExportFormat = "markdown";
-
-export interface ProofHandoffExport {
-  generatedAt: string;
-  format: ProofHandoffExportFormat;
-  filename: string;
-  content: string;
-}
-
-export type ProofReleaseBundleArtifactKind = "handoff-markdown" | "release-manifest";
-export type ProofReleaseBundleArtifactFormat = "markdown" | "json";
-
-export interface ProofReleaseBundleArtifact {
-  kind: ProofReleaseBundleArtifactKind;
-  filename: string;
-  format: ProofReleaseBundleArtifactFormat;
-  bytes: number;
-}
-
-export interface ProofReleaseBundleSummary {
-  roles: number;
-  routes: number;
-  anchors: number;
-  maintenanceEntries: number;
-}
-
-export interface ProofReleaseBundle {
-  generatedAt: string;
-  label: string;
-  status: ProofHandoffStatus;
-  outputDir: string;
-  handoff: ProofHandoffExport;
-  artifacts: ProofReleaseBundleArtifact[];
-  commands: string[];
-  summary: ProofReleaseBundleSummary;
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

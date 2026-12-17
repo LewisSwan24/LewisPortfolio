@@ -1,6 +1,6 @@
 name: Visual
 
-# v7.2 block 4: 12 pages x light and dark x 390 and 1440 wide, compared with
+# v7.2: 12 pages x light and dark x 390 and 1440 wide, compared with
 # the baselines in e2e/v72-visual.spec.ts-snapshots/.
 #
 # Screenshots differ between operating systems, so baselines are only ever

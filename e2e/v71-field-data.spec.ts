@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-// v7.1 block 2: field data counts people, not test runs or crawlers.
+// v7.1: field data counts people, not test runs or crawlers.
 
 test("a browser driven by automation sends no vitals beacons", async ({ page, browserName }) => {
   test.skip(browserName !== "chromium", "beacon requests are checked in Chromium only");

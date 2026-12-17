@@ -1,5 +1,5 @@
 // @vitest-environment node
-// v7.1 block 7: an error message is shown on the public /lab page, so it is
+// v7.1: an error message is shown on the public /lab page, so it is
 // scrubbed twice (in the browser and again on the server) before it is kept.
 import { describe, expect, it } from "vitest";
 import {

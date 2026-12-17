@@ -67,7 +67,6 @@ export async function buildLlmsTxt(): Promise<string> {
     `- [About](${baseUrl}/en/about): Design stance, UQ/Swansea timeline, and automated engineering verification methodology.`,
     `- [Writing (/blog)](${baseUrl}/en/blog): ${posts.length} bilingual essays with structured methodology comparisons and cross-links.`,
     `- [Resume](${baseUrl}/en/resume): Print-ready A4 experience and verified project history (EN & ZH).`,
-    `- [Custom Resume & Dossier Composer](${baseUrl}/en/resume/compose): Interactive role-tailored A4 resume builder filtering cases, design tradeoffs, and honest verification limits.`,
     `- [Contact](${baseUrl}/en/contact): Direct outreach details.`,
     "",
     `## Listed Case Studies (${listedCases.length})`,

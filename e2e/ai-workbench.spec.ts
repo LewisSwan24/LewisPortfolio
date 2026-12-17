@@ -58,7 +58,7 @@ test.describe("Dedicated Rationale AI Lab & Case Study Enrichment", () => {
     ]) {
       // v6.6: process artifacts sit in the collapsed appendix; the hash opens it.
       await page.goto(`/en/projects/${slug}#process-artifacts`, { waitUntil: "domcontentloaded" });
-      // v6.5: text before/after renders as two cards, not a slider (review row 07).
+      // v6.5: text before/after renders as two cards, not a slider.
       await expect(page.locator("#process-artifacts .proc-compare > figure")).toHaveCount(2);
       await expect(
         page.locator("#process-artifacts").getByRole("button", { name: /Pause loop|Play loop/i })

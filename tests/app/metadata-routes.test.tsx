@@ -44,9 +44,9 @@ describe("robots.txt", () => {
     expect(r.host).toBe(siteConfig.url.replace(/\/$/, ""));
   });
 
-  it("keeps recruiter briefs and the maintenance dashboard out of every locale's index", () => {
+  it("keeps recruiter briefs out of every locale's index", () => {
     const everyone = rules.find((rule) => rule.userAgent === "*")!;
-    for (const path of ["/brief", "/en/brief", "/zh/brief", "/maintenance", "/zh/maintenance", "/api/"]) {
+    for (const path of ["/brief", "/en/brief", "/zh/brief", "/api/"]) {
       expect(everyone.disallow).toContain(path);
     }
     const google = rules.find((rule) => rule.userAgent === "Googlebot")!;

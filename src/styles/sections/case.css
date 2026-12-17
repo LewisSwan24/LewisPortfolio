@@ -348,7 +348,7 @@
 .case-depth-dl dt {
   margin-bottom: 6px;
   font-family: var(--font-ui);
-  font-size: 12px; /* 11px floor (v7.0 R26) */
+  font-size: 12px; /* 11px floor */
   font-weight: 600;
   color: var(--text-3);
 }
@@ -577,130 +577,6 @@
   }
 }
 
-.case-decisions {
-  margin-top: var(--s-6);
-  display: grid;
-  gap: var(--s-4);
-}
-
-.case-decisions-head {
-  display: grid;
-  gap: var(--s-2);
-  border-top: 1px solid var(--border);
-  padding-top: var(--s-4);
-}
-
-.case-decisions-head h2 {
-  font-size: 20px;
-  line-height: 1.25;
-  font-weight: 600;
-}
-
-.case-decisions-head p {
-  color: var(--text-2);
-  font-size: 15px;
-  max-width: 62ch;
-}
-
-.case-decisions-list {
-  display: grid;
-  gap: var(--s-4);
-}
-
-.case-decision-card {
-  border: 1px solid var(--border);
-  border-left: 1px solid var(--border);
-  background: var(--surface);
-  padding: var(--s-4);
-  display: grid;
-  gap: var(--s-3);
-}
-
-.case-decision-header {
-  display: flex;
-  align-items: baseline;
-  gap: var(--s-2);
-}
-
-.case-decision-index {
-  font-family: var(--font-ui);
-  font-size: 12px;
-  color: var(--accent);
-  flex-shrink: 0;
-}
-
-.case-decision-header h3 {
-  font-size: 15px;
-  line-height: 1.35;
-}
-
-.case-decision-kicker {
-  display: block;
-  font-family: var(--font-ui);
-  font-size: 12px;
-  color: var(--text-3);
-  margin-bottom: 4px;
-}
-
-.case-decision-tension,
-.case-decision-cost {
-  border-top: 1px solid var(--border);
-  padding-top: var(--s-2);
-}
-
-.case-decision-tension p,
-.case-decision-chosen p,
-.case-decision-cost p {
-  font-size: 15px;
-  line-height: 1.6;
-  color: var(--text-1);
-}
-
-.case-decision-compare {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--s-3);
-  border-top: 1px solid var(--border);
-  padding-top: var(--s-3);
-}
-
-.case-decision-rejected,
-.case-decision-chosen {
-  background: var(--surface-2, var(--bg));
-  border: 1px solid var(--border);
-  padding: var(--s-3);
-}
-
-.case-decision-rejected ul {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: grid;
-  gap: var(--s-2);
-}
-
-.case-decision-rejected li {
-  display: grid;
-  gap: 2px;
-  font-size: 13px;
-  line-height: 1.5;
-}
-
-.case-decision-rejected li strong {
-  color: var(--text-1);
-  font-weight: 600;
-}
-
-.case-decision-rejected li span {
-  color: var(--text-2);
-}
-
-@media (max-width: 720px) {
-  .case-decision-compare {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
 .hardware-field-card {
   display: grid;
   gap: var(--s-4);
@@ -773,7 +649,7 @@
 }
 
 /* ============================================================
-   v6.6 story-first case pages (review rows 01, 02, 03, 04, 09)
+   v6.6 story-first case pages
    Editorial, not templated: one lede, unboxed decisions, one measure.
    ============================================================ */
 .v66-case-story { --story-measure: 68ch; }
@@ -819,7 +695,7 @@
 .cs-meta.cs-story-meta > div { display: flex; flex-direction: row; gap: var(--s-2); align-items: baseline; min-width: 0; }
 .cs-meta.cs-story-meta dt { flex: none; white-space: nowrap; font-size: 13px; color: var(--text-3); letter-spacing: 0; text-transform: none; }
 .cs-meta.cs-story-meta dd { margin: 0; font-size: 15px; }
-/* v6.9 (review R04): on desktop the line nearly fills the width, so the wider
+/* v6.9: on desktop the line nearly fills the width, so the wider
    fallback font wraps it to two rows and the web font pulls it back to one,
    moving the whole article ~28px on first visit (walkie CLS 0.10). Reserving
    two rows keeps the height the same in either font. */
@@ -966,7 +842,7 @@
   .cs-story-problem { font-size: 15px; }
 }
 
-/* v6.9 (review D02): chapter pill and sheet on case pages, phones only.
+/* v6.9: chapter pill and sheet on case pages, phones only.
    Lewis 2026-11-27: 「章節膠囊＋底部抽屜」. It replaces back-to-top there. */
 .cs-chapter-pill {
   display: none;
@@ -1161,6 +1037,5 @@
   }
 }
 
-/* v7.0 L3 */
 .case-build-more { justify-self: start; margin-top: var(--s-3); min-height: 44px; }
 .case-build-grid figure[hidden] { display: none; }

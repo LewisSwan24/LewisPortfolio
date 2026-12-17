@@ -2,7 +2,7 @@
   position: relative;
 }
 
-/* v7.0 P1-a: CssManuscriptReveal. The same settle as the GSAP version
+/* v7.0: CssManuscriptReveal. The same settle as the GSAP version
    (opacity 0.92 → 1, 12px → 0; 0.96 and 6px on phones), driven by scroll
    instead of a timer. Without view() support, or with reduced motion,
    nothing animates and everything shows at its finished state. */

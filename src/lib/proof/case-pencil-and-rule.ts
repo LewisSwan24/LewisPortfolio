@@ -1,6 +1,6 @@
 /**
- * Pencil & Rule, added 2026-12-15 from the lively-icons repository (README,
- * DESIGN.md, changelog, wiki) and Lewis's own account of why it started.
+ * Pencil & Rule, added 2026-12-15 from the project's own README, DESIGN.md,
+ * changelog and wiki.
  */
 import type {
   CaseDepth,

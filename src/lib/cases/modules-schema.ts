@@ -66,7 +66,7 @@ export const CaseStateSpecSchema = z.object({
   verifiedStatus: CaseVerifiedStatusSchema,
 });
 
-export type CaseStateSpec = z.infer<typeof CaseStateSpecSchema>;
+type CaseStateSpec = z.infer<typeof CaseStateSpecSchema>;
 
 export const CaseRejectionEntrySchema = z.object({
   id: z.string().regex(/^[a-z0-9-]+$/),

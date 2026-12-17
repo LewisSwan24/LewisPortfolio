@@ -1,4 +1,4 @@
-// v7.1 block 8: pure helpers behind `pnpm a11y:report` — which pages to check
+// v7.1: pure helpers behind `pnpm a11y:report` — which pages to check
 // (every public URL in the sitemap), how one axe result is summarised, what
 // blocks (serious or critical), and the Markdown the CI step summary shows.
 
@@ -7,8 +7,8 @@ export const THEMES = ["light", "dark"];
 /** The desktop width every row has unless it says otherwise. */
 export const DESKTOP_WIDTH = 1280;
 /**
- * Each page is checked in both themes on a desktop, and in light on a phone
- * (v7.2 block 2): axe reports target size and reflow problems that only show
+ * Each page is checked in both themes on a desktop, and in light on a phone:
+ * axe reports target size and reflow problems that only show
  * at 390px.
  */
 export const VIEWS = [

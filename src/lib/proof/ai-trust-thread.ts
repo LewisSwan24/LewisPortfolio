@@ -2,29 +2,8 @@ import { isUnlistedProject } from "../project-routes";
 import type { AiTrustThread, ProjectEvidenceSlug, ProofLocale } from "./types";
 
 /**
- * The /hire section that carries AI UX across several cases.
- *
- * AI UX used to rest on one abandoned case alone (dropped on 2026-09-23).
- * On 2026-09-28 Lewis chose to show it as a thread through the work rather
- * than as one case: "AI UX是贯穿整个我的生涯的灵魂之一，而不是只限制于某个项目".
- *
- * Every sentence here is bounded by the canonical facts file in the career
- * project (rows 8, 11, 12, 16, 17 and 19):
- * - there is no finished AI-native case, and the intro says so first;
- * - each entry names who did the work, because two of the four are team
- *   projects;
- * - PriceWise is counted as four classes of defect, not five defects. Its six
- *   fix commits of 2026-08-09 name more than ten individual defects, and one
- *   regression came from Lewis's own fix (e066106);
- * - no Perception Gap Mapper route was scored by an AI model, so that entry is
- *   about how sure an automated recommendation may sound;
- * - Hoop Dream never quotes the 299 figure: the image files behind those
- *   registry records were never verified. Its forbidden lists live in the art
- *   bible and in the prompt templates' negative prompts. The only automated
- *   check reads the manifest and PNG headers (PDF portfolio, Hoop Dream 30),
- *   and the production log's style line is hard-coded in the generator
- *   (hoop-dream scripts/generate-stage15-assets.js:227). Style review was
- *   manual, side by side against the art bible, and the entry says so.
+ * The section that carries AI UX as a thread across several cases rather than
+ * as one case.
  */
 export const AI_TRUST_THREAD_ANCHOR = "ai-trust-thread";
 export const AI_TRUST_THREAD_HREF = "/interview#ai-trust-thread" as const;

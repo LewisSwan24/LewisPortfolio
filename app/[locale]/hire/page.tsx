@@ -95,7 +95,7 @@ export default async function HirePage() {
         />
       </section>
 
-      {/* v6.5 (review C10): the interview material moved to /interview so this page stays a
+      {/* v6.5: the interview material moved to /interview so this page stays a
           one-minute read: role fit, cases, resume and contact. */}
       <section className="section container" aria-labelledby="hire-more-heading">
         <div className="v4-studio-plate" style={{ display: "grid", gap: "var(--s-3)" }}>

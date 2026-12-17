@@ -17,7 +17,7 @@ interface State {
 }
 
 /**
- * v7.1 block 7: a render error is caught here before window sees it, so the
+ * v7.1: a render error is caught here before window sees it, so the
  * boundary reports it itself (scrubbed, through the same beacon as global
  * errors). The console line stays for anyone with devtools open.
  */

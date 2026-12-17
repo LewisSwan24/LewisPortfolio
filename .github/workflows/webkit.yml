@@ -1,6 +1,6 @@
 name: WebKit
 
-# v7.0 block 4 (T1): the suite under Safari's engine. Not on every PR, since it
+# v7.0: the suite under Safari's engine. Not on every PR, since it
 # adds about 7 minutes; run by hand from the Actions tab, and nightly on master.
 # Playwright's WebKit stands in for Safari; it is not a real iPhone.
 on:

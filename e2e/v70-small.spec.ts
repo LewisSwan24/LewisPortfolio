@@ -1,8 +1,8 @@
 import { expect, test, type Browser, type Page } from "@playwright/test";
 
 /**
- * v7.0 block 3: the small items left from the v6.9 review (Lewis 28 Nov 2026,
- * 「14 項照建議全做」). Plan: side-session-notes v7-0-block3-plan.md.
+ * v7.0: headline lengths, plain words on /lab, text sizes, tap targets and tab
+ * titles.
  */
 
 const PHONE = { width: 390, height: 844 };
@@ -21,7 +21,7 @@ async function h1Lines(browser: Browser, path: string, width: number, blockFonts
   return lines;
 }
 
-test("R05 /lab headline keeps its line count when the web font loads", async ({ browser }) => {
+test("/lab headline keeps its line count when the web font loads", async ({ browser }) => {
   test.setTimeout(90_000);
   for (const width of [1024, 1280, 1440, 1680]) {
     const web = await h1Lines(browser, "/lab", width, false);
@@ -30,14 +30,14 @@ test("R05 /lab headline keeps its line count when the web font loads", async ({ 
   }
 });
 
-test("R24 /studio/replay headline is at most three lines on desktop", async ({ browser }) => {
+test("/studio/replay headline is at most three lines on desktop", async ({ browser }) => {
   test.setTimeout(60_000);
   for (const width of [1024, 1280, 1440]) {
     expect(await h1Lines(browser, "/studio/replay", width, false), `@${width}`).toBeLessThanOrEqual(3);
   }
 });
 
-test.describe("R25 /lab lead in plain words", () => {
+test.describe("/lab lead in plain words", () => {
   test("en", async ({ page }) => {
     await page.goto("/lab");
     const lead = page.locator(".lab-hero .sub");
@@ -73,7 +73,7 @@ async function tinyText(page: Page) {
   });
 }
 
-test.describe("R26 no UI text below 11px", () => {
+test.describe("no UI text below 11px", () => {
   for (const path of ["/", "/hire", "/interview", "/contact", "/projects", "/projects/walkie", "/zh/hire", "/zh/projects/walkie"]) {
     for (const viewport of [PHONE, { width: 1440, height: 900 }]) {
       test(`${path} @${viewport.width}`, async ({ page }) => {
@@ -91,7 +91,7 @@ test.describe("R26 no UI text below 11px", () => {
   });
 });
 
-test("R27 blog author links are at least 24px tall", async ({ page }) => {
+test("blog author links are at least 24px tall", async ({ page }) => {
   await page.goto("/blog/ux-research-methods-guide");
   const links = page.locator(".blog-bio-links a");
   expect(await links.count()).toBeGreaterThan(1);
@@ -100,7 +100,7 @@ test("R27 blog author links are at least 24px tall", async ({ page }) => {
   }
 });
 
-test("R28 /hire shows the link to copy by hand when the clipboard fails", async ({ page }) => {
+test("/hire shows the link to copy by hand when the clipboard fails", async ({ page }) => {
   await page.addInitScript(() => {
     Object.defineProperty(navigator, "clipboard", {
       value: { writeText: () => Promise.reject(new Error("blocked")) },
@@ -114,7 +114,7 @@ test("R28 /hire shows the link to copy by hand when the clipboard fails", async 
   await expect(field).toHaveValue(/\/hire/);
 });
 
-test("R29 Spectra cover draws its settings as labels, not pill buttons", async ({ page }) => {
+test("Spectra cover draws its settings as labels, not pill buttons", async ({ page }) => {
   await page.goto("/projects/spectra");
   const svg = page.locator(".viz-spectra svg").first();
   await expect(svg).toBeAttached();
@@ -122,7 +122,7 @@ test("R29 Spectra cover draws its settings as labels, not pill buttons", async (
   await expect(svg.locator("text", { hasText: "LETTER" })).toHaveCount(1);
 });
 
-test.describe("R30 home hero card and label", () => {
+test.describe("home hero card and label", () => {
   test("no line carries two markers", async ({ page }) => {
     await page.goto("/");
     const doubled = await page.locator(".dc-body li").evaluateAll((lis) =>
@@ -141,7 +141,7 @@ test.describe("R30 home hero card and label", () => {
   });
 });
 
-test.describe("R31 tab titles", () => {
+test.describe("tab titles", () => {
   test("/interview names Lewis once", async ({ page }) => {
     await page.goto("/interview");
     expect((await page.title()).match(/Lewis Dong/g)?.length).toBe(1);
@@ -175,7 +175,7 @@ async function sameLine(page: Page, selector: string, text: string) {
   }, text);
 }
 
-test.describe("R32 zh headings do not split their phrases", () => {
+test.describe("zh headings do not split their phrases", () => {
   test("/zh/about h1 on a phone keeps 「让人能找到路」 together", async ({ page }) => {
     await page.setViewportSize(PHONE);
     await page.goto("/zh/about");
@@ -190,7 +190,7 @@ test.describe("R32 zh headings do not split their phrases", () => {
   });
 });
 
-test("R33 zh connect role line ends with a full stop", async ({ page }) => {
+test("zh connect role line ends with a full stop", async ({ page }) => {
   await page.goto("/zh/projects/connect");
   await expect(page.getByText(/71 场研究与测试里的 14 场。/).first()).toBeAttached();
 });

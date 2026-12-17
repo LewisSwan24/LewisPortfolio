@@ -1,4 +1,4 @@
-// v7.2 block 6a: the one place that reads the token stylesheet from disk.
+// v7.2: the one place that reads the token stylesheet from disk.
 // /lab/system is statically rendered, so this runs at build time.
 import fs from "node:fs";
 import path from "node:path";

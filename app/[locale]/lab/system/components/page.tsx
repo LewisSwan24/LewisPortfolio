@@ -6,7 +6,7 @@ import type { GalleryCopy } from "@/components/lab/system/components/types";
 import { buildAlternates, buildOpenGraph, buildTwitter } from "@/lib/metadata";
 
 const PATH = "/lab/system/components";
-/** Back goes up one level, to the tokens page (block 6a). */
+/** Back goes up one level, to the tokens page. */
 const BACK_HREF = "/lab/system";
 
 async function readCopy() {

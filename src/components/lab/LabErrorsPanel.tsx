@@ -4,7 +4,7 @@ import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
 import type { ErrorSummary } from "@/lib/error-dashboard";
 
-// v7.1 block 7: the report's code loads only when /api/errors has errors to
+// v7.1: the report's code loads only when /api/errors has errors to
 // show, so the /lab route chunk stays inside its budget.
 const LabErrorsReport = dynamic(() => import("./LabErrorsReport").then((m) => m.LabErrorsReport), {
   ssr: false,

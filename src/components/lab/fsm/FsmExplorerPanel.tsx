@@ -80,7 +80,7 @@ function nodeStrokeColor(node: FsmStateNode, active: boolean): string {
   return "var(--border)";
 }
 
-// v6.9 (R12): these showed as English ids on Chinese pages.
+// v6.9: these showed as English ids on Chinese pages.
 const EDGE_KIND_ZH: Record<string, string> = { advance: "推进", guard: "守卫", error: "出错", recover: "恢复" };
 const SAFETY_GRADE_ZH: Record<string, string> = { locked: "锁定", balanced: "均衡", "hair-trigger": "一触即发" };
 
@@ -341,7 +341,7 @@ export function FsmExplorerPanel({
             })}
           </svg>
 
-          {/* v6.9 (review R21): on a phone the graph's labels are ~4px and its
+          {/* v6.9: on a phone the graph's labels are ~4px and its
               nodes are ~56x18px targets, so the same states are listed as buttons. */}
           <div
             className={styles.stateList}

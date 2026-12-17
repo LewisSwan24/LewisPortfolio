@@ -1,4 +1,4 @@
-// v7.1 block 6: /api/vitals accepts an optional attribution per metric,
+// v7.1: /api/vitals accepts an optional attribution per metric,
 // scrubs it again, keeps it 30 days beside the values and summarises it:
 // LCP phases per route group, the slowest targets, the longest scripts.
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";

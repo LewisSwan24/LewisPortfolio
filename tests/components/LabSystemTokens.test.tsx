@@ -1,4 +1,4 @@
-// v7.2 block 6a: the /lab/system sections render whatever the extractor
+// v7.2: the /lab/system sections render whatever the extractor
 // returns. The last test edits the CSS text and checks the page follows.
 import fs from "node:fs";
 import path from "node:path";

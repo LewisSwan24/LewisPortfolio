@@ -28,11 +28,11 @@ export function BlogIndex({ posts, tags }: { posts: PostItem[]; tags: string[] }
   const proofLocale: "en" | "zh" = isZh ? "zh" : "en";
   const [activeCluster, setActiveCluster] = useState<"all" | BlogCluster>("all");
   const [active, setActive] = useState<string>("all");
-  // v6.9 (review R06/R03): the 60 topic chips pushed the first post below the
+  // v6.9: the 60 topic chips pushed the first post below the
   // fold and reflowed when the web font loaded (CLS 0.17). They fold behind one
   // button; the five cluster chips stay.
   const [topicsOpen, setTopicsOpen] = useState(false);
-  // v7.0 L1: the unfiltered list shows the newest ten (the list was 19 phone
+  // v7.0: the unfiltered list shows the newest ten (the list was 19 phone
   // screens). Any filter searches every post.
   const [showAll, setShowAll] = useState(false);
   const listRef = useRef<HTMLElement>(null);

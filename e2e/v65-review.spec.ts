@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 
-// v6.5 core-page fixes from the v6.4 design / UX review. Lewis ticked every item (「全部修」, 2026-11-25).
+// v6.5 core-page fixes.
 
 /** Text of each rendered line of an element, measured from per-character client rects. */
 async function renderedLines(page: Page, selector: string, index = 0): Promise<string[]> {
@@ -25,7 +25,7 @@ async function renderedLines(page: Page, selector: string, index = 0): Promise<s
 }
 
 test.describe("v6.5 core review fixes", () => {
-  test("C04: the home headline is not faded in from transparent", async ({ page }) => {
+  test("the home headline is not faded in from transparent", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/", { waitUntil: "domcontentloaded" });
     const faded = await page.locator("section.hero h1").evaluate((h1) => {
@@ -43,7 +43,7 @@ test.describe("v6.5 core review fixes", () => {
     expect(faded).toEqual([]);
   });
 
-  test("C05: headline fits in four lines and the PDF CV link is in the first screen", async ({ page }) => {
+  test("headline fits in four lines and the PDF CV link is in the first screen", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/", { waitUntil: "networkidle" });
     const lines = await renderedLines(page, "section.hero h1");
@@ -53,7 +53,7 @@ test.describe("v6.5 core review fixes", () => {
     expect(box!.y + box!.height).toBeLessThanOrEqual(900);
   });
 
-  test("C03: on a phone the hero shows one readable card, not an overlapping stack", async ({ page }) => {
+  test("on a phone the hero shows one readable card, not an overlapping stack", async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 812 });
     for (const route of ["/", "/zh"]) {
       await page.goto(route, { waitUntil: "networkidle" });
@@ -77,20 +77,20 @@ test.describe("v6.5 core review fixes", () => {
     }
   });
 
-  test("C14: the deck has one hint line, not two", async ({ page }) => {
+  test("the deck has one hint line, not two", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/", { waitUntil: "domcontentloaded" });
     await expect(page.locator(".deck-hint")).toHaveCount(0);
     await expect(page.locator(".deck-kbd")).toBeVisible();
   });
 
-  test("C13: the specimen-axes scatter plot is gone from the home page", async ({ page }) => {
+  test("the specimen-axes scatter plot is gone from the home page", async ({ page }) => {
     await page.goto("/", { waitUntil: "domcontentloaded" });
     await expect(page.locator(".specimen-section")).toHaveCount(0);
   });
 
   for (const [w, visible] of [[1440, false], [1024, false], [375, true]] as const) {
-    test(`C06: menu toggle ${visible ? "shows" : "is hidden"} at ${w}px`, async ({ page }) => {
+    test(`menu toggle ${visible ? "shows" : "is hidden"} at ${w}px`, async ({ page }) => {
       await page.setViewportSize({ width: w, height: 800 });
       await page.goto("/", { waitUntil: "domcontentloaded" });
       const toggle = page.locator(".pd-mobile-toggle");
@@ -99,7 +99,7 @@ test.describe("v6.5 core review fixes", () => {
     });
   }
 
-  test("C07/C10: /hire is short; the interview material lives on /interview", async ({ page }) => {
+  test("/hire is short; the interview material lives on /interview", async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 812 });
     await page.goto("/hire", { waitUntil: "networkidle" });
     await expect(page.locator('[data-testid^="hire-market-"]')).toHaveCount(0);
@@ -115,7 +115,7 @@ test.describe("v6.5 core review fixes", () => {
   });
 
   for (const [w, h] of [[375, 812], [1440, 900]] as const) {
-    test(`C09: zh /hire headings never leave one Han character alone at ${w}px`, async ({ page }) => {
+    test(`zh /hire headings never leave one Han character alone at ${w}px`, async ({ page }) => {
       await page.setViewportSize({ width: w, height: h });
       for (const route of ["/zh/hire", "/zh/interview"]) {
         await page.goto(route, { waitUntil: "networkidle" });
@@ -131,13 +131,13 @@ test.describe("v6.5 core review fixes", () => {
     });
   }
 
-  test("C12: the zh header links to the resume by name", async ({ page }) => {
+  test("the zh header links to the resume by name", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/zh", { waitUntil: "domcontentloaded" });
     await expect(page.locator(".pd-nav-links").getByRole("link", { name: "招聘与简历" })).toBeVisible();
   });
 
-  test("C17: /resume leads with the name and the role", async ({ page }) => {
+  test("/resume leads with the name and the role", async ({ page }) => {
     await page.goto("/resume", { waitUntil: "domcontentloaded" });
     await expect(page.locator("main h1")).toContainText("Lewis Dong");
     await expect(page.locator("main h1")).toContainText("Interaction & Product Designer");
@@ -147,7 +147,7 @@ test.describe("v6.5 core review fixes", () => {
   });
 
   for (const [w, h] of [[1440, 900], [375, 812]] as const) {
-    test(`C18: block links on /resume and /contact are at least 24px tall at ${w}px`, async ({ page }) => {
+    test(`block links on /resume and /contact are at least 24px tall at ${w}px`, async ({ page }) => {
       await page.setViewportSize({ width: w, height: h });
       for (const route of ["/resume", "/contact", "/zh/resume", "/zh/contact"]) {
         await page.goto(route, { waitUntil: "domcontentloaded" });
@@ -168,7 +168,7 @@ test.describe("v6.5 core review fixes", () => {
     });
   }
 
-  test("C19: zh labels are at least 12px", async ({ page }) => {
+  test("zh labels are at least 12px", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     for (const route of ["/zh", "/zh/hire"]) {
       await page.goto(route, { waitUntil: "domcontentloaded" });
@@ -181,7 +181,7 @@ test.describe("v6.5 core review fixes", () => {
     }
   });
 
-  test("C20: /hire buttons keep at least 16px from the text above", async ({ page }) => {
+  test("/hire buttons keep at least 16px from the text above", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/hire", { waitUntil: "domcontentloaded" });
     const gap = await page.locator(".interview-room-primary-actions").evaluate((el) => {

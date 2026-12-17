@@ -1,5 +1,5 @@
 // pnpm lighthouse:baseline — writes scripts/lighthouse-baseline.json from the
-// summary.json files of CI `lighthouse` runs (v7.1 block 9).
+// summary.json files of CI `lighthouse` runs.
 //
 //   --from <dir>   folder holding the downloaded artifacts, one sub-folder per
 //                  run id, e.g. for each run:

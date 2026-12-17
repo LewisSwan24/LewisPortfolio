@@ -4,7 +4,7 @@ import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "re
 
 /**
  * Shows the first screen of a long module and keeps the rest in the DOM
- * behind a "Show all" toggle (v7.0 L2). Nothing is removed, so find-in-page
+ * behind a "Show all" toggle. Nothing is removed, so find-in-page
  * still works, and keyboard focus that lands in the clipped part opens it.
  */
 export function Foldable({

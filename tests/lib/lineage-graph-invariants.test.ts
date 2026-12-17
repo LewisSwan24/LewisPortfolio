@@ -3,7 +3,7 @@ import {
   buildCausalLineageGraph,
   traceCausalPath,
 } from "@/lib/graph/lineage-graph";
-import { auditTranslationese } from "@/lib/i18n/editorial-voice";
+import { auditTranslationese } from "../helpers/editorial-voice";
 import { LISTED_PROJECT_SLUGS, UNLISTED_PROJECT_SLUGS } from "@/lib/project-routes";
 import { BLOG_CLUSTERS } from "@/lib/blog-clusters";
 import { LAB_CASE_SLUGS } from "../helpers/lab-cases";

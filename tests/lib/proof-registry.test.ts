@@ -8,8 +8,6 @@ import {
   getFollowThroughBrief,
   getFollowThroughBriefs,
   getProofUiLabels,
-  getProofMaintenanceEntries,
-  getProofMaintenanceReport,
   getRolePackets,
   hiringRoleIds,
   proofAnchorEventAttrs,
@@ -168,81 +166,6 @@ describe("proof registry", () => {
     expect(href).toContain("mailto:test@example.com?");
     expect(href).toContain("subject=");
     expect(href).toContain("body=");
-  });
-
-  it("has maintenance entries for every role claim", () => {
-    const entries = getProofMaintenanceEntries();
-    const roleClaimKeys = getRolePackets("en").flatMap((packet) =>
-      packet.proofClaims.map((claim) => `${packet.id}:${claim.id}`)
-    );
-    const maintainedClaimKeys = entries
-      .filter((entry) => entry.surface === "role-room")
-      .map((entry) => `${entry.roleId}:${entry.claimId}`);
-
-    expect(maintainedClaimKeys).toHaveLength(roleClaimKeys.length);
-    expect(new Set(maintainedClaimKeys)).toEqual(new Set(roleClaimKeys));
-  });
-
-  it("maintenance entries use ISO review dates", () => {
-    for (const entry of getProofMaintenanceEntries()) {
-      expect(entry.reviewedAt).toMatch(/^\d{4}-\d{2}-\d{2}$/);
-      expect(entry.nextReviewAt).toMatch(/^\d{4}-\d{2}-\d{2}$/);
-      expect(["fresh", "watch", "stale"]).toContain(entry.status);
-    }
-  });
-
-  it("maintenance entries cover application, follow-through, review, compare, agenda, scorecard, shortlist, debrief, decision, offer, onboarding, kickoff, impact, growth, retention, partnership, command, briefing, readiness, action, and tracker routes", () => {
-    const hrefs = new Set(getProofMaintenanceEntries().map((entry) => entry.href));
-
-    for (const packet of getApplicationPackets("en")) {
-      expect(hrefs.has(packet.route)).toBe(true);
-    }
-
-    for (const brief of getFollowThroughBriefs("en")) {
-      expect(hrefs.has(brief.route)).toBe(true);
-    }
-
-    for (const view of [
-      "review",
-      "compare",
-      "interview",
-      "scorecard",
-      "shortlist",
-      "debrief",
-      "decision",
-      "offer",
-      "onboarding",
-      "kickoff",
-      "impact",
-      "growth",
-      "retention",
-      "partnership",
-      "command",
-      "briefing",
-      "readiness",
-      "action",
-      "tracker",
-    ] as const) {
-      expect(hrefs.has(`/hire?view=${view}`)).toBe(true);
-    }
-  });
-
-  it("maintenance report exposes status buckets and stays fresh at baseline", () => {
-    const entries = getProofMaintenanceEntries();
-    const baselineReport = getProofMaintenanceReport("2026-11-21");
-
-    expect(baselineReport.generatedAt).toBe("2026-11-21");
-    expect(baselineReport.entries).toHaveLength(entries.length);
-    expect(baselineReport.fresh).toHaveLength(entries.length);
-    expect(baselineReport.stale).toEqual([]);
-    expect(baselineReport.missingReview).toEqual([]);
-  });
-
-  it("maintenance report marks overdue entries stale", () => {
-    const report = getProofMaintenanceReport("2027-03-01");
-
-    expect(report.stale.length).toBeGreaterThan(0);
-    expect(report.stale.every((entry) => entry.status === "stale")).toBe(true);
   });
 
   it("emits stable proof event attributes", () => {

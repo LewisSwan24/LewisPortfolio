@@ -1,5 +1,5 @@
 // @vitest-environment node
-// v7.1 block 9: bundle sizes per route, saved by every CI build, and a PR's
+// v7.1: bundle sizes per route, saved by every CI build, and a PR's
 // sizes compared with master's in the step summary. Reports only: the
 // ceilings in bundle-stats.mjs stay the gate.
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";

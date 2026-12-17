@@ -1,4 +1,4 @@
-// v7.1 block 6: the "why" part of the /lab field-data dashboard. It follows
+// v7.1: the "why" part of the /lab field-data dashboard. It follows
 // the metric switch: LCP phases and elements, INP targets and scripts, CLS
 // shifting elements.
 import { describe, expect, it } from "vitest";

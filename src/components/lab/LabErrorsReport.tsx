@@ -6,7 +6,7 @@ import fd from "./lab-field-data.module.css";
 import styles from "./lab-client-errors.module.css";
 import { ROUTE_GROUP_LABELS } from "./route-group-labels";
 
-// v7.1 block 7: client errors real visitors hit, from /api/errors. Messages
+// v7.1: client errors real visitors hit, from /api/errors. Messages
 // are the scrubbed ones the server keeps: no query strings, emails or tokens.
 
 const KIND_TEXT: Record<ErrorKind, { en: string; zh: string }> = {

@@ -625,10 +625,10 @@
   color: var(--text);
 }
 
-/* v6.9 (review D04): at least a 24px tap target (WCAG 2.2 2.5.8). */
+/* v6.9: at least a 24px tap target (WCAG 2.2 2.5.8). */
 .lab-control-row input[type="range"] { min-height: 24px; }
 
-/* v7.0 L2: long lab modules show their first screen until asked. */
+/* v7.0: long lab modules show their first screen until asked. */
 .foldable { display: grid; gap: var(--s-3); min-width: 0; }
 .foldable-body { min-width: 0; }
 .foldable[data-folded="true"] .foldable-body {
@@ -639,8 +639,8 @@
 }
 .foldable-toggle { justify-self: start; min-height: 44px; }
 
-/* v7.0 R05: the headline is 19.3em wide in the web font and 17 to 21em in the
+/* v7.0: the headline is 19.3em wide in the web font and 17 to 21em in the
    fallbacks, so near 20em it wrapped in one and not in the other and the intro
    jumped when the font loaded. At 15em it is two lines in all of them. */
 .lab-hero .lab-h1 { max-width: 15em; }
-/* v7.0 R24: the replay headline ran to 5 lines at 88px on desktop. */
+/* v7.0: the replay headline ran to 5 lines at 88px on desktop. */

@@ -4,7 +4,7 @@ import type { CaseStoryCopy } from "@/data/cases/story/types";
 import type { CaseTocEntry } from "@/lib/cases/case-toc";
 
 /**
- * v6.6 story-first case page (review rows 01, 02, 03, 04, 09):
+ * v6.6 story-first case page:
  * first screen, problem, three decisions, try it, built and tested,
  * results, then a collapsed appendix for interviewers.
  */

@@ -1,8 +1,8 @@
 import { expect, test, type Browser, type Page } from "@playwright/test";
 
 /**
- * v6.9 phase C (second full-site review): one name per thing, and Chinese
- * pages in Chinese. R08–R17. Names picked by Lewis: "Hire & CV" / 招聘与简历,
+ * v6.9: one name per thing, and Chinese pages in Chinese:
+ * "Hire & CV" / 招聘与简历,
  * 演进档案馆, UI Lab / AI Lab (UI 实验室 / AI 实验室), "Interaction & Product
  * Designer", no "(/path)" in on-screen labels.
  */
@@ -67,10 +67,10 @@ async function englishLeft(page: Page) {
   return strings.filter((s) => !isToolList(s) && !KEEP_ENGLISH.some((re) => re.test(s)));
 }
 
-test.describe("R08/R10/R12 Chinese pages carry no stray English labels", () => {
+test.describe("Chinese pages carry no stray English labels", () => {
   const PAGES = [
     "/zh", "/zh/ai", "/zh/hire", "/zh/interview", "/zh/vault#lineage-graph", "/zh/vault",
-    "/zh/resume/compose", "/zh/patterns", "/zh/projects", "/zh/lab",
+    "/zh/patterns", "/zh/projects", "/zh/lab",
     "/zh/projects/onthebeat", "/zh/projects/grassland", "/zh/projects/lamplight",
     "/zh/projects/autofill", "/zh/projects/connect", "/zh/projects/walkie",
   ];
@@ -84,7 +84,7 @@ test.describe("R08/R10/R12 Chinese pages carry no stray English labels", () => {
   }
 });
 
-test.describe("R08 keyboard hint", () => {
+test.describe("keyboard hint", () => {
   test("(Shift+P) shows with a keyboard and pointer, not on a phone", async ({ browser }, testInfo) => {
     // The desktop half needs a mouse; contexts in a touch-phone project inherit touch.
     test.skip(testInfo.project.use.hasTouch === true, "this project emulates a touch phone");
@@ -97,7 +97,7 @@ test.describe("R08 keyboard hint", () => {
   });
 });
 
-test.describe("R09 case diagrams in Chinese", () => {
+test.describe("case diagrams in Chinese", () => {
   for (const slug of ["walkie", "maze", "autofill", "onthebeat", "grassland"]) {
     test(`zh ${slug}: every drawing has Chinese text; en has none`, async ({ browser }) => {
       for (const [locale, wantHan] of [["zh", true], ["en", false]] as const) {
@@ -115,7 +115,7 @@ test.describe("R09 case diagrams in Chinese", () => {
   }
 });
 
-test.describe("R11 blog post chrome", () => {
+test.describe("blog post chrome", () => {
   test("zh post: related list, share label and dates are Chinese", async ({ browser }) => {
     const { ctx, page } = await open(browser, "/zh/blog/withdrawing-interfaces-in-social-spaces");
     const main = page.locator("main");
@@ -131,7 +131,7 @@ test.describe("R11 blog post chrome", () => {
 const OLD_NAMES_EN = /Hiring overview|Hiring Decision Room|Hiring dossier|hiring dossier|the hiring page|Lab Workbench|AI Red-Team Defense|Lab · V4/;
 const OLD_NAMES_ZH = /招聘速览|招聘决策|招聘简报|岗位与证据简报|招聘页|档案解剖|设计演进档案馆|复盘档案馆|死亡解剖档案馆|Archive Vault|实验室工作台|设计实验室|AI 红队答辩|^实验室 · /m;
 
-test.describe("R13–R15 one name per page", () => {
+test.describe("one name per page", () => {
   const PAGES = ["", "/hire", "/interview", "/contact", "/resume", "/studio/replay", "/vault#lineage-graph", "/about", "/projects", "/vault", "/blog", "/lab", "/ai"];
   for (const locale of ["en", "zh"] as const) {
     test(`${locale}: no retired names in pages, titles or footer`, async ({ browser }) => {
@@ -175,15 +175,7 @@ test.describe("R13–R15 one name per page", () => {
   });
 });
 
-test.describe("R16 one job title", () => {
-  test("résumé composer headline opens with Interaction & Product Designer", async ({ browser }) => {
-    const { ctx, page } = await open(browser, "/en/resume/compose");
-    const body = await page.locator("main").innerText();
-    expect(body).not.toMatch(/Interaction Designer ·|Trust Guardrail Engineer/);
-    expect(body).toContain("Interaction & Product Designer");
-    await ctx.close();
-  });
-
+test.describe("one job title", () => {
   test("zh /hire shows the Design Engineer lens as 设计工程师", async ({ browser }) => {
     const { ctx, page } = await open(browser, "/zh/hire");
     await expect(page.locator("main").getByText("Design Engineer", { exact: true })).toHaveCount(0);
@@ -192,7 +184,7 @@ test.describe("R16 one job title", () => {
   });
 });
 
-test.describe("R17 no paths inside labels", () => {
+test.describe("no paths inside labels", () => {
   for (const path of ["/en/blog", "/zh/blog", "/en/studio/replay", "/zh/studio/replay", "/vault#lineage-graph", "/zh/vault#lineage-graph"]) {
     test(path, async ({ browser }) => {
       const { ctx, page } = await open(browser, path);
@@ -214,7 +206,7 @@ test.describe("R17 no paths inside labels", () => {
   });
 });
 
-test.describe("R12 404", () => {
+test.describe("404", () => {
   test("zh 404 tab title is Chinese", async ({ browser }) => {
     const { ctx, page } = await open(browser, "/zh/no-such-page-v69");
     expect(await page.title()).toMatch(/[一-鿿]/);

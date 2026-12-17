@@ -1,4 +1,4 @@
-/* v7.1 block 3: field-data dashboard on /lab. Status colours are local because
+/* v7.1: field-data dashboard on /lab. Status colours are local because
    the dark theme defines no success/warning tokens; every one is >= 3:1
    against both surfaces (measured 29 Nov 2026), and each rating also carries
    a word and a distinct glyph, so colour is never the only cue. */
@@ -266,7 +266,7 @@
   }
 }
 
-/* v7.1 block 6: the "why" part under the trend, following the metric switch. */
+/* v7.1: the "why" part under the trend, following the metric switch. */
 .why {
   display: grid;
   gap: 10px;

@@ -10,10 +10,9 @@ import { REPLAY_TRACES } from "@/data/replay/traces";
 import { INTERACTION_PATTERNS } from "@/data/patterns/patterns-data";
 import { getListedCases } from "@/lib/cases/registry";
 import { LISTED_PROJECT_SLUGS, UNLISTED_PROJECT_SLUGS } from "@/lib/project-routes";
-import { auditTranslationese } from "@/lib/i18n/editorial-voice";
+import { auditTranslationese } from "../helpers/editorial-voice";
 import { buildLlmsTxt } from "@/lib/llms";
 import {
-  RESUME_COMPOSER_CASES,
   RESUME_COMPOSER_MARKETS,
   RESUME_COMPOSER_PRESETS,
 } from "@/lib/resume/composer-data";
@@ -21,7 +20,6 @@ import {
   getHiringRoleFits,
   getInterviewDecisionRoom,
 } from "@/lib/portfolio-proof";
-import { getMarketLensProfiles } from "@/lib/proof/market-lens";
 
 function collectLeafStrings(value: unknown, prefix = ""): Array<{ path: string; text: string }> {
   if (typeof value === "string") {
@@ -172,7 +170,7 @@ describe("v5.5 Master Release Invariants", () => {
     assertCleanTranslationese(collectLeafStrings(getInterviewDecisionRoom("zh"), "room.zh"), "zh");
   });
 
-  it("enforces dual-market modes (APAC closed-loop vs ANZ/Global engineering critique) across /hire and /resume/compose", () => {
+  it("keeps both market modes of the compose_tailored_brief presets complete and in plain language", () => {
     expect(RESUME_COMPOSER_MARKETS.map((m) => m.id)).toEqual([
       "apac-closed-loop",
       "anz-critique",
@@ -196,16 +194,6 @@ describe("v5.5 Master Release Invariants", () => {
       );
     }
 
-    expect(RESUME_COMPOSER_CASES).toHaveLength(9);
-
-    const hireMarkets = getMarketLensProfiles();
-    expect(hireMarkets).toHaveLength(2);
-    for (const profile of hireMarkets) {
-      expect(auditTranslationese(`${profile.label.en} ${profile.thesis.en}`, "en")).toEqual([]);
-      expect(auditTranslationese(`${profile.label.zh} ${profile.thesis.zh}`, "zh")).toEqual([]);
-      expect(profile.deepLinks.some((d) => d.href === "/vault")).toBe(true);
-      expect(profile.deepLinks.some((d) => d.href === "/studio/replay")).toBe(true);
-    }
   });
 
   it("keeps README aligned with v5.5+ milestone", () => {

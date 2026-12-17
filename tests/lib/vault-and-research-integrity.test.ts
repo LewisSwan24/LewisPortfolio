@@ -3,7 +3,7 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { LISTED_PROJECT_SLUGS, UNLISTED_PROJECT_SLUGS } from "@/lib/project-routes";
 import { buildSearchIndexItems } from "@/lib/search-index";
-import { auditTranslationese, EDITORIAL_VOICE_GUIDE } from "@/lib/i18n/editorial-voice";
+import { auditTranslationese, EDITORIAL_VOICE_GUIDE } from "../helpers/editorial-voice";
 import {
   RawResearchVaultRecordSchema,
   type RawResearchVaultRecord,
@@ -36,18 +36,6 @@ function collectLocalizedText(value: unknown, enOut: string[], zhOut: string[]) 
 }
 
 describe("v5.1 Research Vault, Editorial Voice & Archive Lineage Invariants", () => {
-  it("aligns ResumeComposerClient.tsx education strictly to UQ (2025.02–2026.11) and Swansea (2020.09–2024.07)", () => {
-    const composerSource = fs.readFileSync(
-      path.join(process.cwd(), "src/components/resume/ResumeComposerClient.tsx"),
-      "utf8"
-    );
-    expect(composerSource).not.toMatch(/University of Melbourne|墨尔本大学|Melbourne ·/);
-    expect(composerSource).toContain("University of Queensland");
-    expect(composerSource).toContain("2025.02 – 2026.11");
-    expect(composerSource).toContain("Swansea University");
-    expect(composerSource).toContain("2020.09 – 2024.07");
-  });
-
   it("enforces bilingual editorial voice rules and catches EN/ZH translationese regressions", () => {
     expect(EDITORIAL_VOICE_GUIDE.en.cadence.length).toBeGreaterThan(20);
     expect(EDITORIAL_VOICE_GUIDE.zh.cadence.length).toBeGreaterThan(20);

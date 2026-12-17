@@ -24,18 +24,11 @@ export type CurrentProjectSlug = (typeof CURRENT_PROJECT_SLUGS)[number];
  * builds and still answers at its URL; nothing on the site links to it, and
  * the homepage, the work index, the sitemap, the feeds, search, structured
  * data and the proof lists all leave it out.
- *
- * An abandoned case was removed outright on 2026-11-25 (Lewis's decision):
- * its slug, data, images and prototype are gone, so its URL now 404s.
  */
 export const UNLISTED_PROJECT_SLUGS: readonly CurrentProjectSlug[] = [
-  // 2026-11-20: Lewis took down the three cases with no recent work and put
-  // up Grassland Iron Tide and On The Beat in their place.
   "spectra",
   "rules",
   "gapmapper",
-  // Curated public portfolio focuses on the listed cases; these
-  // four remain buildable and reachable by direct link with noindex.
   "fencepost",
   "connect",
   "hoop",

@@ -14,7 +14,7 @@ const SpecimenAxisWebGL = dynamic(
 
 /**
  * `nodes` comes from the server page (SPECIMEN_NODES) so the specimen copy
- * stays out of the /lab route chunk (v6.9 phase C budget).
+ * stays out of the /lab route chunk (v6.9 budget).
  */
 export function SpecimenAxisCanvas({
   locale,

@@ -88,24 +88,8 @@ async function auditFocusNotObscured2411(page: Page, steps = 14) {
   ).toEqual([]);
 }
 
-test.describe("v5.5 Dual-Market Toggles & WCAG 2.2 AA (2.5.8 / 2.4.11)", () => {
-  // v6.5: the /hire market switch is gone (review C07); the composer keeps its own.
-  test("switches dual-market lenses on /resume/compose in ZH", async ({ page }) => {
-    const errors: string[] = [];
-    page.on("pageerror", (err) => errors.push(err.message));
-
-    await page.goto("/zh/resume/compose?market=anz-critique", { waitUntil: "networkidle" });
-    await expect(page.getByTestId("composer-market-anz-critique")).toHaveAttribute("aria-pressed", "true");
-    await expect(page.getByTestId("composer-doc-market-pitch")).toContainText("否决");
-
-    await page.getByTestId("composer-market-apac-closed-loop").click();
-    await expect(page.getByTestId("composer-market-apac-closed-loop")).toHaveAttribute("aria-pressed", "true");
-    await expect(page.getByTestId("composer-doc-market-pitch")).toContainText("痛点");
-
-    expect(errors).toEqual([]);
-  });
-
-  for (const route of ["/en", "/en/hire", "/en/vault", "/en/studio/replay", "/en/blog", "/en/resume/compose"]) {
+test.describe("v5.5 WCAG 2.2 AA (2.5.8 / 2.4.11)", () => {
+  for (const route of ["/en", "/en/hire", "/en/vault", "/en/studio/replay", "/en/blog"]) {
     test(`WCAG 2.2 AA target size (2.5.8), focus visibility (2.4.11), dark mode & mobile 375px on ${route}`, async ({
       page,
     }) => {

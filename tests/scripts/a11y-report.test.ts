@@ -1,5 +1,5 @@
 // @vitest-environment node
-// v7.1 block 8: a whole-page axe pass over every public page in the sitemap,
+// v7.1: a whole-page axe pass over every public page in the sitemap,
 // in light and dark, with a per-route report. Serious or critical fails.
 import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -164,7 +164,7 @@ describe("parseA11yArgs", () => {
     expect(THEMES).toEqual(["light", "dark"]);
   });
 
-  it("checks light and dark on a desktop, and light on a phone (v7.2 block 2)", () => {
+  it("checks light and dark on a desktop, and light on a phone", () => {
     expect(VIEWS).toEqual([
       { theme: "light", width: 1280 },
       { theme: "dark", width: 1280 },

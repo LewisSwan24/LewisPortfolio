@@ -1,5 +1,4 @@
 import { LISTED_PROJECT_SLUGS } from "@/lib/project-routes";
-import { getListedCases } from "@/lib/cases/registry";
 import {
   RESUME_COMPOSER_MARKETS,
   type ComposerLocaleText,
@@ -28,18 +27,6 @@ export interface ResumeComposerPreset {
     en: readonly string[];
     zh: readonly string[];
   };
-}
-
-export interface ResumeComposerCaseItem {
-  slug: ComposerSlug;
-  title: ComposerLocaleText;
-  kicker: ComposerLocaleText;
-  date: ComposerLocaleText;
-  scope: ComposerLocaleText;
-  impactBullet: ComposerLocaleText;
-  tradeoffNote: ComposerLocaleText;
-  ceilingNote: ComposerLocaleText;
-  caseHref: string;
 }
 
 export const RESUME_COMPOSER_PRESETS: readonly ResumeComposerPreset[] = [
@@ -221,33 +208,3 @@ export const RESUME_COMPOSER_PRESETS: readonly ResumeComposerPreset[] = [
     },
   },
 ];
-
-function buildComposerCases(): readonly ResumeComposerCaseItem[] {
-  const cases = getListedCases();
-  return cases.map((record) => {
-    const firstDecision = record.designDecisions?.[0];
-    return {
-      slug: record.slug as ComposerSlug,
-      title: { en: record.card.en.title, zh: record.card.zh.title },
-      kicker: { en: record.card.en.kicker, zh: record.card.zh.kicker },
-      date: { en: record.card.en.date, zh: record.card.zh.date },
-      scope: { en: record.card.en.role, zh: record.card.zh.role },
-      impactBullet: { en: record.workSummary.changed.en, zh: record.workSummary.changed.zh },
-      tradeoffNote: {
-        en: firstDecision
-          ? `${firstDecision.decisionTitle.en}: ${firstDecision.chosenTradeoff.en}`
-          : record.card.en.m1,
-        zh: firstDecision
-          ? `${firstDecision.decisionTitle.zh}：${firstDecision.chosenTradeoff.zh}`
-          : record.card.zh.m1,
-      },
-      ceilingNote: {
-        en: firstDecision?.residualCostOrRisk.en ?? record.card.en.m3,
-        zh: firstDecision?.residualCostOrRisk.zh ?? record.card.zh.m3,
-      },
-      caseHref: `/projects/${record.slug}`,
-    };
-  });
-}
-
-export const RESUME_COMPOSER_CASES: readonly ResumeComposerCaseItem[] = buildComposerCases();

@@ -29,7 +29,7 @@ test.describe("Presentation Mode, Tailored Briefs, and Contact Loop", () => {
     page,
   }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
-    // v6.5: the brief builder moved from /hire to /interview (review C10).
+    // v6.5: the brief builder moved from /hire to /interview.
     // networkidle: typing before hydration loses the input under load (WebKit).
     await page.goto("/en/interview", { waitUntil: "networkidle" });
 

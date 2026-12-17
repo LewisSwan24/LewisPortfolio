@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { getAllReplayTraces } from "@/data/replay/traces";
-import { auditTranslationese } from "@/lib/i18n/editorial-voice";
+import { auditTranslationese } from "../helpers/editorial-voice";
 import {
   HARDWARE_TWIN_ZONES,
   mapReplayFrameToHardwareTwin,

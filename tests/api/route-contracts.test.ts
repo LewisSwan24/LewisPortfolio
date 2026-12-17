@@ -1,5 +1,5 @@
 // @vitest-environment node
-// v7.2 block 3: API contract tests. One table describes what each route under
+// v7.2: API contract tests. One table describes what each route under
 // app/api/ promises — methods, how it rejects bad input, body caps, the
 // automated-user-agent filter, rate limits, the success shape, cache headers
 // and what personal data must never come back — and one set of checks runs

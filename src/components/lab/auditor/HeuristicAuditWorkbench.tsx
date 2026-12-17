@@ -10,7 +10,7 @@ import styles from "../lab-engines.module.css";
 type CaseFilter = "all" | FsmProjectSlug;
 type SeverityFilter = "all" | HeuristicSeverity;
 
-/** Cards shown on a phone before "Show all" (v6.9 review R23). */
+/** Cards shown on a phone before "Show all". */
 const PHONE_PREVIEW_COUNT = 6;
 
 const CASE_OPTIONS: Array<{ id: CaseFilter; en: string; zh: string }> = [
@@ -43,7 +43,7 @@ export function HeuristicAuditWorkbench({
 }: {
   audits: readonly CaseHeuristicEntry[];
   locale: "en" | "zh";
-  /** v6.9 (R12): localized heuristic names, passed in so the data stays on the server. */
+  /** v6.9: localized heuristic names, passed in so the data stays on the server. */
   heuristicNames?: Readonly<Record<string, string>>;
 }) {
   const isZh = locale === "zh";

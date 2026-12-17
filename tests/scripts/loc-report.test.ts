@@ -58,7 +58,7 @@ describe("classifyPath", () => {
     ["tests/scripts/loc-report.test.ts", "test", true],
     ["src/lib/__tests__/blog.test.ts", "test", true],
     ["src/test/setup.ts", "test", true],
-    ["scripts/check-banned-claims.mjs", "script", true],
+    ["scripts/check-css-warnings.mjs", "script", true],
     ["scripts/pre-commit-image-optimization.sh", "script", true],
     [".github/workflows/ci.yml", "ci", true],
     ["src/data/cases/walkie.ts", "data", false],
@@ -70,7 +70,7 @@ describe("classifyPath", () => {
     ["public/images/a.webp", "asset", false],
     ["pnpm-lock.yaml", "excluded", false],
     ["src/data/ai/semantic-index.generated.json", "excluded", false],
-    ["scripts/banned-claims.json", "excluded", false],
+    ["scripts/lighthouse-baseline.json", "excluded", false],
   ])("%s is %s (counted: %s)", (path, kind, counted) => {
     expect(classifyPath(path)).toMatchObject({ kind, counted });
   });

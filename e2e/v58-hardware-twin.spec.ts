@@ -32,7 +32,7 @@ test.describe("v5.8 Bidirectional 3D Hardware Digital Twin", () => {
     await expect(twinPanel).toHaveAttribute("data-active-zone", "ir-gate");
 
     // Verify 2D schematic fallback toggle works smoothly with zero console errors.
-    // v6.9 (R22): the toggle only exists when 3D can run; without WebGL the
+    // v6.9: the toggle only exists when 3D can run; without WebGL the
     // panel is already the 2D schematic.
     const toggle = page.getByTestId("twin-toggle-fallback");
     await toggle.waitFor({ timeout: 5000 }).catch(() => {});

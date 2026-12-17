@@ -25,8 +25,7 @@ async function renderedLines(page: Page, selector: string): Promise<string[]> {
 }
 
 test.describe("v6.4 UX review fixes", () => {
-  // Lewis chose on 2026-11-25 to remove the floating "Rationale AI" pill: it covered the
-  // home intro and the /contact submit button. AI stays at /ai and in Cmd+K.
+  // The floating "Rationale AI" pill covered the home intro and the /contact submit button. AI stays at /ai and in Cmd+K.
   for (const [route, w, h] of [["/", 1440, 900], ["/contact", 375, 812], ["/zh/contact", 375, 812]] as const) {
     test(`no floating assistant button covers ${route} at ${w}px`, async ({ page }) => {
       await page.setViewportSize({ width: w, height: h });

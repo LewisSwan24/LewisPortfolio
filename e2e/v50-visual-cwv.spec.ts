@@ -6,36 +6,10 @@ const CORE_VISUAL_ROUTES = [
   "/en/patterns",
   "/en/lab",
   "/en/projects/walkie",
-  "/en/resume/compose",
 ] as const;
 
-test.describe("v5.0 Hiring Resume Composer & Cross-Route Visual/CWV Gate", () => {
-  test("interactive Custom Resume Composer switches presets, case toggles, language, and Markdown export", async ({
-    page,
-  }) => {
-    await page.goto("/en/resume/compose", { waitUntil: "networkidle" });
-
-    await expect(page.getByTestId("resume-a4-sheet")).toBeVisible();
-    await expect(page.getByTestId("composer-doc-role-title")).toContainText("Interaction & Product Designer · Human-AI Safety");
-
-    // Switch role preset to Design Technologist (v6.9 R16: one job title, the focus after it changes)
-    await page.getByTestId("composer-preset-design-tech").click();
-    await expect(page.getByTestId("composer-doc-role-title")).toContainText("Interaction & Product Designer · TypeScript, Next.js");
-
-    // Toggle Grasslands case inclusion off and verify live preview drops it
-    await page.getByTestId("composer-case-grassland").uncheck();
-    await expect(page.getByTestId("a4-case-grassland")).toHaveCount(0);
-
-    // Switch live preview language to Chinese A4
-    await page.getByRole("button", { name: "中文 A4 版" }).click();
-    await expect(page.getByTestId("composer-doc-role-title")).toContainText("交互与产品设计师 · TypeScript");
-
-    // Copy Markdown dossier
-    await page.getByRole("button", { name: "Copy Markdown Dossier" }).click();
-    await expect(page.getByTestId("composer-status")).toContainText(/Markdown|A4|dossier|档案/i);
-  });
-
-  // One test per route (v7.2 block 1): the single loop over all six routes ran out
+test.describe("v5.0 Cross-Route Visual/CWV Gate", () => {
+  // One test per route: the single loop over every route ran out
   // of its 30 s budget in WebKit every night, before any site check failed.
   for (const route of CORE_VISUAL_ROUTES) {
     test(`${route}: Light, Dark (#111113) and 375px parity, <= 0.02 CLS, 0px overflow`, async ({ page, isMobile }) => {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { auditTranslationese } from "@/lib/i18n/editorial-voice";
+import { auditTranslationese } from "../helpers/editorial-voice";
 import {
   getAllReplayTraces,
   getReplayTraceBySlug,

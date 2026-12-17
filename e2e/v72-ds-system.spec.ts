@@ -2,7 +2,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 import { loadDesignTokens } from "../src/lib/design-system/tokens-load";
 
-// v7.2 block 6a: /lab/system, the design tokens read from the stylesheet. The
+// v7.2: /lab/system, the design tokens read from the stylesheet. The
 // expected token list is computed here in node from the same CSS, so the page
 // is checked against the source, not against a copied list. v72-page-checks
 // also covers it through the sitemap (overflow, targets, headings).

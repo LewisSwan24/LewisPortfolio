@@ -5,7 +5,7 @@ import { LCP_PHASES, type AttributionSummary, type LcpPhase, type TargetRow } fr
 import styles from "./lab-field-data.module.css";
 import { ROUTE_GROUP_LABELS } from "./route-group-labels";
 
-// v7.1 block 6: why a metric is what it is, from web-vitals attribution.
+// v7.1: why a metric is what it is, from web-vitals attribution.
 // Follows the dashboard's metric switch. Everything shown was scrubbed in the
 // browser and again on the server; selectors name tags, ids and classes only.
 

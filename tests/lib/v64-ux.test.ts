@@ -3,9 +3,7 @@ import enMessages from "@/messages/en.json";
 import zhMessages from "@/messages/zh.json";
 import { siteConfig } from "@/lib/site";
 
-// v6.4: on 2026-11-25 Lewis picked "designer first, with the technical side" for the
-// site's own positioning, so it agrees with the resume he sends
-// ("Interaction & Product Designer").
+// The site leads with the same title as the resume, "Interaction & Product Designer".
 describe("v6.4 positioning", () => {
   const EN = "Interaction & Product Designer";
   const ZH = "交互与产品设计师";

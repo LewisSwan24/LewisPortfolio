@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { grasslandCase } from "@/data/cases/grassland";
 import { grasslandModules } from "@/data/cases/modules/grassland-modules";
 import { ALL_CASE_RECORDS } from "@/data/cases";
-import { auditTranslationese } from "@/lib/i18n/editorial-voice";
+import { auditTranslationese } from "../helpers/editorial-voice";
 import enMessages from "@/messages/en.json";
 import zhMessages from "@/messages/zh.json";
 

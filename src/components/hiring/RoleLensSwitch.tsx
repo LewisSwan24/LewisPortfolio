@@ -80,7 +80,7 @@ export function RoleLensSwitch({
   const router = useRouter();
   const pathname = usePathname();
   const [copied, setCopied] = useState(false);
-  // v7.0 R28: in-app browsers often block the clipboard; show the link instead.
+  // v7.0: in-app browsers often block the clipboard; show the link instead.
   const [manualCopy, setManualCopy] = useState(false);
 
   const activeLens = parseLens(searchParams.get("role"));

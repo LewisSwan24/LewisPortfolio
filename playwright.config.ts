@@ -73,7 +73,7 @@ export default defineConfig({
             testIgnore: VISUAL_SPEC,
         },
         /*
-         * v7.2 block 4: screenshot comparison, Chromium on Linux only, run by
+         * v7.2: screenshot comparison, Chromium on Linux only, run by
          * .github/workflows/visual.yml. Baselines differ by OS, so a run on
          * Windows or macOS has no baseline to compare with.
          */

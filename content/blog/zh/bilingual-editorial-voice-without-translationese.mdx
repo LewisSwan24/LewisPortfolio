@@ -21,7 +21,7 @@ published: false
 
 ## 把地道表达也写进自动化测试门禁
 
-为了避免后期迭代走样，本站把语言规格收进了工程门禁 `src/lib/i18n/editorial-voice.ts`：
+为了避免后期迭代走样，本站把语言规格收进了工程门禁 `tests/helpers/editorial-voice.ts`：
 
 1. **同一套事实，各自用母语重写**：`RawResearchVault`、`RedTeamDeck`、`ReplayTrace` 和文章都有中英两版，目标是两版的事实和日期完全一致。论证则按各自语言最自然的方式来写。测试只检查 slug 和日期，正文事实是否一致仍要靠人工复核。
 2. **自动拦截翻译腔**：Vitest 会检查新写的研究档案、红队答辩和专论标题。典型的欧化被动句式和英文里的中式直译都会被拦下。

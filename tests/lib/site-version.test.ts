@@ -31,7 +31,7 @@ describe("site version is consistent", () => {
   });
 
   it("no page hard-codes a different release label", () => {
-    // The lineage graph moved onto /vault in v7.0 (S2).
+    // The lineage graph moved onto /vault in v7.0.
     const graph = read("app", "[locale]", "vault", "page.tsx");
     expect(graph).not.toMatch(/\(v\d+\.\d+(\.\d+)?\)/);
   });

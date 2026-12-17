@@ -1,8 +1,6 @@
 /*
- * The text of /resume. It carries the same content as the resume Lewis sends out
- * (career project, 05-portfolio/pdf-2026-08/resume-{en,zh}.html). The PDFs in
- * public/resume are copies of those send files, not renders of this page, so change
- * the send files first and copy them here; do not run `pnpm resume:pdf` over them.
+ * The text of /resume. It says the same as the PDFs in public/resume, which are
+ * not renders of this page; do not run `pnpm resume:pdf` over them.
  *
  * tests/lib/resume-sync.test.ts compares this text with the text of those PDFs.
  * After copying in a new PDF, run `pnpm resume:text`.

@@ -342,7 +342,7 @@
   overflow-wrap: anywhere;
 }
 
-/* v6.9 (review R21): HTML time labels under the waveform. */
+/* v6.9: HTML time labels under the waveform. */
 .waveformTicks {
   position: relative;
   height: 16px;

@@ -1,5 +1,5 @@
 /**
- * v6.9 (review R09): case pictures that have a Simplified Chinese twin
+ * v6.9: case pictures that have a Simplified Chinese twin
  * (`name.zh.svg` beside `name.svg`). Chinese pages load the twin.
  */
 const ZH_TWINS = new Set([

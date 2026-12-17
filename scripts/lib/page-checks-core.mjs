@@ -1,4 +1,4 @@
-// v7.2 block 2: what counts as a problem on a page, decided from facts the
+// v7.2: what counts as a problem on a page, decided from facts the
 // browser measured (e2e/v72-page-checks.spec.ts collects them). Kept apart
 // from the browser so every rule has a unit test.
 

@@ -18,7 +18,7 @@ export function ResumeActions() {
         {isZh ? "下载 PDF 简历" : "Download PDF CV"}{" "}
         <span className="arrow" aria-hidden="true">↓</span>
       </a>
-      {/* Hidden on phones (pages.css, review C17). */}
+      {/* Hidden on phones (pages.css). */}
       <button
         className="btn btn-ghost res-print"
         type="button"

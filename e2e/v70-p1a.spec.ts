@@ -1,7 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 
 /**
- * v7.0 P1-a (Lewis 28 Nov 2026, 「P1-a CSS reveal」): case pages reveal the journey
+ * v7.0: case pages reveal the journey
  * rail and rejection archive with CSS scroll-driven animation instead of GSAP.
  * The profile put GSAP's style reads at about 250 ms on a 4x-slowed phone.
  */

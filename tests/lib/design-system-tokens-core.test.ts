@@ -1,4 +1,4 @@
-// v7.2 block 6a: the extractor behind /lab/system. Everything the page shows
+// v7.2: the extractor behind /lab/system. Everything the page shows
 // about tokens comes from these functions reading the CSS, so a token edit in
 // the stylesheet changes the page without editing the page.
 import { describe, expect, it } from "vitest";

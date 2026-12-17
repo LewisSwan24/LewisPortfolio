@@ -27,10 +27,9 @@ import type {
  * Read the note on `CaseDepth` in ./types before adding case copy here.
  *
  * Of everything in this file, only `caseSummaries` and `caseDepth[*].limits`
- * are rendered. The decisions, evidence, iterations and takeaways are kept as
- * interview preparation and are held to a standard by the tests, but no reader
- * ever sees them — the narrative they used to feed now lives under `cs.<slug>`
- * in src/messages/{en,zh}.json.
+ * are rendered. The decisions, evidence, iterations and takeaways are covered by
+ * the tests but not shown; the narrative they used to feed now lives under
+ * `cs.<slug>` in src/messages/{en,zh}.json.
  */
 
 

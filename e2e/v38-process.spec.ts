@@ -10,7 +10,7 @@ test.describe("Design Process Artifacts", () => {
     await page.goto("/projects/connect#process-artifacts");
     await expect(page.locator('.cs-jump a[href="#for-interviewers"]')).toBeVisible();
 
-    // v6.5: a text before/after shows two whole cards, no slider (review row 07).
+    // v6.5: a text before/after shows two whole cards, no slider.
     const cards = page.locator("#process-artifacts .proc-compare > figure");
     await cards.first().scrollIntoViewIfNeeded();
     await expect(cards).toHaveCount(2);

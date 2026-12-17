@@ -85,7 +85,7 @@ export const MCP_SANDBOX_PRESETS: readonly McpSandboxPreset[] = [
       zh: "compose_tailored_brief（双市场简报组装）",
     },
     summary: {
-      en: "Generates APAC AI Closed-Loop or ANZ Engineering Critique role briefs backed by live composer presets.",
+      en: "Generates APAC AI Closed-Loop or ANZ Engineering Critique role briefs backed by live presets.",
       zh: "生成 APAC 业务落地或 ANZ 工程批判双市场定制简报摘要。",
     },
     sampleArgs: {

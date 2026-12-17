@@ -1,7 +1,6 @@
 /**
- * Walkie, added 2026-11-21 from public repository LewisSwan24/walkie.
- * All claims verified against README.md, protocol/frames.md, firmware/, bridge/, relay/, tools/.
- * Must not claim: external user studies, shipped consumer product, or wrist photographs (none committed).
+ * Walkie, added 2026-11-21 from public repository LewisSwan24/walkie
+ * (README.md, protocol/frames.md, firmware/, bridge/, relay/, tools/).
  */
 import type {
   CaseDepth,

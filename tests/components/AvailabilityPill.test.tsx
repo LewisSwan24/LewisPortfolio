@@ -7,7 +7,7 @@ describe("AvailabilityPill", () => {
     render(<AvailabilityPill label="Open for Summer 2026 internships" />);
     expect(screen.getByText("Open for Summer 2026 internships")).toBeInTheDocument();
   });
-  // v7.2 block 6b: `--success` has no dark value, so success-coloured text read
+  // v7.2: `--success` has no dark value, so success-coloured text read
   // 2.42:1 on the dark tint (axe, gallery e2e). The colour stays on the dot and border.
   it("writes its label in the text colour, keeping the success colour for the dot and border", () => {
     render(<AvailabilityPill label="Open" />);

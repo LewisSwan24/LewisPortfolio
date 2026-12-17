@@ -36,7 +36,6 @@ export const CaseReviewMetaSchema = z.object({
   auditNote: z.string().min(1),
 });
 
-export type CaseReviewMeta = z.infer<typeof CaseReviewMetaSchema>;
 
 export const CaseCardCopySchema = z.object({
   kicker: z.string().min(1),
@@ -317,7 +316,7 @@ export const DesignDecisionTradeoffSchema = z.object({
   residualCostOrRisk: LocalizedStringSchema,
 });
 
-export type DesignDecisionTradeoff = z.infer<typeof DesignDecisionTradeoffSchema>;
+type DesignDecisionTradeoff = z.infer<typeof DesignDecisionTradeoffSchema>;
 
 export const CaseRecordSchema = z.object({
   slug: z.enum(CURRENT_PROJECT_SLUGS),

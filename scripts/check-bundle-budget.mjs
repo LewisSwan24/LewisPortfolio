@@ -5,7 +5,7 @@
  * regress past performance budgets. The measuring lives in lib/bundle-stats.mjs.
  *
  *   --json <file>   also write the per-route snapshot that `pnpm bundle:compare`
- *                   reads (v7.1 block 9), even when a budget fails
+ *                   reads, even when a budget fails
  */
 import fs from "node:fs";
 import path from "node:path";

@@ -61,7 +61,7 @@ const retiredHiringRedirects = ["", "/en", "/zh"].map((prefix) => ({
   permanent: true,
 }));
 
-// v7.0 S2: the lineage graph moved onto /vault as a folded section. English
+// v7.0: the lineage graph moved onto /vault as a folded section. English
 // pages are unprefixed, so both English sources land on /vault directly rather
 // than on /en/vault, which would redirect a second time.
 const studioGraphRedirects = ["", "/en", "/zh"].map((prefix) => ({
@@ -120,6 +120,13 @@ const retiredEssayRedirects = ["", "/en", "/zh"].flatMap((prefix) => {
     })),
   ];
 });
+
+// The resume composer was taken down; its address lands on the resume.
+const resumeComposerRedirects = ["", "/en", "/zh"].map((prefix) => ({
+  source: `${prefix}/resume/compose`,
+  destination: `${prefix === "/zh" ? "/zh" : ""}/resume`,
+  permanent: true,
+}));
 
 function disabledSurfaceRedirects() {
   return [
@@ -316,6 +323,7 @@ const nextConfig = {
       ...retiredHiringRedirects,
       ...studioGraphRedirects,
       ...retiredEssayRedirects,
+      ...resumeComposerRedirects,
       ...disabledSurfaceRedirects(),
     ];
   },
@@ -327,7 +335,7 @@ const nextConfig = {
   trailingSlash: false,
   // Strict React mode for better development
   reactStrictMode: true,
-  // v7.0 block 4 (F11): Next 15 streams <title> and <meta name="description">
+  // v7.0: Next 15 streams <title> and <meta name="description">
   // into <body> for every user agent not on its "HTML-limited bot" list, which
   // includes Safari and Googlebot. Treating every agent as limited keeps them in
   // <head>; the cost is that the page waits for generateMetadata before streaming.
