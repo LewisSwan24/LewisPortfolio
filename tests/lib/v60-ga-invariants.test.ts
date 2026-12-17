@@ -106,7 +106,7 @@ describe("v6.0 Platform GA Release Invariants", () => {
     }
 
     expect(telemetryManifest.integrity.publishedEssaysPerLocale).toBe(6);
-    expect(telemetryManifest.integrity.semanticChunks).toBe(133);
+    expect(telemetryManifest.integrity.semanticChunks).toBe(151);
 
     const localeLayout = fs.readFileSync(path.join(ROOT, "app", "[locale]", "layout.tsx"), "utf8");
     expect(localeLayout).not.toContain("<main id=\"main-content\"");
