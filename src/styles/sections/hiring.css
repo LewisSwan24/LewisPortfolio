@@ -266,8 +266,6 @@
    here undid the container's max-width and its edge sat at 32px instead of the
    site's 72px on /hire and /interview. */
 .interview-room-page,
-.interview-evidence-brief,
-.interview-question-bank,
 .interview-boundary-notes,
 .interview-room-close {
   max-width: 100%;
@@ -328,8 +326,6 @@
   margin: -1px 0 0 -1px;
 }
 .interview-room-signal small,
-.interview-evidence-item small,
-.interview-question-card small,
 .interview-boundary-card small {
   font-family: var(--font-ui);
   font-size: 12px; /* 11px floor */
@@ -376,8 +372,6 @@
   border-radius: var(--r-md);
   overflow: hidden;
 }
-.interview-evidence-item,
-.interview-question-card,
 .interview-boundary-card {
   min-width: 0;
   padding: var(--s-4);
@@ -386,20 +380,6 @@
   margin: -1px 0 0 -1px;
   background: var(--surface);
 }
-.interview-evidence-item {
-  display: grid;
-  align-content: start;
-  gap: var(--s-2);
-  color: inherit;
-  text-decoration: none;
-  transition: background var(--dur-2) var(--ease-out);
-}
-.interview-evidence-item:hover,
-.interview-evidence-item:focus-visible {
-  background: var(--bg-alt);
-}
-.interview-evidence-item h3,
-.interview-question-card h3,
 .interview-boundary-card h3 {
   margin: 0;
   font-family: var(--font-ui);
@@ -407,18 +387,11 @@
   font-weight: 600;
   line-height: 1.15;
 }
-.interview-evidence-item p,
-.interview-question-card p,
 .interview-boundary-card p {
   margin: 0;
   color: var(--text-2);
   line-height: 1.5;
 }
-.interview-evidence-item span {
-  color: var(--text-3);
-  line-height: 1.45;
-}
-.interview-question-grid,
 .interview-boundary-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -427,21 +400,17 @@
   border-radius: var(--r-md);
   overflow: hidden;
 }
-.interview-question-card,
 .interview-boundary-card {
   display: grid;
   align-content: start;
   gap: var(--s-2);
 }
-.interview-question-card a,
 .interview-boundary-card a {
   width: fit-content;
   color: var(--accent);
   text-decoration: none;
   border-bottom: 1px solid color-mix(in srgb, var(--accent) 38%, transparent);
 }
-.interview-question-card a:hover,
-.interview-question-card a:focus-visible,
 .interview-boundary-card a:hover,
 .interview-boundary-card a:focus-visible {
   border-bottom-color: var(--accent);
@@ -463,7 +432,6 @@
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-  .interview-question-grid,
   .interview-boundary-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -480,18 +448,14 @@
   .interview-room-signal-card,
   .interview-section-head,
   .interview-evidence-list,
-  .interview-question-grid,
   .interview-boundary-grid {
     grid-template-columns: 1fr;
   }
   .interview-evidence-list,
-  .interview-question-grid,
   .interview-boundary-grid {
     border: 0;
     gap: var(--s-3);
   }
-  .interview-evidence-item,
-  .interview-question-card,
   .interview-boundary-card {
     border: 1px solid var(--border);
   }
@@ -786,8 +750,6 @@
 :lang(zh) .hiring-role-card dt,
 :lang(zh) .evidence-matrix-cell small,
 :lang(zh) .interview-room-signal small,
-:lang(zh) .interview-evidence-item small,
-:lang(zh) .interview-question-card small,
 :lang(zh) .interview-boundary-card small {
   font-size: 12px;
 }
