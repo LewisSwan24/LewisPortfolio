@@ -1,3 +1,16 @@
+What this license covers
+
+The MIT license below covers only the code written for this site.
+
+It does not cover the case studies, essays, pictures, video or resume in this
+repository. Copyright (c) 2026 Lewis Dong, all rights reserved.
+
+Work by other people keeps its own license, such as the fonts in app/fonts
+(SIL Open Font License, see app/fonts/OFL.txt) and the copy of GSAP in
+public/demos/stopping (GSAP's standard license, https://gsap.com/standard-license).
+
+---
+
 MIT License
 
 Copyright (c) 2026 Lewis Dong
