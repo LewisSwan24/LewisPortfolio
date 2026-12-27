@@ -79,16 +79,17 @@ describe("Clipyard demo", () => {
     expect(screen.queryByRole("button", { name: "归档" })).toBeNull();
   });
 
-  it("plays the chosen clip and lets people pause it", () => {
+  it("plays the clips that can be used and lets people pause them", () => {
     const { container } = render(<ClipyardLibrarySim locale="en" />);
-    expect(container.querySelectorAll('svg[data-playing="true"]')).toHaveLength(1);
-    press("Pause the clip");
+    // The chosen one in the player, and one at a time on the wall.
+    expect(container.querySelectorAll('svg[data-playing="true"]')).toHaveLength(2);
+    press("Pause the clips");
     expect(container.querySelectorAll('svg[data-playing="true"]')).toHaveLength(0);
-    press("Play the clip");
+    press("Play the clips");
     fireEvent.click(card(/Bread in the oven/));
-    // An archived clip waits in its box, so there is nothing to play or pause.
-    expect(container.querySelectorAll('svg[data-playing="true"]')).toHaveLength(0);
-    expect(screen.queryByRole("button", { name: /the clip$/ })).toBeNull();
+    // An archived clip waits in its box, so the player has nothing to play or pause.
+    expect(container.querySelectorAll('svg[data-playing="true"]')).toHaveLength(1);
+    expect(screen.queryByRole("button", { name: /the clips$/ })).toBeNull();
   });
 
   it("is registered, and every picture it names exists", () => {

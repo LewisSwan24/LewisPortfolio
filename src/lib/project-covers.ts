@@ -133,8 +133,8 @@ export const PROJECT_COVERS = {
   },
   clipyard: {
     src: "/projects/clipyard/05-cover.png",
-    width: 1280,
-    height: 720,
+    width: 1600,
+    height: 900,
     alt: {
       en: "A wall of clips drawn for this page: pasta being cropped to 9:16 as version 3, a cat at sunset, a host, a market stall, a box for archived clips and an opening title",
       zh: "为这一页画的一墙素材：第三版意面正在裁成 9:16，还有日落时的猫、主持人、早市摊位、装归档素材的纸箱和片头",

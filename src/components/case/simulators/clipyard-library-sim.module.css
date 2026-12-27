@@ -88,13 +88,16 @@
 .screen { position: absolute; inset: 0; animation: arrive 320ms var(--ease-spring); }
 .screen[data-move="cut"] { animation: reveal 420ms var(--ease-out) 300ms backwards; }
 .screen[data-move="restore"] { animation: out-of-box 420ms var(--ease-spring); }
-.stage[data-status="archived"] .screen { transform: translateY(18%) scale(0.5); animation: into-box 520ms var(--ease-in-out); }
+.stage[data-status="archived"] .screen { transform: translateY(18%) scale(0.42); animation: into-box 520ms var(--ease-in-out); }
 .box { position: absolute; inset: 0; width: 100%; height: 100%; animation: pop 320ms var(--ease-spring); }
-.lid { transform-box: fill-box; transform-origin: 0 100%; animation: close 420ms var(--ease-spring) 420ms backwards; }
+.lid,
+.spark,
+.dust { transform-box: fill-box; transform-origin: center; }
+.lid { transform-origin: 0 100%; animation: close 420ms var(--ease-spring) 420ms backwards; }
 .play {
   position: absolute;
   right: 8px;
-  bottom: 8px;
+  bottom: 12px;
   display: grid;
   place-items: center;
   width: 44px;
@@ -111,14 +114,57 @@
   inset-block: 0;
   left: var(--x);
   width: var(--w);
-  border: 3px solid #fff;
+  border: 2px solid #fff;
   border-radius: 4px;
-  box-shadow: 0 0 0 100vmax rgb(17 17 19 / 0.6);
+  /* Thirds, as in a camera's viewfinder. */
+  background:
+    linear-gradient(#fff, #fff) 33.3% 0 / 1px 100% no-repeat,
+    linear-gradient(#fff, #fff) 66.6% 0 / 1px 100% no-repeat,
+    linear-gradient(#fff, #fff) 0 33.3% / 100% 1px no-repeat,
+    linear-gradient(#fff, #fff) 0 66.6% / 100% 1px no-repeat;
+  box-shadow: 0 0 0 100vmax rgb(17 17 19 / 0.55);
   opacity: 0;
   pointer-events: none;
-  animation: snap 1300ms var(--ease-spring);
+  animation: snap 1500ms var(--ease-spring);
 }
+.frame i {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border: 0 solid #ffd23f;
+}
+.frame i:nth-of-type(1) { top: 4px; left: 4px; border-width: 4px 0 0 4px; }
+.frame i:nth-of-type(2) { top: 4px; right: 4px; border-width: 4px 4px 0 0; }
+.frame i:nth-of-type(3) { bottom: 4px; left: 4px; border-width: 0 0 4px 4px; }
+.frame i:nth-of-type(4) { right: 4px; bottom: 4px; border-width: 0 4px 4px 0; }
+.frame b {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  padding: 2px 8px;
+  background: #ffd23f;
+  border-radius: 6px;
+  color: #1c1c1f;
+  font-size: 13px;
+  font-weight: 600;
+  transform: translateX(-50%);
+}
+.progress {
+  position: absolute;
+  inset: auto 0 0;
+  height: 4px;
+  background: rgb(255 255 255 / 0.55);
+}
+.progress > span {
+  display: block;
+  height: 100%;
+  background: #1c1c1f;
+  transform-origin: 0 50%;
+  animation: progress 9s linear infinite;
+}
+.progress[data-playing="false"] > span { animation-play-state: paused; }
 .clapper {
+  overflow: visible;
   position: absolute;
   inset: 0;
   width: 42%;
@@ -130,7 +176,11 @@
 .clap { transform-box: fill-box; transform-origin: 0 100%; animation: clap 420ms ease-in; }
 .leaving { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
 .leaving[data-to="app"] { animation: to-shelf 620ms var(--ease-in-out); }
-.leaving[data-to="both"] { animation: tumble 720ms ease-in; }
+.leaving[data-to="both"] { animation: tumble 900ms ease-in; }
+.leaving[data-half="left"] { --turn: -34deg; --side: -16%; clip-path: polygon(0 0, 54% 0, 47% 18%, 55% 36%, 46% 54%, 54% 72%, 48% 100%, 0 100%); }
+.leaving[data-half="right"] { --turn: 34deg; --side: 16%; clip-path: polygon(54% 0, 100% 0, 100% 100%, 48% 100%, 54% 72%, 46% 54%, 55% 36%, 47% 18%); }
+.spark { opacity: 0; animation: spark 260ms ease-out 400ms; }
+.dust { opacity: 0; animation: puff 600ms ease-out 700ms; }
 
 .root .cuts { width: 100%; }
 .root .cuts li {
@@ -210,13 +260,16 @@
 @keyframes arrive { from { transform: scale(0.94); } }
 @keyframes reveal { from { transform: translateX(100%); } }
 @keyframes out-of-box { from { transform: translateY(40%) scale(0.4) rotate(-8deg); } }
-@keyframes into-box { from { transform: none; } 40% { transform: translateY(-14%) scale(0.5) rotate(5deg); } }
+@keyframes into-box { from { transform: none; } 40% { transform: translateY(-14%) scale(0.42) rotate(5deg); } }
 @keyframes close { from { transform: rotate(-38deg) translateY(-6px); } }
 @keyframes snap { 0% { opacity: 1; left: 0; width: 100%; } 45%, 80% { opacity: 1; left: var(--x); width: var(--w); } 100% { opacity: 0; } }
 @keyframes slate { 0% { opacity: 1; transform: scale(0.7); } 25%, 75% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-20%); } }
 @keyframes clap { from { transform: rotate(-28deg); } }
 @keyframes to-shelf { from { opacity: 1; } to { opacity: 1; transform: translateY(100%) scale(0.2); } }
-@keyframes tumble { from { opacity: 1; } 30% { opacity: 1; transform: translateY(-6%) rotate(-6deg) scale(0.8); } to { opacity: 1; transform: translateY(130%) rotate(50deg) scale(0.5); } }
+@keyframes tumble { from { opacity: 1; } 35% { opacity: 1; transform: translateX(calc(var(--side) / 4)) rotate(calc(var(--turn) / 8)); } to { opacity: 1; transform: translate(var(--side), 135%) rotate(var(--turn)); } }
+@keyframes spark { from { opacity: 1; transform: scale(0.6); } to { opacity: 0; transform: scale(1.3); } }
+@keyframes puff { from { opacity: 0.9; transform: scaleX(0.9); } to { opacity: 0; transform: scaleX(1.12) translateY(-3px); } }
+@keyframes progress { from { transform: scaleX(0); } }
 @keyframes tilt { 25% { transform: rotate(-5deg); } 75% { transform: rotate(5deg); } }
 @keyframes search { 25% { transform: translateX(-2.5px); } 75% { transform: translateX(2.5px); } }
 
@@ -233,4 +286,8 @@
     scroll-snap-type: x proximity;
   }
   .root .list li { flex: 0 0 142px; scroll-snap-align: start; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progress { display: none; }
 }

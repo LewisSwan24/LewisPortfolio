@@ -27,8 +27,8 @@ export const clipyardCase: CaseRecord = {
   },
   cover: {
     src: "/projects/clipyard/05-cover.png",
-    width: 1280,
-    height: 720,
+    width: 1600,
+    height: 900,
     fit: "cover",
     alt: {
       en: "A wall of clips drawn for this page: pasta being cropped to 9:16 as version 3, a cat at sunset, a host, a market stall, a box for archived clips and an opening title",
@@ -77,8 +77,8 @@ export const clipyardCase: CaseRecord = {
     eyebrow: { en: "A small library to try", zh: "可以动手的小素材库" },
     title: { en: "Try to delete a clip", zh: "试着删掉一条素材" },
     prompt: {
-      en: "Point at a clip and it plays. Add a crop, box one up and bring it back. Then switch to “After the tests”.",
-      zh: "六条素材都是画出来的，指着哪条哪条就动。加一个裁切，把一条装箱归档再拿出来，然后切到「测试后」。",
+      en: "Six clips, drawn for this page. Add a crop, box one up and bring it back. Then switch to “After the tests”.",
+      zh: "六条素材都是画出来的。加一个裁切，把一条装箱归档再拿出来，然后切到「测试后」。",
     },
     takeaway: {
       en: "A rule can protect people from a mistake and still stand in the way of something they need to do.",

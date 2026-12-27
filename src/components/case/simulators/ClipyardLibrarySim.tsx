@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Icon } from "@/components/ui/Icon";
 import { addCrop, addCut, clipStatus, type Clip, type ClipStatus, type Crop } from "@/lib/cases/clipyard-library";
 import { ClipyardScene, cropBox } from "./ClipyardScene";
@@ -11,7 +11,7 @@ type Mode = "before" | "after";
 type Place = "app" | "both";
 type Text = { en: string; zh: string };
 /** The short move drawn over the big picture after an action. */
-type Move = { kind: "crop"; crop: Crop } | { kind: "cut" | "archive" | "restore" } | { kind: "app" | "both"; clip: Clip };
+type Move = { kind: "crop"; crop: Crop } | { kind: "cut"; cut: number } | { kind: "archive" | "restore" } | { kind: "app" | "both"; clip: Clip };
 
 const NAMES: Record<string, Text> = {
   pasta: { en: "Lemon pasta, close-up", zh: "柠檬意面特写" },
@@ -45,8 +45,8 @@ const COPY = {
     before: "My first rule",
     after: "After the tests",
     list: "Clips",
-    playing: "Pause the clip",
-    paused: "Play the clip",
+    playing: "Pause the clips",
+    paused: "Play the clips",
     people: "Five people tested it. Three of them went looking for Delete.",
     empty: "No clips left. Press Reset to bring them back.",
     versions: "Versions and crops",
@@ -122,6 +122,15 @@ export function ClipyardLibrarySim({ locale, onStatusChange }: SimulatorProps) {
   const [place, setPlace] = useState<Place | null>(null);
   const [playing, setPlaying] = useState(true);
   const [move, setMove] = useState<{ key: number; value: Move } | null>(null);
+  // The clips rest while the demo is off the screen.
+  const [onScreen, setOnScreen] = useState(true);
+  const root = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!root.current || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(([entry]) => setOnScreen(entry.isIntersecting));
+    observer.observe(root.current);
+    return () => observer.disconnect();
+  }, []);
   const heading = useRef<HTMLHeadingElement>(null);
   const removeButton = useRef<HTMLButtonElement>(null);
 
@@ -155,7 +164,7 @@ export function ClipyardLibrarySim({ locale, onStatusChange }: SimulatorProps) {
   const newCut = () => {
     const next = addCut(selected);
     update(next);
-    show({ kind: "cut" });
+    show({ kind: "cut", cut: next.latest });
     say(copy.cut(nameOf(next.id), next.latest));
   };
 
@@ -182,8 +191,23 @@ export function ClipyardLibrarySim({ locale, onStatusChange }: SimulatorProps) {
   const cuts = selected ? Array.from({ length: selected.latest }, (_, i) => selected.latest - i) : [];
   const blocked = selected ? selected.archived || selected.fileMissing : true;
 
+  const running = playing && onScreen;
+  const plays = (clip: Clip) => running && !clip.archived && !clip.fileMissing;
+
+  // On the wall the clips take turns, and the one under the pointer always plays.
+  // All of them at once kept a third of the main thread busy.
+  const [turn, setTurn] = useState(0);
+  const [pointed, setPointed] = useState<string | null>(null);
+  useEffect(() => {
+    if (!running) return;
+    const timer = setInterval(() => setTurn((last) => last + 1), 2400);
+    return () => clearInterval(timer);
+  }, [running]);
+  const waiting = clips.filter((clip) => plays(clip) && clip.id !== selected?.id);
+  const onStage = waiting.length ? waiting[turn % waiting.length].id : null;
+
   return (
-    <div className={styles.root} data-testid="clipyard-library">
+    <div ref={root} className={styles.root} data-testid="clipyard-library">
       <fieldset className={styles.mode}>
         <legend>{copy.mode}</legend>
         <div className="sim-segmented">
@@ -193,7 +217,7 @@ export function ClipyardLibrarySim({ locale, onStatusChange }: SimulatorProps) {
             </button>
           ))}
         </div>
-        <div className={styles.testers} data-looking={mode === "before"}>
+        <div className={styles.testers} data-looking={mode === "before" && running}>
           <Testers />
           <p>{copy.people}</p>
         </div>
@@ -205,18 +229,19 @@ export function ClipyardLibrarySim({ locale, onStatusChange }: SimulatorProps) {
             <li key={clip.id}>
               <button
                 type="button"
-                className={`${styles.clip} clipyard-hover`}
+                className={styles.clip}
                 data-status={clipStatus(clip)}
                 aria-pressed={clip.id === selected?.id}
+                onPointerEnter={() => setPointed(clip.id)}
+                onPointerLeave={() => setPointed(null)}
                 onClick={() => {
                   setSelectedId(clip.id);
                   setMove(null);
-                  setPlaying(true);
                   stopAsking();
                 }}
               >
                 <span className={styles.thumb}>
-                  <ClipyardScene id={clip.id} cut={clip.latest} />
+                  <ClipyardScene id={clip.id} cut={clip.latest} playing={plays(clip) && (clip.id === onStage || clip.id === pointed)} />
                   <span key={clip.latest} className={styles.version}>v{clip.latest}</span>
                 </span>
                 <span className={styles.name}>{nameOf(clip.id)}</span>
@@ -230,11 +255,16 @@ export function ClipyardLibrarySim({ locale, onStatusChange }: SimulatorProps) {
           <div className={styles.stage} data-status={selected ? clipStatus(selected) : "empty"}>
             {selected && (
               <div key={`${selected.id}-${selected.latest}-${selected.archived}`} className={styles.screen} data-move={move?.value.kind}>
-                <ClipyardScene id={selected.id} cut={selected.latest} playing={playing && !blocked} />
+                <ClipyardScene id={selected.id} cut={selected.latest} playing={plays(selected)} />
               </div>
             )}
             {selected?.archived && <ArchiveBox />}
             {move && <MoveLayer key={move.key} move={move.value} id={selected?.id} />}
+            {selected && !blocked && (
+              <span className={styles.progress} data-playing={running} aria-hidden="true">
+                <span key={`${selected.id}-${selected.latest}`} />
+              </span>
+            )}
             {selected && !blocked && (
               <button type="button" className={styles.play} aria-label={playing ? copy.playing : copy.paused} onClick={() => setPlaying(!playing)}>
                 <Icon name={playing ? "pause" : "play"} size={20} />
@@ -355,26 +385,52 @@ function MoveLayer({ move, id }: { move: Move; id: string | undefined }) {
   if (move.kind === "crop" && id) {
     const { x, width } = cropBox(id, move.crop);
     const frame = { "--x": `${(x / 160) * 100}%`, "--w": `${(width / 160) * 100}%` } as CSSProperties;
-    return <span className={styles.frame} style={frame} aria-hidden="true" />;
+    return (
+      <span className={styles.frame} style={frame} aria-hidden="true">
+        <i />
+        <i />
+        <i />
+        <i />
+        <b>{move.crop}</b>
+      </span>
+    );
   }
   if (move.kind === "cut") {
     return (
-      <svg viewBox="0 0 80 64" className={styles.clapper} aria-hidden="true">
-        <path d="M4 24h72v36a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z" fill="#1c1c1f" />
-        <path d="M12 36h56M12 46h36" stroke="#fff" strokeWidth="3" strokeLinecap="round" />
+      <svg viewBox="0 0 80 68" className={styles.clapper} aria-hidden="true">
+        <path d="M4 27h72v35a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z" fill="#2b2f36" />
+        <path d="M4 27h72v4H4z" fill="#1c1c1f" />
+        <path d="M10 47h60M32 34v13M52 34v13" stroke="#868e96" strokeWidth="1" />
+        <path d="M36 38h11M36 42h7M56 38h12M56 42h8M10 53h26M10 58h18" stroke="#dee2e6" strokeWidth="1.8" strokeLinecap="round" />
+        <text x="20.5" y="44" textAnchor="middle" fontSize="11" fontWeight="700" fill="#ffd23f">
+          v{move.cut}
+        </text>
+        <circle cx="62" cy="56" r="4" fill="#e5383b" />
+        <path d="M4 17h72v10H4z" fill="#fff" />
+        <path d="M4 17h9l-7 10H4zM24 17h11l-7 10H17zM46 17h11l-7 10H39zM68 17h8v3l-5 7H61z" fill="#1c1c1f" />
         <g className={styles.clap}>
-          <path d="M4 12h72v12H4z" fill="#fff" />
-          <path d="M4 12h10l8 12H12zM28 12h10l8 12H36zM52 12h10l8 12H60z" fill="#1c1c1f" />
+          <path d="M4 6h72v10H4z" fill="#fff" />
+          <path d="M4 6h2l7 10H4zM17 6h11l7 10H24zM39 6h11l7 10H46zM61 6h11l4 6v4h-8z" fill="#1c1c1f" />
         </g>
+        <circle cx="8" cy="16.5" r="2.2" fill="#ced4da" stroke="#495057" strokeWidth=".8" />
+        <path className={styles.spark} d="M78 14l4-5M79 18h6M77 10l1-7" stroke="#ffd23f" strokeWidth="2" strokeLinecap="round" />
       </svg>
     );
   }
-  if (move.kind === "app" || move.kind === "both") {
+  if (move.kind === "app") {
     return (
-      <span className={styles.leaving} data-to={move.kind} aria-hidden="true">
+      <span className={styles.leaving} data-to="app" aria-hidden="true">
         <ClipyardScene id={move.clip.id} cut={move.clip.latest} />
       </span>
     );
+  }
+  if (move.kind === "both") {
+    // Torn in two: this one can't be undone.
+    return (["left", "right"] as const).map((half) => (
+      <span key={half} className={styles.leaving} data-to="both" data-half={half} aria-hidden="true">
+        <ClipyardScene id={move.clip.id} cut={move.clip.latest} />
+      </span>
+    ));
   }
   return null;
 }
@@ -383,12 +439,26 @@ function MoveLayer({ move, id }: { move: Move; id: string | undefined }) {
 function ArchiveBox() {
   return (
     <svg viewBox="0 0 160 90" className={styles.box} aria-hidden="true">
-      <path d="M30 46h100v40H30z" fill="#c98d5b" />
-      <path d="M30 46h100v6H30z" fill="#a8663a" />
-      <path d="M66 60h28v9H66z" fill="#fff1d6" />
+      <ellipse cx="80" cy="83" rx="58" ry="4" fill="#1c1c1f" opacity=".14" />
+      <path d="M32 42h84v41H32z" fill="#cf9560" />
+      <path d="M116 42h14v36l-14 5z" fill="#a8703f" />
+      <path d="M32 42h84v5H32zM116 42h14v4.5l-14 .5z" fill="#8a5a34" opacity=".45" />
+      <path d="M69 42h10v14l-2-1.5-2 1.5-2-1.5-2 1.5-2-1.5z" fill="#f3dcb8" />
+      <path d="M84 60h26v17H84z" fill="#fff" />
+      <path d="M87 64h13M87 67.5h9" stroke="#868e96" strokeWidth="1.5" strokeLinecap="round" />
+      <path d="M88 71v4M90 71v4M92.5 71v4M94 71v4M96.5 71v4M98.5 71v4M100 71v4M103 71v4M105 71v4" stroke="#1c1c1f" strokeWidth=".9" />
+      <path d="M41 78v-9M38 72l3-3 3 3M51 78v-9M48 72l3-3 3 3" fill="none" stroke="#8a5a34" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
       <g className={styles.lid}>
-        <path d="M24 32h112v14H24z" fill="#dba575" />
-        <path d="M72 32h16v14H72z" fill="#fff1d6" />
+        <path d="M27 31h91v12H27z" fill="#e0ab78" />
+        <path d="M118 31h16v9l-16 3z" fill="#bd8350" />
+        <path d="M27 31l8-5h99v5z" fill="#edc293" />
+        <path d="M69 31h10v12H69zM69 31l5-5h10l-5 5z" fill="#fbeace" />
+      </g>
+      <g className={styles.dust} fill="#d9c3a5">
+        <circle cx="24" cy="80" r="3" />
+        <circle cx="17" cy="82" r="2" />
+        <circle cx="138" cy="79" r="3" />
+        <circle cx="146" cy="82" r="2" />
       </g>
     </svg>
   );
@@ -398,10 +468,10 @@ function ArchiveBox() {
 function Testers() {
   const people = [
     ["#ffd23f", "#4a2618", "#f3b991"],
-    ["#ff8fa3", "#1c1c1f", "#8d5a3b"],
+    ["#ff8fa3", "#4a5578", "#8d5a3b"],
     ["#7bdff2", "#8a4b2a", "#f8d0b0"],
     ["#b8f2c9", "#4a2618", "#c98a5e"],
-    ["#d9dcff", "#1c1c1f", "#f3b991"],
+    ["#d9dcff", "#4a5578", "#f3b991"],
   ] as const;
   return (
     <svg viewBox="0 0 200 40" className={styles.faces} aria-hidden="true">
