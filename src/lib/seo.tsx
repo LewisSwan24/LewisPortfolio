@@ -69,6 +69,7 @@ export function generateResumePersonSchema() {
             { "@type": "CreativeWork", name: "Pencil & Rule", url: `${url}/projects/pencil-and-rule` },
             { "@type": "CreativeWork", name: "Going Straight", url: `${url}/projects/going-straight` },
             { "@type": "CreativeWork", name: "Primers", url: `${url}/projects/primers` },
+            { "@type": "CreativeWork", name: "Clipyard", url: `${url}/projects/clipyard` },
             { "@type": "CreativeWork", name: "Walkie", url: `${url}/projects/walkie` },
             { "@type": "CreativeWork", name: "Lamplight Nook", url: `${url}/projects/lamplight` },
             { "@type": "CreativeWork", name: "Resume Autofill", url: `${url}/projects/autofill` },

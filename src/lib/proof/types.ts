@@ -14,6 +14,7 @@ export type ProjectEvidenceSlug =
   | "pencil-and-rule"
   | "going-straight"
   | "primers"
+  | "clipyard"
   | "fencepost";
 export type ProofLocale = "en" | "zh";
 

@@ -29,7 +29,7 @@ describe("getCaseLiveUrl", () => {
 
   it("gives every case an address under lewisdong.com", () => {
     for (const record of ALL_CASE_RECORDS) {
-      expect(new URL(getCaseLiveUrl(record, "en").url).hostname).toMatch(/^[a-z-]+\.lewisdong\.com$/);
+      expect(new URL(getCaseLiveUrl(record, "en").url).hostname).toMatch(/^([a-z-]+\.)?lewisdong\.com$/);
     }
   });
 

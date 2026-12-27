@@ -131,6 +131,16 @@ export const PROJECT_COVERS = {
     },
     fit: "cover",
   },
+  clipyard: {
+    src: "/projects/clipyard/01-archived.jpg",
+    width: 1081,
+    height: 608,
+    alt: {
+      en: "An archived clip in Clipyard: marked “Unusable: Archived”, with a note about Google Drive's trash and a Restore button",
+      zh: "Clipyard 里一条已经归档的素材：标着「不可用：已归档」，下面写明文件在 Google Drive 回收站，并有恢复按钮",
+    },
+    fit: "cover",
+  },
   "pencil-and-rule": {
     src: "/projects/pencil-and-rule/01-light-and-dark.png",
     width: 1400,

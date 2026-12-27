@@ -3,10 +3,10 @@ import type { CaseRecord } from "@/lib/cases/schema";
 export const goingStraightCase: CaseRecord = {
   slug: "going-straight",
   status: "listed",
-  featuredOrder: 3,
+  featuredOrder: 4,
   roleTracks: ["product", "interaction", "design-eng"],
   workSummary: {
-    order: 3,
+    order: 4,
     tags: ["flag"],
     year: "2026",
     dur: "Dec",

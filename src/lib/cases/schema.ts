@@ -184,6 +184,7 @@ export const CaseSimulatorIdSchema = z.enum([
   "onthebeat-handshake",
   "pencil-rule-page",
   "primers-stopping",
+  "clipyard-library",
 ]);
 
 export type CaseSimulatorId = z.infer<typeof CaseSimulatorIdSchema>;

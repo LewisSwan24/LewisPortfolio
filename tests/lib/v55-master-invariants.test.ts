@@ -106,7 +106,7 @@ describe("v5.5 Master Release Invariants", () => {
       }
     }
 
-    expect(getListedCases()).toHaveLength(9);
+    expect(getListedCases()).toHaveLength(10);
     const llms = await buildLlmsTxt();
     expect(llms).toMatch(/\(v\d+\.\d+\.\d+\)/); // exact value: site-version.test.ts
     expect(llms).toContain("/en/vault");
@@ -131,7 +131,7 @@ describe("v5.5 Master Release Invariants", () => {
     expect(serializedEn).not.toMatch(/functional and delightful|creative problem-solving/i);
     expect(serializedZh).not.toMatch(/以人为本的数字体验|致力于打造|指导我每一个设计决策/);
 
-    // 9 listed cases, 6 patterns, and hiring dossiers remain clean
+    // 10 listed cases, 6 patterns, and hiring dossiers remain clean
     for (const c of getListedCases()) {
       const enText = [
         c.card.en.kicker,

@@ -28,11 +28,12 @@ describe("Unified Case Registry (Zod schema & integrity)", () => {
     expect(report.listed).toBe(LISTED_PROJECT_SLUGS.length);
   });
 
-  it("keeps listed and unlisted status aligned with project-routes.ts (9 listed, 7 unlisted)", () => {
+  it("keeps listed and unlisted status aligned with project-routes.ts (10 listed, 7 unlisted)", () => {
     const listedSlugs = getListedCases().map((c) => c.slug);
     expect(listedSlugs).toEqual(LISTED_PROJECT_SLUGS);
     expect([...LISTED_PROJECT_SLUGS].sort()).toEqual([
       "autofill",
+      "clipyard",
       "going-straight",
       "grassland",
       "lamplight",
@@ -61,7 +62,7 @@ describe("Unified Case Registry (Zod schema & integrity)", () => {
 
   it("requires structured designDecisions (>= 2) on every listed case", () => {
     const listed = getListedCases();
-    expect(listed).toHaveLength(9);
+    expect(listed).toHaveLength(10);
     for (const record of listed) {
       expect(record.designDecisions).toBeDefined();
       expect(record.designDecisions!.length).toBeGreaterThanOrEqual(2);
@@ -77,9 +78,9 @@ describe("Unified Case Registry (Zod schema & integrity)", () => {
     }
   });
 
-  it("orders featured deck cases monotonically across all 9 listed cases and excludes unlisted cases", () => {
+  it("orders featured deck cases monotonically across all 10 listed cases and excludes unlisted cases", () => {
     const deck = getFeaturedDeckCases();
-    expect(deck).toHaveLength(9);
+    expect(deck).toHaveLength(10);
     expect(deck.every((c) => c.status === "listed")).toBe(true);
     const orders = deck.map((c) => c.featuredOrder ?? 0);
     expect(orders).toEqual([...orders].sort((a, b) => a - b));
@@ -134,7 +135,7 @@ describe("Unified Case Registry (Zod schema & integrity)", () => {
     }
 
     const window = getRegistryReviewWindow();
-    expect(window.reviewedAt).toBe("2026-12-15");
+    expect(window.reviewedAt).toBe("2026-12-27");
     expect(window.nextReviewAt).toBe("2027-02-21");
   });
 

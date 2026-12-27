@@ -3,13 +3,13 @@ import type { CaseRecord } from "@/lib/cases/schema";
 export const onthebeatCase: CaseRecord = {
   "slug": "onthebeat",
   "status": "listed",
-  "featuredOrder": 8,
+  "featuredOrder": 9,
   "roleTracks": [
     "interaction",
     "design-eng"
   ],
   "workSummary": {
-    "order": 6,
+    "order": 7,
     "tags": ["hardware", "ai"],
     "year": "2026",
     "dur": "Paired on real bands",
