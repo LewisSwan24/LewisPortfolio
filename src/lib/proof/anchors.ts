@@ -16,6 +16,7 @@ export const projectEvidenceSlugs = [
   "pencil-and-rule",
   "going-straight",
   "primers",
+  "clipyard",
   "fencepost",
 ] as const satisfies readonly ProjectEvidenceSlug[];
 

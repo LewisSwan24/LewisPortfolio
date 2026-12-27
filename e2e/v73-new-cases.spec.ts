@@ -133,3 +133,36 @@ test.describe("Primers", () => {
     await expect(page).toHaveURL(/\/projects\/primers$/);
   });
 });
+
+test.describe("Clipyard", () => {
+  for (const [path, after, remove] of [
+    ["/projects/clipyard", "After the tests", "Delete…"],
+    ["/zh/projects/clipyard", "测试后", "删除…"],
+  ] as const) {
+    test(`${path} tells the story, runs the demo and fits a phone`, async ({ page }) => {
+      await page.setViewportSize({ width: 375, height: 812 });
+      await page.goto(path, { waitUntil: "networkidle" });
+      await expect(page.getByRole("heading", { level: 1 })).toContainText("Clipyard");
+
+      await page.locator(".case-sim-section").first().scrollIntoViewIfNeeded();
+      const demo = page.getByTestId("clipyard-library");
+      await expect(demo).toBeVisible();
+      await expect(demo.getByRole("button", { name: remove })).toHaveCount(0);
+      await demo.getByRole("button", { name: after }).click();
+      await demo.getByRole("button", { name: remove }).click();
+      await expect(demo.getByRole("radio")).toHaveCount(2);
+      await expect(demo.getByRole("radio", { checked: true })).toHaveCount(0);
+
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      expect(overflow).toBe(0);
+      const axe = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
+      expect(axe.violations.filter((v) => v.impact === "critical" || v.impact === "serious")).toEqual([]);
+    });
+  }
+
+  test("the cat on the home page opens the case", async ({ page }) => {
+    await page.goto("/", { waitUntil: "domcontentloaded" });
+    await page.locator('main section.hero a[href="/projects/clipyard"]').first().click();
+    await expect(page).toHaveURL(/\/projects\/clipyard$/);
+  });
+});

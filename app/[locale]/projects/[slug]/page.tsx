@@ -72,6 +72,7 @@ import {
   storyCopyLabels,
   storyToc,
 } from "@/components/case/story/CaseStoryBody";
+import { clipyardFigures } from "@/components/case/story/ClipyardFigures";
 
 type Slug = CurrentProjectSlug;
 const SLUGS = [...CURRENT_PROJECT_SLUGS];
@@ -270,6 +271,7 @@ export default async function CasePage({ params }: Props) {
   // A project with a clip and no demo shows the clip where the demo would be.
   const leadVideo = story && !interactiveDemo ? record.media?.video : undefined;
   const labels = storyCopyLabels(isZh, story ? story.outcome.limits.length > 0 : true, !leadVideo);
+  const figures = k === "clipyard" ? clipyardFigures(proofLocale) : null;
   const ledeLabels = ledeCopyLabels(isZh);
 
   const toc: CaseTocEntry[] = story
@@ -430,8 +432,8 @@ export default async function CasePage({ params }: Props) {
         <article className="v4-span-9 cs-story-body">
           {story ? (
             <>
-              <StoryProblem copy={story} labels={labels} />
-              <StoryDecisions copy={story} labels={labels} />
+              <StoryProblem copy={story} labels={labels} figure={figures?.problem} />
+              <StoryDecisions copy={story} labels={labels} figures={figures?.decisions} />
               <StoryTryIt
                 copy={story}
                 labels={labels}
@@ -447,6 +449,7 @@ export default async function CasePage({ params }: Props) {
               <StoryBuilt
                 copy={story}
                 labels={labels}
+                figure={figures?.built}
                 media={
                   <>
                     {record.media && <CaseMediaGallery media={record.media} isZh={isZh} withVideo={!leadVideo} />}
@@ -458,7 +461,7 @@ export default async function CasePage({ params }: Props) {
                   </>
                 }
               />
-              <StoryOutcome copy={story} labels={labels} />
+              <StoryOutcome copy={story} labels={labels} figure={figures?.outcome} />
             </>
           ) : (
             <>

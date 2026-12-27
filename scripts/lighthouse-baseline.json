@@ -1,33 +1,33 @@
 {
   "regenerate": "pnpm lighthouse:baseline --from <folder of downloaded lighthouse-report artifacts>",
-  "runs": 7,
+  "runs": 1,
   "pages": {
     "/": {
       "metrics": {
-        "score": 88,
-        "lcp": 3872,
-        "tbt": 27,
+        "score": 94,
+        "lcp": 3048,
+        "tbt": 53,
         "cls": 0,
-        "totalBytes": 487273,
-        "jsBytes": 221100
+        "totalBytes": 519646,
+        "jsBytes": 222757
       },
       "tolerance": {
         "score": 6,
         "lcp": 729,
         "tbt": 111,
         "cls": 0.02,
-        "totalBytes": 14618,
+        "totalBytes": 15589,
         "jsBytes": 7904
       }
     },
     "/hire": {
       "metrics": {
-        "score": 93,
-        "lcp": 3174,
-        "tbt": 38,
+        "score": 95,
+        "lcp": 2847,
+        "tbt": 67,
         "cls": 0,
-        "totalBytes": 361979,
-        "jsBytes": 162580
+        "totalBytes": 296268,
+        "jsBytes": 164198
       },
       "tolerance": {
         "score": 3,
@@ -41,11 +41,11 @@
     "/lab": {
       "metrics": {
         "score": 91,
-        "lcp": 3488,
-        "tbt": 30,
+        "lcp": 3341,
+        "tbt": 70,
         "cls": 0,
-        "totalBytes": 440428,
-        "jsBytes": 210905
+        "totalBytes": 432859,
+        "jsBytes": 211922
       },
       "tolerance": {
         "score": 3,
@@ -58,12 +58,12 @@
     },
     "/projects": {
       "metrics": {
-        "score": 91,
-        "lcp": 3409,
-        "tbt": 17,
+        "score": 90,
+        "lcp": 3539,
+        "tbt": 38,
         "cls": 0,
-        "totalBytes": 458547,
-        "jsBytes": 168376
+        "totalBytes": 431993,
+        "jsBytes": 169971
       },
       "tolerance": {
         "score": 6,
@@ -76,12 +76,12 @@
     },
     "/projects/walkie": {
       "metrics": {
-        "score": 86,
-        "lcp": 3930,
-        "tbt": 134,
+        "score": 90,
+        "lcp": 3469,
+        "tbt": 118,
         "cls": 0,
-        "totalBytes": 659841,
-        "jsBytes": 383687
+        "totalBytes": 454169,
+        "jsBytes": 246913
       },
       "tolerance": {
         "score": 18,
@@ -95,11 +95,11 @@
     "/zh/projects/maze": {
       "metrics": {
         "score": 86,
-        "lcp": 4133,
-        "tbt": 95,
+        "lcp": 4138,
+        "tbt": 62,
         "cls": 0,
-        "totalBytes": 777043,
-        "jsBytes": 383687
+        "totalBytes": 574458,
+        "jsBytes": 246913
       },
       "tolerance": {
         "score": 18,

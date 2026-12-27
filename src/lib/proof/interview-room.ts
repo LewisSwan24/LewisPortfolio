@@ -18,15 +18,15 @@ const sharedInterviewDecisionRoom: InterviewDecisionRoom = {
       },
       {
         label: "Case depth",
-        value: "9 curated builds",
+        value: "10 curated builds",
         detail:
-          "Walkie, Lamplight Nook, Resume Autofill, MazeRunners, On The Beat, Grassland Iron Tide, Pencil & Rule, Going Straight, and Primers each set out their design trade-offs and limits.",
+          "Walkie, Lamplight Nook, Resume Autofill, MazeRunners, On The Beat, Grassland Iron Tide, Pencil & Rule, Going Straight, Primers, and Clipyard each set out their design trade-offs and limits.",
       },
       {
         label: "Decision trail",
         value: "Documented trade-offs",
         detail:
-          "Every case ties its design claims to bench checks and Lewis's own use, names what was revised, and says plainly that no external usability testing has been run.",
+          "Every case ties its design claims to a check and names what was revised. Clipyard and UQ Connect were tested with outside participants; the solo projects rest on bench checks and Lewis's own use.",
       },
     ],
     primaryAction: { label: "Contact Lewis", href: "/contact" },
@@ -254,15 +254,15 @@ const zhInterviewDecisionRoom: InterviewDecisionRoom = {
       },
       {
         label: "作品落点",
-        value: "9 件精选实作原型",
+        value: "10 件精选实作原型",
         detail:
-          "Walkie、Lamplight Nook、Resume Autofill、MazeRunners、On The Beat、草原铁潮、笔与尺、金盆洗手和 Primers 均提供结构化设计取舍论证与诚实边界。",
+          "Walkie、Lamplight Nook、Resume Autofill、MazeRunners、On The Beat、草原铁潮、笔与尺、金盆洗手、Primers 和 Clipyard 均提供结构化设计取舍论证与诚实边界。",
       },
       {
         label: "推理链条",
         value: "决策有迹可循",
         detail:
-          "每项能力结论都对应具体案例片段：证据来自台架检查和本人使用，看得到方案改了哪里。同时写明了没有做过外部可用性测试。",
+          "每项能力结论都对应具体案例片段，看得到方案改了哪里。Clipyard 和 UQ Connect 请外部参与者测试过，个人项目的证据来自台架检查和本人使用。",
       },
     ],
     primaryAction: { label: "联系 Lewis", href: "/contact" },

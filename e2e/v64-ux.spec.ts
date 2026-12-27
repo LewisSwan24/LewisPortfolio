@@ -40,8 +40,8 @@ test.describe("v6.4 UX review fixes", () => {
     await page.goto("/", { waitUntil: "domcontentloaded" });
     await expect(page.locator(".feat-deck")).toHaveCount(0);
     const cards = page.locator(".feat-grid .feat-card");
-    await expect(cards).toHaveCount(9);
-    for (const slug of ["maze", "pencil-and-rule", "going-straight", "primers", "walkie", "lamplight", "autofill", "onthebeat", "grassland"]) {
+    await expect(cards).toHaveCount(10);
+    for (const slug of ["maze", "clipyard", "pencil-and-rule", "going-straight", "primers", "walkie", "lamplight", "autofill", "onthebeat", "grassland"]) {
       const link = page.locator(`.feat-grid a[href="/projects/${slug}"]`).first();
       await link.scrollIntoViewIfNeeded();
       await expect(link, slug).toBeVisible();

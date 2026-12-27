@@ -18,7 +18,7 @@
 
 | Page | What's there |
 |---|---|
-| [`/projects`](https://lewisdong.com/projects) | Nine case studies. Each one says what was decided, what was turned down, and what that cost. |
+| [`/projects`](https://lewisdong.com/projects) | Ten case studies. Each one says what was decided, what was turned down, and what that cost. |
 | [`/blog`](https://lewisdong.com/blog) | Six essays, in English and Chinese. |
 | [`/lab`](https://lewisdong.com/lab) | Demos you can play with, and the site's own health: how fast it was for real visitors, what slowed it down, and what broke. The colours, type and components are at [`/lab/system`](https://lewisdong.com/lab/system). |
 | [`/ai`](https://lewisdong.com/ai) | Ask about the work. The answers quote stored evidence. |

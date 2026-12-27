@@ -23,6 +23,7 @@ const projectLabels: Record<ProjectEvidenceSlug, string> = {
   "pencil-and-rule": "Pencil & Rule",
   "going-straight": "Going Straight",
   "primers": "Primers",
+  clipyard: "Clipyard",
   fencepost: "Fencepost",
 };
 

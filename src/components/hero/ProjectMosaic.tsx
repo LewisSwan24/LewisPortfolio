@@ -23,7 +23,7 @@ const BLOCKS: readonly Block[] = [
   { kind: "solid", slug: "walkie", area: "2 / 3", icon: "shield" },
   { kind: "case", slug: "autofill", area: "3 / 1", src: "/projects/autofill/03-summary-dark.png", position: "60% 82%", sizes: "(max-width: 960px) 25vw, 160px" },
   { kind: "case", slug: "grassland", area: "3 / 2 / 4 / 4", src: "/projects/grassland/06-night-ford.jpg", position: "30% 50%", sizes: "(max-width: 960px) 50vw, 320px" },
-  { kind: "blank", area: "3 / 4" },
+  { kind: "case", slug: "clipyard", area: "3 / 4", src: "/projects/clipyard/04-cat.png", position: "82% 50%", sizes: "(max-width: 960px) 25vw, 160px" },
   { kind: "case", slug: "lamplight", area: "4 / 2 / 5 / 4", src: "/projects/lamplight/01-order.jpg", position: "50% 88%", sizes: "(max-width: 960px) 50vw, 320px" },
   { kind: "case", slug: "primers", area: "4 / 1", src: "/projects/primers/05-rice-cooker.jpg", position: "50% 50%", sizes: "(max-width: 960px) 25vw, 160px" },
   { kind: "case", slug: "going-straight", area: "4 / 4", src: "/projects/going-straight/01-sky.jpg", position: "45% 70%", sizes: "(max-width: 960px) 25vw, 160px" },

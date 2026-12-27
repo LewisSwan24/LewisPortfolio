@@ -18,7 +18,7 @@
 
 | 页面 | 内容 |
 |---|---|
-| [`/projects`](https://lewisdong.com/zh/projects) | 九个案例。每个都写了定了什么、放弃了什么，以及为此付出的代价。 |
+| [`/projects`](https://lewisdong.com/zh/projects) | 十个案例。每个都写了定了什么、放弃了什么，以及为此付出的代价。 |
 | [`/blog`](https://lewisdong.com/zh/blog) | 六篇文章，中英文都有。 |
 | [`/lab`](https://lewisdong.com/zh/lab) | 可以动手玩的演示，还有网站自己的体检：真实访客打开有多快，慢在哪里，出过什么错。颜色、字体和组件在 [`/lab/system`](https://lewisdong.com/zh/lab/system)。 |
 | [`/ai`](https://lewisdong.com/zh/ai) | 可以就这些项目提问，回答引用的是存好的证据原文。 |

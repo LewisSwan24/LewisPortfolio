@@ -3,10 +3,10 @@ import type { CaseRecord } from "@/lib/cases/schema";
 export const pencilAndRuleCase: CaseRecord = {
   slug: "pencil-and-rule",
   status: "listed",
-  featuredOrder: 2,
+  featuredOrder: 3,
   roleTracks: ["product", "interaction", "design-eng"],
   workSummary: {
-    order: 2,
+    order: 3,
     tags: ["flag", "ai"],
     year: "2026",
     dur: "Nov to now",

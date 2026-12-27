@@ -4,6 +4,7 @@ import { walkiePack } from "./case-walkie";
 import { pencilAndRulePack } from "./case-pencil-and-rule";
 import { goingStraightPack } from "./case-going-straight";
 import { primersPack } from "./case-primers";
+import { clipyardPack } from "./case-clipyard";
 import { fencepostPack } from "./case-fencepost";
 import { recentCaseInterviewPacks } from "./recent-cases";
 import type {
@@ -775,6 +776,7 @@ const sharedCaseInterviewPacks: Record<ProjectEvidenceSlug, CaseInterviewPack> =
   ...pencilAndRulePack.en,
   ...goingStraightPack.en,
   ...primersPack.en,
+  ...clipyardPack.en,
   ...fencepostPack.en,
 };
 
@@ -1059,6 +1061,7 @@ const zhCaseInterviewPacks: Record<ProjectEvidenceSlug, CaseInterviewPack> = {
   ...pencilAndRulePack.zh,
   ...goingStraightPack.zh,
   ...primersPack.zh,
+  ...clipyardPack.zh,
   ...fencepostPack.zh,
 };
 

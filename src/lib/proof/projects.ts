@@ -384,6 +384,16 @@ const projectEvidence: Record<ProofLocale, ProjectEvidence[]> = {
       proves: "I can turn a vague idea into a test for what to build, and drop my own work when it fails.",
     },
     {
+      slug: "clipyard",
+      href: "/projects/clipyard",
+      problemType: "Finding the right video file in a team",
+      challenge: "Video teams have to ask each other which cut is the latest and whether it can be used.",
+      methods: ["interview write-up", "decision records", "moderated usability tests", "end-to-end tests"],
+      sample: "Course project, team of six. Six usability sessions; 17 of the team's 82 merged pull requests are mine, written with Claude Code.",
+      outcome: "A web app and Discord bot on one shared library, with 13 of 15 success criteria met. Graded High Distinction.",
+      proves: "I can own one flow in a team product and change my mind when the tests disagree.",
+    },
+    {
       slug: "fencepost",
       href: "/projects/fencepost",
       problemType: "Community wildlife AI storyboard with strict access invariants",
@@ -571,6 +581,16 @@ const projectEvidence: Record<ProofLocale, ProjectEvidence[]> = {
       proves: "我能把模糊的想法变成一套选题标准，自己做过的东西过不了关，也会放下。",
     },
     {
+      slug: "clipyard",
+      href: "/projects/clipyard",
+      problemType: "在团队里找到对的视频文件",
+      challenge: "视频团队要挨个问人，才知道哪一版剪辑最新、能不能用。",
+      methods: ["整理访谈发现", "写决策记录", "主持可用性测试", "端到端测试"],
+      sample: "课程项目，六人团队。做了 6 场可用性测试；全队合并的 82 个 PR 里有 17 个是我的，代码借助 Claude Code 完成。",
+      outcome: "网页应用和 Discord 机器人共用一个素材库，15 项标准达成 13 项，课程成绩 HD。",
+      proves: "我能在团队产品里负责一条完整流程，测试说不对的时候也会改主意。",
+    },
+    {
       slug: "fencepost",
       href: "/projects/fencepost",
       problemType: "具备严格权限不变量的社区 AI 故事板",
@@ -595,10 +615,10 @@ const hiringConversions: Record<ProofLocale, HiringConversion> = {
     },
     signals: [
       {
-        value: "9",
+        value: "10",
         label: "curated cases with structured tradeoffs",
         detail:
-          "Walkie, Lamplight Nook, Resume Autofill, MazeRunners, On The Beat, Grassland Iron Tide, Pencil & Rule, Going Straight, and Primers each document rejected alternatives and limits.",
+          "Walkie, Lamplight Nook, Resume Autofill, MazeRunners, On The Beat, Grassland Iron Tide, Pencil & Rule, Going Straight, Primers, and Clipyard each document rejected alternatives and limits.",
       },
       {
         value: "4",
@@ -680,10 +700,10 @@ const hiringConversions: Record<ProofLocale, HiringConversion> = {
     },
     signals: [
       {
-        value: "9",
+        value: "10",
         label: "件精选案例含完整取舍论证",
         detail:
-          "Walkie、Lamplight Nook、Resume Autofill、MazeRunners、On The Beat、草原铁潮、笔与尺、金盆洗手和 Primers 均明确列出否决方案与诚实边界。",
+          "Walkie、Lamplight Nook、Resume Autofill、MazeRunners、On The Beat、草原铁潮、笔与尺、金盆洗手、Primers 和 Clipyard 均明确列出否决方案与诚实边界。",
       },
       {
         value: "4",

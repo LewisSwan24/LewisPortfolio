@@ -70,6 +70,11 @@ const PrimersStoppingSim = dynamic<SimulatorProps>(
   { ssr: false, loading: SimulatorChunkLoading }
 );
 
+const ClipyardLibrarySim = dynamic<SimulatorProps>(
+  () => import("./ClipyardLibrarySim").then((mod) => mod.ClipyardLibrarySim),
+  { ssr: false, loading: SimulatorChunkLoading }
+);
+
 const SIMULATOR_REGISTRY: Record<CaseSimulatorId, ComponentType<SimulatorProps>> = {
   "maze-contact": MazeContactSim,
   "walkie-wrist": WalkieWristSim,
@@ -81,6 +86,7 @@ const SIMULATOR_REGISTRY: Record<CaseSimulatorId, ComponentType<SimulatorProps>>
   "onthebeat-handshake": OntheBeatHandshakeSim,
   "pencil-rule-page": PencilRuleSim,
   "primers-stopping": PrimersStoppingSim,
+  "clipyard-library": ClipyardLibrarySim,
 };
 
 export function getSimulatorComponent(

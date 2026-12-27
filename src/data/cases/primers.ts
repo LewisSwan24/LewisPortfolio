@@ -3,10 +3,10 @@ import type { CaseRecord } from "@/lib/cases/schema";
 export const primersCase: CaseRecord = {
   slug: "primers",
   status: "listed",
-  featuredOrder: 4,
+  featuredOrder: 5,
   roleTracks: ["product", "interaction", "design-eng"],
   workSummary: {
-    order: 4,
+    order: 5,
     tags: ["flag"],
     year: "2026",
     dur: "Nov – Dec",

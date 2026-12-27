@@ -3,14 +3,14 @@ import type { CaseRecord } from "@/lib/cases/schema";
 export const lamplightCase: CaseRecord = {
   "slug": "lamplight",
   "status": "listed",
-  "featuredOrder": 6,
+  "featuredOrder": 7,
   "roleTracks": [
     "product",
     "ai-ux",
     "design-eng"
   ],
   "workSummary": {
-    "order": 7,
+    "order": 8,
     "tags": ["ai"],
     "year": "2026",
     "dur": "1.9, in daily use",

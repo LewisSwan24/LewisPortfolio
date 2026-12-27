@@ -799,9 +799,9 @@ test.describe("V3 Flagship Routes & Role Lens", () => {
         await expect(grid.locator("a[href*='/projects/autofill']")).toBeVisible();
     });
 
-    test("all 9 listed cases render three decisions in EN and ZH", async ({ page }) => {
+    test("all 10 listed cases render three decisions in EN and ZH", async ({ page }) => {
         test.setTimeout(120_000);
-        for (const slug of ["walkie", "lamplight", "autofill", "maze", "onthebeat", "grassland", "pencil-and-rule", "going-straight", "primers"]) {
+        for (const slug of ["walkie", "lamplight", "autofill", "maze", "onthebeat", "grassland", "pencil-and-rule", "going-straight", "primers", "clipyard"]) {
             for (const url of [`/projects/${slug}`, `/zh/projects/${slug}`]) {
                 await gotoStable(page, url);
                 await expect(page.getByRole("heading", { level: 1 })).toBeVisible();

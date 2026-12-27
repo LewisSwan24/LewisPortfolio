@@ -14,6 +14,7 @@ export const CURRENT_PROJECT_SLUGS = [
   "pencil-and-rule",
   "going-straight",
   "primers",
+  "clipyard",
   "fencepost",
 ] as const;
 
@@ -112,6 +113,10 @@ export const PROJECT_OG_COPY: Record<
   primers: {
     title: "Primers",
     oneLiner: "Short 3D lessons on things you can't see or safely practise.",
+  },
+  clipyard: {
+    title: "Clipyard",
+    oneLiner: "A shared workspace for small video teams that shows which cut is the latest and whether it can be used.",
   },
   "pencil-and-rule": {
     title: "Pencil & Rule",
