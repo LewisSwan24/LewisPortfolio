@@ -160,7 +160,7 @@ test.describe("Clipyard", () => {
     });
   }
 
-  test("the colour bars on the home page open the case", async ({ page }) => {
+  test("the cat on the home page opens the case", async ({ page }) => {
     await page.goto("/", { waitUntil: "domcontentloaded" });
     await page.locator('main section.hero a[href="/projects/clipyard"]').first().click();
     await expect(page).toHaveURL(/\/projects\/clipyard$/);

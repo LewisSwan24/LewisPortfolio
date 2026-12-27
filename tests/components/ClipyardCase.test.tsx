@@ -79,9 +79,21 @@ describe("Clipyard demo", () => {
     expect(screen.queryByRole("button", { name: "归档" })).toBeNull();
   });
 
+  it("plays the chosen clip and lets people pause it", () => {
+    const { container } = render(<ClipyardLibrarySim locale="en" />);
+    expect(container.querySelectorAll('svg[data-playing="true"]')).toHaveLength(1);
+    press("Pause the clip");
+    expect(container.querySelectorAll('svg[data-playing="true"]')).toHaveLength(0);
+    press("Play the clip");
+    fireEvent.click(card(/Bread in the oven/));
+    // An archived clip waits in its box, so there is nothing to play or pause.
+    expect(container.querySelectorAll('svg[data-playing="true"]')).toHaveLength(0);
+    expect(screen.queryByRole("button", { name: /the clip$/ })).toBeNull();
+  });
+
   it("is registered, and every picture it names exists", () => {
     expect(getSimulatorComponent(clipyardCase.interactiveDemo!.id)).toBeDefined();
-    for (const src of ["/projects/clipyard/04-bars.jpg", clipyardCase.cover!.src, ...clipyardCase.media!.images.map((image) => image.src)]) {
+    for (const src of ["/projects/clipyard/04-cat.png", clipyardCase.cover!.src, ...clipyardCase.media!.images.map((image) => image.src)]) {
       expect(existsSync(join(process.cwd(), "public", src)), src).toBe(true);
     }
   });

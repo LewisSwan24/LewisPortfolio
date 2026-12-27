@@ -26,13 +26,13 @@ export const clipyardCase: CaseRecord = {
     auditNote: "Decisions, tests and pull requests checked in the team's repository on 2026-12-27.",
   },
   cover: {
-    src: "/projects/clipyard/01-archived.jpg",
-    width: 1081,
-    height: 608,
+    src: "/projects/clipyard/05-cover.png",
+    width: 1280,
+    height: 720,
     fit: "cover",
     alt: {
-      en: "An archived clip in Clipyard: marked “Unusable: Archived”, with a note about Google Drive's trash and a Restore button",
-      zh: "Clipyard 里一条已经归档的素材：标着「不可用：已归档」，下面写明文件在 Google Drive 回收站，并有恢复按钮",
+      en: "A wall of clips drawn for this page: pasta being cropped to 9:16 as version 3, a cat at sunset, a host, a market stall, a box for archived clips and an opening title",
+      zh: "为这一页画的一墙素材：第三版意面正在裁成 9:16，还有日落时的猫、主持人、早市摊位、装归档素材的纸箱和片头",
     },
   },
   links: [],
@@ -60,6 +60,15 @@ export const clipyardCase: CaseRecord = {
         caption: "Filters in the library. The number beside each one says how many clips match.",
         captionZh: "素材库的筛选，旁边的数字是符合的素材数量。",
       },
+      {
+        src: "/projects/clipyard/01-archived.jpg",
+        width: 1081,
+        height: 608,
+        alt: "An archived clip in Clipyard: marked “Unusable: Archived”, with a note about Google Drive's trash and a Restore button",
+        altZh: "Clipyard 里一条已经归档的素材：标着「不可用：已归档」，下面写明文件在 Google Drive 回收站，并有恢复按钮",
+        caption: "An archived clip. It can be restored for 30 days.",
+        captionZh: "归档的素材，30 天内可以恢复。",
+      },
     ],
   },
   interactiveDemo: {
@@ -68,8 +77,8 @@ export const clipyardCase: CaseRecord = {
     eyebrow: { en: "A small library to try", zh: "可以动手的小素材库" },
     title: { en: "Try to delete a clip", zh: "试着删掉一条素材" },
     prompt: {
-      en: "Six made-up clips. Add a crop, archive one and bring it back. Then switch to “After the tests”.",
-      zh: "六条虚构的素材。加一个裁切，归档一条再恢复，然后切到「测试后」。",
+      en: "Point at a clip and it plays. Add a crop, box one up and bring it back. Then switch to “After the tests”.",
+      zh: "六条素材都是画出来的，指着哪条哪条就动。加一个裁切，把一条装箱归档再拿出来，然后切到「测试后」。",
     },
     takeaway: {
       en: "A rule can protect people from a mistake and still stand in the way of something they need to do.",

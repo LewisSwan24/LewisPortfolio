@@ -132,12 +132,12 @@ export const PROJECT_COVERS = {
     fit: "cover",
   },
   clipyard: {
-    src: "/projects/clipyard/01-archived.jpg",
-    width: 1081,
-    height: 608,
+    src: "/projects/clipyard/05-cover.png",
+    width: 1280,
+    height: 720,
     alt: {
-      en: "An archived clip in Clipyard: marked “Unusable: Archived”, with a note about Google Drive's trash and a Restore button",
-      zh: "Clipyard 里一条已经归档的素材：标着「不可用：已归档」，下面写明文件在 Google Drive 回收站，并有恢复按钮",
+      en: "A wall of clips drawn for this page: pasta being cropped to 9:16 as version 3, a cat at sunset, a host, a market stall, a box for archived clips and an opening title",
+      zh: "为这一页画的一墙素材：第三版意面正在裁成 9:16，还有日落时的猫、主持人、早市摊位、装归档素材的纸箱和片头",
     },
     fit: "cover",
   },
