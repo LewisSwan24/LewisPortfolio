@@ -33,3 +33,8 @@ export function addCrop(clip: Clip, crop: Crop): Clip | null {
 export function addCut(clip: Clip): Clip {
   return { ...clip, latest: clip.latest + 1 };
 }
+
+/** An open comment keeps the clip in review until someone resolves it. */
+export function toggleComment(clip: Clip): Clip {
+  return { ...clip, openComments: clip.openComments > 0 ? 0 : 1 };
+}

@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Icon } from "@/components/ui/Icon";
-import { addCrop, addCut, clipStatus, type Clip, type ClipStatus, type Crop } from "@/lib/cases/clipyard-library";
+import { addCrop, addCut, clipStatus, toggleComment, type Clip, type ClipStatus, type Crop } from "@/lib/cases/clipyard-library";
+import { ClipyardPerson, PEOPLE } from "./ClipyardPerson";
 import { ClipyardScene, cropBox } from "./ClipyardScene";
 import type { SimulatorProps } from "./types";
 import styles from "./clipyard-library-sim.module.css";
@@ -20,6 +21,16 @@ const NAMES: Record<string, Text> = {
   roof: { en: "Rooftop at sunset", zh: "天台日落" },
   oven: { en: "Bread in the oven", zh: "烤箱里的面包" },
   host: { en: "Host interview", zh: "主持人采访" },
+};
+
+/** One made-up comment for each clip. */
+const COMMENTS: Record<string, Text> = {
+  pasta: { en: "Hold the fork a second longer?", zh: "叉子这里多停一秒？" },
+  market: { en: "Can we lose the first two seconds?", zh: "开头两秒能剪掉吗？" },
+  intro: { en: "Start on the count of two?", zh: "从二开始倒数？" },
+  roof: { en: "More of the cat, please.", zh: "猫的镜头再多一点。" },
+  oven: { en: "Warmer colours here?", zh: "这里颜色再暖一点？" },
+  host: { en: "The music is too loud.", zh: "背景音乐太响了。" },
 };
 
 const START: readonly Clip[] = [
@@ -54,6 +65,8 @@ const COPY = {
     newCut: "Upload a new cut",
     vertical: "Add a 9:16 crop",
     square: "Add a 1:1 crop",
+    comment: "Leave a comment",
+    resolve: "Resolve the comment",
     archive: "Archive",
     restore: "Restore",
     remove: "Delete…",
@@ -69,6 +82,8 @@ const COPY = {
     cut: (name: string, n: number) => `${name} is now at v${n}. The older cuts and their crops are obsolete.`,
     crop: (n: number, crop: Crop) => `Added “v${n}, ${crop}”. The card still says v${n}, because a crop isn't a new cut.`,
     refused: (n: number, crop: Crop) => `Refused: v${n} already has a ${crop} crop.`,
+    commented: (name: string) => `${name} has an open comment, so it is in review.`,
+    resolved: (name: string, status: string) => `The comment on ${name} is resolved. The status was worked out again: ${status}.`,
     archived: (name: string) => `${name} is archived. Its files are in Google Drive's trash and can be restored for 30 days.`,
     restored: (name: string, status: string) => `${name} is back. The status was worked out again: ${status}.`,
     asked: "Pick one of the two. The Delete button waits until you do.",
@@ -89,6 +104,8 @@ const COPY = {
     newCut: "上传新的一版",
     vertical: "加一个 9:16 裁切",
     square: "加一个 1:1 裁切",
+    comment: "留一条批注",
+    resolve: "批注处理好了",
     archive: "归档",
     restore: "恢复",
     remove: "删除…",
@@ -104,6 +121,8 @@ const COPY = {
     cut: (name: string, n: number) => `「${name}」到了 v${n}，旧的剪辑和裁切都已过时。`,
     crop: (n: number, crop: Crop) => `加上了「v${n}, ${crop}」。卡片上还是 v${n}，因为裁切不算新的一版。`,
     refused: (n: number, crop: Crop) => `没有加上：v${n} 已经有一个 ${crop} 裁切。`,
+    commented: (name: string) => `「${name}」有一条没处理的批注，状态变成审阅中。`,
+    resolved: (name: string, status: string) => `「${name}」的批注处理好了，状态重新算过：${status}。`,
     archived: (name: string) => `「${name}」已归档，文件在 Google Drive 回收站，30 天内可以恢复。`,
     restored: (name: string, status: string) => `「${name}」回来了，状态重新算过：${status}。`,
     asked: "两个里面选一个，选好以后才能按删除。",
@@ -122,13 +141,22 @@ export function ClipyardLibrarySim({ locale, onStatusChange }: SimulatorProps) {
   const [place, setPlace] = useState<Place | null>(null);
   const [playing, setPlaying] = useState(true);
   const [move, setMove] = useState<{ key: number; value: Move } | null>(null);
-  // The clips rest while the demo is off the screen.
+  // The clips rest while neither the wall nor the player is on the screen.
   const [onScreen, setOnScreen] = useState(true);
-  const root = useRef<HTMLDivElement>(null);
+  const wall = useRef<HTMLUListElement>(null);
+  const stage = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    if (!root.current || typeof IntersectionObserver === "undefined") return;
-    const observer = new IntersectionObserver(([entry]) => setOnScreen(entry.isIntersecting));
-    observer.observe(root.current);
+    if (!wall.current || !stage.current || typeof IntersectionObserver === "undefined") return;
+    const seen = new Set<Element>();
+    const observer = new IntersectionObserver((entries) => {
+      for (const { target, isIntersecting } of entries) {
+        if (isIntersecting) seen.add(target);
+        else seen.delete(target);
+      }
+      setOnScreen(seen.size > 0);
+    });
+    observer.observe(wall.current);
+    observer.observe(stage.current);
     return () => observer.disconnect();
   }, []);
   const heading = useRef<HTMLHeadingElement>(null);
@@ -166,6 +194,12 @@ export function ClipyardLibrarySim({ locale, onStatusChange }: SimulatorProps) {
     update(next);
     show({ kind: "cut", cut: next.latest });
     say(copy.cut(nameOf(next.id), next.latest));
+  };
+
+  const comment = () => {
+    const next = toggleComment(selected);
+    update(next);
+    say(next.openComments > 0 ? copy.commented(nameOf(next.id)) : copy.resolved(nameOf(next.id), STATUS[clipStatus(next)][locale]));
   };
 
   const toggleArchive = () => {
@@ -207,7 +241,7 @@ export function ClipyardLibrarySim({ locale, onStatusChange }: SimulatorProps) {
   const onStage = waiting.length ? waiting[turn % waiting.length].id : null;
 
   return (
-    <div ref={root} className={styles.root} data-testid="clipyard-library">
+    <div className={styles.root} data-testid="clipyard-library">
       <fieldset className={styles.mode}>
         <legend>{copy.mode}</legend>
         <div className="sim-segmented">
@@ -217,14 +251,14 @@ export function ClipyardLibrarySim({ locale, onStatusChange }: SimulatorProps) {
             </button>
           ))}
         </div>
-        <div className={styles.testers} data-looking={mode === "before" && running}>
+        <div className={styles.testers} data-looking={mode === "before" && running} data-want={mode === "before"}>
           <Testers />
           <p>{copy.people}</p>
         </div>
       </fieldset>
 
       <div className={styles.columns}>
-        <ul className={styles.list} aria-label={copy.list}>
+        <ul ref={wall} className={styles.list} aria-label={copy.list}>
           {clips.map((clip) => (
             <li key={clip.id}>
               <button
@@ -242,6 +276,7 @@ export function ClipyardLibrarySim({ locale, onStatusChange }: SimulatorProps) {
               >
                 <span className={styles.thumb}>
                   <ClipyardScene id={clip.id} cut={clip.latest} playing={plays(clip) && (clip.id === onStage || clip.id === pointed)} />
+                  <StatusMark status={clipStatus(clip)} />
                   <span key={clip.latest} className={styles.version}>v{clip.latest}</span>
                 </span>
                 <span className={styles.name}>{nameOf(clip.id)}</span>
@@ -252,7 +287,7 @@ export function ClipyardLibrarySim({ locale, onStatusChange }: SimulatorProps) {
         </ul>
 
         <div className={styles.detail}>
-          <div className={styles.stage} data-status={selected ? clipStatus(selected) : "empty"}>
+          <div ref={stage} className={styles.stage} data-status={selected ? clipStatus(selected) : "empty"}>
             {selected && (
               <div key={`${selected.id}-${selected.latest}-${selected.archived}`} className={styles.screen} data-move={move?.value.kind}>
                 <ClipyardScene id={selected.id} cut={selected.latest} playing={plays(selected)} />
@@ -260,6 +295,15 @@ export function ClipyardLibrarySim({ locale, onStatusChange }: SimulatorProps) {
             )}
             {selected?.archived && <ArchiveBox />}
             {move && <MoveLayer key={move.key} move={move.value} id={selected?.id} />}
+            {selected && clipStatus(selected) === "missing" && <Searching playing={running} />}
+            {selected && clipStatus(selected) === "review" && (
+              <p key={selected.id} className={styles.comment}>
+                <svg viewBox="4 4 32 32" aria-hidden="true">
+                  <ClipyardPerson {...PEOPLE[3]} />
+                </svg>
+                {COMMENTS[selected.id][locale]}
+              </p>
+            )}
             {selected && !blocked && (
               <span className={styles.progress} data-playing={running} aria-hidden="true">
                 <span key={`${selected.id}-${selected.latest}`} />
@@ -286,6 +330,9 @@ export function ClipyardLibrarySim({ locale, onStatusChange }: SimulatorProps) {
                 </button>
                 <button type="button" className={styles.button} disabled={blocked} onClick={() => crop("1:1")}>
                   {copy.square}
+                </button>
+                <button type="button" className={styles.button} disabled={blocked} onClick={comment}>
+                  {selected.openComments > 0 ? copy.resolve : copy.comment}
                 </button>
                 <button type="button" className={styles.button} onClick={toggleArchive}>
                   {selected.archived ? copy.restore : copy.archive}
@@ -464,28 +511,72 @@ function ArchiveBox() {
   );
 }
 
+/** A small sign on the wall for a clip that can't be used, or has a comment. */
+function StatusMark({ status }: { status: ClipStatus }) {
+  if (status !== "archived" && status !== "missing" && status !== "review") return null;
+  return (
+    <svg viewBox="0 0 28 28" className={styles.mark} aria-hidden="true">
+      <circle cx="14" cy="14" r="14" fill="#fff" />
+      {status === "archived" && (
+        <>
+          <path d="M6 12h16v10H6z" fill="#cf9560" />
+          <path d="M5 8h18v5H5z" fill="#e0ab78" />
+          <path d="M12 8h4v8h-4z" fill="#fbeace" />
+        </>
+      )}
+      {status === "missing" && (
+        <>
+          <path d="M6 8h7l-1.5 3 2 3-2 3 1.5 3H6zM22 8h-6l-1.5 3 2 3-2 3 1.5 3h6z" fill="#495057" />
+          <path d="M8 10.5h.1M8 14h.1M8 17.5h.1M20 10.5h.1M20 14h.1M20 17.5h.1" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" />
+        </>
+      )}
+      {status === "review" && (
+        <>
+          <path d="M6 8h16v10h-9l-4 4v-4H6z" fill="#ffd23f" />
+          <path d="M10 13h.1M14 13h.1M18 13h.1" stroke="#1c1c1f" strokeWidth="2.2" strokeLinecap="round" />
+        </>
+      )}
+    </svg>
+  );
+}
+
+/** The file is gone: a torn film and a lens that goes over it. */
+function Searching({ playing }: { playing: boolean }) {
+  const holes = [16, 26, 36, 46, 56, 104, 114, 124, 134, 144];
+  return (
+    <svg viewBox="0 0 160 90" className={styles.search} data-playing={playing} aria-hidden="true">
+      <path d="M10 26h58l-5 8 7 8-7 8 5 14H10z" fill="#343a40" />
+      <path d="M150 26H98l-5 8 7 8-7 8 5 14h52z" fill="#343a40" />
+      <path d="M16 36h42v18H16zM104 36h40v18h-40z" fill="#868e96" />
+      {holes.map((x) => (
+        <path key={x} d={`M${x} 29h4v3.5h-4zM${x} 57.5h4V61h-4z`} fill="#f1f3f5" />
+      ))}
+      <g className={styles.lens}>
+        <path d="M91 56l14 15" stroke="#a8703f" strokeWidth="6" strokeLinecap="round" />
+        <circle cx="80" cy="44" r="16" fill="#e7f5ff" opacity=".9" />
+        <circle cx="80" cy="44" r="16" fill="none" stroke="#1c1c1f" strokeWidth="3" />
+        <path d="M75 40c0-7 10-7 10 0 0 4-5 4-5 8M80 52.5h.1" fill="none" stroke="#1c1c1f" strokeWidth="3" strokeLinecap="round" />
+      </g>
+    </svg>
+  );
+}
+
 /** The five people of the usability test; the three on the left looked for Delete. */
 function Testers() {
-  const people = [
-    ["#ffd23f", "#4a2618", "#f3b991"],
-    ["#ff8fa3", "#4a5578", "#8d5a3b"],
-    ["#7bdff2", "#8a4b2a", "#f8d0b0"],
-    ["#b8f2c9", "#4a2618", "#c98a5e"],
-    ["#d9dcff", "#4a5578", "#f3b991"],
-  ] as const;
   return (
-    <svg viewBox="0 0 200 40" className={styles.faces} aria-hidden="true">
-      {people.map(([shirt, hair, skin], i) => (
-        <g key={shirt} transform={`translate(${i * 40} 0)`}>
+    <svg viewBox="0 0 210 66" className={styles.faces} aria-hidden="true">
+      {PEOPLE.map((person, i) => (
+        <g key={person.shirt} transform={`translate(${i * 42} 22)`}>
           <g className={i < 3 ? styles.looking : undefined}>
-            <path d="M6 40c0-10 6-12 14-12s14 2 14 12z" fill={shirt} />
-            <circle cx="20" cy="18" r="11" fill={skin} />
-            <path d="M9 17C7 1 33 1 31 17c-6-1-8-5-9-6-4 4-9 4-13 6z" fill={hair} />
-            <g className={styles.eyes}>
-              <circle cx="16" cy="20" r="1.8" fill="#1c1c1f" />
-              <circle cx="24" cy="20" r="1.8" fill="#1c1c1f" />
-            </g>
+            <ClipyardPerson {...person} eyesClass={styles.eyes} />
           </g>
+          {i < 3 && (
+            <g className={styles.thought}>
+              <path d="M22-21h16a6 6 0 0 1 6 6v5a6 6 0 0 1-6 6H22a6 6 0 0 1-6-6v-5a6 6 0 0 1 6-6z" fill="#fff" stroke="#8a8a8e" strokeWidth=".8" />
+              <circle cx="24" cy="-1.5" r="1.7" fill="#fff" stroke="#8a8a8e" strokeWidth=".8" />
+              <path d="M26-15.5h8M29-17.5h2M27-15l.6 8h4.8l.6-8M29-12.5v3.5M31-12.5v3.5" fill="none" stroke="#c92a2a" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
+            </g>
+          )}
         </g>
       ))}
     </svg>

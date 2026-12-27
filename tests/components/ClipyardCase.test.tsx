@@ -4,7 +4,9 @@ import { describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { ClipyardLibrarySim } from "@/components/case/simulators/ClipyardLibrarySim";
 import { getSimulatorComponent } from "@/components/case/simulators/registry";
+import { CLIP_SHEET, clipyardFigures } from "@/components/case/story/ClipyardFigures";
 import { clipyardCase } from "@/data/cases/clipyard";
+import { clipyardStory } from "@/data/cases/story/clipyard";
 import { addCrop, addCut, clipStatus, type Clip } from "@/lib/cases/clipyard-library";
 
 const clip: Clip = { id: "pasta", latest: 3, crops: {}, openComments: 0, archived: false, fileMissing: false };
@@ -52,6 +54,16 @@ describe("Clipyard demo", () => {
     expect(card(/Lemon pasta/)).toHaveTextContent("Usable");
   });
 
+  it("puts a clip in review while a comment is open, and works the status out again after", () => {
+    render(<ClipyardLibrarySim locale="en" />);
+    press("Leave a comment");
+    expect(card(/Lemon pasta/)).toHaveTextContent("In review");
+    expect(screen.getByText("Hold the fork a second longer?")).toBeInTheDocument();
+    press("Resolve the comment");
+    expect(card(/Lemon pasta/)).toHaveTextContent("Usable");
+    expect(screen.queryByText("Hold the fork a second longer?")).toBeNull();
+  });
+
   it("has no Delete under the first rule; after the tests nothing is chosen in advance", () => {
     render(<ClipyardLibrarySim locale="en" />);
     expect(screen.queryByRole("button", { name: /Delete/ })).toBeNull();
@@ -92,9 +104,18 @@ describe("Clipyard demo", () => {
     expect(screen.queryByRole("button", { name: /the clips$/ })).toBeNull();
   });
 
+  it.each(["en", "zh"] as const)("has a described picture for every decision (%s)", (locale) => {
+    const { problem, decisions, built, outcome } = clipyardFigures(locale);
+    expect(Object.keys(decisions)).toEqual(clipyardStory[locale].decisions.map((decision) => decision.id));
+    render(<>{[problem, ...Object.values(decisions), built, outcome].map((figure, i) => <div key={i}>{figure}</div>)}</>);
+    const pictures = screen.getAllByRole("img");
+    expect(pictures).toHaveLength(6);
+    for (const picture of pictures) expect(picture).toHaveAccessibleName();
+  });
+
   it("is registered, and every picture it names exists", () => {
     expect(getSimulatorComponent(clipyardCase.interactiveDemo!.id)).toBeDefined();
-    for (const src of ["/projects/clipyard/04-cat.png", clipyardCase.cover!.src, ...clipyardCase.media!.images.map((image) => image.src)]) {
+    for (const src of ["/projects/clipyard/04-cat.png", CLIP_SHEET, clipyardCase.cover!.src, ...clipyardCase.media!.images.map((image) => image.src)]) {
       expect(existsSync(join(process.cwd(), "public", src)), src).toBe(true);
     }
   });

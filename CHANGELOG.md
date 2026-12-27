@@ -8,7 +8,7 @@ On the live site, waiting for a version number.
 
 - The whole site is drawn in Pencil & Rule, with new home and about pages (#73). The resume and deck PDFs match it (#76).
 - Three new cases: Pencil & Rule, with a page where you can undo its decisions (#77), Going Straight, with a clip to watch (#78), and Primers, with a lesson to try (#79).
-- A fourth new case, Clipyard, a team project with a small library to try (#87). Ten cases are listed now.
+- A fourth new case, Clipyard, a team project with a small library to try and drawn pictures in the story (#87). Ten cases are listed now.
 - The replay studio's hardware is drawn from the real devices, and the lineage graph on `/vault` fits in one view (#79).
 - The On The Beat case says how it was tested, what that found and what changed (#76). The Lamplight Nook case is up to 1.9.0 (#72).
 - The UQ master's is written as finished (#71).

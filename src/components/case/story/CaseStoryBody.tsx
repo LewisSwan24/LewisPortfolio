@@ -142,11 +142,12 @@ function AliasAnchors({ ids }: { ids: readonly string[] }) {
   );
 }
 
-export function StoryProblem({ copy, labels }: { copy: CaseStoryCopy; labels: StoryLabels }) {
+export function StoryProblem({ copy, labels, figure }: { copy: CaseStoryCopy; labels: StoryLabels; figure?: ReactNode }) {
   return (
     <section id={STORY_SECTION_IDS.problem} className="cs-story-section" aria-labelledby="story-problem-h">
       <AliasAnchors ids={["snapshot", "long-form", "evidence-board"]} />
       <h2 id="story-problem-h">{labels.problem}</h2>
+      {figure}
       {copy.problemBody.map((p) => (
         <p key={p}>{p}</p>
       ))}
@@ -154,7 +155,16 @@ export function StoryProblem({ copy, labels }: { copy: CaseStoryCopy; labels: St
   );
 }
 
-export function StoryDecisions({ copy, labels }: { copy: CaseStoryCopy; labels: StoryLabels }) {
+export function StoryDecisions({
+  copy,
+  labels,
+  figures,
+}: {
+  copy: CaseStoryCopy;
+  labels: StoryLabels;
+  /** A picture for a decision, by its id. */
+  figures?: Readonly<Record<string, ReactNode>>;
+}) {
   return (
     <section
       id={STORY_SECTION_IDS.decisions}
@@ -173,6 +183,7 @@ export function StoryDecisions({ copy, labels }: { copy: CaseStoryCopy; labels: 
                 </span>
                 {d.title}
               </h3>
+              {figures?.[d.id]}
               <p className="cs-story-chosen">{d.chosen}</p>
               <dl className="cs-story-notes">
                 <div>
@@ -244,15 +255,18 @@ export function StoryBuilt({
   copy,
   labels,
   media,
+  figure,
 }: {
   copy: CaseStoryCopy;
   labels: StoryLabels;
   media: ReactNode;
+  figure?: ReactNode;
 }) {
   return (
     <section id={STORY_SECTION_IDS.built} className="cs-story-section" aria-labelledby="story-built-h">
       <AliasAnchors ids={["iteration-gallery"]} />
       <h2 id="story-built-h">{labels.built}</h2>
+      {figure}
       {copy.built.body.map((p) => (
         <p key={p}>{p}</p>
       ))}
@@ -292,11 +306,12 @@ export function StoryBuilt({
   );
 }
 
-export function StoryOutcome({ copy, labels }: { copy: CaseStoryCopy; labels: StoryLabels }) {
+export function StoryOutcome({ copy, labels, figure }: { copy: CaseStoryCopy; labels: StoryLabels; figure?: ReactNode }) {
   return (
     <section id={STORY_SECTION_IDS.outcome} className="cs-story-section" aria-labelledby="story-outcome-h">
       <AliasAnchors ids={["interview-takeaway"]} />
       <h2 id="story-outcome-h">{labels.outcome}</h2>
+      {figure}
       {copy.outcome.body.map((p) => (
         <p key={p}>{p}</p>
       ))}
